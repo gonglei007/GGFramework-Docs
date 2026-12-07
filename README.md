@@ -12,29 +12,37 @@ GGFramework 跨模块架构的统一维护入口，集中记录模块职责、�
 
 ## 模块关系
 
-各仓库独立维护。**实线表示 Core UPM 引用，虚线表示既有资源实现或集成源码副本**：
+各仓库独立维护。**实线表示 UPM 包依赖，虚线指向源码副本的来源仓库**。
 
 ```mermaid
 flowchart TB
-    Core["Core · UPM 共享基础库"]
-    Resource["GGResource · 资源管理"]
-    Network["GGNetwork · 网络通信"]
-    UI["GGUI · 界面管理"]
-    User["GGUser · 用户与 SDK"]
-    Demo["Demo · 开发者体验大厅"]
-    Resource --> Core
-    Network --> Core
-    UI --> Core
-    User --> Core
+    subgraph CoreRepo["GGFramework-Core 仓库"]
+        Core["Core 主包"]
+        Audio["Audio 可选 UPM 包"]
+        Persistence["Persistence 可选 UPM 包"]
+    end
+    subgraph Modules["独立模块仓库"]
+        Resource["GGResource"]
+        Network["GGNetwork"]
+        UI["GGUI"]
+        User["GGUser"]
+    end
+    subgraph DemoRepo["GGFramework-Demo 仓库"]
+        Demo["开发者体验大厅"]
+        Copies["Demo 内的集成源码副本"]
+    end
     Demo --> Core
+    Demo --> Audio
+    Demo --> Persistence
+    Modules -->|"各模块均引用"| Core
     UI -.-> Resource
-    Demo -.-> Resource
-    Demo -.-> Network
-    Demo -.-> UI
-    Demo -.-> User
+    Copies -.-> Resource
+    Copies -.-> Network
+    Copies -.-> UI
+    Copies -.-> User
 ```
 
-Core 是独立 UPM 包；GGResource / GGNetwork / GGUI / GGUser 尚沿用源码集成方式。GGUI 内含资源实现副本，Demo 内含模块集成副本，独立模块更新需要显式同步到消费工程。UI 与日志适配、SDK / 网关等接口由宿主注入；各模块的具体约束见其 README。
+Demo 同时引用 Core 主包和两个可选子包。GGResource、GGNetwork、GGUI 和 GGUser 的集成源码随 Demo 仓库维护，独立模块更新后需要显式同步。GGUI 也包含资源实现副本。版本与提交号见[版本矩阵](architecture/dependency-graph.md#3-unity-版本矩阵)。
 
 ## 快速开始
 
