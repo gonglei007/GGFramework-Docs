@@ -46,7 +46,7 @@ GGFramework 是面向 Unity 游戏客户端的一组**可插拔框架模块**：
 3. **asmdef 分层不一致**：GGNetwork/GGUser 有完整分层，GGResource/GGUI 自有核心落在 `Assembly-CSharp` 无边界。
 4. ~~**Unity 版本三分裂**~~（已解决）：5 工程已统一到 6000.3.13f1，跨仓库可单一环境编译/测试。见 [依赖图与版本矩阵](dependency-graph.md)。
 5. **无 CI**：任一仓库都没有 GitHub Actions 等自动化；Core 抽出后是引入 CI 的天然起点。
-6. **测试覆盖极不均**：Core(10)、GGNetwork(160)、GGUser(68)、GGUI(11) 有 EditMode 测试且全绿；GGResource/Demo 仍无自动化测试（接线以编译 exit 0 为门槛）。
+6. **测试覆盖按模块维护**：六个运行时与演示仓库已有 Unity 回归契约。覆盖范围和运行入口见[测试与 CI 现状](dependency-graph.md#4-测试与-ci-现状)。
 
 ## 6. 工程卫生约定
 

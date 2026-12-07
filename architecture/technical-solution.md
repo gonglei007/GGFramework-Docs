@@ -25,7 +25,7 @@ GGFramework 是面向 Unity 游戏客户端的一组**可插拔框架模块**：
 | P2 | **命名空间不统一** | GGResource 在 `Loxodon.Framework.Bundles`、GGNetwork 混入 `GGFramework.GGTask`、Demo 全在全局命名空间 | §6 Phase 4 |
 | P3 | **asmdef 分层不一致** | GGResource/GGUI 自有核心落在 `Assembly-CSharp`，无程序集边界，无法被稳定引用 | §6 Phase 4 |
 | P4 | ~~**Unity 版本三分裂**~~（已解决） | 5 个工程已统一到 6000.3.13f1，单一环境可编译/测试全部仓库 | §7 规范 |
-| P5 | **无 CI、测试覆盖不均** | 回归全靠人工；GGResource/Demo 仍无自动化测试（接线以编译 exit 0 为门槛） | §8 测试与 CI |
+| P5 | **测试覆盖仍需分模块完善** | 已有共享 CI 和逐仓契约；真实 Unity 回归取决于相应的一次性 Windows runner | §8 测试与 CI |
 
 ### 1.3 范围边界
 
@@ -71,16 +71,7 @@ GGFramework 是面向 Unity 游戏客户端的一组**可插拔框架模块**：
 
 ## 4. 模块技术方案
 
-各模块的对外定位、命名空间现状、程序集边界与测试现状汇总如下（详细职责见 [overview.md](overview.md) §3）。
-
-| 模块 | 技术定位 | 命名空间现状 | 程序集边界现状 | 关键第三方耦合 | 测试现状 |
-|---|---|---|---|---|---|
-| **Core** | 共享基础设施单一源 | 全局（`Singleton`/`CoroutineUtil`）+ `GGFramework.GGTask`（`TaskSystem`） | UPM 包：`GGFramework.Core.Runtime` + `GGFramework.Core.Tests` | 无（Phase 1 只纳零依赖类） | 10 个 EditMode，Unity 6000.3.13f1 验证全绿 |
-| **GGResource** | 资源加载 / AssetBundle 管理 / 下载调度 | `Loxodon.Framework.Bundles`（**非** `GGFramework.*`） | 自有核心在 `Assembly-CSharp`，无边界 | SharpZipLib（`ZipUtil`） | 无自动化测试（接线以编译 exit 0 为门槛） |
-| **GGNetwork** | HTTP / WebSocket / Download / HTTPDNS / ServiceCenter | `GGFramework.GGNetwork`（使用 `GGFramework.GGTask`，现来自 Core） | 完整分层：`LocalPackages ← Dependency ← GGFramework.GGNetwork ← Tests` | ILRuntime（`com.ourpalm.ilruntime`）、SimpleJson（Adaptor） | EditMode 160/160 全绿 |
-| **GGUI** | UI 框架（分层 UI 生命周期 + NGUI 扩展） | 自有命名空间 | 自有核心在 `Assembly-CSharp`，无边界 | NGUI、LoxodonFramework、CodeStage.AdvancedFPSCounter；内含 GGResource 整包拷贝 | EditMode 11/11 全绿 |
-| **GGUser** | 用户系统 / UID 持久化 / 平台聚合客户端 | `GGFramework.GGUser` 系 | 完整分层 | SimpleJson、MonsterLove.StateMachine | 9 EditMode + 2 PlayMode（EditMode 68/68 通过） |
-| **Demo** | 集成演示 | **全局命名空间**（`TaskSystem` 现经 `using GGFramework.GGTask` 引入 Core） | 扁平、无分层（`ggsource/Scripts` 拷贝全部模块） | 随拷贝带入 | 无自动化测试（接线以编译 exit 0 为门槛） |
+各模块的职责和开发者入口见[仓库索引](../README.md#模块仓库索引)，程序集、宿主和第三方依赖以对应模块的接入文档为准。[版本矩阵与测试契约](dependency-graph.md#3-unity-版本矩阵)集中维护当前版本及验证入口。
 
 > 说明：GGUI 全仓 539 个 `.cs` 中，绝大多数属 `Assets/LocalPackages` 下的第三方包，项目自身可维护源码仅约 45 个（`Assets/Scripts` + `Demo/Scripts/Demo.cs`）。审查/改动应只针对自有源码，排除 LocalPackages、`.meta`、`Library/Temp/obj`。
 
@@ -125,7 +116,7 @@ Core 是 UPM 包，**仓库根即包根**（无需 `?path=`），包名 `com.gon
 | **Phase 1** | 抽出 `GGFramework-Core`（零第三方依赖的 `Singleton`/`CoroutineUtil`/`TaskSystem` + EditMode 测试）；纯加法、不参与任何现有工程编译 | 已完成（tag `v0.1.0` commit `0d4f009`；后热修 `Singleton` 补 `Application.isPlaying` 守卫升 `v0.1.1` commit `a5395876`） |
 | **Phase 2** | 接线消费方：`manifest` 引用 Core + asmdef 加引用 + 删本地副本 + 回归测试，逐仓库原子进行 | **已完成**：5 消费方全部接线到 Core `v0.1.1`（GGResource `ec7dfc9`、GGUI `1c0b631`、GGNetwork `c439bf2`、GGUser `c77b466`、Demo `107ffe3`），各仓 batchmode 编译/EditMode 测试全绿并已推送 |
 | **Phase 3** | 含第三方耦合的共享类（`GameDebugger`/`ZipUtil`/`UIAdaptor`/`LogAdaptor`）：因 UPM 包无法引用工程内第三方，**不纳入 Core、改为副本对齐**——`UIAdaptor` P0 回填、`GameDebugger` 对齐 canonical（Demo 保留有意禁用），`ZipUtil`/`LogAdaptor` 已一致 | **已完成**（副本对齐，详见 [ADR-0003](../adr/0003-phase3-改为副本对齐.md)；GGNetwork `407cfb0`、GGUI `e3af9ea`、Demo `df3c415`） |
-| **Phase 4** | 收敛命名空间到 `GGFramework.*`；为 GGResource/GGUI 自有核心补 asmdef 边界；引入 CI（Core 先行） | 远期 |
+| **Phase 4** | 收敛命名空间到 `GGFramework.*`；完善模块程序集边界和测试覆盖 | 持续演进，已有共享 CI，见 §8 |
 
 ### 6.1 Phase 2 逐仓库接线的标准动作
 
@@ -173,7 +164,7 @@ Core 是 UPM 包，**仓库根即包根**（无需 `?path=`），包名 `com.gon
 
 ### 8.1 测试现状
 
-见 [dependency-graph.md](dependency-graph.md) §4。要点：Core（10 EditMode）、GGNetwork（EditMode 160/160）、GGUser（EditMode 68/68）、GGUI（EditMode 11/11）均有测试且全绿；GGResource/Demo 无自动化测试，接线以 batchmode 编译 exit 0 为门槛。
+六个运行时与演示仓库都声明了 Unity 回归契约。各仓覆盖范围、契约和最近的 Demo 验收记录见[测试与 CI 现状](dependency-graph.md#4-测试与-ci-现状)。
 
 ### 8.2 UPM 包测试的 testables 约束
 
@@ -187,8 +178,8 @@ Core 包内 `Tests/` 属 UPM 包测试，**消费工程须在 `manifest.json` �
 
 ### 8.3 CI 策略（Phase 4）
 
-- 当前**无任何 CI**。Core 抽出后是引入 CI 的天然起点：先在 Core 仓库跑 EditMode 测试（GitHub Actions + Unity Test Framework）。
-- 版本三分裂是 CI 的主要障碍：需按仓库矩阵分别指定 Unity 版本（`unity-version` 参数），或先只对能被现有 license/环境覆盖的仓库开 CI。
+- 各仓工作流先校验契约，实际 Unity 测试由一次性 Windows runner 执行。非 Demo 仓库按固定提交复用 Demo 执行器。
+- 运行前使用契约指定的 Unity 版本。运行命令、runner 和报告格式见[共享 CI 说明](https://github.com/gonglei007/GGFramework-Demo/tree/main/tools/ci)。
 
 ---
 

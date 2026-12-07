@@ -37,7 +37,7 @@ graph TD
     GGNetwork -->|UPM| ILRuntime[com.ourpalm.ilruntime]
 ```
 
-引用写法（仓库根即包根，无需 `?path=`；已锁定 tag）：
+Core 主包的引用示例。选用目标工程在下表声明的版本：
 
 ```json
 "com.gonglei.ggframework.core": "https://github.com/gonglei007/GGFramework-Core.git#v0.1.1"
@@ -47,30 +47,28 @@ graph TD
 
 ## 3. Unity 版本矩阵
 
-| 仓库 | Unity 版本 | 默认分支 | 远程 |
+| 仓库 | Unity 版本 | 默认分支 | Core 版本与声明 |
 |---|---|---|---|
-| GGFramework-Core | 2021.3+（包声明 `unity: 2021.3`） | main | `git@github.com:gonglei007/GGFramework-Core.git` |
-| GGFramework-GGResource | 6000.3.13f1 | main | `git@github.com:gonglei007/GGFramework-GGResource.git` |
-| GGFramework-GGNetwork | 6000.3.13f1 | main | `git@github.com:gonglei007/GGFramework-GGNetwork.git` |
-| GGFramework-GGUI | 6000.3.13f1 | **master** | `git@github.com:gonglei007/GGFramework-GGUI.git` |
-| GGFramework-GGUser | 6000.3.13f1 | main | `git@github.com:gonglei007/GGFramework-GGUser.git` |
-| GGFramework-Demo | 6000.3.13f1 | main | `git@github.com:gonglei007/GGFramework-Demo.git` |
+| GGFramework-Core | 包声明 2021.3+ | main | 稳定版 `v0.3.0`，Demo 使用预览版 `v0.4.0-preview.2`。[版本选择](https://github.com/gonglei007/GGFramework-Core#快速开始) |
+| GGFramework-GGResource | 6000.3.13f1 | main | `v0.1.1` · [manifest](https://github.com/gonglei007/GGFramework-GGResource/blob/main/GGResource/Packages/manifest.json) |
+| GGFramework-GGNetwork | 6000.3.13f1 | main | `v0.1.1` · [manifest](https://github.com/gonglei007/GGFramework-GGNetwork/blob/main/GGNetwork/Packages/manifest.json) |
+| GGFramework-GGUI | 6000.3.13f1 | **master** | `v0.1.1` · [manifest](https://github.com/gonglei007/GGFramework-GGUI/blob/master/GGUI/Packages/manifest.json) |
+| GGFramework-GGUser | 6000.3.13f1 | main | `v0.2.0` · [manifest](https://github.com/gonglei007/GGFramework-GGUser/blob/main/GGUser/Packages/manifest.json) |
+| GGFramework-Demo | 6000.3.13f1 | main | `v0.4.0-preview.2`；Audio / Persistence 固定到 Core `10dcb4e` · [manifest](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/manifest.json) · [锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/packages-lock.json) |
 
-**版本已统一**：5 个 Unity 工程（GGResource / GGNetwork / GGUI / GGUser / Demo）现均为 **6000.3.13f1**，此前的"2019.4 / 2021.3 / 6000.3 三分裂"已消除。收益：
-
-- 可用单一编辑器打开并真实编译/测试全部工程；本机（6000.3.13f1）即可验证所有接线。
-- Core 包声明 `unity: 2021.3` 下限，6000.3 向上兼容，全部消费方均可解析。
-- UPM git URL 的 `#branch` 后缀仍需逐仓库适配（GGUI 是 `master`，其余 `main`），但接线统一锁定 tag `#v0.1.1`，与分支无关。
+消费方以各工程的 manifest 与锁文件为准。Phase 2 当时统一采用 `v0.1.1`，后续各工程独立升级。
 
 ## 4. 测试与 CI 现状
 
-| 仓库 | 测试现状 | CI |
+| 仓库 | 回归范围 | 契约 |
 |---|---|---|
-| Core | 10 个 EditMode 用例（结构 / Singleton 退出期 / GTask 线程），Unity 6000.3.13f1 验证全绿 | 无 |
-| GGNetwork | EditMode 160/160 全绿（接线后含全部 TestHTTPDNS） | 无 |
-| GGUser | 9 EditMode + 2 PlayMode（EditMode 68/68 通过） | 无 |
-| GGUI | EditMode 11/11 全绿 | 无 |
-| GGResource | 无自动化测试；接线以 batchmode 编译 exit 0 为门槛 | 无 |
-| Demo | 无自动化测试；接线以 batchmode 编译 exit 0 为门槛 | 无 |
+| Core | 独立 UPM 宿主的 Edit Mode | [契约](https://github.com/gonglei007/GGFramework-Core/blob/main/ci/unity-regression.json) |
+| GGNetwork | 默认后端及可选依赖的 Edit Mode | [契约](https://github.com/gonglei007/GGFramework-GGNetwork/blob/main/ci/unity-regression.json) |
+| GGUser | 模拟渠道及用户流程的 Edit Mode、Play Mode | [契约](https://github.com/gonglei007/GGFramework-GGUser/blob/main/ci/unity-regression.json) |
+| GGUI | 模块 Edit Mode | [契约](https://github.com/gonglei007/GGFramework-GGUI/blob/master/ci/unity-regression.json) |
+| GGResource | Edit Mode 和资源释放 Play Mode | [契约](https://github.com/gonglei007/GGFramework-GGResource/blob/main/ci/unity-regression.json) |
+| Demo | 固定包测试、Bundle、Editor 与 Windows Player 冒烟和生命周期 | [契约](https://github.com/gonglei007/GGFramework-Demo/blob/main/ci/unity-regression.json) · [验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-verification.md) |
+
+GitHub 托管 runner 执行静态契约检查，实际 Unity 回归由一次性 Windows runner 执行。运行条件及报告入口见[共享 CI 说明](https://github.com/gonglei007/GGFramework-Demo/tree/main/tools/ci)。
 
 > Core 包内 `Tests/` 属 UPM 包测试，消费工程须在 `manifest.json` 的 `testables` 中声明本包才会编译/运行。
