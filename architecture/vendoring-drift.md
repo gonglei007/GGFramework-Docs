@@ -2,7 +2,7 @@
 
 ## 1. 什么是 vendoring（源码拷贝集成）
 
-GGFramework 各模块之间没有工程级依赖声明，"复用"靠**把源码文件直接拷进另一个仓库**。拷贝进来的副本与被拷贝的源头**各自独立演进**，久而久之内容不再一致——这就是**副本漂移（drift）**。
+在接线前的历史快照中，各模块的"复用"靠**把源码文件直接拷进另一个仓库**。拷贝进来的副本与被拷贝的源头**各自独立演进**，久而久之内容不再一致——这就是**副本漂移（drift）**。
 
 ## 2. 拷贝范围
 
@@ -11,9 +11,9 @@ GGFramework 各模块之间没有工程级依赖声明，"复用"靠**把源码�
 | 基础类 `Singleton` / `CoroutineUtil` / `TaskSystem` | 曾每模块各一份于 `Scripts/Dependency/Utils` | **已收敛到 Core 单一源（Phase 2），副本全删** |
 | `GameDebugger` | GGNetwork/GGUI/Demo 各一份于 `Scripts/Dependency/Utils` | 仍拷贝；**Phase 3 已副本对齐**——GGNetwork/GGUI 统一为 canonical，Demo 保留有意禁用并标注（见 [ADR-0003](../adr/0003-phase3-改为副本对齐.md)） |
 | `ZipUtil` | Demo、GGNetwork 各一份 | 仍拷贝；两版 MD5 相同，**已一致**（Phase 3 核对无动作） |
-| GGResource 整包 | `GGUI/Scripts/Dependency/Resource`、Demo | 仍拷贝 |
+| GGResource 文件 | GGUI 完整工程、Demo 旧场景 | 旧集成保留兼容源码，Demo 大厅使用独立资源包 |
 | `UIAdaptor` / `LogAdaptor` | GGNetwork、GGUser 各一份 | 仍拷贝；**Phase 3 已处置**——`UIAdaptor` P0 回填 GGNetwork、`LogAdaptor` 除命名空间外已一致 |
-| 全部模块源码 | Demo 的 `ggsource/Scripts`（扁平、全局命名空间） | 仍拷贝（Demo 已删基础三类副本） |
+| Demo 模块集成 | `ggsource/Scripts`（旧业务）与 `Packages`（独立包） | 见[当前依赖与兼容边界](dependency-graph.md#demo-独立包与兼容代码) |
 
 ## 3. 漂移清单
 

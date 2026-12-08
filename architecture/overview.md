@@ -10,7 +10,7 @@ GGFramework 是面向 Unity 游戏客户端的一组**可插拔框架模块**：
 
 - 工作区根 `d:\Works\GGFramework` **不是 Git 仓库**，也**没有 `.gitmodules`**。
 - 其下每个模块是**彼此完全独立的 Git 仓库**，需分别执行 Git 命令（推荐 `git -C <仓库绝对路径> <命令>`）。
-- 因此不存在"一次 clone 拿到全部"的机制；模块组合同时依赖**人工源码拷贝**（现状）与**UPM git URL 引用**（目标）。
+- 各工程独立检出。开发者可以单独克隆 Demo，由 Unity 解析固定的公开 UPM 包；旧场景仍保留必要的兼容源码。
 
 ## 3. 模块职责
 
@@ -35,9 +35,11 @@ GGFramework 是面向 Unity 游戏客户端的一组**可插拔框架模块**：
 
 详见 [源码拷贝集成与副本漂移](vendoring-drift.md)。
 
-### 当前——UPM git URL 单一源（Phase 2 已完成）
+### 当前——UPM 独立包与旧场景兼容
 
-以 `GGFramework-Core` 为单一源包，**5 个消费方（GGResource/GGUI/GGNetwork/GGUser/Demo）均已**经 UPM git URL 引用 Core `#v0.1.1` 并**删除本地 `Singleton`/`CoroutineUtil`/`TaskSystem` 副本**，基础三类漂移已根除。含第三方耦合的 `GameDebugger`/`ZipUtil`/`UIAdaptor`/`LogAdaptor` 因 **UPM 包无法引用工程内第三方**、不纳入 Core，改以**副本对齐**治理（Phase 3 已完成，见 [ADR-0003](../adr/0003-phase3-改为副本对齐.md)）。路线详见 [ADR-0002](../adr/0002-vendoring-转-upm-迁移路线.md)。
+以 `GGFramework-Core` 为单一源包，**5 个消费方（GGResource/GGUI/GGNetwork/GGUser/Demo）均已**经 UPM git URL 引用 Core，实际版本见[版本矩阵](dependency-graph.md#3-unity-版本矩阵)，并**删除本地 `Singleton`/`CoroutineUtil`/`TaskSystem` 副本**，基础三类漂移已根除。含第三方耦合的 `GameDebugger`/`ZipUtil`/`UIAdaptor`/`LogAdaptor` 因 **UPM 包无法引用工程内第三方**、不纳入 Core，改以**副本对齐**治理（Phase 3 已完成，见 [ADR-0003](../adr/0003-phase3-改为副本对齐.md)）。路线详见 [ADR-0002](../adr/0002-vendoring-转-upm-迁移路线.md)。
+
+Demo 也直接使用 Resource、Network、GGUI 和 GGUser 的独立包。各包职责、固定提交和遗留兼容范围见 [Demo 独立包与兼容代码](dependency-graph.md#demo-独立包与兼容代码)。
 
 ## 5. 关键结构性问题（治理清单）
 
@@ -45,7 +47,7 @@ GGFramework 是面向 Unity 游戏客户端的一组**可插拔框架模块**：
 2. **命名空间不统一**：GGResource 用 `Loxodon.Framework.Bundles`，GGNetwork 混入 `GGFramework.GGTask`，Demo 全在全局命名空间。
 3. **asmdef 分层不一致**：GGNetwork/GGUser 有完整分层，GGResource/GGUI 自有核心落在 `Assembly-CSharp` 无边界。
 4. ~~**Unity 版本三分裂**~~（已解决）：5 工程已统一到 6000.3.13f1，跨仓库可单一环境编译/测试。见 [依赖图与版本矩阵](dependency-graph.md)。
-5. **无 CI**：任一仓库都没有 GitHub Actions 等自动化；Core 抽出后是引入 CI 的天然起点。
+5. **CI**：早期接线前没有自动化。目前各 Unity 仓由独立契约定义回归，范围与运行条件见[测试与 CI 现状](dependency-graph.md#4-测试与-ci-现状)。
 6. **测试覆盖按模块维护**：六个运行时与演示仓库已有 Unity 回归契约。覆盖范围和运行入口见[测试与 CI 现状](dependency-graph.md#4-测试与-ci-现状)。
 
 ## 6. 工程卫生约定

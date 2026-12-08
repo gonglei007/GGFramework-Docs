@@ -58,6 +58,20 @@ Core 主包的引用示例。选用目标工程在下表声明的版本：
 
 消费方以各工程的 manifest 与锁文件为准。Phase 2 当时统一采用 `v0.1.1`，后续各工程独立升级。
 
+### Demo 独立包与兼容代码
+
+Demo 的 [manifest](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/manifest.json) 声明直接依赖，[锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/packages-lock.json) 记录实际解析。四个模块的发布仓维护各包接口，Demo 维护场景、回环服务、适配脚本和体验步骤。
+
+| 来源仓 | Demo 直接包与固定版本 | Demo 中的使用入口 |
+| --- | --- | --- |
+| Core | 主包 `v0.4.0-preview.2`；Audio `0.1.0-preview.2`、Persistence `0.1.0-preview.1` 均固定 `10dcb4e` | 基础设施、代次令牌、资源预算、音频与存档 |
+| GGResource | Groups `0.1.0-preview.1`（`747d8a0`）；Native AssetBundles `0.1.0-preview.1`（`6668567`）；Bundle Version Store `0.1.0-preview.1`（`fb82f48`） | 本地缓存、双组释放、热更校验与回退 |
+| GGNetwork | Transport `0.1.0-preview.5`（`c988306`）；WebSocket `0.1.0-preview.1`（`faaf563`） | 回环 HTTP、文件下载、Pomelo 长连接 |
+| GGUI | UGUI `0.1.0-preview.4`（`e9fd344`） | 大厅导航、窗口、独立 UGUI 场景 |
+| GGUser | Game Server Auth 与 GGNetwork 适配器 `0.1.0-preview.1`（`26f93c5`）；Channel SDK Lifecycle `0.1.0-preview.1`（`f30d0c8`） | Token 刷新与重登、模拟渠道和支付 |
+
+旧业务场景、部分旧热更 Prefab、Loxodon Simulation 与 ToLua 绑定继续使用兼容实现。旧 `HttpNetworkSystem`、`DownloadSystem` 和 `PackageSystem` 的资源下载已使用 Transport。旧请求句柄及 ToLua 签名仍引用 BestHTTP 类型。具体体验与代码边界见 [Demo 体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md)。
+
 ## 4. 测试与 CI 现状
 
 | 仓库 | 回归范围 | 契约 |

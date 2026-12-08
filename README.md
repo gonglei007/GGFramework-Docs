@@ -34,6 +34,10 @@ flowchart TB
     Demo --> Core
     Demo --> Audio
     Demo --> Persistence
+    Demo -->|"Groups / Native AssetBundles / Version Store"| Resource
+    Demo -->|"Transport / WebSocket"| Network
+    Demo -->|"UGUI"| UI
+    Demo -->|"Channel SDK / Game Server Auth + adapter"| User
     Modules -->|"各模块均引用"| Core
     UI -.-> Resource
     Copies -.-> Resource
@@ -42,7 +46,7 @@ flowchart TB
     Copies -.-> User
 ```
 
-Demo 同时引用 Core 主包和两个可选子包。GGResource、GGNetwork、GGUI 和 GGUser 的集成源码随 Demo 仓库维护，独立模块更新后需要显式同步。GGUI 也包含资源实现副本。版本与提交号见[版本矩阵](architecture/dependency-graph.md#3-unity-版本矩阵)。
+Demo 大厅通过 UPM 使用 Core 与各模块的独立包。旧 `ggsource` 场景、ToLua 绑定和旧热更 Prefab 仍保留兼容代码，其中旧 HTTP 和文件下载已经共用 Transport。GGUI 完整工程也保留资源实现副本。当前消费版本、固定提交与兼容边界见 [依赖图与矩阵](architecture/dependency-graph.md#demo-独立包与兼容代码)。
 
 ## 快速开始
 
@@ -60,7 +64,7 @@ Demo 同时引用 Core 主包和两个可选子包。GGResource、GGNetwork、GG
 | GGNetwork | HTTP / WebSocket / HttpDNS / 下载，源码集成 | [快速接入](https://github.com/gonglei007/GGFramework-GGNetwork/blob/main/documents/quickstart.md) |
 | GGUI | 分层 UI、NGUI 和 UGUI，含资源实现副本 | [选择 UI 接入方式](https://github.com/gonglei007/GGFramework-GGUI#快速开始) |
 | GGUser | 渠道 SDK、支付和游戏服会话，源码集成 | [选择登录路径](https://github.com/gonglei007/GGFramework-GGUser#快速开始) · [游戏服会话](https://github.com/gonglei007/GGFramework-GGUser/blob/main/documents/game-server-session.md) |
-| Demo | 集成源码副本与独立体验入口 | [体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md) |
+| Demo | 独立 UPM 包集成、旧场景兼容与体验入口 | [体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md) |
 | Docs | 跨模块架构与 ADR | [技术方案](architecture/technical-solution.md) |
 
 [版本矩阵](architecture/dependency-graph.md#3-unity-版本矩阵)集中记录默认分支、Unity 版本和各工程实际 Core 锁定。Demo 当前使用 Core `v0.4.0-preview.2`，并固定引用 Audio 和 Persistence 可选包。
@@ -86,5 +90,5 @@ Demo 同时引用 Core 主包和两个可选子包。GGResource、GGNetwork、GG
 ## 现状速览
 
 - 基础类由 Core UPM 包共享，Demo 与独立模块按[版本矩阵](architecture/dependency-graph.md#3-unity-版本矩阵)固定依赖。
-- 业务模块仍有源码副本，更新需要显式同步。带第三方耦合的适配器按 [ADR-0003](adr/0003-phase3-改为副本对齐.md) 维护。
+- 独立包的更新通过调整 Demo 的固定提交接入。旧场景兼容源码及带第三方耦合的适配器按 [ADR-0003](adr/0003-phase3-改为副本对齐.md) 维护。
 - 迁移前的文件漂移和统一锁定 `v0.1.1` 的背景见[历史依赖图](architecture/dependency-graph.md#1-接线前现状源码拷贝--vendoring历史快照)与[阶段记录](architecture/technical-solution.md#6-迁移路线phase-04)。
