@@ -137,14 +137,14 @@ Core 是 UPM 包，**仓库根即包根**（无需 `?path=`），包名 `com.gon
 
 - 工作区根 `d:\Works\GGFramework` **不是 Git 仓库**、无 `.gitmodules`；每个模块是**彼此独立的 Git 仓库**，须分别执行 Git 命令（推荐 `git -C <仓库绝对路径> <命令>`）。
 - 远程统一为 `git@github.com:gonglei007/GGFramework-<名称>.git`。
-- **默认分支不统一**：GGUI 用 `master`，其余用 `main`。批量脚本不能假设分支名一致。
+- 七个仓库的默认分支均为 `main`。执行批量任务时仍以各仓的实际检出为准。
 
 ### 7.2 版本矩阵（详见 [dependency-graph.md](dependency-graph.md) §3）
 
 | 仓库 | Unity 版本 | 默认分支 |
 |---|---|---|
 | Core | 2021.3+（包声明 `unity: 2021.3`） | main |
-| GGResource / GGNetwork / GGUI | 6000.3.13f1 | main / main / **master** |
+| GGResource / GGNetwork / GGUI | 6000.3.13f1 | main |
 | GGUser | 6000.3.13f1 | main |
 | Demo | 6000.3.13f1 | main |
 

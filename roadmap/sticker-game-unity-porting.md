@@ -193,7 +193,7 @@
 2. **程序集边界**：新模块直接用 `GGFramework.*` 命名空间 + asmdef 分层，测试程序集须**直接**引用 `GGFramework.Core.Runtime`（asmdef 引用不具传递性，否则 CS0012）。
 3. **版本锁定**：跨仓库 UPM 引用锁 tag（如 `#v0.1.x`），不用 `#branch`。
 4. **测试门槛**：EditMode 用例须核对 `testcasecount > 0`（UPM 包测试须在消费工程 `manifest.json` 的 `testables` 声明，避免零用例假通过）。
-5. **提交与门控**：conventional commits 前缀 + 中文描述；每仓独立 commit → L3 深度安全审查（0 findings）→ push；注意 GGUI 用 `master`、其余用 `main`。
+5. **提交与门控**：conventional commits 前缀 + 中文描述；每仓独立 commit → L3 深度安全审查（0 findings）→ push；各仓默认维护分支为 `main`。
 
 ---
 

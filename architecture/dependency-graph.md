@@ -71,7 +71,7 @@ Demo 回环页通过已发布的 HttpDNS 包体验首次解析、缓存命中、
 | GGFramework-Core | 包声明 2021.3+ | main | 稳定版 `v0.3.0`，Demo 使用预览版 `v0.4.0-preview.3`。[版本选择](https://github.com/gonglei007/GGFramework-Core#快速开始) |
 | GGFramework-GGResource | 6000.3.13f1 | main | `v0.1.1` · [manifest](https://github.com/gonglei007/GGFramework-GGResource/blob/main/GGResource/Packages/manifest.json) |
 | GGFramework-GGNetwork | 6000.3.13f1 | main | `v0.4.0-preview.3` · [manifest](https://github.com/gonglei007/GGFramework-GGNetwork/blob/main/GGNetwork/Packages/manifest.json) |
-| GGFramework-GGUI | 6000.3.13f1 | **master** | `v0.1.1` · [manifest](https://github.com/gonglei007/GGFramework-GGUI/blob/master/GGUI/Packages/manifest.json) |
+| GGFramework-GGUI | 6000.3.13f1 | main | `v0.1.1` · [manifest](https://github.com/gonglei007/GGFramework-GGUI/blob/main/GGUI/Packages/manifest.json) |
 | GGFramework-GGUser | 6000.3.13f1 | main | `v0.2.0` · [manifest](https://github.com/gonglei007/GGFramework-GGUser/blob/main/GGUser/Packages/manifest.json) |
 | GGFramework-Demo | 6000.3.13f1 | main | `v0.4.0-preview.3`；Audio / Persistence 固定到 Core `10dcb4e` · [manifest](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/manifest.json) · [锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/packages-lock.json) |
 
@@ -109,7 +109,7 @@ GGNetwork 完整工程与 Demo 固定同一 Core 标签。两者的旧网络文�
 | Core | 独立 UPM 宿主的 Edit Mode | [契约](https://github.com/gonglei007/GGFramework-Core/blob/main/ci/unity-regression.json) |
 | GGNetwork | 默认后端及可选依赖的 Edit Mode | [契约](https://github.com/gonglei007/GGFramework-GGNetwork/blob/main/ci/unity-regression.json) |
 | GGUser | 模拟渠道及用户流程的 Edit Mode、Play Mode | [契约](https://github.com/gonglei007/GGFramework-GGUser/blob/main/ci/unity-regression.json) |
-| GGUI | 模块 Edit Mode | [契约](https://github.com/gonglei007/GGFramework-GGUI/blob/master/ci/unity-regression.json) |
+| GGUI | 模块 Edit Mode | [契约](https://github.com/gonglei007/GGFramework-GGUI/blob/main/ci/unity-regression.json) |
 | GGResource | Edit Mode 和资源释放 Play Mode | [契约](https://github.com/gonglei007/GGFramework-GGResource/blob/main/ci/unity-regression.json) |
 | Demo | 固定包测试、Bundle、Editor 与 Windows Player 冒烟和生命周期 | [契约](https://github.com/gonglei007/GGFramework-Demo/blob/main/ci/unity-regression.json) · [验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-verification.md) |
 
