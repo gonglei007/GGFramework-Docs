@@ -55,8 +55,8 @@
 - [x] 两个宿主并存，重复开关 12 轮并卸载和重建场景。验证旧租约失效、窗口销毁、监听和后端释放，对端窗口和焦点保留。
 - [x] 同一宿主完成 0.1.0-preview.4 → 1.0.0-rc.1 → 0.1.0-preview.4。各阶段 Windows Player 通过，场景与六个 Prefab 的 GUID、内容和脚本引用一致，回退锁与预览基线一致。
 - [x] 隔离 Demo 只替换 UGUI/TMP，Edit Mode 158/158、Windows Player 通用冒烟 103 项及图形 UGUI 专项 10 项通过。
-- [x] 定位 Tab、Shift+Tab 的问题，修正 Demo 焦点提示并通过 14 项 UGUI 回归。 [定位与实测](ggui-physical-keyboard-mouse-verification.md#焦点问题定位与修复)
-- [ ] 在修复版三包候选 Player 上确认实体键鼠输入和可见焦点。 [实测记录](ggui-physical-keyboard-mouse-verification.md)
+- [x] Demo 焦点提示修复已推送，图形 UGUI 回归 14 项通过。推送后自动复测 Tab、Shift+Tab、Esc 和鼠标 Yes 通过。 [定位与实测](ggui-physical-keyboard-mouse-verification.md#推送后的自动复测)
+- [ ] 按本轮安排延期。仍需在修复版三包候选 Player 使用实体键鼠确认可见焦点和对话框结果。 [实测记录](ggui-physical-keyboard-mouse-verification.md)
 - [ ] 维护人批准 API、平台和分发授权。正式标签回读分发包及锁文件，首批正式组合另跑完整 Demo 回归。
 
 [UGUI/TMP RC.1 验收记录](ugui-rc1-verification.md) · [结果与校验值](evidence/ugui-1.0.0-rc.1-results.json)

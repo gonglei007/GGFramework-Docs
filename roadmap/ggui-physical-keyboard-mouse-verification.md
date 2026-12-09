@@ -25,6 +25,10 @@
 
 以原版 Player 前台窗口为目标，通过 Windows SendInput 注入按键并读取界面。直接 Enter 得到 Cancel，Tab 后 Enter 得到 Yes，Tab 后按 Shift+Tab 再 Enter 得到 Cancel。原版选中与普通按钮底色分别为 RGB (31, 101, 173) 和 (32, 105, 180)，不足以让操作者辨认焦点移动。
 
-Demo 使用现有 UGUIFocusRing 为 EventSystem 选中的按钮绘制 3 像素描边，描边不接收鼠标射线。Tab、Shift+Tab 和 Esc 处理沿用 GGUI 包。修复源码是 GGFramework-Demo 本地提交 0db41e3，三包归档、UPM 锁和 GGUI 程序集与原测试一致。
+Demo 使用现有 UGUIFocusRing 为 EventSystem 选中的按钮绘制 3 像素描边，描边不接收鼠标射线。Tab、Shift+Tab 和 Esc 处理沿用 GGUI 包。修复源码已推送至 GGFramework-Demo 的 main，提交 0db41e3。三包归档、UPM 锁和 GGUI 程序集与原测试一致。 [Demo 修复提交](https://github.com/gonglei007/GGFramework-Demo/commit/0db41e3f17a689894dc97eeeb48cce56e9865893)
 
 修复版 Windows Player 通过 103 项通用冒烟和 14 项图形 UGUI 回归，新增覆盖描边、正反向切换和关闭后描边归还。修复版 Windows 前台输入复验再次得到 Cancel / Yes / Cancel，描边按关闭按钮 → Yes → 关闭按钮移动。Esc 关闭后描边回到 Open dialog，用 Enter 可重新打开，鼠标点击 Yes 正常关闭。按用户安排，修复后使用自动化输入复验，实体键鼠仍待在修复版 Player 上复验。
+
+## 推送后的自动复测
+
+2026-12-09，回读远端修复提交后，在同一修复版 Windows Player 再次注入系统键鼠事件并核对界面。直接 Enter、Tab 后 Enter、Tab 后按 Shift+Tab 再 Enter，分别得到 Cancel、Yes、Cancel。Esc 显示 Cancel 且描边回到 Open dialog，用 Enter 可重新打开。鼠标点 Yes 后关闭并显示 Yes。原三包候选与 UPM 锁一致。按操作者安排，本轮跳过修复版的实体键鼠，验收项继续开放。

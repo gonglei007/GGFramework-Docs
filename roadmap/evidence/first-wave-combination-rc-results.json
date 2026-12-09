@@ -3892,7 +3892,11 @@
           }
         ],
         "parent": "221a7a0b6d7199e3f734144697f0405271d410dc",
-        "commit": "0db41e3f17a689894dc97eeeb48cce56e9865893"
+        "commit": "0db41e3f17a689894dc97eeeb48cce56e9865893",
+        "remote": {
+          "branch": "main",
+          "commit": "0db41e3f17a689894dc97eeeb48cce56e9865893"
+        }
       },
       "lockSha256": "6be07bd8c8d52a3e8a322e070f463b14beca97d0da3af99e3f7bda9b6bc29c87",
       "unchangedGguiDllSha256": "c03f10bc632ff7d51b2a7fad5cab8b284fb09245cf31b0af2f1c433f2e1508ea",
@@ -3985,7 +3989,41 @@
       },
       "physicalRecheck": {
         "status": "pending",
-        "reason": "Operator requested automated testing"
+        "reason": "Operator requested automated verification and deferred physical devices"
+      },
+      "postPushRetest": {
+        "captures": {
+          "enter-0.png": "0b63eccaf9ed4a26095215f5e78c36880659329d560e85a5286170b5adf274f7",
+          "enter-1.png": "91fc61fff59ddcfcad898e77e599871bf94566c20e93a6ea15c7a5864fc53750",
+          "enter-2.png": "0b63eccaf9ed4a26095215f5e78c36880659329d560e85a5286170b5adf274f7",
+          "escape.png": "0b63eccaf9ed4a26095215f5e78c36880659329d560e85a5286170b5adf274f7",
+          "focus-0.png": "50255e615ad6b403c2464f796b27d47bd89d3970d24cf6d433ffe3dfca1aac5b",
+          "focus-1.png": "5d5b97520ca155db8c05123f4c4ed10b8b887fac373a26f0ff529e91b85afce8",
+          "focus-2.png": "50255e615ad6b403c2464f796b27d47bd89d3970d24cf6d433ffe3dfca1aac5b",
+          "mouse-yes.png": "91fc61fff59ddcfcad898e77e599871bf94566c20e93a6ea15c7a5864fc53750",
+          "reopen.png": "dc679feda7fcda8a9ec9c1b7d2f9bedc2b055a857346404d290b78abb2589202"
+        },
+        "method": "Windows SendInput with foreground and screenshot checks",
+        "status": "passed",
+        "enterResults": [
+          "Cancel",
+          "Yes",
+          "Cancel"
+        ],
+        "escapeResult": "Cancel",
+        "testedUtc": "2026-12-09T06:58:24.1226070Z",
+        "focusSequence": [
+          "Cancel",
+          "Yes",
+          "Cancel",
+          "Open dialog",
+          "Cancel after Enter reopened"
+        ],
+        "mouseResult": "Yes",
+        "demoCommit": "0db41e3f17a689894dc97eeeb48cce56e9865893",
+        "playerAssemblySha256": "9202a738986cab971ace05a73e25197d9d3715620233da201f9a175b14cfc0ce",
+        "lockSha256": "6be07bd8c8d52a3e8a322e070f463b14beca97d0da3af99e3f7bda9b6bc29c87",
+        "recordSha256": "b05686ce0c4caa920cffc7b974d12a2350bb254de248240805e33da6ef1245f4"
       }
     }
   },

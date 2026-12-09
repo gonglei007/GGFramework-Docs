@@ -38,7 +38,7 @@ Unity 在每个阶段回读三个运行时程序集的实际 UPM 来源与版本
 
 同一组三份候选归档另在独立图形宿主通过 54 项断言。模拟鼠标按下和释放经过 StandaloneInputModule、图形射线检测和 Button 回调，模拟 Submit 经过该输入模块提交给当前选择。另验证 Tab、Shift+Tab、Escape 模态命令及焦点恢复。
 
-原 Player 的实体实测报告 Tab／Shift+Tab 无明显变化。后续前台输入对照确认焦点确实移动，Demo 已补可见焦点描边，修复版通过 14 项图形 UGUI 回归。按用户安排，修复后使用自动化输入复验，实体键鼠仍待在修复版 Player 上复验。 [定位与实测](ggui-physical-keyboard-mouse-verification.md#焦点问题定位与修复)
+原 Player 的实体实测报告 Tab／Shift+Tab 无明显变化。后续前台输入对照确认焦点确实移动，Demo 已补可见焦点描边，修复版通过 14 项图形 UGUI 回归。按用户安排，修复后使用自动化输入复验，实体键鼠仍待在修复版 Player 上复验。 [定位与实测](ggui-physical-keyboard-mouse-verification.md#焦点问题定位与修复) Demo 修复已推送，推送后的 Windows 前台自动复测也通过。 [复测结果](ggui-physical-keyboard-mouse-verification.md#推送后的自动复测)
 
 ## 正式放行仍待完成
 
