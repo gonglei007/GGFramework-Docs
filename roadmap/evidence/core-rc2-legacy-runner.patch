@@ -1,0 +1,38 @@
+diff --git a/Tests/GenerationScopeTests.cs b/Tests/GenerationScopeTests.cs
+--- a/Tests/GenerationScopeTests.cs
++++ b/Tests/GenerationScopeTests.cs
+@@ -47,7 +47,7 @@
+     }
+ 
+     [Test]
+-    public async Task BackgroundResultCannotUpdateAnOwnerAfterAdvance()
++    public void BackgroundResultCannotUpdateAnOwnerAfterAdvance()
+     {
+         using var scope = new GenerationScope();
+         var before = scope.Capture();
+@@ -61,12 +61,13 @@
+ 
+         var current = scope.Advance();
+         payload.SetResult("old result");
+-        Assert.That(await queued, Is.Null);
++        Assert.That(queued.Wait(5000), Is.True, "Worker did not report a result in time.");
++        Assert.That(queued.GetAwaiter().GetResult(), Is.Null);
+         Assert.That(current.IsCurrent, Is.True);
+     }
+ 
+     [Test]
+-    public async Task DisposeRacingAdvanceCannotReopenTheScope()
++    public void DisposeRacingAdvanceCannotReopenTheScope()
+     {
+         var scope = new GenerationScope();
+         using var release = new ManualResetEventSlim(false);
+@@ -77,7 +78,8 @@
+         });
+         release.Set();
+         scope.Dispose();
+-        Assert.That((await advancing).IsCurrent, Is.False);
++        Assert.That(advancing.Wait(5000), Is.True, "Worker did not advance or observe disposal in time.");
++        Assert.That(advancing.GetAwaiter().GetResult().IsCurrent, Is.False);
+         Assert.Throws<ObjectDisposedException>(() => scope.Capture());
+     }
+ }

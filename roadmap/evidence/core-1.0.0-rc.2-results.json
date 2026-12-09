@@ -1,0 +1,341 @@
+{
+  "formatVersion": 1,
+  "recordedDate": "2026-12-09",
+  "package": "com.gonglei.ggframework.core",
+  "candidateVersion": "1.0.0-rc.2",
+  "sourceCommit": "7bb636fafc54521676da4e7ac08a7d98e4ad9876",
+  "baselineVersion": "0.3.0",
+  "baselineCommit": "c0567a89ebf3837754eaf504ae10e93a184ea146",
+  "archives": {
+    "stable": {
+      "file": "com.gonglei.ggframework.core-0.3.0.tgz",
+      "sha256": "6c839f02384a9c7c3de884eb840e38e84ea4a05cfaa4bcd74e8df96f1ed803c8"
+    },
+    "candidate": {
+      "file": "com.gonglei.ggframework.core-1.0.0-rc.2.tgz",
+      "sha256": "6d62f0bf854026be312fb4a0ebf92bafd950b110a20eff325ebe5f3bdace1f2b"
+    }
+  },
+  "testsCompatibilityPatchSha256": "04a7e2770c9d29896ea8bc2d6aee8dc52ce58de1314ea41a4a8c791ae414b5d2",
+  "sourceManifestChanges": [
+    "version"
+  ],
+  "runtimeMatchesSourceAfterLfNormalization": true,
+  "runtimeInventorySha256": "be16c4b702b534d11a34e32b929eb23aa8b4eeff12ee233c5a6c0486b79c04a0",
+  "exactPublicApiSha256": "77afb47aeeeb9f5281308327caf46c6849d97110e92ec979281a9e1a1b930837",
+  "exportedTypes": 19,
+  "installations": [
+    {
+      "unity": "2021.3.45f1",
+      "testFramework": "1.1.33",
+      "cleanEdit": {
+        "passed": 115,
+        "total": 115,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0,
+        "startTimeUtc": "2026-12-09 02:30:55Z",
+        "endTimeUtc": "2026-12-09 02:30:56Z",
+        "sha256": "6377ca14e16e804a1ac69fd8dabb6d0b97d08fdf5d36a75961925bfc599d77e7",
+        "packageLock": {
+          "archive": "com.gonglei.ggframework.core-1.0.0-rc.2.tgz",
+          "source": "local-tarball",
+          "sha256": "c55475b0525183bacd6af7cb6c765d4cd34bb5e9349c4c1867666dfe10e80987"
+        }
+      },
+      "playerBuild": {
+        "platform": "StandaloneWindows64",
+        "backend": "Mono",
+        "buildBytes": 90115069,
+        "packageLock": {
+          "archive": "com.gonglei.ggframework.core-1.0.0-rc.2.tgz",
+          "source": "local-tarball",
+          "sha256": "c55475b0525183bacd6af7cb6c765d4cd34bb5e9349c4c1867666dfe10e80987"
+        },
+        "reportSha256": "465836a1e68b140689b55ccd8fe48e82ffd19ab6cdd543e6f4d7a56b3215f764"
+      },
+      "players": [
+        {
+          "run": 1,
+          "checks": [
+            "serialized-scene-and-core-prefab-component",
+            "runner-report-destination",
+            "independent-host-stock-event-and-state-transition",
+            "unsubscribe-isolates-closed-host",
+            "plain-object-pool-reuses-released-instance",
+            "gameobject-pool-reuses-view",
+            "persistent-path-probe",
+            "resolve-path-format-and-url-utilities",
+            "dispatcher-runtime-host-initialized",
+            "generation-ignores-stale-page",
+            "generation-invalidated-on-dispose",
+            "budget-protects-active-item",
+            "budget-releases-evicted-item-once",
+            "late-queue-completion-ignored",
+            "gzip-unicode-and-empty-round-trip",
+            "gzip-invalid-input-rejected",
+            "coroutine-completes",
+            "worker-callback-on-main-thread",
+            "task-timeout-helper-completes",
+            "exit-clears-pool-and-subscriptions"
+          ],
+          "reportSha256": "5a680248cee0fb2bc612215f3b75b0ceb5a99968db2189e06dddd2f4ef55a990"
+        },
+        {
+          "run": 2,
+          "checks": [
+            "serialized-scene-and-core-prefab-component",
+            "runner-report-destination",
+            "independent-host-stock-event-and-state-transition",
+            "unsubscribe-isolates-closed-host",
+            "plain-object-pool-reuses-released-instance",
+            "gameobject-pool-reuses-view",
+            "persistent-path-probe",
+            "resolve-path-format-and-url-utilities",
+            "dispatcher-runtime-host-initialized",
+            "generation-ignores-stale-page",
+            "generation-invalidated-on-dispose",
+            "budget-protects-active-item",
+            "budget-releases-evicted-item-once",
+            "late-queue-completion-ignored",
+            "gzip-unicode-and-empty-round-trip",
+            "gzip-invalid-input-rejected",
+            "coroutine-completes",
+            "worker-callback-on-main-thread",
+            "task-timeout-helper-completes",
+            "exit-clears-pool-and-subscriptions"
+          ],
+          "reportSha256": "5a680248cee0fb2bc612215f3b75b0ceb5a99968db2189e06dddd2f4ef55a990"
+        }
+      ],
+      "upgradeRollback": [
+        {
+          "stage": "baseline",
+          "package": "com.gonglei.ggframework.core@0.3.0",
+          "assetFingerprint": "e2aa9671d02cb8c42ad07b5965e25c05|668201d382a53b34893ae84720adec6b|c0c7fb251b16f890556caa4b300a1a8b7836244cb3c82446bbe82d8c64b6835f|7cb5f9923284e3c0c5611e1f0f959467fe188088e1c270f727499cc079900d0d|076aad78fb3fd5502eae6b2bda458e755f6fd13e0a99a4546f8ea507b522d63b",
+          "reportSha256": "dcf93e970bb188dadcba2cfc5e35eaeb8e9c7bcbf9baaeeb2f5fb6a2903d907f",
+          "packageLock": {
+            "archive": "com.gonglei.ggframework.core-0.3.0.tgz",
+            "source": "local-tarball",
+            "sha256": "77cb8655832596b41bb3f4420bb2361c21994ad5ca44fadf7660b20d3ba6f1eb"
+          }
+        },
+        {
+          "stage": "upgrade",
+          "package": "com.gonglei.ggframework.core@1.0.0-rc.2",
+          "assetFingerprint": "e2aa9671d02cb8c42ad07b5965e25c05|668201d382a53b34893ae84720adec6b|c0c7fb251b16f890556caa4b300a1a8b7836244cb3c82446bbe82d8c64b6835f|7cb5f9923284e3c0c5611e1f0f959467fe188088e1c270f727499cc079900d0d|076aad78fb3fd5502eae6b2bda458e755f6fd13e0a99a4546f8ea507b522d63b",
+          "reportSha256": "a1a790020893891d2f2ac82a8dc5253bba6ac077ba2ca940d141dd9eebb44514",
+          "packageLock": {
+            "archive": "com.gonglei.ggframework.core-1.0.0-rc.2.tgz",
+            "source": "local-tarball",
+            "sha256": "c55475b0525183bacd6af7cb6c765d4cd34bb5e9349c4c1867666dfe10e80987"
+          }
+        },
+        {
+          "stage": "rollback",
+          "package": "com.gonglei.ggframework.core@0.3.0",
+          "assetFingerprint": "e2aa9671d02cb8c42ad07b5965e25c05|668201d382a53b34893ae84720adec6b|c0c7fb251b16f890556caa4b300a1a8b7836244cb3c82446bbe82d8c64b6835f|7cb5f9923284e3c0c5611e1f0f959467fe188088e1c270f727499cc079900d0d|076aad78fb3fd5502eae6b2bda458e755f6fd13e0a99a4546f8ea507b522d63b",
+          "reportSha256": "ace270a653cefe60154de6ee3b331eb12e92f60bdb19e69e2ebc07f021a05a01",
+          "packageLock": {
+            "archive": "com.gonglei.ggframework.core-0.3.0.tgz",
+            "source": "local-tarball",
+            "sha256": "77cb8655832596b41bb3f4420bb2361c21994ad5ca44fadf7660b20d3ba6f1eb"
+          }
+        }
+      ]
+    },
+    {
+      "unity": "6000.3.13f1",
+      "testFramework": "1.6.0",
+      "cleanEdit": {
+        "passed": 115,
+        "total": 115,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0,
+        "startTimeUtc": "2026-12-09 02:30:58Z",
+        "endTimeUtc": "2026-12-09 02:30:58Z",
+        "sha256": "47e06c572b37bff457343a52a416d0ba23c0ee5fdb7aecebe3cf0b7628a6c16c",
+        "packageLock": {
+          "archive": "com.gonglei.ggframework.core-1.0.0-rc.2.tgz",
+          "source": "local-tarball",
+          "sha256": "e0396a5389cad60f15bbaf12c9824802e8075b62a676f3c372b92f9163d6d396"
+        }
+      },
+      "playerBuild": {
+        "platform": "StandaloneWindows64",
+        "backend": "Mono",
+        "buildBytes": 145005550,
+        "packageLock": {
+          "archive": "com.gonglei.ggframework.core-1.0.0-rc.2.tgz",
+          "source": "local-tarball",
+          "sha256": "e0396a5389cad60f15bbaf12c9824802e8075b62a676f3c372b92f9163d6d396"
+        },
+        "reportSha256": "29517c3a505709f4cebfcb00c6100de59a03485cdc8186af8d43347180a30f3b"
+      },
+      "players": [
+        {
+          "run": 1,
+          "checks": [
+            "serialized-scene-and-core-prefab-component",
+            "runner-report-destination",
+            "independent-host-stock-event-and-state-transition",
+            "unsubscribe-isolates-closed-host",
+            "plain-object-pool-reuses-released-instance",
+            "gameobject-pool-reuses-view",
+            "persistent-path-probe",
+            "resolve-path-format-and-url-utilities",
+            "dispatcher-runtime-host-initialized",
+            "generation-ignores-stale-page",
+            "generation-invalidated-on-dispose",
+            "budget-protects-active-item",
+            "budget-releases-evicted-item-once",
+            "late-queue-completion-ignored",
+            "gzip-unicode-and-empty-round-trip",
+            "gzip-invalid-input-rejected",
+            "coroutine-completes",
+            "worker-callback-on-main-thread",
+            "task-timeout-helper-completes",
+            "exit-clears-pool-and-subscriptions"
+          ],
+          "reportSha256": "b4b27eff78b934d185905a37284d6236978be7ed916bdf416bf66f164cc1b4ac"
+        },
+        {
+          "run": 2,
+          "checks": [
+            "serialized-scene-and-core-prefab-component",
+            "runner-report-destination",
+            "independent-host-stock-event-and-state-transition",
+            "unsubscribe-isolates-closed-host",
+            "plain-object-pool-reuses-released-instance",
+            "gameobject-pool-reuses-view",
+            "persistent-path-probe",
+            "resolve-path-format-and-url-utilities",
+            "dispatcher-runtime-host-initialized",
+            "generation-ignores-stale-page",
+            "generation-invalidated-on-dispose",
+            "budget-protects-active-item",
+            "budget-releases-evicted-item-once",
+            "late-queue-completion-ignored",
+            "gzip-unicode-and-empty-round-trip",
+            "gzip-invalid-input-rejected",
+            "coroutine-completes",
+            "worker-callback-on-main-thread",
+            "task-timeout-helper-completes",
+            "exit-clears-pool-and-subscriptions"
+          ],
+          "reportSha256": "b4b27eff78b934d185905a37284d6236978be7ed916bdf416bf66f164cc1b4ac"
+        }
+      ],
+      "upgradeRollback": [
+        {
+          "stage": "baseline",
+          "package": "com.gonglei.ggframework.core@0.3.0",
+          "assetFingerprint": "3ae461eb681d8434ea36c512565b4dd5|8cb3218048b499346b0fe8a8c6d64e13|e41c9e17956ac4b4f409e7121f909edcd18dca8d69dccf15f73247821e607a00|7abda68e3ae5568185b7679d5544a49ee07a18d2d460c6a18658f05e0bd392cc|076aad78fb3fd5502eae6b2bda458e755f6fd13e0a99a4546f8ea507b522d63b",
+          "reportSha256": "815479f0a7245447c5e2991ab6bc5c8a37e186ea7181510640799f82120308f8",
+          "packageLock": {
+            "archive": "com.gonglei.ggframework.core-0.3.0.tgz",
+            "source": "local-tarball",
+            "sha256": "026fc7942890bac2d923445e28425ae7b0b2973729af2cb41f6051160121b05b"
+          }
+        },
+        {
+          "stage": "upgrade",
+          "package": "com.gonglei.ggframework.core@1.0.0-rc.2",
+          "assetFingerprint": "3ae461eb681d8434ea36c512565b4dd5|8cb3218048b499346b0fe8a8c6d64e13|e41c9e17956ac4b4f409e7121f909edcd18dca8d69dccf15f73247821e607a00|7abda68e3ae5568185b7679d5544a49ee07a18d2d460c6a18658f05e0bd392cc|076aad78fb3fd5502eae6b2bda458e755f6fd13e0a99a4546f8ea507b522d63b",
+          "reportSha256": "fe1a48ef5dc959cb23aeebc054177c4c49bb27b21c29618bda791001fc0e96ef",
+          "packageLock": {
+            "archive": "com.gonglei.ggframework.core-1.0.0-rc.2.tgz",
+            "source": "local-tarball",
+            "sha256": "e0396a5389cad60f15bbaf12c9824802e8075b62a676f3c372b92f9163d6d396"
+          }
+        },
+        {
+          "stage": "rollback",
+          "package": "com.gonglei.ggframework.core@0.3.0",
+          "assetFingerprint": "3ae461eb681d8434ea36c512565b4dd5|8cb3218048b499346b0fe8a8c6d64e13|e41c9e17956ac4b4f409e7121f909edcd18dca8d69dccf15f73247821e607a00|7abda68e3ae5568185b7679d5544a49ee07a18d2d460c6a18658f05e0bd392cc|076aad78fb3fd5502eae6b2bda458e755f6fd13e0a99a4546f8ea507b522d63b",
+          "reportSha256": "186eb1a666e9413398f5273095263d65770a1bcb286414b84f3723790cfcfdb9",
+          "packageLock": {
+            "archive": "com.gonglei.ggframework.core-0.3.0.tgz",
+            "source": "local-tarball",
+            "sha256": "026fc7942890bac2d923445e28425ae7b0b2973729af2cb41f6051160121b05b"
+          }
+        }
+      ]
+    }
+  ],
+  "demo": {
+    "sourceCommit": "5baf907fd8aef243ac34f5adf7ae645a74b5a87a",
+    "unity": "6000.3.13f1",
+    "otherPackages": {
+      "com.gonglei.ggframework.core.audio": {
+        "commit": "10dcb4e05dfaed3fdb683028c5400360c44bd49d",
+        "version": "0.1.0-preview.2"
+      },
+      "com.gonglei.ggframework.core.persistence": {
+        "commit": "10dcb4e05dfaed3fdb683028c5400360c44bd49d",
+        "version": "0.1.0-preview.1"
+      },
+      "com.gonglei.ggframework.ggnetwork.httpdns": {
+        "commit": "35d90b2221ff6f0fc2bf077672cc417347040cf1",
+        "version": "0.1.0-preview.2"
+      },
+      "com.gonglei.ggframework.ggnetwork.transport": {
+        "commit": "c9883069717586a478aa5c21b57b15553da566f1",
+        "version": "0.1.0-preview.5"
+      },
+      "com.gonglei.ggframework.ggnetwork.websocket": {
+        "commit": "faaf563ac508046e2b88c02e8c33be65392bfa4e",
+        "version": "0.1.0-preview.1"
+      },
+      "com.gonglei.ggframework.ggresource.groups": {
+        "commit": "747d8a0dc0897d4e116f434cf1a2a0c07aea7995",
+        "version": "0.1.0-preview.1"
+      },
+      "com.gonglei.ggframework.ggresource.nativebundles": {
+        "commit": "666856737c5a4653ebd8dcea181aae4edcd69c79",
+        "version": "0.1.0-preview.1"
+      },
+      "com.gonglei.ggframework.ggresource.versioning": {
+        "commit": "fb82f48dd87934ad800cc98716f3bf1b920df46a",
+        "version": "0.1.0-preview.1"
+      },
+      "com.gonglei.ggframework.ggui.ugui": {
+        "commit": "e9fd344bde99ac684ffe63c7fc21e8a278a23066",
+        "version": "0.1.0-preview.4"
+      },
+      "com.gonglei.ggframework.gguser.auth": {
+        "commit": "26f93c5918e0f31f1af9fa39984c61cb039e7f1f",
+        "version": "0.1.0-preview.1"
+      },
+      "com.gonglei.ggframework.gguser.auth.ggnetwork": {
+        "commit": "26f93c5918e0f31f1af9fa39984c61cb039e7f1f",
+        "version": "0.1.0-preview.1"
+      },
+      "com.gonglei.ggframework.gguser.channels": {
+        "commit": "f30d0c8ce2b3c7e17995469e65a0a0c2ee6957b7",
+        "version": "0.1.0-preview.1"
+      }
+    },
+    "editMode": {
+      "passed": 158,
+      "total": 158,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0,
+      "startTimeUtc": "2026-12-09 02:33:07Z",
+      "endTimeUtc": "2026-12-09 02:33:10Z",
+      "sha256": "dfddff23a9c46155b9de923dbe526763e42d25423ff62ad565827b01a8e8a0f6"
+    },
+    "packageLock": {
+      "archive": "com.gonglei.ggframework.core-1.0.0-rc.2.tgz",
+      "source": "local-tarball",
+      "sha256": "bd7c90129a377d9ffba366e276d5e735e14fe3b118b4a194ac0a505e3898db36"
+    }
+  },
+  "releaseGatesOpen": [
+    "public distribution authorization and LICENSE or NOTICE as applicable",
+    "release owner and signature",
+    "publish immutable version and reverify final distribution bytes"
+  ]
+}
