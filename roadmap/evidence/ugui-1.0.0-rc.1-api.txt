@@ -1,0 +1,330 @@
+GGFramework.GGUI.IUIButton
+  UnityEngine.GameObject gameObject
+  Void AddClickListener(System.Action`1[UnityEngine.GameObject])
+  Void RemoveClickListener(System.Action`1[UnityEngine.GameObject])
+  Void SetActive(Boolean)
+GGFramework.GGUI.IUIImplementation
+  GGFramework.GGUI.IUIButton FindButton(UnityEngine.GameObject, System.String)
+  GGFramework.GGUI.IUILayoutGroup FindLayoutGroup(UnityEngine.GameObject, System.String)
+  GGFramework.GGUI.IUIProgressBar FindProgressBar(UnityEngine.GameObject, System.String)
+  GGFramework.GGUI.IUIProgressBar WrapProgressBar(UnityEngine.GameObject)
+  GGFramework.GGUI.IUIText FindText(UnityEngine.GameObject, System.String)
+  GGFramework.GGUI.IUIText WrapText(UnityEngine.GameObject)
+  GGFramework.GGUI.IUITweener CreateTweener(UnityEngine.GameObject, System.String)
+  System.String Name
+  UnityEngine.GameObject CreateLayerGroup(System.String, Int32, UnityEngine.Transform)
+  UnityEngine.GameObject FindGameObject(UnityEngine.GameObject, System.String)
+  Void AddClickHandler(UnityEngine.GameObject, System.Action`1[UnityEngine.GameObject])
+  Void Init(UnityEngine.GameObject, UnityEngine.GameObject)
+  Void RemoveClickHandler(UnityEngine.GameObject, System.Action`1[UnityEngine.GameObject])
+GGFramework.GGUI.IUILayerOrdering
+  Void RefreshLayerGroup(UnityEngine.GameObject, Int32)
+GGFramework.GGUI.IUILayoutGroup
+  Single cellWidth
+  UnityEngine.GameObject gameObject
+  Void Reposition()
+GGFramework.GGUI.IUIProgressBar
+  Single value
+  UnityEngine.GameObject gameObject
+GGFramework.GGUI.IUIText
+  System.String text
+  UnityEngine.GameObject gameObject
+GGFramework.GGUI.IUITweener
+  Void Play(Boolean)
+GGFramework.GGUI.TextAdaptor
+  System.Func`2[System.String,System.String] onGetText
+  System.String GetText(System.String)
+  Void .ctor()
+GGFramework.GGUI.UGUI.ModalFocusScope
+  Boolean Handle(UnityEngine.KeyCode, Boolean)
+  Boolean OwnsKeyboard
+  System.Action escape
+  Void .ctor()
+  Void Activate(UnityEngine.GameObject)
+  Void Cycle(Int32)
+  Void LateUpdate()
+  Void OnDisable()
+  Void OnEnable()
+  Void Update()
+GGFramework.GGUI.UGUI.SpatialNavigation
+  T Find[T](System.Collections.Generic.IEnumerable`1[T], UnityEngine.Vector2, UnityEngine.Vector2, System.Func`2[T,UnityEngine.Vector2], Single, Double, Double)
+GGFramework.GGUI.UGUI.UGUIButton
+  UnityEngine.GameObject gameObject
+  Void .ctor(UnityEngine.UI.Button)
+  Void AddClickListener(System.Action`1[UnityEngine.GameObject])
+  Void RemoveClickListener(System.Action`1[UnityEngine.GameObject])
+  Void SetActive(Boolean)
+GGFramework.GGUI.UGUI.UGUIButtonMotion
+  Boolean MotionEnabled
+  GGFramework.GGUI.UGUI.UGUIButtonVisual AddVisual(UnityEngine.GameObject)
+  Single HighlightedScale
+  Single PressHoldSeconds
+  Single PressedScale
+  Single Response
+  Single VisualScale
+  Void .ctor()
+  Void OnDeselect(UnityEngine.EventSystems.BaseEventData)
+  Void OnDisable()
+  Void OnPointerDown(UnityEngine.EventSystems.PointerEventData)
+  Void OnPointerEnter(UnityEngine.EventSystems.PointerEventData)
+  Void OnPointerExit(UnityEngine.EventSystems.PointerEventData)
+  Void OnPointerUp(UnityEngine.EventSystems.PointerEventData)
+  Void OnSelect(UnityEngine.EventSystems.BaseEventData)
+  Void Refresh(UnityEngine.UI.Button)
+  Void Update()
+GGFramework.GGUI.UGUI.UGUIButtonVisual
+  Void .ctor()
+  Void Bind(GGFramework.GGUI.UGUI.UGUIButtonMotion)
+  Void ModifyMesh(UnityEngine.UI.VertexHelper)
+  Void RefreshMesh()
+GGFramework.GGUI.UGUI.UGUIClickRelay
+  Void .ctor()
+  Void Add(System.Action`1[UnityEngine.GameObject])
+  Void OnPointerClick(UnityEngine.EventSystems.PointerEventData)
+  Void Remove(System.Action`1[UnityEngine.GameObject])
+GGFramework.GGUI.UGUI.UGUIFade
+  UnityEngine.CanvasGroup Group
+  Void .ctor()
+  Void OnDisable()
+  Void Play(Boolean, Single)
+  Void Reveal(Single, System.Func`1[System.Boolean])
+GGFramework.GGUI.UGUI.UGUIFocusRing
+  Single WidthPixels
+  Void .ctor()
+  Void OnDisable()
+  Void OnEnable()
+  Void OnPopulateMesh(UnityEngine.UI.VertexHelper)
+GGFramework.GGUI.UGUI.UGUIHoldGesture
+  Boolean ConsumeClick()
+  Boolean Held
+  Boolean LongPress
+  Double HoldSeconds
+  Single MoveLimit
+  System.Action begin
+  System.Action cancel
+  System.Action tap
+  System.Action`1[System.Boolean] arm
+  System.Action`1[System.Boolean] release
+  System.Func`1[System.Boolean] ignoreFocusLoss
+  System.Func`1[System.Double] clock
+  System.Func`1[System.Single] pixelsToUnits
+  System.Func`2[UnityEngine.Vector2,System.Boolean] ArmWhen
+  UnityEngine.KeyCode HoldKey
+  Void .ctor()
+  Void CancelHold()
+  Void KeyDown()
+  Void KeyUp()
+  Void OnApplicationFocus(Boolean)
+  Void OnApplicationPause(Boolean)
+  Void OnBeginDrag(UnityEngine.EventSystems.PointerEventData)
+  Void OnCancel(UnityEngine.EventSystems.BaseEventData)
+  Void OnDeselect(UnityEngine.EventSystems.BaseEventData)
+  Void OnDisable()
+  Void OnDrag(UnityEngine.EventSystems.PointerEventData)
+  Void OnEndDrag(UnityEngine.EventSystems.PointerEventData)
+  Void OnPointerDown(UnityEngine.EventSystems.PointerEventData)
+  Void OnPointerUp(UnityEngine.EventSystems.PointerEventData)
+  Void OnUpdateSelected(UnityEngine.EventSystems.BaseEventData)
+  Void Tick()
+  Void Update()
+GGFramework.GGUI.UGUI.UGUIImplementation
+  GGFramework.GGUI.IUIButton FindButton(UnityEngine.GameObject, System.String)
+  GGFramework.GGUI.IUILayoutGroup FindLayoutGroup(UnityEngine.GameObject, System.String)
+  GGFramework.GGUI.IUIProgressBar FindProgressBar(UnityEngine.GameObject, System.String)
+  GGFramework.GGUI.IUIProgressBar WrapProgressBar(UnityEngine.GameObject)
+  GGFramework.GGUI.IUIText FindText(UnityEngine.GameObject, System.String)
+  GGFramework.GGUI.IUIText WrapText(UnityEngine.GameObject)
+  GGFramework.GGUI.IUITweener CreateTweener(UnityEngine.GameObject, System.String)
+  System.String Name
+  UnityEngine.GameObject CreateLayerGroup(System.String, Int32, UnityEngine.Transform)
+  UnityEngine.GameObject FindGameObject(UnityEngine.GameObject, System.String)
+  Void .ctor()
+  Void AddClickHandler(UnityEngine.GameObject, System.Action`1[UnityEngine.GameObject])
+  Void Dispose()
+  Void Init(UnityEngine.GameObject, UnityEngine.GameObject)
+  Void RefreshLayerGroup(UnityEngine.GameObject, Int32)
+  Void RemoveClickHandler(UnityEngine.GameObject, System.Action`1[UnityEngine.GameObject])
+GGFramework.GGUI.UGUI.UGUILayoutGroup
+  Single cellWidth
+  UnityEngine.GameObject gameObject
+  Void .ctor(UnityEngine.GameObject)
+  Void Reposition()
+GGFramework.GGUI.UGUI.UGUIProgressBar
+  Single value
+  UnityEngine.GameObject gameObject
+  Void .ctor(UnityEngine.UI.Slider)
+GGFramework.GGUI.UGUI.UGUITMPText
+  System.String text
+  UnityEngine.GameObject gameObject
+  Void .ctor(TMPro.TMP_Text)
+GGFramework.GGUI.UGUI.UGUIText
+  System.String text
+  UnityEngine.GameObject gameObject
+  Void .ctor(UnityEngine.UI.Text)
+GGFramework.GGUI.UGUI.UGUITweener
+  Void .ctor(UnityEngine.GameObject, System.String)
+  Void Play(Boolean)
+GGFramework.GGUI.UGUI.ViewportGeometry
+  Single Fit(UnityEngine.Vector2, UnityEngine.Vector2)
+  UnityEngine.Vector2 Clamp(UnityEngine.Vector2, UnityEngine.Vector2, UnityEngine.Vector2)
+GGFramework.GGUI.UIAnimationClipEvent
+  System.Action endEvent
+  System.Action startEvent
+  Void .ctor()
+GGFramework.GGUI.UIAnimationClipEvent+EvnetPlace
+  GGFramework.GGUI.UIAnimationClipEvent+EvnetPlace End
+  GGFramework.GGUI.UIAnimationClipEvent+EvnetPlace Start
+  System.Int32 value__
+GGFramework.GGUI.UIBase
+  Boolean IsShowing()
+  GGFramework.GGUI.IUIImplementation ResolveImplementation()
+  GGFramework.GGUI.UIBase Parent
+  System.String Name
+  System.String Path
+  System.String hideAnimationName
+  System.String hideuifx
+  System.String showAnimationName
+  System.String tweenAnimationName
+  System.String uifx
+  UnityEngine.GameObject tweenObject
+  Void .ctor()
+  Void Awake()
+  Void BindImplementation(GGFramework.GGUI.IUIImplementation)
+  Void Hide()
+  Void Hide(System.String, System.Action)
+  Void OnDestroy()
+  Void OnDisable()
+  Void OnLoad()
+  Void OnPreHide(System.Action)
+  Void OnPreShow(System.Action)
+  Void OnShowed(System.Action)
+  Void Show()
+  Void Show(System.String)
+GGFramework.GGUI.UIComponent
+  Void .ctor()
+GGFramework.GGUI.UIDialog
+  System.Action`1[GGFramework.GGUI.UIDialog+Option] onCallback
+  UnityEngine.GameObject noButtonLabel
+  UnityEngine.GameObject yesButtonLabel
+  Void .ctor()
+  Void Awake()
+  Void SetButtonText(System.String, System.String)
+  Void Show(System.String, System.String, Int32, System.Action`1[GGFramework.GGUI.UIDialog+Option])
+  Void ShowX(System.String, System.String, Int32, IFunction)
+GGFramework.GGUI.UIDialog+Option
+  GGFramework.GGUI.UIDialog+Option Cancel
+  GGFramework.GGUI.UIDialog+Option No
+  GGFramework.GGUI.UIDialog+Option None
+  GGFramework.GGUI.UIDialog+Option Yes
+  System.Int32 value__
+GGFramework.GGUI.UIHost
+  Boolean Close(Lease)
+  Boolean IsCurrent(Lease)
+  GGFramework.GGUI.IUIImplementation Implementation
+  Int32 ActiveCount
+  Int32 ClosedCount
+  Int32 PresentedCount
+  Lease Present(System.String, UnityEngine.GameObject)
+  Void .ctor()
+  Void CloseAll()
+  Void CloseLayer(System.String)
+  Void Initialize(GGFramework.GGUI.IUIImplementation, Boolean)
+  Void RegisterLayer(System.String, UnityEngine.Transform)
+GGFramework.GGUI.UIHost+Lease
+  Boolean IsCurrent
+  GGFramework.GGUI.UIBase View
+  Void .ctor()
+  Void Dispose()
+GGFramework.GGUI.UIImplementationResolver
+  GGFramework.GGUI.IUIImplementation Resolve(UnityEngine.Component)
+  System.Func`1[GGFramework.GGUI.IUIImplementation] LegacyDefault
+GGFramework.GGUI.UILoading
+  System.Collections.Generic.Dictionary`2[System.String,UnityEngine.Animation] fxDic
+  System.Single hintSwitchTime
+  UnityEngine.GameObject baseLoadingRoot
+  UnityEngine.GameObject labelInfo
+  UnityEngine.GameObject labelTips
+  UnityEngine.GameObject pbLoading
+  UnityEngine.Transform fxRoot
+  Void .ctor()
+  Void HideAllFX()
+  Void LoadFX(System.String)
+  Void OnLoad()
+  Void OnPreHide(System.Action)
+  Void OnShowed(System.Action)
+  Void PlayCompleteFX(System.String, System.Action)
+  Void PlayFX()
+  Void PlayHideFX(System.Action)
+  Void SetInfo(System.String)
+  Void SetPercent(Single)
+  Void SetTips(System.String)
+  Void ShowOneFX(System.String)
+  Void UpdateInnerTips()
+GGFramework.GGUI.UIPage
+  GGFramework.GGUI.UIComponent GetComponent(System.String)
+  Void .ctor()
+  Void OnLoad()
+  Void OnPreHide(System.Action)
+  Void OnPreShow(System.Action)
+  Void OnShowed(System.Action)
+  Void SetComponent(System.String, GGFramework.GGUI.UIComponent)
+  Void Show(System.String)
+GGFramework.GGUI.UISystem
+  Boolean IsPageInStack(System.String)
+  Boolean PresentPage(System.String, Boolean, System.Action)
+  GGFramework.GGUI.IUIImplementation Implementation
+  GGFramework.GGUI.TextAdaptor TextAdaptor
+  GGFramework.GGUI.UIBase Create(UILayer, System.String, UnityEngine.Object)
+  GGFramework.GGUI.UIBase GetUIBase(UILayer, System.String)
+  GGFramework.GGUI.UIDialog PopDialog(System.String, System.String, Int32, System.Action`1[GGFramework.GGUI.UIDialog+Option])
+  GGFramework.GGUI.UILoading GetLoadingUI(System.String)
+  GGFramework.GGUI.UILoading ShowLoading(System.String, System.String, System.String)
+  GGFramework.GGUI.UIPage GetCurrentPage()
+  GGFramework.GGUI.UIPage GetPage(System.String)
+  GGFramework.GGUI.UIWindow GetWindow(System.String)
+  System.Func`2[System.String,UnityEngine.GameObject] ResolveLoadingEffect
+  UnityEngine.GameObject uiAnimationRoot
+  Void .ctor()
+  Void CreateFrameworkUIs(GGFramework.GGUI.UIDialog, GGFramework.GGUI.UILoading, GGFramework.GGUI.UIWaiting)
+  Void DestroyDialog(System.String)
+  Void DestroyFrameworkUIs()
+  Void DestroyLoading(System.String)
+  Void DestroyWaiting(System.String)
+  Void DimissToPage(System.String)
+  Void DismissAllPage()
+  Void DismissPage(System.String, Boolean)
+  Void HideAllWindows()
+  Void HideLoading()
+  Void HideLoading(System.String, System.Action)
+  Void HideWindow(System.String)
+  Void HideWindowsByPage(GGFramework.GGUI.UIPage)
+  Void Init(GGFramework.GGUI.IUIImplementation, UnityEngine.GameObject)
+  Void RefreshLayerOrder(UILayer)
+  Void RemoveUIBase(UILayer, System.String)
+  Void SetUIBase(UILayer, System.String, GGFramework.GGUI.UIBase)
+  Void ShowLoading(System.String, Single)
+  Void ShowLoadingSwitch(System.String, System.String, System.Action)
+  Void ShowWaiting(Boolean)
+  Void ShowWindow(System.String, Boolean)
+GGFramework.GGUI.UISystem+UILayer
+  GGFramework.GGUI.UISystem+UILayer Count
+  GGFramework.GGUI.UISystem+UILayer Dialog
+  GGFramework.GGUI.UISystem+UILayer Loading
+  GGFramework.GGUI.UISystem+UILayer Message
+  GGFramework.GGUI.UISystem+UILayer Page
+  GGFramework.GGUI.UISystem+UILayer Root
+  GGFramework.GGUI.UISystem+UILayer UIFX
+  GGFramework.GGUI.UISystem+UILayer Waiting
+  GGFramework.GGUI.UISystem+UILayer Window
+  System.Int32 value__
+GGFramework.GGUI.UIWaiting
+  System.Single delay
+  UnityEngine.GameObject view
+  Void .ctor()
+  Void Hide()
+  Void Show()
+GGFramework.GGUI.UIWindow
+  Void .ctor()
+  Void OnPreHide(System.Action)
+  Void OnShowed(System.Action)
+IFunction

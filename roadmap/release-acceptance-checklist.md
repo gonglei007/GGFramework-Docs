@@ -48,10 +48,16 @@
 
 ## GGUI UGUI/TMP
 
-- [ ] 生成 UGUI 导出清单，确认稳定承诺从实际导出源码和公开程序集得出。冻结程序集名、对外类型和兼容 Prefab GUID。完整版专属接口按完整工程单独验收。
-- [ ] 在独立 Canvas 和 EventSystem 宿主运行窗口、页面、对话框和 TMP 文本示例。验证层排序、焦点恢复、键鼠输入及宿主销毁时的回调与资源清理。
-- [ ] 并存两个宿主并反复开关窗口、替换场景，检查异常、窗口实例、焦点状态和资源句柄。先记录稳定基线，再核对经历多轮操作后的清理状态。
-- [ ] 用既有 Prefab、场景和脚本完成从上一支持版本升级及回退。正式后端矩阵覆盖每个承诺的输入方式和平台。
+**2026-12-09 实测候选 1.0.0-rc.1。** 干净安装、升级阶段和 Demo 使用同一候选 tarball。
+
+- [x] 从导出包核对首发 API、GGFramework.GGUI.Runtime、UPM 依赖、43 个 .meta GUID 和 Prefab 兼容范围。Unity 6000.3.13f1 与 Windows x64 Mono 为本轮基线。
+- [x] 独立 Canvas/EventSystem 宿主干净安装，两次 Windows Player 各通过 52 项断言，覆盖窗口、页面、对话框、TMP、覆盖层、分层和焦点。验证 Legacy Input Manager 下的模态命令和 EventSystem 鼠标事件。
+- [x] 两个宿主并存，重复开关 12 轮并卸载和重建场景。验证旧租约失效、窗口销毁、监听和后端释放，对端窗口和焦点保留。
+- [x] 同一宿主完成 0.1.0-preview.4 → 1.0.0-rc.1 → 0.1.0-preview.4。各阶段 Windows Player 通过，场景与六个 Prefab 的 GUID、内容和脚本引用一致，回退锁与预览基线一致。
+- [x] 隔离 Demo 只替换 UGUI/TMP，Edit Mode 158/158、Windows Player 通用冒烟 103 项及图形 UGUI 专项 10 项通过。
+- [ ] 补实体键鼠端到端证据，维护人批准 API、平台和分发授权。正式标签回读分发包及锁文件，首批正式组合另跑完整 Demo 回归。
+
+[UGUI/TMP RC.1 验收记录](ugui-rc1-verification.md) · [结果与校验值](evidence/ugui-1.0.0-rc.1-results.json)
 
 ## 候选证据记录
 
