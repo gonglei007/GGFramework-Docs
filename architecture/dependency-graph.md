@@ -89,6 +89,15 @@ Demo 的 [manifest](https://github.com/gonglei007/GGFramework-Demo/blob/main/uni
 
 旧业务场景、部分旧热更 Prefab、Loxodon Simulation 与 ToLua 绑定继续使用兼容实现。旧 `HttpNetworkSystem`、`DownloadSystem` 和 `PackageSystem` 的资源下载已使用 Transport。旧 C# 与 ToLua 请求入口使用 Demo 自有请求句柄。完整 GGNetwork 工程中的 `HTTPDNSSystem` 与 Demo 中的独立包使用同一份解析器源码。具体体验与代码边界见 [Demo 体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md)。
 
+### 宿主与兼容接口
+
+- HTTP Transport 处理原始请求与文件下载。宿主决定业务错误提示以及是否重试。完整 GGNetwork 工程中的旧 HTTP 入口只有收到显式确认才重发。Demo 游戏服认证及其回环接口直接声明 Newtonsoft.Json。旧 C# 数据接口、Lua 包装和旧 Pomelo 重载仍使用 SimpleJson。
+- GGUI 负责导航与窗口生命周期。完整工程可通过 `UISystem.ConfigurePrefabSource` 接入宿主资源来源。宿主可以随 Prefab 交付释放句柄，窗口销毁时归还。原工程默认通过兼容适配器使用 Loxodon 资源副本。GGResource Groups 通过 `FindAsset` 提供借用查询，通过 `AcquireAsset` 提供持有句柄。
+- Core 的预算缓存和请求队列提供权重、去重和并发机制。GGResource 负责资源组作用域、加载后端及 Unity 对象所有权。预算缓存的范围保护与资源组按消费者持有各有独立语义。
+- GGUser 完整工程将原生初始化、登录和登出的完成结果交给实例化渠道会话，由兼容层映射到既有事件。原生支付的旧订单参数继续通过兼容入口。渠道身份与游戏服认证分别由渠道会话和 `GameServerSession` 管理。
+
+上述源码接口随对应包版本发布。上表记录 Demo 的固定包版本；本地源码调整不会改变这些解析结果。
+
 ## 4. 测试与 CI 现状
 
 | 仓库 | 回归范围 | 契约 |
