@@ -59,6 +59,19 @@
 
 [UGUI/TMP RC.1 验收记录](ugui-rc1-verification.md) · [结果与校验值](evidence/ugui-1.0.0-rc.1-results.json)
 
+## 首批候选组合
+
+**2026-12-09。** Core 1.0.0-rc.2、GGNetwork Transport 1.0.0-rc.1 和 GGUI UGUI/TMP 1.0.0-rc.1 锁到同一隔离 Demo。
+
+- [x] 回读三个候选归档 SHA-256 与 Unity 解析锁，其余十个框架包沿用原提交。
+- [x] 预览基线、候选组合及回退各跑完整九阶段。候选 Edit Mode 158 项、Audio Play Mode 15 项、Player 通用 103 项、图形 UGUI 10 项、生命周期 42 项通过。
+- [x] 在同一 Demo 升级和回退。回退锁与基线一致，场景和 Prefab 的 GUID、内容与脚本绑定一致，预览组合可读回候选写入的 GZip 和配置。
+- [x] 同一三包组合的图形输入夹具通过 54 项检查，覆盖模拟鼠标、键盘 Submit 和模态焦点。
+- [ ] 补实体键鼠到输入模块的端到端实测。维护人签署 API、支持范围、分发及授权。
+- [ ] 正式标签回读实际分发版和依赖锁，以最终分发组合重跑回归，再签署放行。
+
+[组合验收记录](first-wave-combination-rc-verification.md) · [结果、锁文件与校验值](evidence/first-wave-combination-rc-results.json)
+
 ## 候选证据记录
 
 每包每轮填写一份。历史结果可以引用，标明原版本和适用范围。

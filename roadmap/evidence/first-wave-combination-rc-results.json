@@ -1,0 +1,3861 @@
+{
+  "date": "2026-12-09",
+  "demoCommit": "221a7a0b6d7199e3f734144697f0405271d410dc",
+  "unity": "6000.3.13f1",
+  "candidates": {
+    "com.gonglei.ggframework.core": {
+      "file": "com.gonglei.ggframework.core-1.0.0-rc.2.tgz",
+      "version": "1.0.0-rc.2",
+      "sha256": "6d62f0bf854026be312fb4a0ebf92bafd950b110a20eff325ebe5f3bdace1f2b"
+    },
+    "com.gonglei.ggframework.ggnetwork.transport": {
+      "file": "com.gonglei.ggframework.ggnetwork.transport-1.0.0-rc.1.tgz",
+      "version": "1.0.0-rc.1",
+      "sha256": "de0f04be559c7e6a2fb3000723be442f53002071bc5d703a6a6496dc85bc90e9"
+    },
+    "com.gonglei.ggframework.ggui.ugui": {
+      "file": "com.gonglei.ggframework.ggui.ugui-1.0.0-rc.1.tgz",
+      "version": "1.0.0-rc.1",
+      "sha256": "423c96ea85d03fc476fde39953b894503b6e7107a0c29c44be9d89332532b3a6"
+    }
+  },
+  "pins": {
+    "com.gonglei.ggframework.core": {
+      "repo": "GGFramework-Core",
+      "commit": "7bb636fafc54521676da4e7ac08a7d98e4ad9876",
+      "version": "0.4.0-preview.3",
+      "part": "",
+      "manifestSha256": "c46f7450d58981b7dd5d557947f1572b94b15f0da9335a22b74d5116c37e1d93"
+    },
+    "com.gonglei.ggframework.core.audio": {
+      "repo": "GGFramework-Core",
+      "commit": "10dcb4e05dfaed3fdb683028c5400360c44bd49d",
+      "version": "0.1.0-preview.2",
+      "part": "Optional~/Audio",
+      "manifestSha256": "c735a7d4eb669a778c17f7b4fa11b6af43a684a877bb18934c9d5495526c3896"
+    },
+    "com.gonglei.ggframework.core.persistence": {
+      "repo": "GGFramework-Core",
+      "commit": "10dcb4e05dfaed3fdb683028c5400360c44bd49d",
+      "version": "0.1.0-preview.1",
+      "part": "Optional~/Persistence",
+      "manifestSha256": "308e86c81d45cb113c7c645114743f63b33de92f20f250dd7b26be024d8caf20"
+    },
+    "com.gonglei.ggframework.ggnetwork.httpdns": {
+      "repo": "GGFramework-GGNetwork",
+      "commit": "35d90b2221ff6f0fc2bf077672cc417347040cf1",
+      "version": "0.1.0-preview.2",
+      "part": "HttpDNS",
+      "manifestSha256": "d8becdc99ca5ff239dbcc8468ae1f97d8ce61291eb5c17a99253243861acfd13"
+    },
+    "com.gonglei.ggframework.ggnetwork.transport": {
+      "repo": "GGFramework-GGNetwork",
+      "commit": "c9883069717586a478aa5c21b57b15553da566f1",
+      "version": "0.1.0-preview.5",
+      "part": "Transport",
+      "manifestSha256": "5d5cd3cbc5bf91fe325ec496dbfdcdd30d4f00ab4fb8dc10bc73f0ade1869a25"
+    },
+    "com.gonglei.ggframework.ggnetwork.websocket": {
+      "repo": "GGFramework-GGNetwork",
+      "commit": "faaf563ac508046e2b88c02e8c33be65392bfa4e",
+      "version": "0.1.0-preview.1",
+      "part": "GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket",
+      "manifestSha256": "5a2e3865db68baba7623638303dba349af9f9fcaee0668ad06606db872a7a398"
+    },
+    "com.gonglei.ggframework.ggresource.groups": {
+      "repo": "GGFramework-GGResource",
+      "commit": "747d8a0dc0897d4e116f434cf1a2a0c07aea7995",
+      "version": "0.1.0-preview.1",
+      "part": "GGResource/Packages/com.gonglei.ggframework.ggresource.groups",
+      "manifestSha256": "939aa11162f09ee7537a0cbfab3d97541a98faa066472348c5454ef81ad4e1e5"
+    },
+    "com.gonglei.ggframework.ggresource.nativebundles": {
+      "repo": "GGFramework-GGResource",
+      "commit": "666856737c5a4653ebd8dcea181aae4edcd69c79",
+      "version": "0.1.0-preview.1",
+      "part": "GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles",
+      "manifestSha256": "86d4b5f44e4206fa72c348bd6bc49c7ad5f9bdf46dfc9b3b8bc5ada19df97c70"
+    },
+    "com.gonglei.ggframework.ggresource.versioning": {
+      "repo": "GGFramework-GGResource",
+      "commit": "fb82f48dd87934ad800cc98716f3bf1b920df46a",
+      "version": "0.1.0-preview.1",
+      "part": "GGResource/Packages/com.gonglei.ggframework.ggresource.versioning",
+      "manifestSha256": "168b4daae28c7702d1bc519527f08058f51726a9ae50745510e5ac0db8e8cf4e"
+    },
+    "com.gonglei.ggframework.ggui.ugui": {
+      "repo": "GGFramework-GGUI",
+      "commit": "e9fd344bde99ac684ffe63c7fc21e8a278a23066",
+      "version": "0.1.0-preview.4",
+      "part": "UGUI",
+      "manifestSha256": "bf3ff31f27ac8a12afc852381f4f2c01f52915121f19218ec3a062d5adc5100e"
+    },
+    "com.gonglei.ggframework.gguser.auth": {
+      "repo": "GGFramework-GGUser",
+      "commit": "26f93c5918e0f31f1af9fa39984c61cb039e7f1f",
+      "version": "0.1.0-preview.1",
+      "part": "GGUser/Packages/com.gonglei.ggframework.gguser.auth",
+      "manifestSha256": "d79eb5a17731a0f558e163f7c6218dde0a82f29a42257ab84ef23923333cfe43"
+    },
+    "com.gonglei.ggframework.gguser.auth.ggnetwork": {
+      "repo": "GGFramework-GGUser",
+      "commit": "26f93c5918e0f31f1af9fa39984c61cb039e7f1f",
+      "version": "0.1.0-preview.1",
+      "part": "GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork",
+      "manifestSha256": "aa161d5e13d69a8b761d65067b229a16800a7d631f777fc77bab95973d82b56f"
+    },
+    "com.gonglei.ggframework.gguser.channels": {
+      "repo": "GGFramework-GGUser",
+      "commit": "f30d0c8ce2b3c7e17995469e65a0a0c2ee6957b7",
+      "version": "0.1.0-preview.1",
+      "part": "GGUser/Packages/com.gonglei.ggframework.gguser.channels",
+      "manifestSha256": "8c7d3a801b29ac26b0a797b518d979e48afe2b72a777f495e00c6c9017e4a19e"
+    }
+  },
+  "contractSha256": "b304dec1209aee0e3577b65731e6436558294ca0787bd7abcf7b67e63a0ed1f7",
+  "scenarios": {
+    "baseline": {
+      "probe": {
+        "reportSha256": "7535b165203b6f766c463dd5992d364006bca3da35304291c15789a0a0eb3074",
+        "packages": [
+          {
+            "name": "com.gonglei.ggframework.core",
+            "version": "0.4.0-preview.3",
+            "source": "Local"
+          },
+          {
+            "name": "com.gonglei.ggframework.ggnetwork.transport",
+            "version": "0.1.0-preview.5",
+            "source": "Local"
+          },
+          {
+            "name": "com.gonglei.ggframework.ggui.ugui",
+            "version": "0.1.0-preview.4",
+            "source": "Local"
+          }
+        ],
+        "assets": [
+          {
+            "path": "Assets/FrameworkShowcase/Scenes/UguiDemo.unity",
+            "guid": "5b01f7fb44824d9eac41106df7601fff",
+            "sha256": "a84fad29ebb4f8e0d45dd7346388171f19bf8d6a0ef72c083456c31112e10879",
+            "missing": 0
+          },
+          {
+            "path": "Assets/FrameworkShowcase/Scenes/FrameworkShowcase.unity",
+            "guid": "8c64b3820e6f3440cc00989b36656d94",
+            "sha256": "19ca3a203926e2ca6754b7e6329d2d0332510a89bbf4e1de906cc9bdbf1f6e00",
+            "missing": 0
+          },
+          {
+            "path": "Assets/Hotfix.Bundles/Framework/Prefab/Framework/UIDialog.prefab",
+            "guid": "924d97616cc14684f8a3c5c702ca2504",
+            "sha256": "fcf15228b1d965702abf4b66f1defce1ed286c9b63ba8bc44f23005f540d3b7f",
+            "missing": 0
+          },
+          {
+            "path": "Assets/Hotfix.Bundles/Framework/Prefab/Framework/UILoading.prefab",
+            "guid": "0df0e3401df5c064d8860a4fe410133c",
+            "sha256": "8307a83247a597d857c765eea1d621d8de7675aed351f1160611ac993e4bd2de",
+            "missing": 0
+          },
+          {
+            "path": "Assets/Hotfix.Bundles/Framework/Prefab/Framework/UIWaiting.prefab",
+            "guid": "f25cc5e5af4ac40f68654fefc43e7591",
+            "sha256": "1cf5427ad18f53cd2cdb3a90b6e756640e8a19bdcdbf734b08271614a328ecfa",
+            "missing": 0
+          }
+        ],
+        "hashes": {
+          "profileSha256": "c26b6a0d43b505b105562938e11c0b60acf568d4d646c673db0dc37d226b3001",
+          "baselineGzipSha256": "1ed2762adcaf2f13b9087f1fb2d2794f350e875022b1d75589260310a71bbc75"
+        }
+      },
+      "lock": {
+        "parsed": {
+          "dependencies": {
+            "com.gonglei.ggframework.core": {
+              "version": "file:../../../pins/com.gonglei.ggframework.core",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {}
+            },
+            "com.gonglei.ggframework.core.audio": {
+              "version": "file:../../../pins/com.gonglei.ggframework.core.audio/Optional~/Audio",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.modules.audio": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.core.persistence": {
+              "version": "file:../../../pins/com.gonglei.ggframework.core.persistence/Optional~/Persistence",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {}
+            },
+            "com.gonglei.ggframework.ggnetwork.httpdns": {
+              "version": "file:../../../pins/com.gonglei.ggframework.ggnetwork.httpdns/HttpDNS",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.gonglei.ggframework.ggnetwork.transport": "0.1.0-preview.5",
+                "com.unity.modules.jsonserialize": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.ggnetwork.transport": {
+              "version": "file:../../../pins/com.gonglei.ggframework.ggnetwork.transport/Transport",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.modules.unitywebrequest": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.ggnetwork.websocket": {
+              "version": "file:../../../pins/com.gonglei.ggframework.ggnetwork.websocket/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {}
+            },
+            "com.gonglei.ggframework.ggresource.groups": {
+              "version": "file:../../../pins/com.gonglei.ggframework.ggresource.groups/GGResource/Packages/com.gonglei.ggframework.ggresource.groups",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {}
+            },
+            "com.gonglei.ggframework.ggresource.nativebundles": {
+              "version": "file:../../../pins/com.gonglei.ggframework.ggresource.nativebundles/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.modules.assetbundle": "1.0.0",
+                "com.unity.modules.unitywebrequest": "1.0.0",
+                "com.unity.modules.unitywebrequestassetbundle": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.ggresource.versioning": {
+              "version": "file:../../../pins/com.gonglei.ggframework.ggresource.versioning/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.modules.jsonserialize": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.ggui.ugui": {
+              "version": "file:../../../pins/com.gonglei.ggframework.ggui.ugui/UGUI",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.ugui": "2.0.0",
+                "com.unity.modules.animation": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.gguser.auth": {
+              "version": "file:../../../pins/com.gonglei.ggframework.gguser.auth/GGUser/Packages/com.gonglei.ggframework.gguser.auth",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.nuget.newtonsoft-json": "3.2.2"
+              }
+            },
+            "com.gonglei.ggframework.gguser.auth.ggnetwork": {
+              "version": "file:../../../pins/com.gonglei.ggframework.gguser.auth.ggnetwork/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.gonglei.ggframework.gguser.auth": "0.1.0-preview.1",
+                "com.gonglei.ggframework.ggnetwork.transport": "0.1.0-preview.3"
+              }
+            },
+            "com.gonglei.ggframework.gguser.channels": {
+              "version": "file:../../../pins/com.gonglei.ggframework.gguser.channels/GGUser/Packages/com.gonglei.ggframework.gguser.channels",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.gonglei.ggframework.core": "0.2.0"
+              }
+            },
+            "com.unity.2d.sprite": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.2d.tilemap": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.tilemap": "1.0.0",
+                "com.unity.modules.uielements": "1.0.0"
+              }
+            },
+            "com.unity.ads": {
+              "version": "4.16.4",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.ugui": "1.0.0",
+                "com.unity.modules.androidjni": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.ai.navigation": {
+              "version": "2.0.12",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.modules.ai": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.analytics": {
+              "version": "3.8.2",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.ugui": "1.0.0",
+                "com.unity.services.analytics": "1.0.4"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.collab-proxy": {
+              "version": "2.12.4",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {},
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.ext.nunit": {
+              "version": "2.0.5",
+              "depth": 1,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.ide.rider": {
+              "version": "3.0.39",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.ext.nunit": "1.0.6"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.ide.visualstudio": {
+              "version": "2.0.26",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.test-framework": "1.1.33"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.ide.vscode": {
+              "version": "1.2.3",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {},
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.multiplayer.center": {
+              "version": "1.0.1",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.uielements": "1.0.0"
+              }
+            },
+            "com.unity.nuget.newtonsoft-json": {
+              "version": "3.2.2",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {},
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.purchasing": {
+              "version": "4.15.0",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.ugui": "1.0.0",
+                "com.unity.services.core": "1.12.5",
+                "com.unity.modules.androidjni": "1.0.0",
+                "com.unity.modules.jsonserialize": "1.0.0",
+                "com.unity.modules.unitywebrequest": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.services.analytics": {
+              "version": "6.3.0",
+              "depth": 1,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.ugui": "1.0.0",
+                "com.unity.services.core": "1.16.0",
+                "com.unity.modules.jsonserialize": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.services.core": {
+              "version": "1.16.0",
+              "depth": 1,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.modules.androidjni": "1.0.0",
+                "com.unity.nuget.newtonsoft-json": "3.2.1",
+                "com.unity.modules.unitywebrequest": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.test-framework": {
+              "version": "1.6.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.ext.nunit": "2.0.3",
+                "com.unity.modules.imgui": "1.0.0",
+                "com.unity.modules.jsonserialize": "1.0.0"
+              }
+            },
+            "com.unity.timeline": {
+              "version": "1.8.12",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.modules.audio": "1.0.0",
+                "com.unity.modules.director": "1.0.0",
+                "com.unity.modules.animation": "1.0.0",
+                "com.unity.modules.particlesystem": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.ugui": {
+              "version": "2.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.ui": "1.0.0",
+                "com.unity.modules.imgui": "1.0.0"
+              }
+            },
+            "com.unity.xr.legacyinputhelpers": {
+              "version": "2.1.13",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.modules.vr": "1.0.0",
+                "com.unity.modules.xr": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.modules.accessibility": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.adaptiveperformance": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.subsystems": "1.0.0"
+              }
+            },
+            "com.unity.modules.ai": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.androidjni": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.animation": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.assetbundle": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.audio": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.cloth": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.physics": "1.0.0"
+              }
+            },
+            "com.unity.modules.director": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.audio": "1.0.0",
+                "com.unity.modules.animation": "1.0.0"
+              }
+            },
+            "com.unity.modules.hierarchycore": {
+              "version": "1.0.0",
+              "depth": 1,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.imageconversion": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.imgui": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.jsonserialize": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.particlesystem": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.physics": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.physics2d": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.screencapture": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.imageconversion": "1.0.0"
+              }
+            },
+            "com.unity.modules.subsystems": {
+              "version": "1.0.0",
+              "depth": 1,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.jsonserialize": "1.0.0"
+              }
+            },
+            "com.unity.modules.terrain": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.terrainphysics": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.physics": "1.0.0",
+                "com.unity.modules.terrain": "1.0.0"
+              }
+            },
+            "com.unity.modules.tilemap": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.physics2d": "1.0.0"
+              }
+            },
+            "com.unity.modules.ui": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.uielements": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.ui": "1.0.0",
+                "com.unity.modules.imgui": "1.0.0",
+                "com.unity.modules.jsonserialize": "1.0.0",
+                "com.unity.modules.hierarchycore": "1.0.0",
+                "com.unity.modules.physics": "1.0.0"
+              }
+            },
+            "com.unity.modules.umbra": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.unityanalytics": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.unitywebrequest": "1.0.0",
+                "com.unity.modules.jsonserialize": "1.0.0"
+              }
+            },
+            "com.unity.modules.unitywebrequest": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.unitywebrequestassetbundle": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.assetbundle": "1.0.0",
+                "com.unity.modules.unitywebrequest": "1.0.0"
+              }
+            },
+            "com.unity.modules.unitywebrequestaudio": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.unitywebrequest": "1.0.0",
+                "com.unity.modules.audio": "1.0.0"
+              }
+            },
+            "com.unity.modules.unitywebrequesttexture": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.unitywebrequest": "1.0.0",
+                "com.unity.modules.imageconversion": "1.0.0"
+              }
+            },
+            "com.unity.modules.unitywebrequestwww": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.unitywebrequest": "1.0.0",
+                "com.unity.modules.unitywebrequestassetbundle": "1.0.0",
+                "com.unity.modules.unitywebrequestaudio": "1.0.0",
+                "com.unity.modules.audio": "1.0.0",
+                "com.unity.modules.assetbundle": "1.0.0",
+                "com.unity.modules.imageconversion": "1.0.0"
+              }
+            },
+            "com.unity.modules.vectorgraphics": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.uielements": "1.0.0",
+                "com.unity.modules.imageconversion": "1.0.0",
+                "com.unity.modules.imgui": "1.0.0"
+              }
+            },
+            "com.unity.modules.vehicles": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.physics": "1.0.0"
+              }
+            },
+            "com.unity.modules.video": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.audio": "1.0.0",
+                "com.unity.modules.ui": "1.0.0",
+                "com.unity.modules.unitywebrequest": "1.0.0"
+              }
+            },
+            "com.unity.modules.vr": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.jsonserialize": "1.0.0",
+                "com.unity.modules.physics": "1.0.0",
+                "com.unity.modules.xr": "1.0.0"
+              }
+            },
+            "com.unity.modules.wind": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.xr": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.physics": "1.0.0",
+                "com.unity.modules.jsonserialize": "1.0.0",
+                "com.unity.modules.subsystems": "1.0.0"
+              }
+            }
+          }
+        },
+        "sha256": "5f37838ec6bbac1e758af2ee6bca274615c5674f139c0ee45b361ecadeb2e2c3"
+      },
+      "regression": {
+        "result": "Passed",
+        "sha256": "e8aa516c6700998039827bf0f1d93bb6df9fcd9145c7dcc117668a6077ad481f",
+        "environment": {
+          "os": "Microsoft Windows 10.0.26300",
+          "architecture": "X64",
+          "editorProductVersion": "6000.3.13f1_8c4f11e4fb20",
+          "batchmode": true
+        },
+        "stages": [
+          {
+            "name": "sample-bundles",
+            "startedUtc": "2026-12-09T06:01:54.3937226+00:00",
+            "finishedUtc": "2026-12-09T06:02:22.3152962+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": false,
+            "producedFiles": [
+              {
+                "sha256": "1d8b62ffa0d8ff7ab779b99aadc3934adcd8152b4643f8fded351ba2d62ed9b1",
+                "file": "Assets/StreamingAssets/ShowcaseBundles/manifest.json"
+              },
+              {
+                "sha256": "9ac3c9cf77d33d3b4193e10251e32e9db3182a747d9d85af2229dd134c98398a",
+                "file": "Assets/StreamingAssets/ShowcaseBundles/showcasegroups-dependency"
+              },
+              {
+                "sha256": "d1bce425d55045d1f2eb159645e2a4c8db64a80deb0351f2aa2a4826c209ff16",
+                "file": "Assets/StreamingAssets/ShowcaseBundles/HotUpdate/v3/checksums.json"
+              }
+            ],
+            "reports": []
+          },
+          {
+            "name": "core-editmode",
+            "startedUtc": "2026-12-09T06:02:22.6862810+00:00",
+            "finishedUtc": "2026-12-09T06:03:45.1822157+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": false,
+            "producedFiles": [],
+            "reports": [
+              {
+                "kind": "nunit",
+                "total": 158,
+                "passed": 158,
+                "failed": 0,
+                "skipped": 0,
+                "inconclusive": 0,
+                "reportSha256": "282add50753e97a1739eb211e44a195db2c0a375e3d42d957de8e9e7c7f5b4c8"
+              }
+            ]
+          },
+          {
+            "name": "optional-audio-playmode",
+            "startedUtc": "2026-12-09T06:03:45.4493066+00:00",
+            "finishedUtc": "2026-12-09T06:03:59.3715485+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": true,
+            "producedFiles": [],
+            "reports": [
+              {
+                "kind": "nunit",
+                "total": 15,
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "inconclusive": 0,
+                "reportSha256": "9263ed6a033e38125b22a9dc41fddebfc9f2d274fb0155fbfd85926accaaabe5"
+              }
+            ]
+          },
+          {
+            "name": "editor-smoke",
+            "startedUtc": "2026-12-09T06:03:59.6544879+00:00",
+            "finishedUtc": "2026-12-09T06:04:46.6576640+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": true,
+            "producedFiles": [],
+            "reports": [
+              {
+                "kind": "text",
+                "passed": 104,
+                "reportSha256": "3d63724f6446c0142848fb6af48d68ca21e9d0273b18cd5d2aafc8c1b211d10a",
+                "assertions": [
+                  "PASS: FSM guard rejects without coins",
+                  "PASS: Typed event delivers payload",
+                  "PASS: Unsubscribe stops delivery",
+                  "PASS: FSM guard permits after event",
+                  "PASS: Pool reuses same instance",
+                  "PASS: Async completion observed on main thread",
+                  "PASS: Audio reuses two voices for three effect plays",
+                  "PASS: Audio pauses music and holds its position",
+                  "PASS: Audio resumes music from the paused position",
+                  "PASS: Persistence rejects stale write and retains backup (run 1)",
+                  "PASS: Persistence rejects stale write and retains backup (run 2)",
+                  "PASS: GGResource Groups loads a runtime copy from Unity Resources",
+                  "PASS: Resource cache preserves identity and retains",
+                  "PASS: Missing Resources read preserves the retained cache entry",
+                  "PASS: Shared resource survives first release",
+                  "PASS: Final Groups release destroys the runtime copy and preserves its source",
+                  "PASS: Missing Resources read finishes with an empty cache",
+                  "PASS: Successful Resources reload recovers after a miss",
+                  "PASS: Simulation loads source asset: Simulation 加载成功：{",
+                  "PASS: Manifest and real AssetBundle: AssetBundle 加载成功：{",
+                  "PASS: Both group batches complete in parallel",
+                  "PASS: First group release preserves the shared asset and its bundles",
+                  "PASS: Final group release destroys the shared asset and unloads both bundles",
+                  "PASS: File download streams and commits the complete large payload",
+                  "PASS: Active file download accepted cancellation",
+                  "PASS: File download cancels an active transfer and removes its temporary file",
+                  "PASS: Waiting file download accepted cancellation",
+                  "PASS: File download cancels during retry wait without another request",
+                  "PASS: File download failure preserves the original file and removes its temporary file",
+                  "PASS: File download owner disposes its active transfer",
+                  "PASS: File download owner closes independently and can reopen the same destination",
+                  "PASS: HttpDNS concurrent loopback lookups send one resolver request",
+                  "PASS: HttpDNS reuses a cached answer before its TTL",
+                  "PASS: HttpDNS requests a fresh answer at the TTL boundary",
+                  "PASS: HttpDNS failure discards expired data and sends the request to the original domain",
+                  "PASS: HttpDNS disposal cancels waiters and discards a late loopback answer",
+                  "PASS: Legacy HTTP GET keeps signing, headers, handle state and main-thread callbacks",
+                  "PASS: Legacy ToLua POST keeps JSON signing, UTF-8 body and string callback",
+                  "PASS: Legacy HTTP POST overloads preserve string form and WWWForm multipart data",
+                  "PASS: Legacy HTTP retry reports HTTP status to C# and ToLua and sends one confirmed retry",
+                  "PASS: Legacy HTTP business warnings, declined retries and aborts preserve callback behavior",
+                  "PASS: Legacy HTTP timeouts complete the handle and request retry confirmation",
+                  "PASS: ToLua low-level GET and POST return readable Demo request handles",
+                  "PASS: ToLua HTTP and download Abort notify their handle callbacks exactly once",
+                  "PASS: Legacy DownloadSystem leaves .NET certificate validation untouched",
+                  "PASS: Legacy DownloadSystem reports progress while preserving the installed file",
+                  "PASS: Legacy DownloadSystem reports total bytes and completes once after committing the file",
+                  "PASS: Legacy DownloadSystem Abort and ClearDownLoad each notify cancellation once after cleanup",
+                  "PASS: Legacy DownloadSystem failure preserves the original and cancelled retries never resend",
+                  "PASS: Legacy PackageSystem startup callbacks still complete immediately",
+                  "PASS: Legacy PackageSystem retries and syncs the manifest, file and version",
+                  "PASS: Legacy PackageSystem preserves its progress and completion callbacks",
+                  "PASS: Legacy PackageSystem cancels a partial transfer and preserves the installed cache",
+                  "PASS: Legacy PackageSystem reports failure once and preserves staged and installed files",
+                  "PASS: Native HTTP loader reads the loopback Bundle",
+                  "PASS: Hot update downloads the v1 manifest and Bundle over HTTP",
+                  "PASS: Hot update activates v1 and reads its real Bundle",
+                  "PASS: Hot update switches to v2 and keeps v1",
+                  "PASS: Hot update rejects corrupt v3 and still reads v2",
+                  "PASS: Hot update recovers the v1 Bundle after active v2 is lost",
+                  "PASS: Budget cache protects active textures above budget",
+                  "PASS: Budget scope retains A and destroys idle B",
+                  "PASS: Zero budget still preserves protected textures",
+                  "PASS: Ending budget scope releases all idle textures",
+                  "PASS: Budget LRU touch keeps newest idle A",
+                  "PASS: Budget queue deduplicates and bounds admission",
+                  "PASS: Budget queue completion pumps FIFO C",
+                  "PASS: Budget queue ignores duplicate completion",
+                  "PASS: Budget queue rejects cancelled same-key callback",
+                  "PASS: Budget queue applies concurrency changes",
+                  "PASS: Budget queue reaches empty terminal state",
+                  "PASS: Packaged GGUI opens a window owned by the current page",
+                  "PASS: HideAllWindows tolerates dictionary removal",
+                  "PASS: Back restores page and hides owned window without dialog",
+                  "PASS: Packaged GGUI ignores the previous page result when opening Inventory",
+                  "PASS: Packaged GGUI ignores the previous page result when opening Home",
+                  "PASS: Channel SDK emits one login failure",
+                  "PASS: Channel SDK retries login successfully",
+                  "PASS: Channel SDK emits one payment success",
+                  "PASS: Channel SDK emits one payment failure",
+                  "PASS: Channel SDK emits one payment cancellation",
+                  "PASS: Channel SDK emits one logout and clears the session",
+                  "PASS: Channel SDK can relogin with the saved UID",
+                  "PASS: Game server login reads the protected profile",
+                  "PASS: Game server 401 refreshes and retries",
+                  "PASS: Rejected game server refresh requires a fresh login",
+                  "PASS: Fresh game server login restores access",
+                  "PASS: Game server logout revokes the session",
+                  "PASS: Concurrent game server 401 responses share one refresh",
+                  "PASS: Late successful refresh cannot restore a logged-out game server session",
+                  "PASS: WebSocket handshake returns a session and initial push",
+                  "PASS: WebSocket request echoes Unicode",
+                  "PASS: WebSocket notification receives server push",
+                  "PASS: WebSocket peer close reconnects with a new session",
+                  "PASS: WebSocket request succeeds after reconnect",
+                  "PASS: WebSocket disconnect cancels a pending reconnect",
+                  "PASS: WebSocket ignores a late push from a previous session",
+                  "PASS: Real loopback HTTP 200",
+                  "PASS: Business error feedback",
+                  "PASS: Manual HTTP retry sends exactly one request",
+                  "PASS: Cancel retry leaves HTTP idle",
+                  "PASS: Cancel in-flight HTTP request clears the active attempt",
+                  "PASS: HTTP recovers after failure",
+                  "PASS: ToLua executes editable rule and returns result"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "editor-lifecycle",
+            "startedUtc": "2026-12-09T06:04:46.9028262+00:00",
+            "finishedUtc": "2026-12-09T06:05:06.1175970+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": true,
+            "producedFiles": [],
+            "reports": [
+              {
+                "kind": "text",
+                "passed": 42,
+                "reportSha256": "824dae0d17af279bfe7fa567adf649e938f5348271d5df8265e5d6093094e662",
+                "assertions": [
+                  "PASS: Showcase initialized",
+                  "PASS: Guard rejects without coins",
+                  "PASS: Unsubscribed coin event has no effect",
+                  "PASS: Restored subscription delivers once",
+                  "PASS: Guard permits after coin event",
+                  "PASS: Repeated same-state entry rejected",
+                  "PASS: Edited Lua rule returns value without changing C# coins; Lua reward: 384",
+                  "PASS: First temporary Lua VM starts fresh",
+                  "PASS: Next temporary Lua VM has no prior globals",
+                  "PASS: Lua syntax error is reported",
+                  "PASS: Lua executes again after syntax error",
+                  "PASS: First load owns one runtime copy; cached=1, status=Unity Resources → GGResource Groups 缓存成功",
+                  "PASS: Imported source and runtime copy differ",
+                  "PASS: Second load retains the same cache identity",
+                  "PASS: First release preserves other owner",
+                  "PASS: Final release removes cache and destroys runtime TextAsset",
+                  "PASS: Imported source survives runtime-copy release",
+                  "PASS: Missing resource reaches failure terminal state",
+                  "PASS: Normal resource reload works after missing asset",
+                  "PASS: Real local Bundle reads configuration",
+                  "PASS: Temporary Bundle loader leaves no additional sample Bundle; before=0, after=0",
+                  "PASS: Owned page and window are active before close",
+                  "PASS: Channel SDK signs out before the showcase exits",
+                  "PASS: Borrowed pool instances are destroyed with their owner",
+                  "PASS: Exit releases audio and removes temporary save files",
+                  "PASS: Exit releases all exclusive showcase cache holds",
+                  "PASS: Exit clears budget cache and destroys owned textures",
+                  "PASS: Exit invalidates budget request leases",
+                  "PASS: Exit removes owned event subscriptions",
+                  "PASS: Publishing on retired bus cannot update old owner",
+                  "PASS: Late background/coroutine results cannot update destroyed owner",
+                  "PASS: Exit closes the loopback listener",
+                  "PASS: Exit destroys the owned GGUI instance and its root",
+                  "PASS: Exit destroys the owned page and window",
+                  "PASS: Exit preserves another owner's UI registration",
+                  "PASS: Showcase can reopen in the same Play Mode session",
+                  "PASS: Reopened budget state starts empty",
+                  "PASS: Reopened UI stays under its owner root",
+                  "PASS: Reopened showcase starts with a fresh signed-out channel SDK",
+                  "PASS: Reopened showcase logs in once with the saved channel UID",
+                  "PASS: Reopened owner has exactly one coin subscription",
+                  "PASS: Second exit destroys the new GGUI instance and its page"
+                ]
+              },
+              {
+                "kind": "text",
+                "passed": 42,
+                "reportSha256": "824dae0d17af279bfe7fa567adf649e938f5348271d5df8265e5d6093094e662",
+                "assertions": [
+                  "PASS: Showcase initialized",
+                  "PASS: Guard rejects without coins",
+                  "PASS: Unsubscribed coin event has no effect",
+                  "PASS: Restored subscription delivers once",
+                  "PASS: Guard permits after coin event",
+                  "PASS: Repeated same-state entry rejected",
+                  "PASS: Edited Lua rule returns value without changing C# coins; Lua reward: 384",
+                  "PASS: First temporary Lua VM starts fresh",
+                  "PASS: Next temporary Lua VM has no prior globals",
+                  "PASS: Lua syntax error is reported",
+                  "PASS: Lua executes again after syntax error",
+                  "PASS: First load owns one runtime copy; cached=1, status=Unity Resources → GGResource Groups 缓存成功",
+                  "PASS: Imported source and runtime copy differ",
+                  "PASS: Second load retains the same cache identity",
+                  "PASS: First release preserves other owner",
+                  "PASS: Final release removes cache and destroys runtime TextAsset",
+                  "PASS: Imported source survives runtime-copy release",
+                  "PASS: Missing resource reaches failure terminal state",
+                  "PASS: Normal resource reload works after missing asset",
+                  "PASS: Real local Bundle reads configuration",
+                  "PASS: Temporary Bundle loader leaves no additional sample Bundle; before=0, after=0",
+                  "PASS: Owned page and window are active before close",
+                  "PASS: Channel SDK signs out before the showcase exits",
+                  "PASS: Borrowed pool instances are destroyed with their owner",
+                  "PASS: Exit releases audio and removes temporary save files",
+                  "PASS: Exit releases all exclusive showcase cache holds",
+                  "PASS: Exit clears budget cache and destroys owned textures",
+                  "PASS: Exit invalidates budget request leases",
+                  "PASS: Exit removes owned event subscriptions",
+                  "PASS: Publishing on retired bus cannot update old owner",
+                  "PASS: Late background/coroutine results cannot update destroyed owner",
+                  "PASS: Exit closes the loopback listener",
+                  "PASS: Exit destroys the owned GGUI instance and its root",
+                  "PASS: Exit destroys the owned page and window",
+                  "PASS: Exit preserves another owner's UI registration",
+                  "PASS: Showcase can reopen in the same Play Mode session",
+                  "PASS: Reopened budget state starts empty",
+                  "PASS: Reopened UI stays under its owner root",
+                  "PASS: Reopened showcase starts with a fresh signed-out channel SDK",
+                  "PASS: Reopened showcase logs in once with the saved channel UID",
+                  "PASS: Reopened owner has exactly one coin subscription",
+                  "PASS: Second exit destroys the new GGUI instance and its page"
+                ]
+              },
+              {
+                "kind": "text",
+                "passed": 42,
+                "reportSha256": "e5ca42adad80f04c84eb9e4e21410149f31168180ef3f5a15fce9b5963f5ee60",
+                "assertions": [
+                  "PASS: Showcase initialized",
+                  "PASS: Guard rejects without coins",
+                  "PASS: Unsubscribed coin event has no effect",
+                  "PASS: Restored subscription delivers once",
+                  "PASS: Guard permits after coin event",
+                  "PASS: Repeated same-state entry rejected",
+                  "PASS: Edited Lua rule returns value without changing C# coins; Lua reward: 384",
+                  "PASS: First temporary Lua VM starts fresh",
+                  "PASS: Next temporary Lua VM has no prior globals",
+                  "PASS: Lua syntax error is reported",
+                  "PASS: Lua executes again after syntax error",
+                  "PASS: First load owns one runtime copy; cached=1, status=Unity Resources → GGResource Groups 缓存成功",
+                  "PASS: Imported source and runtime copy differ",
+                  "PASS: Second load retains the same cache identity",
+                  "PASS: First release preserves other owner",
+                  "PASS: Final release removes cache and destroys runtime TextAsset",
+                  "PASS: Imported source survives runtime-copy release",
+                  "PASS: Missing resource reaches failure terminal state",
+                  "PASS: Normal resource reload works after missing asset",
+                  "PASS: Real local Bundle reads configuration",
+                  "PASS: Temporary Bundle loader leaves no additional sample Bundle; before=0, after=0",
+                  "PASS: Owned page and window are active before close",
+                  "PASS: Channel SDK signs out before the showcase exits",
+                  "PASS: Borrowed pool instances are destroyed with their owner",
+                  "PASS: Exit releases audio and removes temporary save files",
+                  "PASS: Exit releases all exclusive showcase cache holds",
+                  "PASS: Exit clears budget cache and destroys owned textures",
+                  "PASS: Exit invalidates budget request leases",
+                  "PASS: Exit removes owned event subscriptions",
+                  "PASS: Publishing on retired bus cannot update old owner",
+                  "PASS: Late background/coroutine results cannot update destroyed owner",
+                  "PASS: Exit closes the loopback listener",
+                  "PASS: Exit destroys the owned GGUI instance and its root",
+                  "PASS: Exit destroys the owned page and window",
+                  "PASS: Exit preserves another owner's UI registration",
+                  "PASS: Showcase can reopen in the same Play Mode session",
+                  "PASS: Reopened budget state starts empty",
+                  "PASS: Reopened UI stays under its owner root",
+                  "PASS: Reopened showcase starts with a fresh signed-out channel SDK",
+                  "PASS: Reopened showcase logs in once with the saved channel UID",
+                  "PASS: Reopened owner has exactly one coin subscription",
+                  "PASS: Second exit destroys the new GGUI instance and its page"
+                ]
+              },
+              {
+                "kind": "text",
+                "passed": 3,
+                "reportSha256": "a45b658bd59b3036a1782bb1df2e3be622166c849e38992174c0b07fd4426fe7",
+                "assertions": [
+                  "PASS: UISwitch_AllComplete; missing=0; UISprite=8; plain UIWidget=1",
+                  "PASS: UISwitch_in; missing=0; UISprite=8; plain UIWidget=1",
+                  "PASS: UISwitch_out; missing=0; UISprite=8; plain UIWidget=1"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "windows-player-build",
+            "startedUtc": "2026-12-09T06:05:06.2732635+00:00",
+            "finishedUtc": "2026-12-09T06:05:49.2950549+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": false,
+            "producedFiles": [
+              {
+                "sha256": "47b23bfad0dbb1200a41daae299396c49924b87c0222e2e4258687a3505334a0",
+                "file": "output/showcase/GGFrameworkDemo.exe"
+              }
+            ],
+            "reports": []
+          },
+          {
+            "name": "player-smoke",
+            "startedUtc": "2026-12-09T06:05:49.5448336+00:00",
+            "finishedUtc": "2026-12-09T06:06:24.5207375+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": false,
+            "producedFiles": [],
+            "reports": [
+              {
+                "kind": "text",
+                "passed": 103,
+                "reportSha256": "fb2cb7584f31aedb6d6ef55a2d0dc73b3618016008304aab3134f23a54b8b954",
+                "assertions": [
+                  "PASS: FSM guard rejects without coins",
+                  "PASS: Typed event delivers payload",
+                  "PASS: Unsubscribe stops delivery",
+                  "PASS: FSM guard permits after event",
+                  "PASS: Pool reuses same instance",
+                  "PASS: Async completion observed on main thread",
+                  "PASS: Audio reuses two voices for three effect plays",
+                  "PASS: Audio pauses music and holds its position",
+                  "PASS: Audio resumes music from the paused position",
+                  "PASS: Persistence rejects stale write and retains backup (run 1)",
+                  "PASS: Persistence rejects stale write and retains backup (run 2)",
+                  "PASS: GGResource Groups loads a runtime copy from Unity Resources",
+                  "PASS: Resource cache preserves identity and retains",
+                  "PASS: Missing Resources read preserves the retained cache entry",
+                  "PASS: Shared resource survives first release",
+                  "PASS: Final Groups release destroys the runtime copy and preserves its source",
+                  "PASS: Missing Resources read finishes with an empty cache",
+                  "PASS: Successful Resources reload recovers after a miss",
+                  "PASS: Manifest and real AssetBundle: AssetBundle 加载成功：{",
+                  "PASS: Both group batches complete in parallel",
+                  "PASS: First group release preserves the shared asset and its bundles",
+                  "PASS: Final group release destroys the shared asset and unloads both bundles",
+                  "PASS: File download streams and commits the complete large payload",
+                  "PASS: Active file download accepted cancellation",
+                  "PASS: File download cancels an active transfer and removes its temporary file",
+                  "PASS: Waiting file download accepted cancellation",
+                  "PASS: File download cancels during retry wait without another request",
+                  "PASS: File download failure preserves the original file and removes its temporary file",
+                  "PASS: File download owner disposes its active transfer",
+                  "PASS: File download owner closes independently and can reopen the same destination",
+                  "PASS: HttpDNS concurrent loopback lookups send one resolver request",
+                  "PASS: HttpDNS reuses a cached answer before its TTL",
+                  "PASS: HttpDNS requests a fresh answer at the TTL boundary",
+                  "PASS: HttpDNS failure discards expired data and sends the request to the original domain",
+                  "PASS: HttpDNS disposal cancels waiters and discards a late loopback answer",
+                  "PASS: Legacy HTTP GET keeps signing, headers, handle state and main-thread callbacks",
+                  "PASS: Legacy ToLua POST keeps JSON signing, UTF-8 body and string callback",
+                  "PASS: Legacy HTTP POST overloads preserve string form and WWWForm multipart data",
+                  "PASS: Legacy HTTP retry reports HTTP status to C# and ToLua and sends one confirmed retry",
+                  "PASS: Legacy HTTP business warnings, declined retries and aborts preserve callback behavior",
+                  "PASS: Legacy HTTP timeouts complete the handle and request retry confirmation",
+                  "PASS: ToLua low-level GET and POST return readable Demo request handles",
+                  "PASS: ToLua HTTP and download Abort notify their handle callbacks exactly once",
+                  "PASS: Legacy DownloadSystem leaves .NET certificate validation untouched",
+                  "PASS: Legacy DownloadSystem reports progress while preserving the installed file",
+                  "PASS: Legacy DownloadSystem reports total bytes and completes once after committing the file",
+                  "PASS: Legacy DownloadSystem Abort and ClearDownLoad each notify cancellation once after cleanup",
+                  "PASS: Legacy DownloadSystem failure preserves the original and cancelled retries never resend",
+                  "PASS: Legacy PackageSystem startup callbacks still complete immediately",
+                  "PASS: Legacy PackageSystem retries and syncs the manifest, file and version",
+                  "PASS: Legacy PackageSystem preserves its progress and completion callbacks",
+                  "PASS: Legacy PackageSystem cancels a partial transfer and preserves the installed cache",
+                  "PASS: Legacy PackageSystem reports failure once and preserves staged and installed files",
+                  "PASS: Native HTTP loader reads the loopback Bundle",
+                  "PASS: Hot update downloads the v1 manifest and Bundle over HTTP",
+                  "PASS: Hot update activates v1 and reads its real Bundle",
+                  "PASS: Hot update switches to v2 and keeps v1",
+                  "PASS: Hot update rejects corrupt v3 and still reads v2",
+                  "PASS: Hot update recovers the v1 Bundle after active v2 is lost",
+                  "PASS: Budget cache protects active textures above budget",
+                  "PASS: Budget scope retains A and destroys idle B",
+                  "PASS: Zero budget still preserves protected textures",
+                  "PASS: Ending budget scope releases all idle textures",
+                  "PASS: Budget LRU touch keeps newest idle A",
+                  "PASS: Budget queue deduplicates and bounds admission",
+                  "PASS: Budget queue completion pumps FIFO C",
+                  "PASS: Budget queue ignores duplicate completion",
+                  "PASS: Budget queue rejects cancelled same-key callback",
+                  "PASS: Budget queue applies concurrency changes",
+                  "PASS: Budget queue reaches empty terminal state",
+                  "PASS: Packaged GGUI opens a window owned by the current page",
+                  "PASS: HideAllWindows tolerates dictionary removal",
+                  "PASS: Back restores page and hides owned window without dialog",
+                  "PASS: Packaged GGUI ignores the previous page result when opening Inventory",
+                  "PASS: Packaged GGUI ignores the previous page result when opening Home",
+                  "PASS: Channel SDK emits one login failure",
+                  "PASS: Channel SDK retries login successfully",
+                  "PASS: Channel SDK emits one payment success",
+                  "PASS: Channel SDK emits one payment failure",
+                  "PASS: Channel SDK emits one payment cancellation",
+                  "PASS: Channel SDK emits one logout and clears the session",
+                  "PASS: Channel SDK can relogin with the saved UID",
+                  "PASS: Game server login reads the protected profile",
+                  "PASS: Game server 401 refreshes and retries",
+                  "PASS: Rejected game server refresh requires a fresh login",
+                  "PASS: Fresh game server login restores access",
+                  "PASS: Game server logout revokes the session",
+                  "PASS: Concurrent game server 401 responses share one refresh",
+                  "PASS: Late successful refresh cannot restore a logged-out game server session",
+                  "PASS: WebSocket handshake returns a session and initial push",
+                  "PASS: WebSocket request echoes Unicode",
+                  "PASS: WebSocket notification receives server push",
+                  "PASS: WebSocket peer close reconnects with a new session",
+                  "PASS: WebSocket request succeeds after reconnect",
+                  "PASS: WebSocket disconnect cancels a pending reconnect",
+                  "PASS: WebSocket ignores a late push from a previous session",
+                  "PASS: Real loopback HTTP 200",
+                  "PASS: Business error feedback",
+                  "PASS: Manual HTTP retry sends exactly one request",
+                  "PASS: Cancel retry leaves HTTP idle",
+                  "PASS: Cancel in-flight HTTP request clears the active attempt",
+                  "PASS: HTTP recovers after failure",
+                  "PASS: ToLua executes editable rule and returns result"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "player-ugui",
+            "startedUtc": "2026-12-09T06:06:24.5319285+00:00",
+            "finishedUtc": "2026-12-09T06:06:28.5217205+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": true,
+            "producedFiles": [],
+            "reports": [
+              {
+                "kind": "text",
+                "passed": 10,
+                "reportSha256": "267e0c06b26a6109239ed2aca398b48b657af936011096471a76fc3c7840a5c0",
+                "assertions": [
+                  "PASS: UGUI scene binds the packaged runtime",
+                  "PASS: Dialog Canvas stays above an overridden Page Canvas",
+                  "PASS: Current page opens its local window",
+                  "PASS: Modal dialog takes the existing EventSystem focus",
+                  "PASS: Closing a modal restores the previous focus",
+                  "PASS: Switching pages hides the previous page-owned window",
+                  "PASS: Back restores the previous page",
+                  "PASS: Waiting appears and dismisses through the packaged overlay",
+                  "PASS: Loading reports progress and dismisses",
+                  "PASS: Return restores the legacy showcase lobby"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "player-lifecycle",
+            "startedUtc": "2026-12-09T06:06:28.5439464+00:00",
+            "finishedUtc": "2026-12-09T06:06:32.9930990+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": false,
+            "producedFiles": [],
+            "reports": [
+              {
+                "kind": "text",
+                "passed": 42,
+                "reportSha256": "a662e4b1b7f2b480a415fa017259414557de724f117f4ffeb991abf6c51cfe83",
+                "assertions": [
+                  "PASS: Showcase initialized",
+                  "PASS: Guard rejects without coins",
+                  "PASS: Unsubscribed coin event has no effect",
+                  "PASS: Restored subscription delivers once",
+                  "PASS: Guard permits after coin event",
+                  "PASS: Repeated same-state entry rejected",
+                  "PASS: Edited Lua rule returns value without changing C# coins; Lua reward: 384",
+                  "PASS: First temporary Lua VM starts fresh",
+                  "PASS: Next temporary Lua VM has no prior globals",
+                  "PASS: Lua syntax error is reported",
+                  "PASS: Lua executes again after syntax error",
+                  "PASS: First load owns one runtime copy; cached=1, status=Unity Resources → GGResource Groups 缓存成功",
+                  "PASS: Imported source and runtime copy differ",
+                  "PASS: Second load retains the same cache identity",
+                  "PASS: First release preserves other owner",
+                  "PASS: Final release removes cache and destroys runtime TextAsset",
+                  "PASS: Imported source survives runtime-copy release",
+                  "PASS: Missing resource reaches failure terminal state",
+                  "PASS: Normal resource reload works after missing asset",
+                  "PASS: Real local Bundle reads configuration",
+                  "PASS: Temporary Bundle loader leaves no additional sample Bundle; before=0, after=0",
+                  "PASS: Owned page and window are active before close",
+                  "PASS: Channel SDK signs out before the showcase exits",
+                  "PASS: Borrowed pool instances are destroyed with their owner",
+                  "PASS: Exit releases audio and removes temporary save files",
+                  "PASS: Exit releases all exclusive showcase cache holds",
+                  "PASS: Exit clears budget cache and destroys owned textures",
+                  "PASS: Exit invalidates budget request leases",
+                  "PASS: Exit removes owned event subscriptions",
+                  "PASS: Publishing on retired bus cannot update old owner",
+                  "PASS: Late background/coroutine results cannot update destroyed owner",
+                  "PASS: Exit closes the loopback listener",
+                  "PASS: Exit destroys the owned GGUI instance and its root",
+                  "PASS: Exit destroys the owned page and window",
+                  "PASS: Exit preserves another owner's UI registration",
+                  "PASS: Showcase can reopen in the same Play Mode session",
+                  "PASS: Reopened budget state starts empty",
+                  "PASS: Reopened UI stays under its owner root",
+                  "PASS: Reopened showcase starts with a fresh signed-out channel SDK",
+                  "PASS: Reopened showcase logs in once with the saved channel UID",
+                  "PASS: Reopened owner has exactly one coin subscription",
+                  "PASS: Second exit destroys the new GGUI instance and its page"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "upgrade": {
+      "probe": {
+        "reportSha256": "c182a212e2b1600b52533303152be7f6cdb252d0b980c7544aa2a8d371e3ea46",
+        "packages": [
+          {
+            "name": "com.gonglei.ggframework.core",
+            "version": "1.0.0-rc.2",
+            "source": "LocalTarball"
+          },
+          {
+            "name": "com.gonglei.ggframework.ggnetwork.transport",
+            "version": "1.0.0-rc.1",
+            "source": "LocalTarball"
+          },
+          {
+            "name": "com.gonglei.ggframework.ggui.ugui",
+            "version": "1.0.0-rc.1",
+            "source": "LocalTarball"
+          }
+        ],
+        "assets": [
+          {
+            "path": "Assets/FrameworkShowcase/Scenes/UguiDemo.unity",
+            "guid": "5b01f7fb44824d9eac41106df7601fff",
+            "sha256": "a84fad29ebb4f8e0d45dd7346388171f19bf8d6a0ef72c083456c31112e10879",
+            "missing": 0
+          },
+          {
+            "path": "Assets/FrameworkShowcase/Scenes/FrameworkShowcase.unity",
+            "guid": "8c64b3820e6f3440cc00989b36656d94",
+            "sha256": "19ca3a203926e2ca6754b7e6329d2d0332510a89bbf4e1de906cc9bdbf1f6e00",
+            "missing": 0
+          },
+          {
+            "path": "Assets/Hotfix.Bundles/Framework/Prefab/Framework/UIDialog.prefab",
+            "guid": "924d97616cc14684f8a3c5c702ca2504",
+            "sha256": "fcf15228b1d965702abf4b66f1defce1ed286c9b63ba8bc44f23005f540d3b7f",
+            "missing": 0
+          },
+          {
+            "path": "Assets/Hotfix.Bundles/Framework/Prefab/Framework/UILoading.prefab",
+            "guid": "0df0e3401df5c064d8860a4fe410133c",
+            "sha256": "8307a83247a597d857c765eea1d621d8de7675aed351f1160611ac993e4bd2de",
+            "missing": 0
+          },
+          {
+            "path": "Assets/Hotfix.Bundles/Framework/Prefab/Framework/UIWaiting.prefab",
+            "guid": "f25cc5e5af4ac40f68654fefc43e7591",
+            "sha256": "1cf5427ad18f53cd2cdb3a90b6e756640e8a19bdcdbf734b08271614a328ecfa",
+            "missing": 0
+          }
+        ],
+        "hashes": {
+          "profileSha256": "78f3a393727eb567f47479022f1d3c1f49cc13ce0204a935e469e89c1b2e0d54",
+          "baselineGzipSha256": "1ed2762adcaf2f13b9087f1fb2d2794f350e875022b1d75589260310a71bbc75",
+          "candidateGzipSha256": "d24b5f25af57c252bbb0828e7234ac9aa07e0ea8706ac3d4df9c33f402b8eb7b",
+          "backupSha256": "c26b6a0d43b505b105562938e11c0b60acf568d4d646c673db0dc37d226b3001"
+        }
+      },
+      "lock": {
+        "parsed": {
+          "dependencies": {
+            "com.gonglei.ggframework.core": {
+              "version": "file:../../../archives/com.gonglei.ggframework.core-1.0.0-rc.2.tgz",
+              "depth": 0,
+              "source": "local-tarball",
+              "dependencies": {}
+            },
+            "com.gonglei.ggframework.core.audio": {
+              "version": "file:../../../pins/com.gonglei.ggframework.core.audio/Optional~/Audio",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.modules.audio": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.core.persistence": {
+              "version": "file:../../../pins/com.gonglei.ggframework.core.persistence/Optional~/Persistence",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {}
+            },
+            "com.gonglei.ggframework.ggnetwork.httpdns": {
+              "version": "file:../../../pins/com.gonglei.ggframework.ggnetwork.httpdns/HttpDNS",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.gonglei.ggframework.ggnetwork.transport": "0.1.0-preview.5",
+                "com.unity.modules.jsonserialize": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.ggnetwork.transport": {
+              "version": "file:../../../archives/com.gonglei.ggframework.ggnetwork.transport-1.0.0-rc.1.tgz",
+              "depth": 0,
+              "source": "local-tarball",
+              "dependencies": {
+                "com.unity.modules.unitywebrequest": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.ggnetwork.websocket": {
+              "version": "file:../../../pins/com.gonglei.ggframework.ggnetwork.websocket/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {}
+            },
+            "com.gonglei.ggframework.ggresource.groups": {
+              "version": "file:../../../pins/com.gonglei.ggframework.ggresource.groups/GGResource/Packages/com.gonglei.ggframework.ggresource.groups",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {}
+            },
+            "com.gonglei.ggframework.ggresource.nativebundles": {
+              "version": "file:../../../pins/com.gonglei.ggframework.ggresource.nativebundles/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.modules.assetbundle": "1.0.0",
+                "com.unity.modules.unitywebrequest": "1.0.0",
+                "com.unity.modules.unitywebrequestassetbundle": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.ggresource.versioning": {
+              "version": "file:../../../pins/com.gonglei.ggframework.ggresource.versioning/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.modules.jsonserialize": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.ggui.ugui": {
+              "version": "file:../../../archives/com.gonglei.ggframework.ggui.ugui-1.0.0-rc.1.tgz",
+              "depth": 0,
+              "source": "local-tarball",
+              "dependencies": {
+                "com.unity.ugui": "2.0.0",
+                "com.unity.modules.animation": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.gguser.auth": {
+              "version": "file:../../../pins/com.gonglei.ggframework.gguser.auth/GGUser/Packages/com.gonglei.ggframework.gguser.auth",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.nuget.newtonsoft-json": "3.2.2"
+              }
+            },
+            "com.gonglei.ggframework.gguser.auth.ggnetwork": {
+              "version": "file:../../../pins/com.gonglei.ggframework.gguser.auth.ggnetwork/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.gonglei.ggframework.gguser.auth": "0.1.0-preview.1",
+                "com.gonglei.ggframework.ggnetwork.transport": "0.1.0-preview.3"
+              }
+            },
+            "com.gonglei.ggframework.gguser.channels": {
+              "version": "file:../../../pins/com.gonglei.ggframework.gguser.channels/GGUser/Packages/com.gonglei.ggframework.gguser.channels",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.gonglei.ggframework.core": "0.2.0"
+              }
+            },
+            "com.unity.2d.sprite": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.2d.tilemap": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.tilemap": "1.0.0",
+                "com.unity.modules.uielements": "1.0.0"
+              }
+            },
+            "com.unity.ads": {
+              "version": "4.16.4",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.ugui": "1.0.0",
+                "com.unity.modules.androidjni": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.ai.navigation": {
+              "version": "2.0.12",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.modules.ai": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.analytics": {
+              "version": "3.8.2",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.ugui": "1.0.0",
+                "com.unity.services.analytics": "1.0.4"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.collab-proxy": {
+              "version": "2.12.4",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {},
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.ext.nunit": {
+              "version": "2.0.5",
+              "depth": 1,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.ide.rider": {
+              "version": "3.0.39",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.ext.nunit": "1.0.6"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.ide.visualstudio": {
+              "version": "2.0.26",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.test-framework": "1.1.33"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.ide.vscode": {
+              "version": "1.2.3",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {},
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.multiplayer.center": {
+              "version": "1.0.1",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.uielements": "1.0.0"
+              }
+            },
+            "com.unity.nuget.newtonsoft-json": {
+              "version": "3.2.2",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {},
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.purchasing": {
+              "version": "4.15.0",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.ugui": "1.0.0",
+                "com.unity.services.core": "1.12.5",
+                "com.unity.modules.androidjni": "1.0.0",
+                "com.unity.modules.jsonserialize": "1.0.0",
+                "com.unity.modules.unitywebrequest": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.services.analytics": {
+              "version": "6.3.0",
+              "depth": 1,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.ugui": "1.0.0",
+                "com.unity.services.core": "1.16.0",
+                "com.unity.modules.jsonserialize": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.services.core": {
+              "version": "1.16.0",
+              "depth": 1,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.modules.androidjni": "1.0.0",
+                "com.unity.nuget.newtonsoft-json": "3.2.1",
+                "com.unity.modules.unitywebrequest": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.test-framework": {
+              "version": "1.6.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.ext.nunit": "2.0.3",
+                "com.unity.modules.imgui": "1.0.0",
+                "com.unity.modules.jsonserialize": "1.0.0"
+              }
+            },
+            "com.unity.timeline": {
+              "version": "1.8.12",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.modules.audio": "1.0.0",
+                "com.unity.modules.director": "1.0.0",
+                "com.unity.modules.animation": "1.0.0",
+                "com.unity.modules.particlesystem": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.ugui": {
+              "version": "2.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.ui": "1.0.0",
+                "com.unity.modules.imgui": "1.0.0"
+              }
+            },
+            "com.unity.xr.legacyinputhelpers": {
+              "version": "2.1.13",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.modules.vr": "1.0.0",
+                "com.unity.modules.xr": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.modules.accessibility": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.adaptiveperformance": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.subsystems": "1.0.0"
+              }
+            },
+            "com.unity.modules.ai": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.androidjni": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.animation": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.assetbundle": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.audio": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.cloth": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.physics": "1.0.0"
+              }
+            },
+            "com.unity.modules.director": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.audio": "1.0.0",
+                "com.unity.modules.animation": "1.0.0"
+              }
+            },
+            "com.unity.modules.hierarchycore": {
+              "version": "1.0.0",
+              "depth": 1,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.imageconversion": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.imgui": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.jsonserialize": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.particlesystem": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.physics": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.physics2d": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.screencapture": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.imageconversion": "1.0.0"
+              }
+            },
+            "com.unity.modules.subsystems": {
+              "version": "1.0.0",
+              "depth": 1,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.jsonserialize": "1.0.0"
+              }
+            },
+            "com.unity.modules.terrain": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.terrainphysics": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.physics": "1.0.0",
+                "com.unity.modules.terrain": "1.0.0"
+              }
+            },
+            "com.unity.modules.tilemap": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.physics2d": "1.0.0"
+              }
+            },
+            "com.unity.modules.ui": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.uielements": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.ui": "1.0.0",
+                "com.unity.modules.imgui": "1.0.0",
+                "com.unity.modules.jsonserialize": "1.0.0",
+                "com.unity.modules.hierarchycore": "1.0.0",
+                "com.unity.modules.physics": "1.0.0"
+              }
+            },
+            "com.unity.modules.umbra": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.unityanalytics": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.unitywebrequest": "1.0.0",
+                "com.unity.modules.jsonserialize": "1.0.0"
+              }
+            },
+            "com.unity.modules.unitywebrequest": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.unitywebrequestassetbundle": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.assetbundle": "1.0.0",
+                "com.unity.modules.unitywebrequest": "1.0.0"
+              }
+            },
+            "com.unity.modules.unitywebrequestaudio": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.unitywebrequest": "1.0.0",
+                "com.unity.modules.audio": "1.0.0"
+              }
+            },
+            "com.unity.modules.unitywebrequesttexture": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.unitywebrequest": "1.0.0",
+                "com.unity.modules.imageconversion": "1.0.0"
+              }
+            },
+            "com.unity.modules.unitywebrequestwww": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.unitywebrequest": "1.0.0",
+                "com.unity.modules.unitywebrequestassetbundle": "1.0.0",
+                "com.unity.modules.unitywebrequestaudio": "1.0.0",
+                "com.unity.modules.audio": "1.0.0",
+                "com.unity.modules.assetbundle": "1.0.0",
+                "com.unity.modules.imageconversion": "1.0.0"
+              }
+            },
+            "com.unity.modules.vectorgraphics": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.uielements": "1.0.0",
+                "com.unity.modules.imageconversion": "1.0.0",
+                "com.unity.modules.imgui": "1.0.0"
+              }
+            },
+            "com.unity.modules.vehicles": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.physics": "1.0.0"
+              }
+            },
+            "com.unity.modules.video": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.audio": "1.0.0",
+                "com.unity.modules.ui": "1.0.0",
+                "com.unity.modules.unitywebrequest": "1.0.0"
+              }
+            },
+            "com.unity.modules.vr": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.jsonserialize": "1.0.0",
+                "com.unity.modules.physics": "1.0.0",
+                "com.unity.modules.xr": "1.0.0"
+              }
+            },
+            "com.unity.modules.wind": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.xr": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.physics": "1.0.0",
+                "com.unity.modules.jsonserialize": "1.0.0",
+                "com.unity.modules.subsystems": "1.0.0"
+              }
+            }
+          }
+        },
+        "sha256": "6be07bd8c8d52a3e8a322e070f463b14beca97d0da3af99e3f7bda9b6bc29c87"
+      },
+      "regression": {
+        "result": "Passed",
+        "sha256": "2e57d56464471bdee7c917d62c164a1780a55524e9c41af5c615e88c734945c2",
+        "environment": {
+          "os": "Microsoft Windows 10.0.26300",
+          "editorProductVersion": "6000.3.13f1_8c4f11e4fb20",
+          "batchmode": true,
+          "architecture": "X64"
+        },
+        "stages": [
+          {
+            "name": "sample-bundles",
+            "startedUtc": "2026-12-09T06:10:11.5136161+00:00",
+            "finishedUtc": "2026-12-09T06:11:00.1664324+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": false,
+            "producedFiles": [
+              {
+                "file": "Assets/StreamingAssets/ShowcaseBundles/manifest.json",
+                "sha256": "1d8b62ffa0d8ff7ab779b99aadc3934adcd8152b4643f8fded351ba2d62ed9b1"
+              },
+              {
+                "file": "Assets/StreamingAssets/ShowcaseBundles/showcasegroups-dependency",
+                "sha256": "9ac3c9cf77d33d3b4193e10251e32e9db3182a747d9d85af2229dd134c98398a"
+              },
+              {
+                "file": "Assets/StreamingAssets/ShowcaseBundles/HotUpdate/v3/checksums.json",
+                "sha256": "d1bce425d55045d1f2eb159645e2a4c8db64a80deb0351f2aa2a4826c209ff16"
+              }
+            ],
+            "reports": []
+          },
+          {
+            "name": "core-editmode",
+            "startedUtc": "2026-12-09T06:11:00.9317512+00:00",
+            "finishedUtc": "2026-12-09T06:11:36.6616469+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": false,
+            "producedFiles": [],
+            "reports": [
+              {
+                "kind": "nunit",
+                "total": 158,
+                "passed": 158,
+                "failed": 0,
+                "skipped": 0,
+                "inconclusive": 0,
+                "reportSha256": "6d13b24f966ce0881269964c9bd8e12683ea5def8b01938883c2aca9865b3749"
+              }
+            ]
+          },
+          {
+            "name": "optional-audio-playmode",
+            "startedUtc": "2026-12-09T06:11:37.1469086+00:00",
+            "finishedUtc": "2026-12-09T06:11:53.6176692+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": true,
+            "producedFiles": [],
+            "reports": [
+              {
+                "kind": "nunit",
+                "total": 15,
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "inconclusive": 0,
+                "reportSha256": "24fc053c091e07a00a66a0a99a56162c32e4690d0567f3c65ba002785aad9a18"
+              }
+            ]
+          },
+          {
+            "name": "editor-smoke",
+            "startedUtc": "2026-12-09T06:11:54.0500448+00:00",
+            "finishedUtc": "2026-12-09T06:12:38.4182138+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": true,
+            "producedFiles": [],
+            "reports": [
+              {
+                "kind": "text",
+                "passed": 104,
+                "reportSha256": "3d63724f6446c0142848fb6af48d68ca21e9d0273b18cd5d2aafc8c1b211d10a",
+                "assertions": [
+                  "PASS: FSM guard rejects without coins",
+                  "PASS: Typed event delivers payload",
+                  "PASS: Unsubscribe stops delivery",
+                  "PASS: FSM guard permits after event",
+                  "PASS: Pool reuses same instance",
+                  "PASS: Async completion observed on main thread",
+                  "PASS: Audio reuses two voices for three effect plays",
+                  "PASS: Audio pauses music and holds its position",
+                  "PASS: Audio resumes music from the paused position",
+                  "PASS: Persistence rejects stale write and retains backup (run 1)",
+                  "PASS: Persistence rejects stale write and retains backup (run 2)",
+                  "PASS: GGResource Groups loads a runtime copy from Unity Resources",
+                  "PASS: Resource cache preserves identity and retains",
+                  "PASS: Missing Resources read preserves the retained cache entry",
+                  "PASS: Shared resource survives first release",
+                  "PASS: Final Groups release destroys the runtime copy and preserves its source",
+                  "PASS: Missing Resources read finishes with an empty cache",
+                  "PASS: Successful Resources reload recovers after a miss",
+                  "PASS: Simulation loads source asset: Simulation 加载成功：{",
+                  "PASS: Manifest and real AssetBundle: AssetBundle 加载成功：{",
+                  "PASS: Both group batches complete in parallel",
+                  "PASS: First group release preserves the shared asset and its bundles",
+                  "PASS: Final group release destroys the shared asset and unloads both bundles",
+                  "PASS: File download streams and commits the complete large payload",
+                  "PASS: Active file download accepted cancellation",
+                  "PASS: File download cancels an active transfer and removes its temporary file",
+                  "PASS: Waiting file download accepted cancellation",
+                  "PASS: File download cancels during retry wait without another request",
+                  "PASS: File download failure preserves the original file and removes its temporary file",
+                  "PASS: File download owner disposes its active transfer",
+                  "PASS: File download owner closes independently and can reopen the same destination",
+                  "PASS: HttpDNS concurrent loopback lookups send one resolver request",
+                  "PASS: HttpDNS reuses a cached answer before its TTL",
+                  "PASS: HttpDNS requests a fresh answer at the TTL boundary",
+                  "PASS: HttpDNS failure discards expired data and sends the request to the original domain",
+                  "PASS: HttpDNS disposal cancels waiters and discards a late loopback answer",
+                  "PASS: Legacy HTTP GET keeps signing, headers, handle state and main-thread callbacks",
+                  "PASS: Legacy ToLua POST keeps JSON signing, UTF-8 body and string callback",
+                  "PASS: Legacy HTTP POST overloads preserve string form and WWWForm multipart data",
+                  "PASS: Legacy HTTP retry reports HTTP status to C# and ToLua and sends one confirmed retry",
+                  "PASS: Legacy HTTP business warnings, declined retries and aborts preserve callback behavior",
+                  "PASS: Legacy HTTP timeouts complete the handle and request retry confirmation",
+                  "PASS: ToLua low-level GET and POST return readable Demo request handles",
+                  "PASS: ToLua HTTP and download Abort notify their handle callbacks exactly once",
+                  "PASS: Legacy DownloadSystem leaves .NET certificate validation untouched",
+                  "PASS: Legacy DownloadSystem reports progress while preserving the installed file",
+                  "PASS: Legacy DownloadSystem reports total bytes and completes once after committing the file",
+                  "PASS: Legacy DownloadSystem Abort and ClearDownLoad each notify cancellation once after cleanup",
+                  "PASS: Legacy DownloadSystem failure preserves the original and cancelled retries never resend",
+                  "PASS: Legacy PackageSystem startup callbacks still complete immediately",
+                  "PASS: Legacy PackageSystem retries and syncs the manifest, file and version",
+                  "PASS: Legacy PackageSystem preserves its progress and completion callbacks",
+                  "PASS: Legacy PackageSystem cancels a partial transfer and preserves the installed cache",
+                  "PASS: Legacy PackageSystem reports failure once and preserves staged and installed files",
+                  "PASS: Native HTTP loader reads the loopback Bundle",
+                  "PASS: Hot update downloads the v1 manifest and Bundle over HTTP",
+                  "PASS: Hot update activates v1 and reads its real Bundle",
+                  "PASS: Hot update switches to v2 and keeps v1",
+                  "PASS: Hot update rejects corrupt v3 and still reads v2",
+                  "PASS: Hot update recovers the v1 Bundle after active v2 is lost",
+                  "PASS: Budget cache protects active textures above budget",
+                  "PASS: Budget scope retains A and destroys idle B",
+                  "PASS: Zero budget still preserves protected textures",
+                  "PASS: Ending budget scope releases all idle textures",
+                  "PASS: Budget LRU touch keeps newest idle A",
+                  "PASS: Budget queue deduplicates and bounds admission",
+                  "PASS: Budget queue completion pumps FIFO C",
+                  "PASS: Budget queue ignores duplicate completion",
+                  "PASS: Budget queue rejects cancelled same-key callback",
+                  "PASS: Budget queue applies concurrency changes",
+                  "PASS: Budget queue reaches empty terminal state",
+                  "PASS: Packaged GGUI opens a window owned by the current page",
+                  "PASS: HideAllWindows tolerates dictionary removal",
+                  "PASS: Back restores page and hides owned window without dialog",
+                  "PASS: Packaged GGUI ignores the previous page result when opening Inventory",
+                  "PASS: Packaged GGUI ignores the previous page result when opening Home",
+                  "PASS: Channel SDK emits one login failure",
+                  "PASS: Channel SDK retries login successfully",
+                  "PASS: Channel SDK emits one payment success",
+                  "PASS: Channel SDK emits one payment failure",
+                  "PASS: Channel SDK emits one payment cancellation",
+                  "PASS: Channel SDK emits one logout and clears the session",
+                  "PASS: Channel SDK can relogin with the saved UID",
+                  "PASS: Game server login reads the protected profile",
+                  "PASS: Game server 401 refreshes and retries",
+                  "PASS: Rejected game server refresh requires a fresh login",
+                  "PASS: Fresh game server login restores access",
+                  "PASS: Game server logout revokes the session",
+                  "PASS: Concurrent game server 401 responses share one refresh",
+                  "PASS: Late successful refresh cannot restore a logged-out game server session",
+                  "PASS: WebSocket handshake returns a session and initial push",
+                  "PASS: WebSocket request echoes Unicode",
+                  "PASS: WebSocket notification receives server push",
+                  "PASS: WebSocket peer close reconnects with a new session",
+                  "PASS: WebSocket request succeeds after reconnect",
+                  "PASS: WebSocket disconnect cancels a pending reconnect",
+                  "PASS: WebSocket ignores a late push from a previous session",
+                  "PASS: Real loopback HTTP 200",
+                  "PASS: Business error feedback",
+                  "PASS: Manual HTTP retry sends exactly one request",
+                  "PASS: Cancel retry leaves HTTP idle",
+                  "PASS: Cancel in-flight HTTP request clears the active attempt",
+                  "PASS: HTTP recovers after failure",
+                  "PASS: ToLua executes editable rule and returns result"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "editor-lifecycle",
+            "startedUtc": "2026-12-09T06:12:38.6813956+00:00",
+            "finishedUtc": "2026-12-09T06:12:58.0462960+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": true,
+            "producedFiles": [],
+            "reports": [
+              {
+                "kind": "text",
+                "passed": 42,
+                "reportSha256": "824dae0d17af279bfe7fa567adf649e938f5348271d5df8265e5d6093094e662",
+                "assertions": [
+                  "PASS: Showcase initialized",
+                  "PASS: Guard rejects without coins",
+                  "PASS: Unsubscribed coin event has no effect",
+                  "PASS: Restored subscription delivers once",
+                  "PASS: Guard permits after coin event",
+                  "PASS: Repeated same-state entry rejected",
+                  "PASS: Edited Lua rule returns value without changing C# coins; Lua reward: 384",
+                  "PASS: First temporary Lua VM starts fresh",
+                  "PASS: Next temporary Lua VM has no prior globals",
+                  "PASS: Lua syntax error is reported",
+                  "PASS: Lua executes again after syntax error",
+                  "PASS: First load owns one runtime copy; cached=1, status=Unity Resources → GGResource Groups 缓存成功",
+                  "PASS: Imported source and runtime copy differ",
+                  "PASS: Second load retains the same cache identity",
+                  "PASS: First release preserves other owner",
+                  "PASS: Final release removes cache and destroys runtime TextAsset",
+                  "PASS: Imported source survives runtime-copy release",
+                  "PASS: Missing resource reaches failure terminal state",
+                  "PASS: Normal resource reload works after missing asset",
+                  "PASS: Real local Bundle reads configuration",
+                  "PASS: Temporary Bundle loader leaves no additional sample Bundle; before=0, after=0",
+                  "PASS: Owned page and window are active before close",
+                  "PASS: Channel SDK signs out before the showcase exits",
+                  "PASS: Borrowed pool instances are destroyed with their owner",
+                  "PASS: Exit releases audio and removes temporary save files",
+                  "PASS: Exit releases all exclusive showcase cache holds",
+                  "PASS: Exit clears budget cache and destroys owned textures",
+                  "PASS: Exit invalidates budget request leases",
+                  "PASS: Exit removes owned event subscriptions",
+                  "PASS: Publishing on retired bus cannot update old owner",
+                  "PASS: Late background/coroutine results cannot update destroyed owner",
+                  "PASS: Exit closes the loopback listener",
+                  "PASS: Exit destroys the owned GGUI instance and its root",
+                  "PASS: Exit destroys the owned page and window",
+                  "PASS: Exit preserves another owner's UI registration",
+                  "PASS: Showcase can reopen in the same Play Mode session",
+                  "PASS: Reopened budget state starts empty",
+                  "PASS: Reopened UI stays under its owner root",
+                  "PASS: Reopened showcase starts with a fresh signed-out channel SDK",
+                  "PASS: Reopened showcase logs in once with the saved channel UID",
+                  "PASS: Reopened owner has exactly one coin subscription",
+                  "PASS: Second exit destroys the new GGUI instance and its page"
+                ]
+              },
+              {
+                "kind": "text",
+                "passed": 42,
+                "reportSha256": "824dae0d17af279bfe7fa567adf649e938f5348271d5df8265e5d6093094e662",
+                "assertions": [
+                  "PASS: Showcase initialized",
+                  "PASS: Guard rejects without coins",
+                  "PASS: Unsubscribed coin event has no effect",
+                  "PASS: Restored subscription delivers once",
+                  "PASS: Guard permits after coin event",
+                  "PASS: Repeated same-state entry rejected",
+                  "PASS: Edited Lua rule returns value without changing C# coins; Lua reward: 384",
+                  "PASS: First temporary Lua VM starts fresh",
+                  "PASS: Next temporary Lua VM has no prior globals",
+                  "PASS: Lua syntax error is reported",
+                  "PASS: Lua executes again after syntax error",
+                  "PASS: First load owns one runtime copy; cached=1, status=Unity Resources → GGResource Groups 缓存成功",
+                  "PASS: Imported source and runtime copy differ",
+                  "PASS: Second load retains the same cache identity",
+                  "PASS: First release preserves other owner",
+                  "PASS: Final release removes cache and destroys runtime TextAsset",
+                  "PASS: Imported source survives runtime-copy release",
+                  "PASS: Missing resource reaches failure terminal state",
+                  "PASS: Normal resource reload works after missing asset",
+                  "PASS: Real local Bundle reads configuration",
+                  "PASS: Temporary Bundle loader leaves no additional sample Bundle; before=0, after=0",
+                  "PASS: Owned page and window are active before close",
+                  "PASS: Channel SDK signs out before the showcase exits",
+                  "PASS: Borrowed pool instances are destroyed with their owner",
+                  "PASS: Exit releases audio and removes temporary save files",
+                  "PASS: Exit releases all exclusive showcase cache holds",
+                  "PASS: Exit clears budget cache and destroys owned textures",
+                  "PASS: Exit invalidates budget request leases",
+                  "PASS: Exit removes owned event subscriptions",
+                  "PASS: Publishing on retired bus cannot update old owner",
+                  "PASS: Late background/coroutine results cannot update destroyed owner",
+                  "PASS: Exit closes the loopback listener",
+                  "PASS: Exit destroys the owned GGUI instance and its root",
+                  "PASS: Exit destroys the owned page and window",
+                  "PASS: Exit preserves another owner's UI registration",
+                  "PASS: Showcase can reopen in the same Play Mode session",
+                  "PASS: Reopened budget state starts empty",
+                  "PASS: Reopened UI stays under its owner root",
+                  "PASS: Reopened showcase starts with a fresh signed-out channel SDK",
+                  "PASS: Reopened showcase logs in once with the saved channel UID",
+                  "PASS: Reopened owner has exactly one coin subscription",
+                  "PASS: Second exit destroys the new GGUI instance and its page"
+                ]
+              },
+              {
+                "kind": "text",
+                "passed": 42,
+                "reportSha256": "e5ca42adad80f04c84eb9e4e21410149f31168180ef3f5a15fce9b5963f5ee60",
+                "assertions": [
+                  "PASS: Showcase initialized",
+                  "PASS: Guard rejects without coins",
+                  "PASS: Unsubscribed coin event has no effect",
+                  "PASS: Restored subscription delivers once",
+                  "PASS: Guard permits after coin event",
+                  "PASS: Repeated same-state entry rejected",
+                  "PASS: Edited Lua rule returns value without changing C# coins; Lua reward: 384",
+                  "PASS: First temporary Lua VM starts fresh",
+                  "PASS: Next temporary Lua VM has no prior globals",
+                  "PASS: Lua syntax error is reported",
+                  "PASS: Lua executes again after syntax error",
+                  "PASS: First load owns one runtime copy; cached=1, status=Unity Resources → GGResource Groups 缓存成功",
+                  "PASS: Imported source and runtime copy differ",
+                  "PASS: Second load retains the same cache identity",
+                  "PASS: First release preserves other owner",
+                  "PASS: Final release removes cache and destroys runtime TextAsset",
+                  "PASS: Imported source survives runtime-copy release",
+                  "PASS: Missing resource reaches failure terminal state",
+                  "PASS: Normal resource reload works after missing asset",
+                  "PASS: Real local Bundle reads configuration",
+                  "PASS: Temporary Bundle loader leaves no additional sample Bundle; before=0, after=0",
+                  "PASS: Owned page and window are active before close",
+                  "PASS: Channel SDK signs out before the showcase exits",
+                  "PASS: Borrowed pool instances are destroyed with their owner",
+                  "PASS: Exit releases audio and removes temporary save files",
+                  "PASS: Exit releases all exclusive showcase cache holds",
+                  "PASS: Exit clears budget cache and destroys owned textures",
+                  "PASS: Exit invalidates budget request leases",
+                  "PASS: Exit removes owned event subscriptions",
+                  "PASS: Publishing on retired bus cannot update old owner",
+                  "PASS: Late background/coroutine results cannot update destroyed owner",
+                  "PASS: Exit closes the loopback listener",
+                  "PASS: Exit destroys the owned GGUI instance and its root",
+                  "PASS: Exit destroys the owned page and window",
+                  "PASS: Exit preserves another owner's UI registration",
+                  "PASS: Showcase can reopen in the same Play Mode session",
+                  "PASS: Reopened budget state starts empty",
+                  "PASS: Reopened UI stays under its owner root",
+                  "PASS: Reopened showcase starts with a fresh signed-out channel SDK",
+                  "PASS: Reopened showcase logs in once with the saved channel UID",
+                  "PASS: Reopened owner has exactly one coin subscription",
+                  "PASS: Second exit destroys the new GGUI instance and its page"
+                ]
+              },
+              {
+                "kind": "text",
+                "passed": 3,
+                "reportSha256": "a45b658bd59b3036a1782bb1df2e3be622166c849e38992174c0b07fd4426fe7",
+                "assertions": [
+                  "PASS: UISwitch_AllComplete; missing=0; UISprite=8; plain UIWidget=1",
+                  "PASS: UISwitch_in; missing=0; UISprite=8; plain UIWidget=1",
+                  "PASS: UISwitch_out; missing=0; UISprite=8; plain UIWidget=1"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "windows-player-build",
+            "startedUtc": "2026-12-09T06:12:58.3033246+00:00",
+            "finishedUtc": "2026-12-09T06:13:26.9657668+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": false,
+            "producedFiles": [
+              {
+                "file": "output/showcase/GGFrameworkDemo.exe",
+                "sha256": "47b23bfad0dbb1200a41daae299396c49924b87c0222e2e4258687a3505334a0"
+              }
+            ],
+            "reports": []
+          },
+          {
+            "name": "player-smoke",
+            "startedUtc": "2026-12-09T06:13:27.5869352+00:00",
+            "finishedUtc": "2026-12-09T06:13:57.8533273+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": false,
+            "producedFiles": [],
+            "reports": [
+              {
+                "kind": "text",
+                "passed": 103,
+                "reportSha256": "fb2cb7584f31aedb6d6ef55a2d0dc73b3618016008304aab3134f23a54b8b954",
+                "assertions": [
+                  "PASS: FSM guard rejects without coins",
+                  "PASS: Typed event delivers payload",
+                  "PASS: Unsubscribe stops delivery",
+                  "PASS: FSM guard permits after event",
+                  "PASS: Pool reuses same instance",
+                  "PASS: Async completion observed on main thread",
+                  "PASS: Audio reuses two voices for three effect plays",
+                  "PASS: Audio pauses music and holds its position",
+                  "PASS: Audio resumes music from the paused position",
+                  "PASS: Persistence rejects stale write and retains backup (run 1)",
+                  "PASS: Persistence rejects stale write and retains backup (run 2)",
+                  "PASS: GGResource Groups loads a runtime copy from Unity Resources",
+                  "PASS: Resource cache preserves identity and retains",
+                  "PASS: Missing Resources read preserves the retained cache entry",
+                  "PASS: Shared resource survives first release",
+                  "PASS: Final Groups release destroys the runtime copy and preserves its source",
+                  "PASS: Missing Resources read finishes with an empty cache",
+                  "PASS: Successful Resources reload recovers after a miss",
+                  "PASS: Manifest and real AssetBundle: AssetBundle 加载成功：{",
+                  "PASS: Both group batches complete in parallel",
+                  "PASS: First group release preserves the shared asset and its bundles",
+                  "PASS: Final group release destroys the shared asset and unloads both bundles",
+                  "PASS: File download streams and commits the complete large payload",
+                  "PASS: Active file download accepted cancellation",
+                  "PASS: File download cancels an active transfer and removes its temporary file",
+                  "PASS: Waiting file download accepted cancellation",
+                  "PASS: File download cancels during retry wait without another request",
+                  "PASS: File download failure preserves the original file and removes its temporary file",
+                  "PASS: File download owner disposes its active transfer",
+                  "PASS: File download owner closes independently and can reopen the same destination",
+                  "PASS: HttpDNS concurrent loopback lookups send one resolver request",
+                  "PASS: HttpDNS reuses a cached answer before its TTL",
+                  "PASS: HttpDNS requests a fresh answer at the TTL boundary",
+                  "PASS: HttpDNS failure discards expired data and sends the request to the original domain",
+                  "PASS: HttpDNS disposal cancels waiters and discards a late loopback answer",
+                  "PASS: Legacy HTTP GET keeps signing, headers, handle state and main-thread callbacks",
+                  "PASS: Legacy ToLua POST keeps JSON signing, UTF-8 body and string callback",
+                  "PASS: Legacy HTTP POST overloads preserve string form and WWWForm multipart data",
+                  "PASS: Legacy HTTP retry reports HTTP status to C# and ToLua and sends one confirmed retry",
+                  "PASS: Legacy HTTP business warnings, declined retries and aborts preserve callback behavior",
+                  "PASS: Legacy HTTP timeouts complete the handle and request retry confirmation",
+                  "PASS: ToLua low-level GET and POST return readable Demo request handles",
+                  "PASS: ToLua HTTP and download Abort notify their handle callbacks exactly once",
+                  "PASS: Legacy DownloadSystem leaves .NET certificate validation untouched",
+                  "PASS: Legacy DownloadSystem reports progress while preserving the installed file",
+                  "PASS: Legacy DownloadSystem reports total bytes and completes once after committing the file",
+                  "PASS: Legacy DownloadSystem Abort and ClearDownLoad each notify cancellation once after cleanup",
+                  "PASS: Legacy DownloadSystem failure preserves the original and cancelled retries never resend",
+                  "PASS: Legacy PackageSystem startup callbacks still complete immediately",
+                  "PASS: Legacy PackageSystem retries and syncs the manifest, file and version",
+                  "PASS: Legacy PackageSystem preserves its progress and completion callbacks",
+                  "PASS: Legacy PackageSystem cancels a partial transfer and preserves the installed cache",
+                  "PASS: Legacy PackageSystem reports failure once and preserves staged and installed files",
+                  "PASS: Native HTTP loader reads the loopback Bundle",
+                  "PASS: Hot update downloads the v1 manifest and Bundle over HTTP",
+                  "PASS: Hot update activates v1 and reads its real Bundle",
+                  "PASS: Hot update switches to v2 and keeps v1",
+                  "PASS: Hot update rejects corrupt v3 and still reads v2",
+                  "PASS: Hot update recovers the v1 Bundle after active v2 is lost",
+                  "PASS: Budget cache protects active textures above budget",
+                  "PASS: Budget scope retains A and destroys idle B",
+                  "PASS: Zero budget still preserves protected textures",
+                  "PASS: Ending budget scope releases all idle textures",
+                  "PASS: Budget LRU touch keeps newest idle A",
+                  "PASS: Budget queue deduplicates and bounds admission",
+                  "PASS: Budget queue completion pumps FIFO C",
+                  "PASS: Budget queue ignores duplicate completion",
+                  "PASS: Budget queue rejects cancelled same-key callback",
+                  "PASS: Budget queue applies concurrency changes",
+                  "PASS: Budget queue reaches empty terminal state",
+                  "PASS: Packaged GGUI opens a window owned by the current page",
+                  "PASS: HideAllWindows tolerates dictionary removal",
+                  "PASS: Back restores page and hides owned window without dialog",
+                  "PASS: Packaged GGUI ignores the previous page result when opening Inventory",
+                  "PASS: Packaged GGUI ignores the previous page result when opening Home",
+                  "PASS: Channel SDK emits one login failure",
+                  "PASS: Channel SDK retries login successfully",
+                  "PASS: Channel SDK emits one payment success",
+                  "PASS: Channel SDK emits one payment failure",
+                  "PASS: Channel SDK emits one payment cancellation",
+                  "PASS: Channel SDK emits one logout and clears the session",
+                  "PASS: Channel SDK can relogin with the saved UID",
+                  "PASS: Game server login reads the protected profile",
+                  "PASS: Game server 401 refreshes and retries",
+                  "PASS: Rejected game server refresh requires a fresh login",
+                  "PASS: Fresh game server login restores access",
+                  "PASS: Game server logout revokes the session",
+                  "PASS: Concurrent game server 401 responses share one refresh",
+                  "PASS: Late successful refresh cannot restore a logged-out game server session",
+                  "PASS: WebSocket handshake returns a session and initial push",
+                  "PASS: WebSocket request echoes Unicode",
+                  "PASS: WebSocket notification receives server push",
+                  "PASS: WebSocket peer close reconnects with a new session",
+                  "PASS: WebSocket request succeeds after reconnect",
+                  "PASS: WebSocket disconnect cancels a pending reconnect",
+                  "PASS: WebSocket ignores a late push from a previous session",
+                  "PASS: Real loopback HTTP 200",
+                  "PASS: Business error feedback",
+                  "PASS: Manual HTTP retry sends exactly one request",
+                  "PASS: Cancel retry leaves HTTP idle",
+                  "PASS: Cancel in-flight HTTP request clears the active attempt",
+                  "PASS: HTTP recovers after failure",
+                  "PASS: ToLua executes editable rule and returns result"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "player-ugui",
+            "startedUtc": "2026-12-09T06:13:57.8739617+00:00",
+            "finishedUtc": "2026-12-09T06:14:01.5587244+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": true,
+            "producedFiles": [],
+            "reports": [
+              {
+                "kind": "text",
+                "passed": 10,
+                "reportSha256": "267e0c06b26a6109239ed2aca398b48b657af936011096471a76fc3c7840a5c0",
+                "assertions": [
+                  "PASS: UGUI scene binds the packaged runtime",
+                  "PASS: Dialog Canvas stays above an overridden Page Canvas",
+                  "PASS: Current page opens its local window",
+                  "PASS: Modal dialog takes the existing EventSystem focus",
+                  "PASS: Closing a modal restores the previous focus",
+                  "PASS: Switching pages hides the previous page-owned window",
+                  "PASS: Back restores the previous page",
+                  "PASS: Waiting appears and dismisses through the packaged overlay",
+                  "PASS: Loading reports progress and dismisses",
+                  "PASS: Return restores the legacy showcase lobby"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "player-lifecycle",
+            "startedUtc": "2026-12-09T06:14:01.5702360+00:00",
+            "finishedUtc": "2026-12-09T06:14:05.9736142+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": false,
+            "producedFiles": [],
+            "reports": [
+              {
+                "kind": "text",
+                "passed": 42,
+                "reportSha256": "a662e4b1b7f2b480a415fa017259414557de724f117f4ffeb991abf6c51cfe83",
+                "assertions": [
+                  "PASS: Showcase initialized",
+                  "PASS: Guard rejects without coins",
+                  "PASS: Unsubscribed coin event has no effect",
+                  "PASS: Restored subscription delivers once",
+                  "PASS: Guard permits after coin event",
+                  "PASS: Repeated same-state entry rejected",
+                  "PASS: Edited Lua rule returns value without changing C# coins; Lua reward: 384",
+                  "PASS: First temporary Lua VM starts fresh",
+                  "PASS: Next temporary Lua VM has no prior globals",
+                  "PASS: Lua syntax error is reported",
+                  "PASS: Lua executes again after syntax error",
+                  "PASS: First load owns one runtime copy; cached=1, status=Unity Resources → GGResource Groups 缓存成功",
+                  "PASS: Imported source and runtime copy differ",
+                  "PASS: Second load retains the same cache identity",
+                  "PASS: First release preserves other owner",
+                  "PASS: Final release removes cache and destroys runtime TextAsset",
+                  "PASS: Imported source survives runtime-copy release",
+                  "PASS: Missing resource reaches failure terminal state",
+                  "PASS: Normal resource reload works after missing asset",
+                  "PASS: Real local Bundle reads configuration",
+                  "PASS: Temporary Bundle loader leaves no additional sample Bundle; before=0, after=0",
+                  "PASS: Owned page and window are active before close",
+                  "PASS: Channel SDK signs out before the showcase exits",
+                  "PASS: Borrowed pool instances are destroyed with their owner",
+                  "PASS: Exit releases audio and removes temporary save files",
+                  "PASS: Exit releases all exclusive showcase cache holds",
+                  "PASS: Exit clears budget cache and destroys owned textures",
+                  "PASS: Exit invalidates budget request leases",
+                  "PASS: Exit removes owned event subscriptions",
+                  "PASS: Publishing on retired bus cannot update old owner",
+                  "PASS: Late background/coroutine results cannot update destroyed owner",
+                  "PASS: Exit closes the loopback listener",
+                  "PASS: Exit destroys the owned GGUI instance and its root",
+                  "PASS: Exit destroys the owned page and window",
+                  "PASS: Exit preserves another owner's UI registration",
+                  "PASS: Showcase can reopen in the same Play Mode session",
+                  "PASS: Reopened budget state starts empty",
+                  "PASS: Reopened UI stays under its owner root",
+                  "PASS: Reopened showcase starts with a fresh signed-out channel SDK",
+                  "PASS: Reopened showcase logs in once with the saved channel UID",
+                  "PASS: Reopened owner has exactly one coin subscription",
+                  "PASS: Second exit destroys the new GGUI instance and its page"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "rollback": {
+      "probe": {
+        "reportSha256": "8c95d188e930d15973e516c7d3399ec1bf8b38998728985ca00e971312169866",
+        "packages": [
+          {
+            "name": "com.gonglei.ggframework.core",
+            "version": "0.4.0-preview.3",
+            "source": "Local"
+          },
+          {
+            "name": "com.gonglei.ggframework.ggnetwork.transport",
+            "version": "0.1.0-preview.5",
+            "source": "Local"
+          },
+          {
+            "name": "com.gonglei.ggframework.ggui.ugui",
+            "version": "0.1.0-preview.4",
+            "source": "Local"
+          }
+        ],
+        "assets": [
+          {
+            "path": "Assets/FrameworkShowcase/Scenes/UguiDemo.unity",
+            "guid": "5b01f7fb44824d9eac41106df7601fff",
+            "sha256": "a84fad29ebb4f8e0d45dd7346388171f19bf8d6a0ef72c083456c31112e10879",
+            "missing": 0
+          },
+          {
+            "path": "Assets/FrameworkShowcase/Scenes/FrameworkShowcase.unity",
+            "guid": "8c64b3820e6f3440cc00989b36656d94",
+            "sha256": "19ca3a203926e2ca6754b7e6329d2d0332510a89bbf4e1de906cc9bdbf1f6e00",
+            "missing": 0
+          },
+          {
+            "path": "Assets/Hotfix.Bundles/Framework/Prefab/Framework/UIDialog.prefab",
+            "guid": "924d97616cc14684f8a3c5c702ca2504",
+            "sha256": "fcf15228b1d965702abf4b66f1defce1ed286c9b63ba8bc44f23005f540d3b7f",
+            "missing": 0
+          },
+          {
+            "path": "Assets/Hotfix.Bundles/Framework/Prefab/Framework/UILoading.prefab",
+            "guid": "0df0e3401df5c064d8860a4fe410133c",
+            "sha256": "8307a83247a597d857c765eea1d621d8de7675aed351f1160611ac993e4bd2de",
+            "missing": 0
+          },
+          {
+            "path": "Assets/Hotfix.Bundles/Framework/Prefab/Framework/UIWaiting.prefab",
+            "guid": "f25cc5e5af4ac40f68654fefc43e7591",
+            "sha256": "1cf5427ad18f53cd2cdb3a90b6e756640e8a19bdcdbf734b08271614a328ecfa",
+            "missing": 0
+          }
+        ],
+        "hashes": {
+          "profileSha256": "78f3a393727eb567f47479022f1d3c1f49cc13ce0204a935e469e89c1b2e0d54",
+          "baselineGzipSha256": "1ed2762adcaf2f13b9087f1fb2d2794f350e875022b1d75589260310a71bbc75",
+          "candidateGzipSha256": "d24b5f25af57c252bbb0828e7234ac9aa07e0ea8706ac3d4df9c33f402b8eb7b",
+          "backupSha256": "c26b6a0d43b505b105562938e11c0b60acf568d4d646c673db0dc37d226b3001"
+        }
+      },
+      "lock": {
+        "parsed": {
+          "dependencies": {
+            "com.gonglei.ggframework.core": {
+              "version": "file:../../../pins/com.gonglei.ggframework.core",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {}
+            },
+            "com.gonglei.ggframework.core.audio": {
+              "version": "file:../../../pins/com.gonglei.ggframework.core.audio/Optional~/Audio",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.modules.audio": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.core.persistence": {
+              "version": "file:../../../pins/com.gonglei.ggframework.core.persistence/Optional~/Persistence",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {}
+            },
+            "com.gonglei.ggframework.ggnetwork.httpdns": {
+              "version": "file:../../../pins/com.gonglei.ggframework.ggnetwork.httpdns/HttpDNS",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.gonglei.ggframework.ggnetwork.transport": "0.1.0-preview.5",
+                "com.unity.modules.jsonserialize": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.ggnetwork.transport": {
+              "version": "file:../../../pins/com.gonglei.ggframework.ggnetwork.transport/Transport",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.modules.unitywebrequest": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.ggnetwork.websocket": {
+              "version": "file:../../../pins/com.gonglei.ggframework.ggnetwork.websocket/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {}
+            },
+            "com.gonglei.ggframework.ggresource.groups": {
+              "version": "file:../../../pins/com.gonglei.ggframework.ggresource.groups/GGResource/Packages/com.gonglei.ggframework.ggresource.groups",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {}
+            },
+            "com.gonglei.ggframework.ggresource.nativebundles": {
+              "version": "file:../../../pins/com.gonglei.ggframework.ggresource.nativebundles/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.modules.assetbundle": "1.0.0",
+                "com.unity.modules.unitywebrequest": "1.0.0",
+                "com.unity.modules.unitywebrequestassetbundle": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.ggresource.versioning": {
+              "version": "file:../../../pins/com.gonglei.ggframework.ggresource.versioning/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.modules.jsonserialize": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.ggui.ugui": {
+              "version": "file:../../../pins/com.gonglei.ggframework.ggui.ugui/UGUI",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.ugui": "2.0.0",
+                "com.unity.modules.animation": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.gguser.auth": {
+              "version": "file:../../../pins/com.gonglei.ggframework.gguser.auth/GGUser/Packages/com.gonglei.ggframework.gguser.auth",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.nuget.newtonsoft-json": "3.2.2"
+              }
+            },
+            "com.gonglei.ggframework.gguser.auth.ggnetwork": {
+              "version": "file:../../../pins/com.gonglei.ggframework.gguser.auth.ggnetwork/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.gonglei.ggframework.gguser.auth": "0.1.0-preview.1",
+                "com.gonglei.ggframework.ggnetwork.transport": "0.1.0-preview.3"
+              }
+            },
+            "com.gonglei.ggframework.gguser.channels": {
+              "version": "file:../../../pins/com.gonglei.ggframework.gguser.channels/GGUser/Packages/com.gonglei.ggframework.gguser.channels",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.gonglei.ggframework.core": "0.2.0"
+              }
+            },
+            "com.unity.2d.sprite": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.2d.tilemap": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.tilemap": "1.0.0",
+                "com.unity.modules.uielements": "1.0.0"
+              }
+            },
+            "com.unity.ads": {
+              "version": "4.16.4",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.ugui": "1.0.0",
+                "com.unity.modules.androidjni": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.ai.navigation": {
+              "version": "2.0.12",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.modules.ai": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.analytics": {
+              "version": "3.8.2",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.ugui": "1.0.0",
+                "com.unity.services.analytics": "1.0.4"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.collab-proxy": {
+              "version": "2.12.4",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {},
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.ext.nunit": {
+              "version": "2.0.5",
+              "depth": 1,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.ide.rider": {
+              "version": "3.0.39",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.ext.nunit": "1.0.6"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.ide.visualstudio": {
+              "version": "2.0.26",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.test-framework": "1.1.33"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.ide.vscode": {
+              "version": "1.2.3",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {},
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.multiplayer.center": {
+              "version": "1.0.1",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.uielements": "1.0.0"
+              }
+            },
+            "com.unity.nuget.newtonsoft-json": {
+              "version": "3.2.2",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {},
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.purchasing": {
+              "version": "4.15.0",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.ugui": "1.0.0",
+                "com.unity.services.core": "1.12.5",
+                "com.unity.modules.androidjni": "1.0.0",
+                "com.unity.modules.jsonserialize": "1.0.0",
+                "com.unity.modules.unitywebrequest": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.services.analytics": {
+              "version": "6.3.0",
+              "depth": 1,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.ugui": "1.0.0",
+                "com.unity.services.core": "1.16.0",
+                "com.unity.modules.jsonserialize": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.services.core": {
+              "version": "1.16.0",
+              "depth": 1,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.modules.androidjni": "1.0.0",
+                "com.unity.nuget.newtonsoft-json": "3.2.1",
+                "com.unity.modules.unitywebrequest": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.test-framework": {
+              "version": "1.6.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.ext.nunit": "2.0.3",
+                "com.unity.modules.imgui": "1.0.0",
+                "com.unity.modules.jsonserialize": "1.0.0"
+              }
+            },
+            "com.unity.timeline": {
+              "version": "1.8.12",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.modules.audio": "1.0.0",
+                "com.unity.modules.director": "1.0.0",
+                "com.unity.modules.animation": "1.0.0",
+                "com.unity.modules.particlesystem": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.ugui": {
+              "version": "2.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.ui": "1.0.0",
+                "com.unity.modules.imgui": "1.0.0"
+              }
+            },
+            "com.unity.xr.legacyinputhelpers": {
+              "version": "2.1.13",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.modules.vr": "1.0.0",
+                "com.unity.modules.xr": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.modules.accessibility": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.adaptiveperformance": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.subsystems": "1.0.0"
+              }
+            },
+            "com.unity.modules.ai": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.androidjni": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.animation": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.assetbundle": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.audio": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.cloth": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.physics": "1.0.0"
+              }
+            },
+            "com.unity.modules.director": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.audio": "1.0.0",
+                "com.unity.modules.animation": "1.0.0"
+              }
+            },
+            "com.unity.modules.hierarchycore": {
+              "version": "1.0.0",
+              "depth": 1,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.imageconversion": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.imgui": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.jsonserialize": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.particlesystem": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.physics": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.physics2d": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.screencapture": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.imageconversion": "1.0.0"
+              }
+            },
+            "com.unity.modules.subsystems": {
+              "version": "1.0.0",
+              "depth": 1,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.jsonserialize": "1.0.0"
+              }
+            },
+            "com.unity.modules.terrain": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.terrainphysics": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.physics": "1.0.0",
+                "com.unity.modules.terrain": "1.0.0"
+              }
+            },
+            "com.unity.modules.tilemap": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.physics2d": "1.0.0"
+              }
+            },
+            "com.unity.modules.ui": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.uielements": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.ui": "1.0.0",
+                "com.unity.modules.imgui": "1.0.0",
+                "com.unity.modules.jsonserialize": "1.0.0",
+                "com.unity.modules.hierarchycore": "1.0.0",
+                "com.unity.modules.physics": "1.0.0"
+              }
+            },
+            "com.unity.modules.umbra": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.unityanalytics": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.unitywebrequest": "1.0.0",
+                "com.unity.modules.jsonserialize": "1.0.0"
+              }
+            },
+            "com.unity.modules.unitywebrequest": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.unitywebrequestassetbundle": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.assetbundle": "1.0.0",
+                "com.unity.modules.unitywebrequest": "1.0.0"
+              }
+            },
+            "com.unity.modules.unitywebrequestaudio": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.unitywebrequest": "1.0.0",
+                "com.unity.modules.audio": "1.0.0"
+              }
+            },
+            "com.unity.modules.unitywebrequesttexture": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.unitywebrequest": "1.0.0",
+                "com.unity.modules.imageconversion": "1.0.0"
+              }
+            },
+            "com.unity.modules.unitywebrequestwww": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.unitywebrequest": "1.0.0",
+                "com.unity.modules.unitywebrequestassetbundle": "1.0.0",
+                "com.unity.modules.unitywebrequestaudio": "1.0.0",
+                "com.unity.modules.audio": "1.0.0",
+                "com.unity.modules.assetbundle": "1.0.0",
+                "com.unity.modules.imageconversion": "1.0.0"
+              }
+            },
+            "com.unity.modules.vectorgraphics": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.uielements": "1.0.0",
+                "com.unity.modules.imageconversion": "1.0.0",
+                "com.unity.modules.imgui": "1.0.0"
+              }
+            },
+            "com.unity.modules.vehicles": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.physics": "1.0.0"
+              }
+            },
+            "com.unity.modules.video": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.audio": "1.0.0",
+                "com.unity.modules.ui": "1.0.0",
+                "com.unity.modules.unitywebrequest": "1.0.0"
+              }
+            },
+            "com.unity.modules.vr": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.jsonserialize": "1.0.0",
+                "com.unity.modules.physics": "1.0.0",
+                "com.unity.modules.xr": "1.0.0"
+              }
+            },
+            "com.unity.modules.wind": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.xr": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.physics": "1.0.0",
+                "com.unity.modules.jsonserialize": "1.0.0",
+                "com.unity.modules.subsystems": "1.0.0"
+              }
+            }
+          }
+        },
+        "sha256": "5f37838ec6bbac1e758af2ee6bca274615c5674f139c0ee45b361ecadeb2e2c3"
+      },
+      "regression": {
+        "result": "Passed",
+        "sha256": "248215c794e3314fab4b510835b98dadffd39f720fa47843a616ee8643f52369",
+        "environment": {
+          "os": "Microsoft Windows 10.0.26300",
+          "editorProductVersion": "6000.3.13f1_8c4f11e4fb20",
+          "batchmode": true,
+          "architecture": "X64"
+        },
+        "stages": [
+          {
+            "name": "sample-bundles",
+            "startedUtc": "2026-12-09T06:14:06.4598657+00:00",
+            "finishedUtc": "2026-12-09T06:15:01.7837855+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": false,
+            "producedFiles": [
+              {
+                "file": "Assets/StreamingAssets/ShowcaseBundles/manifest.json",
+                "sha256": "1d8b62ffa0d8ff7ab779b99aadc3934adcd8152b4643f8fded351ba2d62ed9b1"
+              },
+              {
+                "file": "Assets/StreamingAssets/ShowcaseBundles/showcasegroups-dependency",
+                "sha256": "9ac3c9cf77d33d3b4193e10251e32e9db3182a747d9d85af2229dd134c98398a"
+              },
+              {
+                "file": "Assets/StreamingAssets/ShowcaseBundles/HotUpdate/v3/checksums.json",
+                "sha256": "d1bce425d55045d1f2eb159645e2a4c8db64a80deb0351f2aa2a4826c209ff16"
+              }
+            ],
+            "reports": []
+          },
+          {
+            "name": "core-editmode",
+            "startedUtc": "2026-12-09T06:15:02.0787681+00:00",
+            "finishedUtc": "2026-12-09T06:15:33.7409665+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": false,
+            "producedFiles": [],
+            "reports": [
+              {
+                "kind": "nunit",
+                "total": 158,
+                "passed": 158,
+                "failed": 0,
+                "skipped": 0,
+                "inconclusive": 0,
+                "reportSha256": "ce4e35b55ef7570de048910ee17fd53c532bce12cf5a212c00285b1f0cb7058f"
+              }
+            ]
+          },
+          {
+            "name": "optional-audio-playmode",
+            "startedUtc": "2026-12-09T06:15:34.0216452+00:00",
+            "finishedUtc": "2026-12-09T06:15:46.3055706+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": true,
+            "producedFiles": [],
+            "reports": [
+              {
+                "kind": "nunit",
+                "total": 15,
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0,
+                "inconclusive": 0,
+                "reportSha256": "e31b7dff272a3af082bed9702e43cbede1973ec938d9096df7b2761977af3e80"
+              }
+            ]
+          },
+          {
+            "name": "editor-smoke",
+            "startedUtc": "2026-12-09T06:15:46.5808461+00:00",
+            "finishedUtc": "2026-12-09T06:16:32.4522939+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": true,
+            "producedFiles": [],
+            "reports": [
+              {
+                "kind": "text",
+                "passed": 104,
+                "reportSha256": "3d63724f6446c0142848fb6af48d68ca21e9d0273b18cd5d2aafc8c1b211d10a",
+                "assertions": [
+                  "PASS: FSM guard rejects without coins",
+                  "PASS: Typed event delivers payload",
+                  "PASS: Unsubscribe stops delivery",
+                  "PASS: FSM guard permits after event",
+                  "PASS: Pool reuses same instance",
+                  "PASS: Async completion observed on main thread",
+                  "PASS: Audio reuses two voices for three effect plays",
+                  "PASS: Audio pauses music and holds its position",
+                  "PASS: Audio resumes music from the paused position",
+                  "PASS: Persistence rejects stale write and retains backup (run 1)",
+                  "PASS: Persistence rejects stale write and retains backup (run 2)",
+                  "PASS: GGResource Groups loads a runtime copy from Unity Resources",
+                  "PASS: Resource cache preserves identity and retains",
+                  "PASS: Missing Resources read preserves the retained cache entry",
+                  "PASS: Shared resource survives first release",
+                  "PASS: Final Groups release destroys the runtime copy and preserves its source",
+                  "PASS: Missing Resources read finishes with an empty cache",
+                  "PASS: Successful Resources reload recovers after a miss",
+                  "PASS: Simulation loads source asset: Simulation 加载成功：{",
+                  "PASS: Manifest and real AssetBundle: AssetBundle 加载成功：{",
+                  "PASS: Both group batches complete in parallel",
+                  "PASS: First group release preserves the shared asset and its bundles",
+                  "PASS: Final group release destroys the shared asset and unloads both bundles",
+                  "PASS: File download streams and commits the complete large payload",
+                  "PASS: Active file download accepted cancellation",
+                  "PASS: File download cancels an active transfer and removes its temporary file",
+                  "PASS: Waiting file download accepted cancellation",
+                  "PASS: File download cancels during retry wait without another request",
+                  "PASS: File download failure preserves the original file and removes its temporary file",
+                  "PASS: File download owner disposes its active transfer",
+                  "PASS: File download owner closes independently and can reopen the same destination",
+                  "PASS: HttpDNS concurrent loopback lookups send one resolver request",
+                  "PASS: HttpDNS reuses a cached answer before its TTL",
+                  "PASS: HttpDNS requests a fresh answer at the TTL boundary",
+                  "PASS: HttpDNS failure discards expired data and sends the request to the original domain",
+                  "PASS: HttpDNS disposal cancels waiters and discards a late loopback answer",
+                  "PASS: Legacy HTTP GET keeps signing, headers, handle state and main-thread callbacks",
+                  "PASS: Legacy ToLua POST keeps JSON signing, UTF-8 body and string callback",
+                  "PASS: Legacy HTTP POST overloads preserve string form and WWWForm multipart data",
+                  "PASS: Legacy HTTP retry reports HTTP status to C# and ToLua and sends one confirmed retry",
+                  "PASS: Legacy HTTP business warnings, declined retries and aborts preserve callback behavior",
+                  "PASS: Legacy HTTP timeouts complete the handle and request retry confirmation",
+                  "PASS: ToLua low-level GET and POST return readable Demo request handles",
+                  "PASS: ToLua HTTP and download Abort notify their handle callbacks exactly once",
+                  "PASS: Legacy DownloadSystem leaves .NET certificate validation untouched",
+                  "PASS: Legacy DownloadSystem reports progress while preserving the installed file",
+                  "PASS: Legacy DownloadSystem reports total bytes and completes once after committing the file",
+                  "PASS: Legacy DownloadSystem Abort and ClearDownLoad each notify cancellation once after cleanup",
+                  "PASS: Legacy DownloadSystem failure preserves the original and cancelled retries never resend",
+                  "PASS: Legacy PackageSystem startup callbacks still complete immediately",
+                  "PASS: Legacy PackageSystem retries and syncs the manifest, file and version",
+                  "PASS: Legacy PackageSystem preserves its progress and completion callbacks",
+                  "PASS: Legacy PackageSystem cancels a partial transfer and preserves the installed cache",
+                  "PASS: Legacy PackageSystem reports failure once and preserves staged and installed files",
+                  "PASS: Native HTTP loader reads the loopback Bundle",
+                  "PASS: Hot update downloads the v1 manifest and Bundle over HTTP",
+                  "PASS: Hot update activates v1 and reads its real Bundle",
+                  "PASS: Hot update switches to v2 and keeps v1",
+                  "PASS: Hot update rejects corrupt v3 and still reads v2",
+                  "PASS: Hot update recovers the v1 Bundle after active v2 is lost",
+                  "PASS: Budget cache protects active textures above budget",
+                  "PASS: Budget scope retains A and destroys idle B",
+                  "PASS: Zero budget still preserves protected textures",
+                  "PASS: Ending budget scope releases all idle textures",
+                  "PASS: Budget LRU touch keeps newest idle A",
+                  "PASS: Budget queue deduplicates and bounds admission",
+                  "PASS: Budget queue completion pumps FIFO C",
+                  "PASS: Budget queue ignores duplicate completion",
+                  "PASS: Budget queue rejects cancelled same-key callback",
+                  "PASS: Budget queue applies concurrency changes",
+                  "PASS: Budget queue reaches empty terminal state",
+                  "PASS: Packaged GGUI opens a window owned by the current page",
+                  "PASS: HideAllWindows tolerates dictionary removal",
+                  "PASS: Back restores page and hides owned window without dialog",
+                  "PASS: Packaged GGUI ignores the previous page result when opening Inventory",
+                  "PASS: Packaged GGUI ignores the previous page result when opening Home",
+                  "PASS: Channel SDK emits one login failure",
+                  "PASS: Channel SDK retries login successfully",
+                  "PASS: Channel SDK emits one payment success",
+                  "PASS: Channel SDK emits one payment failure",
+                  "PASS: Channel SDK emits one payment cancellation",
+                  "PASS: Channel SDK emits one logout and clears the session",
+                  "PASS: Channel SDK can relogin with the saved UID",
+                  "PASS: Game server login reads the protected profile",
+                  "PASS: Game server 401 refreshes and retries",
+                  "PASS: Rejected game server refresh requires a fresh login",
+                  "PASS: Fresh game server login restores access",
+                  "PASS: Game server logout revokes the session",
+                  "PASS: Concurrent game server 401 responses share one refresh",
+                  "PASS: Late successful refresh cannot restore a logged-out game server session",
+                  "PASS: WebSocket handshake returns a session and initial push",
+                  "PASS: WebSocket request echoes Unicode",
+                  "PASS: WebSocket notification receives server push",
+                  "PASS: WebSocket peer close reconnects with a new session",
+                  "PASS: WebSocket request succeeds after reconnect",
+                  "PASS: WebSocket disconnect cancels a pending reconnect",
+                  "PASS: WebSocket ignores a late push from a previous session",
+                  "PASS: Real loopback HTTP 200",
+                  "PASS: Business error feedback",
+                  "PASS: Manual HTTP retry sends exactly one request",
+                  "PASS: Cancel retry leaves HTTP idle",
+                  "PASS: Cancel in-flight HTTP request clears the active attempt",
+                  "PASS: HTTP recovers after failure",
+                  "PASS: ToLua executes editable rule and returns result"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "editor-lifecycle",
+            "startedUtc": "2026-12-09T06:16:32.8037969+00:00",
+            "finishedUtc": "2026-12-09T06:16:56.6190574+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": true,
+            "producedFiles": [],
+            "reports": [
+              {
+                "kind": "text",
+                "passed": 42,
+                "reportSha256": "824dae0d17af279bfe7fa567adf649e938f5348271d5df8265e5d6093094e662",
+                "assertions": [
+                  "PASS: Showcase initialized",
+                  "PASS: Guard rejects without coins",
+                  "PASS: Unsubscribed coin event has no effect",
+                  "PASS: Restored subscription delivers once",
+                  "PASS: Guard permits after coin event",
+                  "PASS: Repeated same-state entry rejected",
+                  "PASS: Edited Lua rule returns value without changing C# coins; Lua reward: 384",
+                  "PASS: First temporary Lua VM starts fresh",
+                  "PASS: Next temporary Lua VM has no prior globals",
+                  "PASS: Lua syntax error is reported",
+                  "PASS: Lua executes again after syntax error",
+                  "PASS: First load owns one runtime copy; cached=1, status=Unity Resources → GGResource Groups 缓存成功",
+                  "PASS: Imported source and runtime copy differ",
+                  "PASS: Second load retains the same cache identity",
+                  "PASS: First release preserves other owner",
+                  "PASS: Final release removes cache and destroys runtime TextAsset",
+                  "PASS: Imported source survives runtime-copy release",
+                  "PASS: Missing resource reaches failure terminal state",
+                  "PASS: Normal resource reload works after missing asset",
+                  "PASS: Real local Bundle reads configuration",
+                  "PASS: Temporary Bundle loader leaves no additional sample Bundle; before=0, after=0",
+                  "PASS: Owned page and window are active before close",
+                  "PASS: Channel SDK signs out before the showcase exits",
+                  "PASS: Borrowed pool instances are destroyed with their owner",
+                  "PASS: Exit releases audio and removes temporary save files",
+                  "PASS: Exit releases all exclusive showcase cache holds",
+                  "PASS: Exit clears budget cache and destroys owned textures",
+                  "PASS: Exit invalidates budget request leases",
+                  "PASS: Exit removes owned event subscriptions",
+                  "PASS: Publishing on retired bus cannot update old owner",
+                  "PASS: Late background/coroutine results cannot update destroyed owner",
+                  "PASS: Exit closes the loopback listener",
+                  "PASS: Exit destroys the owned GGUI instance and its root",
+                  "PASS: Exit destroys the owned page and window",
+                  "PASS: Exit preserves another owner's UI registration",
+                  "PASS: Showcase can reopen in the same Play Mode session",
+                  "PASS: Reopened budget state starts empty",
+                  "PASS: Reopened UI stays under its owner root",
+                  "PASS: Reopened showcase starts with a fresh signed-out channel SDK",
+                  "PASS: Reopened showcase logs in once with the saved channel UID",
+                  "PASS: Reopened owner has exactly one coin subscription",
+                  "PASS: Second exit destroys the new GGUI instance and its page"
+                ]
+              },
+              {
+                "kind": "text",
+                "passed": 42,
+                "reportSha256": "824dae0d17af279bfe7fa567adf649e938f5348271d5df8265e5d6093094e662",
+                "assertions": [
+                  "PASS: Showcase initialized",
+                  "PASS: Guard rejects without coins",
+                  "PASS: Unsubscribed coin event has no effect",
+                  "PASS: Restored subscription delivers once",
+                  "PASS: Guard permits after coin event",
+                  "PASS: Repeated same-state entry rejected",
+                  "PASS: Edited Lua rule returns value without changing C# coins; Lua reward: 384",
+                  "PASS: First temporary Lua VM starts fresh",
+                  "PASS: Next temporary Lua VM has no prior globals",
+                  "PASS: Lua syntax error is reported",
+                  "PASS: Lua executes again after syntax error",
+                  "PASS: First load owns one runtime copy; cached=1, status=Unity Resources → GGResource Groups 缓存成功",
+                  "PASS: Imported source and runtime copy differ",
+                  "PASS: Second load retains the same cache identity",
+                  "PASS: First release preserves other owner",
+                  "PASS: Final release removes cache and destroys runtime TextAsset",
+                  "PASS: Imported source survives runtime-copy release",
+                  "PASS: Missing resource reaches failure terminal state",
+                  "PASS: Normal resource reload works after missing asset",
+                  "PASS: Real local Bundle reads configuration",
+                  "PASS: Temporary Bundle loader leaves no additional sample Bundle; before=0, after=0",
+                  "PASS: Owned page and window are active before close",
+                  "PASS: Channel SDK signs out before the showcase exits",
+                  "PASS: Borrowed pool instances are destroyed with their owner",
+                  "PASS: Exit releases audio and removes temporary save files",
+                  "PASS: Exit releases all exclusive showcase cache holds",
+                  "PASS: Exit clears budget cache and destroys owned textures",
+                  "PASS: Exit invalidates budget request leases",
+                  "PASS: Exit removes owned event subscriptions",
+                  "PASS: Publishing on retired bus cannot update old owner",
+                  "PASS: Late background/coroutine results cannot update destroyed owner",
+                  "PASS: Exit closes the loopback listener",
+                  "PASS: Exit destroys the owned GGUI instance and its root",
+                  "PASS: Exit destroys the owned page and window",
+                  "PASS: Exit preserves another owner's UI registration",
+                  "PASS: Showcase can reopen in the same Play Mode session",
+                  "PASS: Reopened budget state starts empty",
+                  "PASS: Reopened UI stays under its owner root",
+                  "PASS: Reopened showcase starts with a fresh signed-out channel SDK",
+                  "PASS: Reopened showcase logs in once with the saved channel UID",
+                  "PASS: Reopened owner has exactly one coin subscription",
+                  "PASS: Second exit destroys the new GGUI instance and its page"
+                ]
+              },
+              {
+                "kind": "text",
+                "passed": 42,
+                "reportSha256": "e5ca42adad80f04c84eb9e4e21410149f31168180ef3f5a15fce9b5963f5ee60",
+                "assertions": [
+                  "PASS: Showcase initialized",
+                  "PASS: Guard rejects without coins",
+                  "PASS: Unsubscribed coin event has no effect",
+                  "PASS: Restored subscription delivers once",
+                  "PASS: Guard permits after coin event",
+                  "PASS: Repeated same-state entry rejected",
+                  "PASS: Edited Lua rule returns value without changing C# coins; Lua reward: 384",
+                  "PASS: First temporary Lua VM starts fresh",
+                  "PASS: Next temporary Lua VM has no prior globals",
+                  "PASS: Lua syntax error is reported",
+                  "PASS: Lua executes again after syntax error",
+                  "PASS: First load owns one runtime copy; cached=1, status=Unity Resources → GGResource Groups 缓存成功",
+                  "PASS: Imported source and runtime copy differ",
+                  "PASS: Second load retains the same cache identity",
+                  "PASS: First release preserves other owner",
+                  "PASS: Final release removes cache and destroys runtime TextAsset",
+                  "PASS: Imported source survives runtime-copy release",
+                  "PASS: Missing resource reaches failure terminal state",
+                  "PASS: Normal resource reload works after missing asset",
+                  "PASS: Real local Bundle reads configuration",
+                  "PASS: Temporary Bundle loader leaves no additional sample Bundle; before=0, after=0",
+                  "PASS: Owned page and window are active before close",
+                  "PASS: Channel SDK signs out before the showcase exits",
+                  "PASS: Borrowed pool instances are destroyed with their owner",
+                  "PASS: Exit releases audio and removes temporary save files",
+                  "PASS: Exit releases all exclusive showcase cache holds",
+                  "PASS: Exit clears budget cache and destroys owned textures",
+                  "PASS: Exit invalidates budget request leases",
+                  "PASS: Exit removes owned event subscriptions",
+                  "PASS: Publishing on retired bus cannot update old owner",
+                  "PASS: Late background/coroutine results cannot update destroyed owner",
+                  "PASS: Exit closes the loopback listener",
+                  "PASS: Exit destroys the owned GGUI instance and its root",
+                  "PASS: Exit destroys the owned page and window",
+                  "PASS: Exit preserves another owner's UI registration",
+                  "PASS: Showcase can reopen in the same Play Mode session",
+                  "PASS: Reopened budget state starts empty",
+                  "PASS: Reopened UI stays under its owner root",
+                  "PASS: Reopened showcase starts with a fresh signed-out channel SDK",
+                  "PASS: Reopened showcase logs in once with the saved channel UID",
+                  "PASS: Reopened owner has exactly one coin subscription",
+                  "PASS: Second exit destroys the new GGUI instance and its page"
+                ]
+              },
+              {
+                "kind": "text",
+                "passed": 3,
+                "reportSha256": "a45b658bd59b3036a1782bb1df2e3be622166c849e38992174c0b07fd4426fe7",
+                "assertions": [
+                  "PASS: UISwitch_AllComplete; missing=0; UISprite=8; plain UIWidget=1",
+                  "PASS: UISwitch_in; missing=0; UISprite=8; plain UIWidget=1",
+                  "PASS: UISwitch_out; missing=0; UISprite=8; plain UIWidget=1"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "windows-player-build",
+            "startedUtc": "2026-12-09T06:16:56.9085791+00:00",
+            "finishedUtc": "2026-12-09T06:17:27.6889137+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": false,
+            "producedFiles": [
+              {
+                "file": "output/showcase/GGFrameworkDemo.exe",
+                "sha256": "47b23bfad0dbb1200a41daae299396c49924b87c0222e2e4258687a3505334a0"
+              }
+            ],
+            "reports": []
+          },
+          {
+            "name": "player-smoke",
+            "startedUtc": "2026-12-09T06:17:28.9762283+00:00",
+            "finishedUtc": "2026-12-09T06:18:01.4627719+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": false,
+            "producedFiles": [],
+            "reports": [
+              {
+                "kind": "text",
+                "passed": 103,
+                "reportSha256": "fb2cb7584f31aedb6d6ef55a2d0dc73b3618016008304aab3134f23a54b8b954",
+                "assertions": [
+                  "PASS: FSM guard rejects without coins",
+                  "PASS: Typed event delivers payload",
+                  "PASS: Unsubscribe stops delivery",
+                  "PASS: FSM guard permits after event",
+                  "PASS: Pool reuses same instance",
+                  "PASS: Async completion observed on main thread",
+                  "PASS: Audio reuses two voices for three effect plays",
+                  "PASS: Audio pauses music and holds its position",
+                  "PASS: Audio resumes music from the paused position",
+                  "PASS: Persistence rejects stale write and retains backup (run 1)",
+                  "PASS: Persistence rejects stale write and retains backup (run 2)",
+                  "PASS: GGResource Groups loads a runtime copy from Unity Resources",
+                  "PASS: Resource cache preserves identity and retains",
+                  "PASS: Missing Resources read preserves the retained cache entry",
+                  "PASS: Shared resource survives first release",
+                  "PASS: Final Groups release destroys the runtime copy and preserves its source",
+                  "PASS: Missing Resources read finishes with an empty cache",
+                  "PASS: Successful Resources reload recovers after a miss",
+                  "PASS: Manifest and real AssetBundle: AssetBundle 加载成功：{",
+                  "PASS: Both group batches complete in parallel",
+                  "PASS: First group release preserves the shared asset and its bundles",
+                  "PASS: Final group release destroys the shared asset and unloads both bundles",
+                  "PASS: File download streams and commits the complete large payload",
+                  "PASS: Active file download accepted cancellation",
+                  "PASS: File download cancels an active transfer and removes its temporary file",
+                  "PASS: Waiting file download accepted cancellation",
+                  "PASS: File download cancels during retry wait without another request",
+                  "PASS: File download failure preserves the original file and removes its temporary file",
+                  "PASS: File download owner disposes its active transfer",
+                  "PASS: File download owner closes independently and can reopen the same destination",
+                  "PASS: HttpDNS concurrent loopback lookups send one resolver request",
+                  "PASS: HttpDNS reuses a cached answer before its TTL",
+                  "PASS: HttpDNS requests a fresh answer at the TTL boundary",
+                  "PASS: HttpDNS failure discards expired data and sends the request to the original domain",
+                  "PASS: HttpDNS disposal cancels waiters and discards a late loopback answer",
+                  "PASS: Legacy HTTP GET keeps signing, headers, handle state and main-thread callbacks",
+                  "PASS: Legacy ToLua POST keeps JSON signing, UTF-8 body and string callback",
+                  "PASS: Legacy HTTP POST overloads preserve string form and WWWForm multipart data",
+                  "PASS: Legacy HTTP retry reports HTTP status to C# and ToLua and sends one confirmed retry",
+                  "PASS: Legacy HTTP business warnings, declined retries and aborts preserve callback behavior",
+                  "PASS: Legacy HTTP timeouts complete the handle and request retry confirmation",
+                  "PASS: ToLua low-level GET and POST return readable Demo request handles",
+                  "PASS: ToLua HTTP and download Abort notify their handle callbacks exactly once",
+                  "PASS: Legacy DownloadSystem leaves .NET certificate validation untouched",
+                  "PASS: Legacy DownloadSystem reports progress while preserving the installed file",
+                  "PASS: Legacy DownloadSystem reports total bytes and completes once after committing the file",
+                  "PASS: Legacy DownloadSystem Abort and ClearDownLoad each notify cancellation once after cleanup",
+                  "PASS: Legacy DownloadSystem failure preserves the original and cancelled retries never resend",
+                  "PASS: Legacy PackageSystem startup callbacks still complete immediately",
+                  "PASS: Legacy PackageSystem retries and syncs the manifest, file and version",
+                  "PASS: Legacy PackageSystem preserves its progress and completion callbacks",
+                  "PASS: Legacy PackageSystem cancels a partial transfer and preserves the installed cache",
+                  "PASS: Legacy PackageSystem reports failure once and preserves staged and installed files",
+                  "PASS: Native HTTP loader reads the loopback Bundle",
+                  "PASS: Hot update downloads the v1 manifest and Bundle over HTTP",
+                  "PASS: Hot update activates v1 and reads its real Bundle",
+                  "PASS: Hot update switches to v2 and keeps v1",
+                  "PASS: Hot update rejects corrupt v3 and still reads v2",
+                  "PASS: Hot update recovers the v1 Bundle after active v2 is lost",
+                  "PASS: Budget cache protects active textures above budget",
+                  "PASS: Budget scope retains A and destroys idle B",
+                  "PASS: Zero budget still preserves protected textures",
+                  "PASS: Ending budget scope releases all idle textures",
+                  "PASS: Budget LRU touch keeps newest idle A",
+                  "PASS: Budget queue deduplicates and bounds admission",
+                  "PASS: Budget queue completion pumps FIFO C",
+                  "PASS: Budget queue ignores duplicate completion",
+                  "PASS: Budget queue rejects cancelled same-key callback",
+                  "PASS: Budget queue applies concurrency changes",
+                  "PASS: Budget queue reaches empty terminal state",
+                  "PASS: Packaged GGUI opens a window owned by the current page",
+                  "PASS: HideAllWindows tolerates dictionary removal",
+                  "PASS: Back restores page and hides owned window without dialog",
+                  "PASS: Packaged GGUI ignores the previous page result when opening Inventory",
+                  "PASS: Packaged GGUI ignores the previous page result when opening Home",
+                  "PASS: Channel SDK emits one login failure",
+                  "PASS: Channel SDK retries login successfully",
+                  "PASS: Channel SDK emits one payment success",
+                  "PASS: Channel SDK emits one payment failure",
+                  "PASS: Channel SDK emits one payment cancellation",
+                  "PASS: Channel SDK emits one logout and clears the session",
+                  "PASS: Channel SDK can relogin with the saved UID",
+                  "PASS: Game server login reads the protected profile",
+                  "PASS: Game server 401 refreshes and retries",
+                  "PASS: Rejected game server refresh requires a fresh login",
+                  "PASS: Fresh game server login restores access",
+                  "PASS: Game server logout revokes the session",
+                  "PASS: Concurrent game server 401 responses share one refresh",
+                  "PASS: Late successful refresh cannot restore a logged-out game server session",
+                  "PASS: WebSocket handshake returns a session and initial push",
+                  "PASS: WebSocket request echoes Unicode",
+                  "PASS: WebSocket notification receives server push",
+                  "PASS: WebSocket peer close reconnects with a new session",
+                  "PASS: WebSocket request succeeds after reconnect",
+                  "PASS: WebSocket disconnect cancels a pending reconnect",
+                  "PASS: WebSocket ignores a late push from a previous session",
+                  "PASS: Real loopback HTTP 200",
+                  "PASS: Business error feedback",
+                  "PASS: Manual HTTP retry sends exactly one request",
+                  "PASS: Cancel retry leaves HTTP idle",
+                  "PASS: Cancel in-flight HTTP request clears the active attempt",
+                  "PASS: HTTP recovers after failure",
+                  "PASS: ToLua executes editable rule and returns result"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "player-ugui",
+            "startedUtc": "2026-12-09T06:18:01.4802555+00:00",
+            "finishedUtc": "2026-12-09T06:18:09.2043674+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": true,
+            "producedFiles": [],
+            "reports": [
+              {
+                "kind": "text",
+                "passed": 10,
+                "reportSha256": "267e0c06b26a6109239ed2aca398b48b657af936011096471a76fc3c7840a5c0",
+                "assertions": [
+                  "PASS: UGUI scene binds the packaged runtime",
+                  "PASS: Dialog Canvas stays above an overridden Page Canvas",
+                  "PASS: Current page opens its local window",
+                  "PASS: Modal dialog takes the existing EventSystem focus",
+                  "PASS: Closing a modal restores the previous focus",
+                  "PASS: Switching pages hides the previous page-owned window",
+                  "PASS: Back restores the previous page",
+                  "PASS: Waiting appears and dismisses through the packaged overlay",
+                  "PASS: Loading reports progress and dismisses",
+                  "PASS: Return restores the legacy showcase lobby"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "player-lifecycle",
+            "startedUtc": "2026-12-09T06:18:09.2109476+00:00",
+            "finishedUtc": "2026-12-09T06:18:13.6462535+00:00",
+            "exitCode": 0,
+            "graphicsEnabled": false,
+            "producedFiles": [],
+            "reports": [
+              {
+                "kind": "text",
+                "passed": 42,
+                "reportSha256": "a662e4b1b7f2b480a415fa017259414557de724f117f4ffeb991abf6c51cfe83",
+                "assertions": [
+                  "PASS: Showcase initialized",
+                  "PASS: Guard rejects without coins",
+                  "PASS: Unsubscribed coin event has no effect",
+                  "PASS: Restored subscription delivers once",
+                  "PASS: Guard permits after coin event",
+                  "PASS: Repeated same-state entry rejected",
+                  "PASS: Edited Lua rule returns value without changing C# coins; Lua reward: 384",
+                  "PASS: First temporary Lua VM starts fresh",
+                  "PASS: Next temporary Lua VM has no prior globals",
+                  "PASS: Lua syntax error is reported",
+                  "PASS: Lua executes again after syntax error",
+                  "PASS: First load owns one runtime copy; cached=1, status=Unity Resources → GGResource Groups 缓存成功",
+                  "PASS: Imported source and runtime copy differ",
+                  "PASS: Second load retains the same cache identity",
+                  "PASS: First release preserves other owner",
+                  "PASS: Final release removes cache and destroys runtime TextAsset",
+                  "PASS: Imported source survives runtime-copy release",
+                  "PASS: Missing resource reaches failure terminal state",
+                  "PASS: Normal resource reload works after missing asset",
+                  "PASS: Real local Bundle reads configuration",
+                  "PASS: Temporary Bundle loader leaves no additional sample Bundle; before=0, after=0",
+                  "PASS: Owned page and window are active before close",
+                  "PASS: Channel SDK signs out before the showcase exits",
+                  "PASS: Borrowed pool instances are destroyed with their owner",
+                  "PASS: Exit releases audio and removes temporary save files",
+                  "PASS: Exit releases all exclusive showcase cache holds",
+                  "PASS: Exit clears budget cache and destroys owned textures",
+                  "PASS: Exit invalidates budget request leases",
+                  "PASS: Exit removes owned event subscriptions",
+                  "PASS: Publishing on retired bus cannot update old owner",
+                  "PASS: Late background/coroutine results cannot update destroyed owner",
+                  "PASS: Exit closes the loopback listener",
+                  "PASS: Exit destroys the owned GGUI instance and its root",
+                  "PASS: Exit destroys the owned page and window",
+                  "PASS: Exit preserves another owner's UI registration",
+                  "PASS: Showcase can reopen in the same Play Mode session",
+                  "PASS: Reopened budget state starts empty",
+                  "PASS: Reopened UI stays under its owner root",
+                  "PASS: Reopened showcase starts with a fresh signed-out channel SDK",
+                  "PASS: Reopened showcase logs in once with the saved channel UID",
+                  "PASS: Reopened owner has exactly one coin subscription",
+                  "PASS: Second exit destroys the new GGUI instance and its page"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "relocked": {
+    "sha256": "6be07bd8c8d52a3e8a322e070f463b14beca97d0da3af99e3f7bda9b6bc29c87",
+    "playerSha256": "47b23bfad0dbb1200a41daae299396c49924b87c0222e2e4258687a3505334a0",
+    "uguiPlayer": {
+      "passed": 10,
+      "reportSha256": "267e0c06b26a6109239ed2aca398b48b657af936011096471a76fc3c7840a5c0"
+    }
+  },
+  "retries": {
+    "upgrade": {
+      "firstAttempt": "sample-bundles did not produce Assets/StreamingAssets/ShowcaseBundles/showcasegroups-dependency",
+      "recordSha256": "128be04296d74683988ab52cf9fa7596225fa22e488b7a3750233664a4fe9d19",
+      "recovery": "Archive the whole generated ShowcaseBundles output directory before rerunning the unchanged contract"
+    },
+    "rollback": {
+      "firstAttempt": "sample-bundles did not produce Assets/StreamingAssets/ShowcaseBundles/showcasegroups-dependency",
+      "recordSha256": "128be04296d74683988ab52cf9fa7596225fa22e488b7a3750233664a4fe9d19",
+      "recovery": "Archive the whole generated ShowcaseBundles output directory before rerunning the unchanged contract"
+    }
+  },
+  "input": {
+    "automated": {
+      "passed": 54,
+      "graphics": "Direct3D11",
+      "kind": "Unity BaseInput test double and modal commands, no physical device",
+      "reportSha256": "b9525e6c1735c7cd8d406a279b8db46d13ee65b9f7cf59f9551376e6a6ed4540",
+      "lockSha256": "099109b65838bc440484c3c7b96850499a5bcc0d88ebf79c57f7f9c3d2dfa353",
+      "assertions": [
+        "Windows x64 Mono with graphics",
+        "Legacy Input Manager and scene-owned StandaloneInputModule",
+        "scene and prefab script and serialized references loaded",
+        "two independent canvases reuse one scene EventSystem",
+        "both hosts can register and present the same page names",
+        "page-owned windows stay in their owning host",
+        "page transition hides its window and preserves peer stack",
+        "back restores the previous page",
+        "empty page stack remains host-local",
+        "managed layers keep a nested page canvas below window and dialog",
+        "TMP displays the actual dialog title and message with generated glyphs",
+        "lower dialog takes initial focus",
+        "higher sorted host wins the shared modal focus",
+        "Tab cycles within upper modal",
+        "Shift+Tab reverses within upper modal",
+        "Escape closes only upper modal and restores lower modal focus",
+        "pointer raycast reaches the visible dialog button",
+        "EventSystem resolves a left-click receiver",
+        "StandaloneInputModule is active for simulated-device input",
+        "simulated mouse press/release through StandaloneInputModule confirms once and restores focus",
+        "simulated submit through StandaloneInputModule confirms focused dialog button once",
+        "waiting indicator appears only on its owner",
+        "loading shows owner-local progress and waiting hides",
+        "loading overlay dismisses",
+        "lease replacement and stale disposal preserve peer cycle 1",
+        "retired window destroyed without peer leak cycle 1",
+        "lease replacement and stale disposal preserve peer cycle 2",
+        "retired window destroyed without peer leak cycle 2",
+        "lease replacement and stale disposal preserve peer cycle 3",
+        "retired window destroyed without peer leak cycle 3",
+        "lease replacement and stale disposal preserve peer cycle 4",
+        "retired window destroyed without peer leak cycle 4",
+        "lease replacement and stale disposal preserve peer cycle 5",
+        "retired window destroyed without peer leak cycle 5",
+        "lease replacement and stale disposal preserve peer cycle 6",
+        "retired window destroyed without peer leak cycle 6",
+        "lease replacement and stale disposal preserve peer cycle 7",
+        "retired window destroyed without peer leak cycle 7",
+        "lease replacement and stale disposal preserve peer cycle 8",
+        "retired window destroyed without peer leak cycle 8",
+        "lease replacement and stale disposal preserve peer cycle 9",
+        "retired window destroyed without peer leak cycle 9",
+        "lease replacement and stale disposal preserve peer cycle 10",
+        "retired window destroyed without peer leak cycle 10",
+        "lease replacement and stale disposal preserve peer cycle 11",
+        "retired window destroyed without peer leak cycle 11",
+        "lease replacement and stale disposal preserve peer cycle 12",
+        "retired window destroyed without peer leak cycle 12",
+        "host destruction closes leases and drops owned handlers without touching peer",
+        "scene unload releases its page backend and retains peer window and focus",
+        "replacement scene opens clean host with peer still active",
+        "unloading scene with a live lease cleans both backends and leaves peer",
+        "peer cleanup leaves no leased windows or modal focus",
+        "last host releases owned resources and keeps borrowed EventSystem"
+      ],
+      "packages": {
+        "com.gonglei.ggframework.core": {
+          "version": "file:../../archives/com.gonglei.ggframework.core-1.0.0-rc.2.tgz",
+          "depth": 0,
+          "source": "local-tarball",
+          "dependencies": {}
+        },
+        "com.gonglei.ggframework.ggnetwork.transport": {
+          "version": "file:../../archives/com.gonglei.ggframework.ggnetwork.transport-1.0.0-rc.1.tgz",
+          "depth": 0,
+          "source": "local-tarball",
+          "dependencies": {
+            "com.unity.modules.unitywebrequest": "1.0.0"
+          }
+        },
+        "com.gonglei.ggframework.ggui.ugui": {
+          "version": "file:../../archives/com.gonglei.ggframework.ggui.ugui-1.0.0-rc.1.tgz",
+          "depth": 0,
+          "source": "local-tarball",
+          "dependencies": {
+            "com.unity.ugui": "2.0.0",
+            "com.unity.modules.animation": "1.0.0"
+          }
+        },
+        "com.unity.ugui": {
+          "version": "2.0.0",
+          "depth": 1,
+          "source": "builtin",
+          "dependencies": {
+            "com.unity.modules.ui": "1.0.0",
+            "com.unity.modules.imgui": "1.0.0"
+          }
+        },
+        "com.unity.modules.animation": {
+          "version": "1.0.0",
+          "depth": 1,
+          "source": "builtin",
+          "dependencies": {}
+        },
+        "com.unity.modules.imgui": {
+          "version": "1.0.0",
+          "depth": 2,
+          "source": "builtin",
+          "dependencies": {}
+        },
+        "com.unity.modules.ui": {
+          "version": "1.0.0",
+          "depth": 2,
+          "source": "builtin",
+          "dependencies": {}
+        },
+        "com.unity.modules.unitywebrequest": {
+          "version": "1.0.0",
+          "depth": 1,
+          "source": "builtin",
+          "dependencies": {}
+        }
+      }
+    },
+    "physical": {
+      "status": "pending",
+      "reason": "Operator deferred physical input verification"
+    }
+  },
+  "fixtureHashes": {
+    "prepare.mjs": "94dbfd1048bb09c0c60ebe7696aa0e37cadd5a6926888a820f1c78f0056223d2",
+    "run.ps1": "959a7c4b41749679fb6ffd5c77647ed8967b107d163047dd2b850269069a44a6",
+    "retry-ci.ps1": "1b7af222c0c940a334dcbe96ff3f9db67a30e2e24022f16ce4c43b3508ff81dc",
+    "relock.ps1": "9bdba8fbfac7edcc03b46316459064742229310b6f49ae7fc3b4b5ea299bfcab",
+    "demo/unity_project/Assets/ComboQualification/Editor/ComboMigration.cs": "b64fc0fe0b9d3b3bb3e4dd1deaaefb39bd486ee0140213da5d19e83ca85ec7ce",
+    "input-host/Assets/ComboInputFixture.cs": "1e06386e821a6051742b640134ac977c1f942454fccf9187c91cbc93667df363",
+    "input-host/Assets/UguiAcceptance.cs": "b24be7517fc3f4cae3cc12a46a4818b28c68aebd73b1365cbbba3aac64a3005b",
+    "input-host/Assets/Editor/UguiAcceptanceEditor.cs": "1bb00785922f0597f0c6de5a576e1d9c6562c87508861829d911f2fa5f82d6d6"
+  }
+}
