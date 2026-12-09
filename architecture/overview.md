@@ -16,9 +16,9 @@ GGFramework 是面向 Unity 游戏客户端的一组**可插拔框架模块**：
 
 | 模块 | 职责 | 命名空间现状 | asmdef 分层现状 |
 |---|---|---|---|
-| **Core** | 共享基础设施单一源：`Singleton<T>` / `SingletonLifetime`、`CoroutineUtil`、`TaskSystem` / `GTask` | 全局（`Singleton`/`CoroutineUtil`）+ `GGFramework.GGTask`（`TaskSystem`） | 独立 UPM 包：`GGFramework.Core.Runtime` + `GGFramework.Core.Tests` |
+| **Core** | 共享基础设施单一源：`Singleton<T>` / `SingletonLifetime`、`CoroutineUtil`、`TaskSystem` / `GTask`、`GZipText` | 全局（`Singleton`/`CoroutineUtil`）+ `GGFramework.GGTask`（`TaskSystem`） | 独立 UPM 包：`GGFramework.Core.Runtime` + `GGFramework.Core.Tests` |
 | **GGResource** | 资源加载、AssetBundle 管理、下载列表调度 | 自身代码在 `Loxodon.Framework.Bundles`（**非** `GGFramework.GGResource`） | 自有核心落在 `Assembly-CSharp`，无程序集边界 |
-| **GGNetwork** | HTTP / WebSocket / Download / HTTPDNS / ServiceCenter | `GGFramework.GGNetwork`，但混入 `GGFramework.GGTask` | 完整分层：`LocalPackages` ← `Dependency` ← `GGFramework.GGNetwork` ← `Tests` |
+| **GGNetwork** | HTTP / WebSocket / Download / HTTPDNS / ServiceCenter | `GGFramework.GGNetwork`，但混入 `GGFramework.GGTask` | 完整工程引用 Core 和本地依赖，`Tests` 引用 `GGFramework.GGNetwork` |
 | **GGUI** | UI 框架 | 自有命名空间 | 自有核心落在 `Assembly-CSharp` |
 | **GGUser** | 用户系统、UID 持久化 | `GGFramework.GGUser` 系 | 完整分层 |
 | **Demo** | 集成演示 | **全局命名空间**（`TaskSystem` 经 `using GGFramework.GGTask` 引入 Core） | 扁平，无分层 |
@@ -37,13 +37,13 @@ GGFramework 是面向 Unity 游戏客户端的一组**可插拔框架模块**：
 
 ### 当前——UPM 独立包与旧场景兼容
 
-以 `GGFramework-Core` 为单一源包，**5 个消费方（GGResource/GGUI/GGNetwork/GGUser/Demo）均已**经 UPM git URL 引用 Core，实际版本见[版本矩阵](dependency-graph.md#3-unity-版本矩阵)，并**删除本地 `Singleton`/`CoroutineUtil`/`TaskSystem` 副本**，基础三类漂移已根除。含第三方耦合的 `GameDebugger`/`ZipUtil`/`UIAdaptor`/`LogAdaptor` 因 **UPM 包无法引用工程内第三方**、不纳入 Core，改以**副本对齐**治理（Phase 3 已完成，见 [ADR-0003](../adr/0003-phase3-改为副本对齐.md)）。路线详见 [ADR-0002](../adr/0002-vendoring-转-upm-迁移路线.md)。
+以 `GGFramework-Core` 为单一源包，**5 个消费方（GGResource/GGUI/GGNetwork/GGUser/Demo）均已**经 UPM git URL 引用 Core，实际版本见[版本矩阵](dependency-graph.md#3-unity-版本矩阵)，并**删除本地 `Singleton`/`CoroutineUtil`/`TaskSystem` 副本**，基础三类漂移已根除。Core 也提供 `GZipText`，供完整 GGNetwork 和 Demo 的旧网络入口复用。GGNetwork 与 GGUI 的普通日志走 Unity，Demo 的旧日志与 ZIP 入口继续兼容原 Prefab 和 ToLua。[当前工具归属](vendoring-drift.md#2-拷贝范围)
 
 Demo 也直接使用 Resource、Network、GGUI 和 GGUser 的独立包。各包职责、固定提交和遗留兼容范围见 [Demo 独立包与兼容代码](dependency-graph.md#demo-独立包与兼容代码)。
 
 ## 5. 关键结构性问题（治理清单）
 
-1. **副本漂移**：接线前 68 组同名文件中 41 组内容不一致；源头修复不传播（曾出现 GGResource 的 bug 在 GGUI 副本已修、源头未修的反向漂移）。**Phase 2 后 `Singleton`/`CoroutineUtil`/`TaskSystem` 已单一源化、漂移根除**；**Phase 3 对含第三方耦合的 `GameDebugger`/`UIAdaptor`/`ZipUtil`/`LogAdaptor` 做了副本对齐**（不纳入 Core，因 UPM 包无法引用工程内第三方）：`UIAdaptor` P0 回填、`GameDebugger` 对齐 canonical（Demo 保留有意禁用），`ZipUtil`/`LogAdaptor` 已一致，无意义漂移清零（见 [ADR-0003](../adr/0003-phase3-改为副本对齐.md)）。
+1. **副本漂移**：接线前 68 组同名文件中 41 组内容不一致；源头修复不传播（曾出现 GGResource 的 bug 在 GGUI 副本已修、源头未修的反向漂移）。**Phase 2 后 `Singleton`/`CoroutineUtil`/`TaskSystem` 已单一源化、漂移根除**；Phase 3 按当时的第三方依赖做了副本对齐，后续的日志移除与 GZip 收敛见[当前工具归属](vendoring-drift.md#2-拷贝范围)。
 2. **命名空间不统一**：GGResource 用 `Loxodon.Framework.Bundles`，GGNetwork 混入 `GGFramework.GGTask`，Demo 全在全局命名空间。
 3. **asmdef 分层不一致**：GGNetwork/GGUser 有完整分层，GGResource/GGUI 自有核心落在 `Assembly-CSharp` 无边界。
 4. ~~**Unity 版本三分裂**~~（已解决）：5 工程已统一到 6000.3.13f1，跨仓库可单一环境编译/测试。见 [依赖图与版本矩阵](dependency-graph.md)。

@@ -68,12 +68,12 @@ Demo 回环页通过已发布的 HttpDNS 包体验首次解析、缓存命中、
 
 | 仓库 | Unity 版本 | 默认分支 | Core 版本与声明 |
 |---|---|---|---|
-| GGFramework-Core | 包声明 2021.3+ | main | 稳定版 `v0.3.0`，Demo 使用预览版 `v0.4.0-preview.2`。[版本选择](https://github.com/gonglei007/GGFramework-Core#快速开始) |
+| GGFramework-Core | 包声明 2021.3+ | main | 稳定版 `v0.3.0`，Demo 使用预览版 `v0.4.0-preview.3`。[版本选择](https://github.com/gonglei007/GGFramework-Core#快速开始) |
 | GGFramework-GGResource | 6000.3.13f1 | main | `v0.1.1` · [manifest](https://github.com/gonglei007/GGFramework-GGResource/blob/main/GGResource/Packages/manifest.json) |
-| GGFramework-GGNetwork | 6000.3.13f1 | main | `v0.1.1` · [manifest](https://github.com/gonglei007/GGFramework-GGNetwork/blob/main/GGNetwork/Packages/manifest.json) |
+| GGFramework-GGNetwork | 6000.3.13f1 | main | `v0.4.0-preview.3` · [manifest](https://github.com/gonglei007/GGFramework-GGNetwork/blob/main/GGNetwork/Packages/manifest.json) |
 | GGFramework-GGUI | 6000.3.13f1 | **master** | `v0.1.1` · [manifest](https://github.com/gonglei007/GGFramework-GGUI/blob/master/GGUI/Packages/manifest.json) |
 | GGFramework-GGUser | 6000.3.13f1 | main | `v0.2.0` · [manifest](https://github.com/gonglei007/GGFramework-GGUser/blob/main/GGUser/Packages/manifest.json) |
-| GGFramework-Demo | 6000.3.13f1 | main | `v0.4.0-preview.2`；Audio / Persistence 固定到 Core `10dcb4e` · [manifest](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/manifest.json) · [锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/packages-lock.json) |
+| GGFramework-Demo | 6000.3.13f1 | main | `v0.4.0-preview.3`；Audio / Persistence 固定到 Core `10dcb4e` · [manifest](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/manifest.json) · [锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/packages-lock.json) |
 
 消费方以各工程的 manifest 与锁文件为准。Phase 2 当时统一采用 `v0.1.1`，后续各工程独立升级。
 
@@ -83,7 +83,7 @@ Demo 的 [manifest](https://github.com/gonglei007/GGFramework-Demo/blob/main/uni
 
 | 来源仓 | Demo 直接包与固定版本 | Demo 中的使用入口 |
 | --- | --- | --- |
-| Core | 主包 `v0.4.0-preview.2`；Audio `0.1.0-preview.2`、Persistence `0.1.0-preview.1` 均固定 `10dcb4e` | 基础设施、代次令牌、资源预算、音频与存档 |
+| Core | 主包 `v0.4.0-preview.3`；Audio `0.1.0-preview.2`、Persistence `0.1.0-preview.1` 均固定 `10dcb4e` | 基础设施、代次令牌、资源预算、GZip 文本、音频与存档 |
 | GGResource | Groups `0.1.0-preview.1`（`747d8a0`）；Native AssetBundles `0.1.0-preview.1`（`6668567`）；Bundle Version Store `0.1.0-preview.1`（`fb82f48`） | 本地缓存、双组释放、热更校验与回退 |
 | GGNetwork | Transport `0.1.0-preview.5`（`c988306`）；[HttpDNS `0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGNetwork/tree/httpdns-v0.1.0-preview.2/HttpDNS)（[`35d90b2`](https://github.com/gonglei007/GGFramework-GGNetwork/commit/35d90b2221ff6f0fc2bf077672cc417347040cf1)）；WebSocket `0.1.0-preview.1`（`faaf563`） | 回环 HTTP、文件下载、域名解析与回退、Pomelo 长连接 |
 | GGUI | UGUI `0.1.0-preview.4`（`e9fd344`） | 大厅导航、窗口、独立 UGUI 场景 |
@@ -92,6 +92,8 @@ Demo 的 [manifest](https://github.com/gonglei007/GGFramework-Demo/blob/main/uni
 旧业务场景、部分旧热更 Prefab、Loxodon Simulation 与 ToLua 绑定继续使用兼容实现。旧 `HttpNetworkSystem`、`DownloadSystem` 和 `PackageSystem` 的资源下载已使用 Transport。旧 C# 与 ToLua 请求入口使用 Demo 自有请求句柄。完整 GGNetwork 工程中的 `HTTPDNSSystem` 与 Demo 中的独立包使用同一份解析器源码。具体体验与代码边界见 [Demo 体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md)。
 
 ### 宿主与兼容接口
+
+GGNetwork 完整工程与 Demo 固定同一 Core 标签。两者的旧网络文本解码共用 `GZipText`，Demo 继续维护全局 `ZipUtil` / `GameDebugger` 和 ZIP 归档适配。[工具归属](vendoring-drift.md#2-拷贝范围)
 
 - HTTP Transport 处理原始请求与文件下载。宿主决定业务错误提示以及是否重试。完整 GGNetwork 工程中的旧 HTTP 入口只有收到显式确认才重发。Demo 游戏服认证及其回环接口直接声明 Newtonsoft.Json。旧 C# 数据接口、Lua 包装和旧 Pomelo 重载仍使用 SimpleJson。
 - GGUI 负责导航与窗口生命周期。完整工程可通过 `UISystem.ConfigurePrefabSource` 接入宿主资源来源。宿主可以随 Prefab 交付释放句柄，窗口销毁时归还。原工程默认通过兼容适配器使用 Loxodon 资源副本。GGResource Groups 通过 `FindAsset` 提供借用查询，通过 `AcquireAsset` 提供持有句柄。

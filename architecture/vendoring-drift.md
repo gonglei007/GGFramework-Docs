@@ -9,8 +9,8 @@
 | 被拷贝内容 | 拷入位置 | 现状 |
 |---|---|---|
 | 基础类 `Singleton` / `CoroutineUtil` / `TaskSystem` | 曾每模块各一份于 `Scripts/Dependency/Utils` | **已收敛到 Core 单一源（Phase 2），副本全删** |
-| `GameDebugger` | GGNetwork/GGUI/Demo 各一份于 `Scripts/Dependency/Utils` | 仍拷贝；**Phase 3 已副本对齐**——GGNetwork/GGUI 统一为 canonical，Demo 保留有意禁用并标注（见 [ADR-0003](../adr/0003-phase3-改为副本对齐.md)） |
-| `ZipUtil` | Demo、GGNetwork 各一份 | 仍拷贝；两版 MD5 相同，**已一致**（Phase 3 核对无动作） |
+| `GameDebugger` | GGNetwork/GGUI/Demo 各一份于 `Scripts/Dependency/Utils` | GGNetwork 与 GGUI 已移除副本并使用 Unity 日志。Demo 在 `ggsource/Scripts/Utils` 保留旧 Prefab 与 Lua 入口。 |
+| `ZipUtil` | Demo、GGNetwork 各一份 | UTF-8 GZip 文本由 Core `GZipText` 提供。Demo 保留 `ZipUtil` 的 C#／Lua 接口和 SharpZipLib ZIP 归档适配。 |
 | GGResource 文件 | GGUI 完整工程、Demo 旧场景 | 旧集成保留兼容源码，Demo 大厅使用独立资源包 |
 | `UIAdaptor` / `LogAdaptor` | GGNetwork、GGUser 各一份 | 仍拷贝；**Phase 3 已处置**——`UIAdaptor` P0 回填 GGNetwork、`LogAdaptor` 除命名空间外已一致 |
 | Demo 模块集成 | `ggsource/Scripts`（旧业务）与 `Packages`（独立包） | 见[当前依赖与兼容边界](dependency-graph.md#demo-独立包与兼容代码) |
@@ -22,7 +22,7 @@
   - `Singleton` ×5，存在 2 个版本（GGUser 版含非泛型 `SingletonLifetime.IsQuitting` 修复；其余为旧版）。**Phase 2 后统一到 Core 单一源（含 `IsQuitting` + `Application.isPlaying` 守卫），5 份副本全删。**
   - `CoroutineUtil` / `TaskSystem`：同样已收敛到 Core，副本全删。
   - `ResourceSystem` ×3，存在 3 个版本（仍待治理）。
-  - `GameDebugger` ×3：**Phase 3 已副本对齐**——GGNetwork/GGUI 统一为 canonical（GGUI 删注释死代码），Demo 保留其有意禁用（不加 FPS 计数器、不注册日志回调）并加标注；不再是无意义漂移。
+  - `GameDebugger` ×3：Phase 3 曾对齐副本，现仅 Demo 保留旧兼容组件。
 
 ## 4. 漂移的危害（真实案例）
 
@@ -39,7 +39,7 @@
 1. **抽单一源**：把零第三方依赖的共享基础类（`Singleton`/`CoroutineUtil`/`TaskSystem`）收敛进 `GGFramework-Core`（已落地，见 [ADR-0001](../adr/0001-core-独立仓库.md)）；**Phase 2 已完成全部 5 消费方接线**。
 2. **UPM 引用替代拷贝**：消费方经 UPM git URL 引用 Core，锁定 tag 版本（见 [ADR-0002](../adr/0002-vendoring-转-upm-迁移路线.md)）。
 3. **引用与删副本同批**：因 `Singleton`/`CoroutineUtil` 在全局命名空间，接线时必须"引用 Core + 删除本地同名副本"一次完成，否则类型二义性编译错误。
-4. **含第三方耦合者——副本对齐（Phase 3 已完成）**：`GameDebugger`（耦合 CodeStage.AdvancedFPSCounter）、`ZipUtil`（耦合 SharpZipLib）、`UIAdaptor`/`LogAdaptor`（SimpleJson）因 **UPM 包无法引用工程内第三方**、不纳入 Core，改为**副本对齐**：`UIAdaptor` P0 回填、`GameDebugger` 对齐 canonical（Demo 保留有意禁用），`ZipUtil`/`LogAdaptor` 已一致。详见 [ADR-0003](../adr/0003-phase3-改为副本对齐.md)。
+4. **按用途确定归属**：当前共享的 GZip 文本实现由 Core 维护，项目日志、第三方 ZIP 归档及旧 Prefab／Lua 适配由各宿主维护。阶段性副本对齐见 [ADR-0003](../adr/0003-phase3-改为副本对齐.md)。
 
 ## 6. 如何自检漂移
 

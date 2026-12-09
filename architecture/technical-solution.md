@@ -108,7 +108,7 @@ Core 是 UPM 包，**仓库根即包根**（无需 `?path=`），包名 `com.gon
 
 ## 6. 迁移路线（Phase 0–4）
 
-> 决策依据与取舍见 [ADR-0002](../adr/0002-vendoring-转-upm-迁移路线.md)（Phase 0–2、4）与 [ADR-0003](../adr/0003-phase3-改为副本对齐.md)（Phase 3 改为副本对齐）。此处给**当前进度快照**。
+> 决策依据与取舍见 [ADR-0002](../adr/0002-vendoring-转-upm-迁移路线.md)（Phase 0–2、4）与 [ADR-0003](../adr/0003-phase3-改为副本对齐.md)（Phase 3 改为副本对齐）。下表记录各阶段的实施结果。后续 GZip 与日志迁移见[当前工具归属](vendoring-drift.md#2-拷贝范围)。
 
 | 阶段 | 内容 | 状态 |
 |---|---|---|

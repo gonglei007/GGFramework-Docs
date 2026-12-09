@@ -67,7 +67,7 @@ Demo 大厅通过 UPM 使用 Core 与各模块的独立包。旧 `ggsource` 场�
 | Demo | 独立 UPM 包集成、旧场景兼容与体验入口 | [体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md) |
 | Docs | 跨模块架构与 ADR | [技术方案](architecture/technical-solution.md) |
 
-[版本矩阵](architecture/dependency-graph.md#3-unity-版本矩阵)集中记录默认分支、Unity 版本和各工程实际 Core 锁定。Demo 当前使用 Core `v0.4.0-preview.2`，并固定引用 Audio 和 Persistence 可选包。
+[版本矩阵](architecture/dependency-graph.md#3-unity-版本矩阵)集中记录默认分支、Unity 版本和各工程实际 Core 锁定。Demo 当前使用 Core `v0.4.0-preview.3`，并固定引用 Audio 和 Persistence 可选包。
 
 ## 文档导航
 
@@ -90,5 +90,6 @@ Demo 大厅通过 UPM 使用 Core 与各模块的独立包。旧 `ggsource` 场�
 ## 现状速览
 
 - 基础类由 Core UPM 包共享，Demo 与独立模块按[版本矩阵](architecture/dependency-graph.md#3-unity-版本矩阵)固定依赖。
+- GGNetwork 与 GGUI 已移除 `Dependency/Utils`。Core 提供 GZip 文本，Demo 保留旧 Prefab 和 ToLua 兼容入口。[工具归属与兼容边界](architecture/vendoring-drift.md#2-拷贝范围)
 - 独立包的更新通过调整 Demo 的固定提交接入。旧场景兼容源码及带第三方耦合的适配器按 [ADR-0003](adr/0003-phase3-改为副本对齐.md) 维护。
 - 迁移前的文件漂移和统一锁定 `v0.1.1` 的背景见[历史依赖图](architecture/dependency-graph.md#1-接线前现状源码拷贝--vendoring历史快照)与[阶段记录](architecture/technical-solution.md#6-迁移路线phase-04)。
