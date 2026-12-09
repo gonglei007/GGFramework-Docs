@@ -35,7 +35,7 @@ flowchart TB
     Demo --> Audio
     Demo --> Persistence
     Demo -->|"Groups / Native AssetBundles / Version Store"| Resource
-    Demo -->|"Transport / WebSocket"| Network
+    Demo -->|"Transport / HttpDNS / WebSocket"| Network
     Demo -->|"UGUI"| UI
     Demo -->|"Channel SDK / Game Server Auth + adapter"| User
     Modules -->|"各模块均引用"| Core
@@ -61,7 +61,7 @@ Demo 大厅通过 UPM 使用 Core 与各模块的独立包。旧 `ggsource` 场�
 | --- | --- | --- |
 | Core | 共享基础设施，独立 UPM 包 | [选择版本与快速开始](https://github.com/gonglei007/GGFramework-Core#快速开始) |
 | GGResource | 资源加载 / AssetBundle，源码集成 | [快速接入](https://github.com/gonglei007/GGFramework-GGResource/blob/main/documents/quickstart.md) |
-| GGNetwork | HTTP / WebSocket / HttpDNS / 下载，源码集成 | [快速接入](https://github.com/gonglei007/GGFramework-GGNetwork/blob/main/documents/quickstart.md) |
+| GGNetwork | HTTP、WebSocket、HttpDNS、下载，提供独立 UPM 包和完整工程入口 | [接入方式](https://github.com/gonglei007/GGFramework-GGNetwork/blob/main/documents/quickstart.md) · [HttpDNS 依赖关系](architecture/dependency-graph.md#httpdns-的包依赖与兼容入口) |
 | GGUI | 分层 UI、NGUI 和 UGUI，含资源实现副本 | [选择 UI 接入方式](https://github.com/gonglei007/GGFramework-GGUI#快速开始) |
 | GGUser | 渠道 SDK、支付和游戏服会话，源码集成 | [选择登录路径](https://github.com/gonglei007/GGFramework-GGUser#快速开始) · [游戏服会话](https://github.com/gonglei007/GGFramework-GGUser/blob/main/documents/game-server-session.md) |
 | Demo | 独立 UPM 包集成、旧场景兼容与体验入口 | [体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md) |

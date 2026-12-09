@@ -45,6 +45,23 @@ Core 主包的引用示例。选用目标工程在下表声明的版本：
 
 > **接线约束**：`Singleton`/`CoroutineUtil` 位于全局命名空间。消费方一旦引用 Core，又保留本地 `Assembly-CSharp` 同名副本，会触发**类型二义性编译错误**。因此"引用 Core"必须与"删除本地副本"**同批**完成。详见 [ADR-0002](../adr/0002-vendoring-转-upm-迁移路线.md)。
 
+### HttpDNS 的包依赖与兼容入口
+
+```mermaid
+flowchart LR
+    Demo["Demo · HTTP 网络回环体验"]
+    Dns["HttpDNS UPM 0.1.0-preview.2"]
+    Transport["Transport UPM 0.1.0-preview.5<br/>RawHttpClient"]
+    Legacy["完整 GGNetwork 工程<br/>HTTPDNSSystem 兼容入口"]
+    Demo -->|"直接固定到 35d90b2"| Dns
+    Demo -->|"直接固定到 c988306"| Transport
+    Dns -->|"包依赖 · 发送解析请求"| Transport
+    Legacy -.->|"复用解析器源码"| Dns
+```
+
+实线表示包依赖，虚线表示完整工程的兼容入口复用同一份解析器源码。
+Demo 回环页通过已发布的 HttpDNS 包体验首次解析、缓存命中、TTL 刷新和失败后保留原域名。 [GGNetwork 架构图](https://github.com/gonglei007/GGFramework-GGNetwork/blob/main/README.md#架构) · [Demo HttpDNS 实验](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md#httpdns-回环体验)
+
 ## 3. Unity 版本矩阵
 
 | 仓库 | Unity 版本 | 默认分支 | Core 版本与声明 |
@@ -66,11 +83,11 @@ Demo 的 [manifest](https://github.com/gonglei007/GGFramework-Demo/blob/main/uni
 | --- | --- | --- |
 | Core | 主包 `v0.4.0-preview.2`；Audio `0.1.0-preview.2`、Persistence `0.1.0-preview.1` 均固定 `10dcb4e` | 基础设施、代次令牌、资源预算、音频与存档 |
 | GGResource | Groups `0.1.0-preview.1`（`747d8a0`）；Native AssetBundles `0.1.0-preview.1`（`6668567`）；Bundle Version Store `0.1.0-preview.1`（`fb82f48`） | 本地缓存、双组释放、热更校验与回退 |
-| GGNetwork | Transport `0.1.0-preview.5`（`c988306`）；WebSocket `0.1.0-preview.1`（`faaf563`） | 回环 HTTP、文件下载、Pomelo 长连接 |
+| GGNetwork | Transport `0.1.0-preview.5`（`c988306`）；[HttpDNS `0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGNetwork/tree/httpdns-v0.1.0-preview.2/HttpDNS)（[`35d90b2`](https://github.com/gonglei007/GGFramework-GGNetwork/commit/35d90b2221ff6f0fc2bf077672cc417347040cf1)）；WebSocket `0.1.0-preview.1`（`faaf563`） | 回环 HTTP、文件下载、域名解析与回退、Pomelo 长连接 |
 | GGUI | UGUI `0.1.0-preview.4`（`e9fd344`） | 大厅导航、窗口、独立 UGUI 场景 |
 | GGUser | Game Server Auth 与 GGNetwork 适配器 `0.1.0-preview.1`（`26f93c5`）；Channel SDK Lifecycle `0.1.0-preview.1`（`f30d0c8`） | Token 刷新与重登、模拟渠道和支付 |
 
-旧业务场景、部分旧热更 Prefab、Loxodon Simulation 与 ToLua 绑定继续使用兼容实现。旧 `HttpNetworkSystem`、`DownloadSystem` 和 `PackageSystem` 的资源下载已使用 Transport。旧请求句柄及 ToLua 签名仍引用 BestHTTP 类型。具体体验与代码边界见 [Demo 体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md)。
+旧业务场景、部分旧热更 Prefab、Loxodon Simulation 与 ToLua 绑定继续使用兼容实现。旧 `HttpNetworkSystem`、`DownloadSystem` 和 `PackageSystem` 的资源下载已使用 Transport。旧 C# 与 ToLua 请求入口使用 Demo 自有请求句柄。完整 GGNetwork 工程中的 `HTTPDNSSystem` 与 Demo 中的独立包使用同一份解析器源码。具体体验与代码边界见 [Demo 体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md)。
 
 ## 4. 测试与 CI 现状
 
