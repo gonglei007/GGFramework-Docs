@@ -3844,8 +3844,38 @@
       }
     },
     "physical": {
-      "status": "pending",
-      "reason": "Operator deferred physical input verification"
+      "status": "partial",
+      "date": "2026-12-09",
+      "confirmation": "Operator tested firsthand using physical keyboard and mouse",
+      "summary": "首轮操作者报告 Tab / Shift+Tab「没有效果」，焦点循环未通过本轮验证。仍需确认按键是否改变选中按钮，并补齐 Esc、焦点归还和鼠标 Yes 的逐项结果。",
+      "evidencePath": "../ggui-physical-keyboard-mouse-verification.md",
+      "windowLaunchUtc": "2026-12-09T06:21:19.7325587Z",
+      "devices": "physical keyboard and mouse",
+      "playerSha256": "47b23bfad0dbb1200a41daae299396c49924b87c0222e2e4258687a3505334a0",
+      "lockSha256": "6be07bd8c8d52a3e8a322e070f463b14beca97d0da3af99e3f7bda9b6bc29c87",
+      "playerLogSnapshotSha256": "070a2f0bdfd991f7c6dfa944e75a71d43623fe8e1701f0a141e5d2a4d74c25fa",
+      "checks": [
+        {
+          "item": "鼠标进入 UGUI 首页，再打开对话框",
+          "observed": "日志确认 UGUI 首页已启动。对话框打开和初始焦点未单独确认。",
+          "status": "unverified"
+        },
+        {
+          "item": "Tab / Shift+Tab 模态焦点循环",
+          "observed": "操作者报告第二步「没有效果」。用 Enter 核对焦点的补测尚无结果。",
+          "status": "failed"
+        },
+        {
+          "item": "Esc 关闭、Cancel 和焦点归还",
+          "observed": "尚无逐项结果。",
+          "status": "unverified"
+        },
+        {
+          "item": "鼠标 Yes 确认",
+          "observed": "尚无逐项结果。",
+          "status": "unverified"
+        }
+      ]
     }
   },
   "fixtureHashes": {
