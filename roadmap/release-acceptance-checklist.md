@@ -55,7 +55,8 @@
 - [x] 两个宿主并存，重复开关 12 轮并卸载和重建场景。验证旧租约失效、窗口销毁、监听和后端释放，对端窗口和焦点保留。
 - [x] 同一宿主完成 0.1.0-preview.4 → 1.0.0-rc.1 → 0.1.0-preview.4。各阶段 Windows Player 通过，场景与六个 Prefab 的 GUID、内容和脚本引用一致，回退锁与预览基线一致。
 - [x] 隔离 Demo 只替换 UGUI/TMP，Edit Mode 158/158、Windows Player 通用冒烟 103 项及图形 UGUI 专项 10 项通过。
-- [ ] 三包候选 Windows Player 实测实体键鼠。首轮操作者报告 Tab / Shift+Tab「没有效果」，焦点循环未通过本轮验证。仍需确认按键是否改变选中按钮，并补齐 Esc、焦点归还和鼠标 Yes 的逐项结果。 [实体键鼠实测](ggui-physical-keyboard-mouse-verification.md)
+- [x] 定位 Tab、Shift+Tab 的问题，修正 Demo 焦点提示并通过 14 项 UGUI 回归。 [定位与实测](ggui-physical-keyboard-mouse-verification.md#焦点问题定位与修复)
+- [ ] 在修复版三包候选 Player 上确认实体键鼠输入和可见焦点。 [实测记录](ggui-physical-keyboard-mouse-verification.md)
 - [ ] 维护人批准 API、平台和分发授权。正式标签回读分发包及锁文件，首批正式组合另跑完整 Demo 回归。
 
 [UGUI/TMP RC.1 验收记录](ugui-rc1-verification.md) · [结果与校验值](evidence/ugui-1.0.0-rc.1-results.json)
@@ -68,7 +69,7 @@
 - [x] 预览基线、候选组合及回退各跑完整九阶段。候选 Edit Mode 158 项、Audio Play Mode 15 项、Player 通用 103 项、图形 UGUI 10 项、生命周期 42 项通过。
 - [x] 在同一 Demo 升级和回退。回退锁与基线一致，场景和 Prefab 的 GUID、内容与脚本绑定一致，预览组合可读回候选写入的 GZip 和配置。
 - [x] 同一三包组合的图形输入夹具通过 54 项检查，覆盖模拟鼠标、键盘 Submit 和模态焦点。
-- [ ] 保留的三包候选 Player 已进行实体键鼠实测。完整输入门槛仍待关闭。 [实体键鼠实测](ggui-physical-keyboard-mouse-verification.md)
+- [ ] 用实体鼠标与键盘复测修复后的可见焦点、Tab、Shift+Tab、Esc 和 Yes。 [实测记录](ggui-physical-keyboard-mouse-verification.md)
 - [ ] 维护人签署 API、支持范围、分发及授权。
 - [ ] 正式标签回读实际分发版和依赖锁，以最终分发组合重跑回归，再签署放行。
 

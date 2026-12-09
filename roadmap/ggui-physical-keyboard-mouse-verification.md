@@ -20,3 +20,11 @@
 | Player 日志快照 | 070a2f0bdfd991f7c6dfa944e75a71d43623fe8e1701f0a141e5d2a4d74c25fa |
 
 实体输入证据适用于 Windows x64 Mono Player 的 Legacy Input Manager、StandaloneInputModule、Overlay Canvas 和单 EventSystem 组合。最终分发包、授权和发布签署沿用正式放行清单。 [验收清单](release-acceptance-checklist.md)
+
+## 焦点问题定位与修复
+
+以原版 Player 前台窗口为目标，通过 Windows SendInput 注入按键并读取界面。直接 Enter 得到 Cancel，Tab 后 Enter 得到 Yes，Tab 后按 Shift+Tab 再 Enter 得到 Cancel。原版选中与普通按钮底色分别为 RGB (31, 101, 173) 和 (32, 105, 180)，不足以让操作者辨认焦点移动。
+
+Demo 使用现有 UGUIFocusRing 为 EventSystem 选中的按钮绘制 3 像素描边，描边不接收鼠标射线。Tab、Shift+Tab 和 Esc 处理沿用 GGUI 包。修复源码是 GGFramework-Demo 本地提交 0db41e3，三包归档、UPM 锁和 GGUI 程序集与原测试一致。
+
+修复版 Windows Player 通过 103 项通用冒烟和 14 项图形 UGUI 回归，新增覆盖描边、正反向切换和关闭后描边归还。修复版 Windows 前台输入复验再次得到 Cancel / Yes / Cancel，描边按关闭按钮 → Yes → 关闭按钮移动。Esc 关闭后描边回到 Open dialog，用 Enter 可重新打开，鼠标点击 Yes 正常关闭。按用户安排，修复后使用自动化输入复验，实体键鼠仍待在修复版 Player 上复验。
