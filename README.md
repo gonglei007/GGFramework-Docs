@@ -85,6 +85,7 @@ Demo 大厅通过 UPM 使用 Core 与各模块的独立包。旧 `ggsource` 场�
   - [ADR-0002 vendoring → UPM 迁移路线](adr/0002-vendoring-转-upm-迁移路线.md)
   - [ADR-0003 Phase 3 改为副本对齐](adr/0003-phase3-改为副本对齐.md)
 - **路线图 / 开发计划**
+  - [正式版发布路线图](roadmap/stable-release-roadmap.md)与[验收清单](roadmap/release-acceptance-checklist.md)。记录首批三个包的现有证据、缺口和放行条件。
   - [贴纸游戏 Unity 移植驱动的能力扩展计划](roadmap/sticker-game-unity-porting.md)：记录《贴纸小日子》移植时的能力盘点与阶段提案。后续交付的代次令牌、Audio 和 Persistence 见 [Core README](https://github.com/gonglei007/GGFramework-Core#快速开始)。
 
 ## 现状速览
