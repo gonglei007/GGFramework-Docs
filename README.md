@@ -50,9 +50,9 @@ Demo 大厅通过 UPM 使用 Core 与各模块的独立包。旧 `ggsource` 场�
 
 ## 快速开始
 
-- **体验功能**：单独克隆 [Demo](https://github.com/gonglei007/GGFramework-Demo)，用 Unity **6000.3.13f1** 打开 `unity_project`，运行 **GGFramework → Demo → Play Showcase**。固定 Core 依赖由 UPM 自动获取。
+- **体验功能**：单独克隆 [Demo](https://github.com/gonglei007/GGFramework-Demo)，用 Unity **6000.3.13f1** 打开 `unity_project`，运行 **GGFramework → Demo → Play Showcase**。UPM 会自动获取项目锁定的包。
 - **了解架构**：先读[整体技术方案](architecture/technical-solution.md)与[架构图](architecture/architecture-diagram.md)，再按下面的模块表进入 API / 快速接入文档。
-- **选择模块**：按目标工程的 manifest 接入 Core 版本，再按模块说明复制源码和第三方适配；版本徽章表示当前工程声明，升级需单独验证。
+- **选择模块**：在下表选择独立 UPM 包或完整工程入口。接入已有工程时，先按版本矩阵核对 manifest 中锁定的 Core 版本和模块依赖。
 - **参与维护**：本仓库维护横切方案、ADR 与路线；模块 API、工程运行方式及模块图表跟随对应模块仓库。
 
 ## 模块仓库索引
@@ -60,10 +60,10 @@ Demo 大厅通过 UPM 使用 Core 与各模块的独立包。旧 `ggsource` 场�
 | 仓库 | 职责与集成方式 | 开发者入口 |
 | --- | --- | --- |
 | Core | 共享基础设施，独立 UPM 包 | [选择版本与快速开始](https://github.com/gonglei007/GGFramework-Core#快速开始) |
-| GGResource | 资源加载 / AssetBundle，源码集成 | [快速接入](https://github.com/gonglei007/GGFramework-GGResource/blob/main/documents/quickstart.md) |
+| GGResource | 资源分组、AssetBundle 加载和版本库独立 UPM 包，另有 Loxodon 完整工程 | [选择资源接入方式](https://github.com/gonglei007/GGFramework-GGResource#快速开始) |
 | GGNetwork | HTTP、WebSocket、HttpDNS、下载，提供独立 UPM 包和完整工程入口 | [接入方式](https://github.com/gonglei007/GGFramework-GGNetwork/blob/main/documents/quickstart.md) · [HttpDNS 依赖关系](architecture/dependency-graph.md#httpdns-的包依赖与兼容入口) |
-| GGUI | 分层 UI、NGUI 和 UGUI，含资源实现副本 | [选择 UI 接入方式](https://github.com/gonglei007/GGFramework-GGUI#快速开始) |
-| GGUser | 渠道 SDK、支付和游戏服会话，源码集成 | [选择登录路径](https://github.com/gonglei007/GGFramework-GGUser#快速开始) · [游戏服会话](https://github.com/gonglei007/GGFramework-GGUser/blob/main/documents/game-server-session.md) |
+| GGUI | UGUI 分层、页面栈与窗口独立 UPM 包，另有 NGUI 完整工程 | [选择 UI 接入方式](https://github.com/gonglei007/GGFramework-GGUI#快速开始) |
+| GGUser | 渠道 SDK 生命周期、游戏服会话和 GGNetwork 认证适配独立 UPM 包，另有旧 SDK 与聚合平台完整工程 | [选择登录路径](https://github.com/gonglei007/GGFramework-GGUser#快速开始) · [游戏服会话](https://github.com/gonglei007/GGFramework-GGUser/blob/main/documents/game-server-session.md) |
 | Demo | 独立 UPM 包集成、旧场景兼容与体验入口 | [体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md) |
 | Docs | 跨模块架构与 ADR | [技术方案](architecture/technical-solution.md) |
 
@@ -71,7 +71,7 @@ Demo 大厅通过 UPM 使用 Core 与各模块的独立包。旧 `ggsource` 场�
 
 ## 文档导航
 
-- **可运行的集成体验**：[Demo 开发者体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md)。独立大厅覆盖资源分组与预算、HTTP / WebSocket、UI 导航和代次令牌、SDK 与游戏服认证、Lua、音频和存档。Unity Package Manager 会下载项目锁定的 Core 及可选包。
+- **可运行的集成体验**：[Demo 开发者体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md)。独立大厅覆盖资源分组与预算、HTTP / WebSocket / HttpDNS、UI 导航和代次令牌、SDK 与游戏服认证、Lua、音频和存档。
 
 - **架构**
   - [整体技术方案](architecture/technical-solution.md)：**统领性方案**——目标/原则、分层架构、各模块技术定位、集成机制、迁移路线、工程规范、测试/CI 与风险
@@ -85,7 +85,7 @@ Demo 大厅通过 UPM 使用 Core 与各模块的独立包。旧 `ggsource` 场�
   - [ADR-0002 vendoring → UPM 迁移路线](adr/0002-vendoring-转-upm-迁移路线.md)
   - [ADR-0003 Phase 3 改为副本对齐](adr/0003-phase3-改为副本对齐.md)
 - **路线图 / 开发计划**
-  - [贴纸游戏 Unity 移植驱动的能力扩展计划](roadmap/sticker-game-unity-porting.md)：**前瞻提案**——由《贴纸小日子》浏览器原型移植 Unity 驱动，盘点框架能力缺口，给出拟新增底层模块（`GGSave`/`GGAudio`/`GGLocalization`/`GGAds` 等）、现有模块改良清单与分阶段路线（重大取舍待另立 ADR）
+  - [贴纸游戏 Unity 移植驱动的能力扩展计划](roadmap/sticker-game-unity-porting.md)：记录《贴纸小日子》移植时的能力盘点与阶段提案。后续交付的代次令牌、Audio 和 Persistence 见 [Core README](https://github.com/gonglei007/GGFramework-Core#快速开始)。
 
 ## 现状速览
 
