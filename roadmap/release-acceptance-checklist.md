@@ -75,6 +75,18 @@
 
 [组合验收记录](first-wave-combination-rc-verification.md) · [结果、锁文件与校验值](evidence/first-wave-combination-rc-results.json)
 
+## 首批 1.0.0 分发准备
+
+**2026-12-09。** 三包各自的 1.0.0 待分发归档已生成，外部放行仍由维护人确认。
+
+- [x] 清点三份包的实际随包文件、依赖与现有授权资料。三个仓库未检测到适用于分发包的包级许可证。
+- [x] 解包回读三个 1.0.0 归档和 SHA-256。Unity 以 LocalTarball 解析所有三个程序集，完整回归前后依赖锁一致。
+- [x] 从 Demo 0db41e3 检出，校正旧 UGUI 测试期望，保持其他十个框架包的锁定提交。用同一套归档通过九阶段。Edit Mode 158 项、Audio Play Mode 15 项、Player 通用 103 项、图形 UGUI 14 项、生命周期 42 项。
+- [ ] 权利人确认分发授权及随包许可证和适用声明。维护人签署首发 API、支持矩阵并确认旧依赖声明的衔接计划。
+- [ ] 用实体键鼠补验修复后的 GGUI。正式分发入口可用后回读最终包、标签及锁，复跑完整 Demo，再签署放行。
+
+[待分发包验收](first-wave-1.0.0-distribution-verification.md) · [归档 SHA-256、锁文件与实测证据](evidence/first-wave-1.0.0-qualification.json)
+
 ## 候选证据记录
 
 每包每轮填写一份。历史结果可以引用，标明原版本和适用范围。
