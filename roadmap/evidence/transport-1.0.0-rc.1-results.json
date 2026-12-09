@@ -1,0 +1,1792 @@
+{
+  "date": "2026-12-09",
+  "package": "com.gonglei.ggframework.ggnetwork.transport",
+  "unity": "6000.3.13f1",
+  "qualification": {
+    "platform": "Windows x64",
+    "backend": "Mono",
+    "https": "https://example.com/"
+  },
+  "basis": {
+    "tag": "transport-v0.1.0-preview.5",
+    "commit": "c9883069717586a478aa5c21b57b15553da566f1",
+    "sourceCommit": "b3f7582e0dc98eb2c5392e943c2dd374491dab5e"
+  },
+  "archives": {
+    "baseline": {
+      "file": "com.gonglei.ggframework.ggnetwork.transport-0.1.0-preview.5.tgz",
+      "version": "0.1.0-preview.5",
+      "sha256": "9548e07acc8e0420e69c1e6bc7ceee5c0835c51d3883972661e1b5ebbec4eae8"
+    },
+    "candidate": {
+      "file": "com.gonglei.ggframework.ggnetwork.transport-1.0.0-rc.1.tgz",
+      "version": "1.0.0-rc.1",
+      "sha256": "de0f04be559c7e6a2fb3000723be442f53002071bc5d703a6a6496dc85bc90e9"
+    }
+  },
+  "exportFiles": [
+    {
+      "path": "README.md",
+      "gitBlobContentSha256": "9e8e52ac7dfd1834c689d0c241342b761eae71c65b4f2a5707799d8670acaf1e",
+      "baselineSha256": "afd0407c55c568396dd5b1a5e80b6088a2aa685872f315ae1e7cd232988a6f36",
+      "candidateSha256": "afd0407c55c568396dd5b1a5e80b6088a2aa685872f315ae1e7cd232988a6f36"
+    },
+    {
+      "path": "README.md.meta",
+      "gitBlobContentSha256": "90f77310d3f66820dd38bc1a8c0448bdf5427ed4034cbfeb320c67b9dd50718f",
+      "baselineSha256": "f94687e98309feea5aceafeb251c41b7041a70465467d27c819cdae5251b0722",
+      "candidateSha256": "f94687e98309feea5aceafeb251c41b7041a70465467d27c819cdae5251b0722"
+    },
+    {
+      "path": "Runtime.meta",
+      "gitBlobContentSha256": "2a51fd8e0e603636a3f10f2ee9eda0670ca302fa1263c944f53645ff9a53ef44",
+      "baselineSha256": "c610fc2cd9c40a90a1ea0013ea91313c71f70ddc3d4a9f8cc687154154dabd9c",
+      "candidateSha256": "c610fc2cd9c40a90a1ea0013ea91313c71f70ddc3d4a9f8cc687154154dabd9c"
+    },
+    {
+      "path": "Runtime/GGFramework.GGNetwork.Runtime.asmdef",
+      "gitBlobContentSha256": "28e47bb7783aac951abec6dbc3ababb3dc070fa133de1ca35e20f17582b239b3",
+      "baselineSha256": "3c4278262514fb5f24287500bb42e20901dba921867e809fc9c4c67bb047c3ed",
+      "candidateSha256": "3c4278262514fb5f24287500bb42e20901dba921867e809fc9c4c67bb047c3ed"
+    },
+    {
+      "path": "Runtime/GGFramework.GGNetwork.Runtime.asmdef.meta",
+      "gitBlobContentSha256": "5474dd9dc8d75021bc240aaca82b650d1b5f62892f3d29b836da54648660c849",
+      "baselineSha256": "67249617dbe7612edcfc432454378b434d6d4dd27003478fe5e479b46ab19b00",
+      "candidateSha256": "67249617dbe7612edcfc432454378b434d6d4dd27003478fe5e479b46ab19b00"
+    },
+    {
+      "path": "Runtime/HttpRequestDriver.cs",
+      "gitBlobContentSha256": "a8d76f739b9739047d7d864389a4f1304f2dc12d245a2bc519b2b9ebd659e6c4",
+      "baselineSha256": "34c312d8bcbe6c38d7adae7d3c6be3fc319befa6ea17c57ceaf9479c0598aa7d",
+      "candidateSha256": "34c312d8bcbe6c38d7adae7d3c6be3fc319befa6ea17c57ceaf9479c0598aa7d"
+    },
+    {
+      "path": "Runtime/HttpRequestDriver.cs.meta",
+      "gitBlobContentSha256": "1c9275835e30f3c231d1fa135c18fdf15c4554cb1308f399c31be7fd48a9c4a3",
+      "baselineSha256": "182e35a52ef6085ba3f50405fa20551a2f03a194dde49da59e792e84588203ed",
+      "candidateSha256": "182e35a52ef6085ba3f50405fa20551a2f03a194dde49da59e792e84588203ed"
+    },
+    {
+      "path": "Runtime/Raw.meta",
+      "gitBlobContentSha256": "342e36eac47822c395779e6bd83b279ac682107ceb8eb983fb76c18d89ab24a1",
+      "baselineSha256": "86801f5d0514cf39c6735d4b0ec0253307fcba5291286a77e99bc22f76bfb7c8",
+      "candidateSha256": "86801f5d0514cf39c6735d4b0ec0253307fcba5291286a77e99bc22f76bfb7c8"
+    },
+    {
+      "path": "Runtime/Raw/FileDownloadClient.cs",
+      "gitBlobContentSha256": "be82ba5fc178701e50b7768d0a82286a330574e89019b1cf121e22a03e9c75e3",
+      "baselineSha256": "b4dfd36e767b34969edcc101f81b3fdfbe3e65883ff25022b1bfefdcdae38230",
+      "candidateSha256": "b4dfd36e767b34969edcc101f81b3fdfbe3e65883ff25022b1bfefdcdae38230"
+    },
+    {
+      "path": "Runtime/Raw/FileDownloadClient.cs.meta",
+      "gitBlobContentSha256": "d152d04b7e4124264ffdf21f9762cfda2893cc7304c286a00100c3e5ccaa66ae",
+      "baselineSha256": "d152d04b7e4124264ffdf21f9762cfda2893cc7304c286a00100c3e5ccaa66ae",
+      "candidateSha256": "d152d04b7e4124264ffdf21f9762cfda2893cc7304c286a00100c3e5ccaa66ae"
+    },
+    {
+      "path": "Runtime/Raw/RawHttpClient.cs",
+      "gitBlobContentSha256": "eaac0add526619c4745429fe5226364c0bf5b3534d15d8db3e3ac1cc3936b1a1",
+      "baselineSha256": "8de47981df536668ca08d381eebfe45c6c5bd40c6780dc7e0c3e91695274a066",
+      "candidateSha256": "8de47981df536668ca08d381eebfe45c6c5bd40c6780dc7e0c3e91695274a066"
+    },
+    {
+      "path": "Runtime/Raw/RawHttpClient.cs.meta",
+      "gitBlobContentSha256": "8975bf7562256a61d2faaa397c4c1b2aaa060b95766c92784a8fdda344950222",
+      "baselineSha256": "8283154387664f8e97e90aaa60f79dcb47bedbf7b1ca1803963ffa0326ed8069",
+      "candidateSha256": "8283154387664f8e97e90aaa60f79dcb47bedbf7b1ca1803963ffa0326ed8069"
+    },
+    {
+      "path": "Runtime/Raw/RawHttpExchange.cs",
+      "gitBlobContentSha256": "68d75c412f0be3cc3c8e905e31883e784a07eafd6a831652bbf3235b4234cb31",
+      "baselineSha256": "30214cfc6f089598a3f122c5c79739f6c6d75046f006e1731dc4f6a6e0bf2a9b",
+      "candidateSha256": "30214cfc6f089598a3f122c5c79739f6c6d75046f006e1731dc4f6a6e0bf2a9b"
+    },
+    {
+      "path": "Runtime/Raw/RawHttpExchange.cs.meta",
+      "gitBlobContentSha256": "f8eec9e455da60cefebe0093e446430492eb301a7573bd0535306daba36a56e3",
+      "baselineSha256": "2760594e257de6e33681c939699423ac46060e5b2e916c3b845747c7725179bc",
+      "candidateSha256": "2760594e257de6e33681c939699423ac46060e5b2e916c3b845747c7725179bc"
+    },
+    {
+      "path": "Runtime/Raw/RawHttpRequest.cs",
+      "gitBlobContentSha256": "debd3a2b4cfd2047d13078cd86f138cca0ee7227186d3a0d8c37e4375bd13888",
+      "baselineSha256": "c12999809bc8958a9f69aa2417e3a3d23bf19e7b15c48c273c153fe56600201d",
+      "candidateSha256": "c12999809bc8958a9f69aa2417e3a3d23bf19e7b15c48c273c153fe56600201d"
+    },
+    {
+      "path": "Runtime/Raw/RawHttpRequest.cs.meta",
+      "gitBlobContentSha256": "585746d6c766e7d71a3d227ca4089d9a012165cfefd69c59aa8af115ca716e72",
+      "baselineSha256": "45bcc41792b80d411d63c723e5098ae78cb8712f83ac650340f7abbc41658521",
+      "candidateSha256": "45bcc41792b80d411d63c723e5098ae78cb8712f83ac650340f7abbc41658521"
+    },
+    {
+      "path": "Runtime/Raw/RawHttpResponse.cs",
+      "gitBlobContentSha256": "3d2fff06984842d187d26fc17997d46cae768bfbd2b303137acd0e876f271e81",
+      "baselineSha256": "c27accb3c0206fa5340ea0476a3a782fa7cfc0d9bec65ee2ff22aed4d5289533",
+      "candidateSha256": "c27accb3c0206fa5340ea0476a3a782fa7cfc0d9bec65ee2ff22aed4d5289533"
+    },
+    {
+      "path": "Runtime/Raw/RawHttpResponse.cs.meta",
+      "gitBlobContentSha256": "cf6fd84eadeda806f38aecf9dfd1e4a43cb7caf99b23ddcf28b1a626811402a2",
+      "baselineSha256": "76d7e31d5312fc7c45b3afaa152a27760fa0696db89d43128e82f55e040dd712",
+      "candidateSha256": "76d7e31d5312fc7c45b3afaa152a27760fa0696db89d43128e82f55e040dd712"
+    },
+    {
+      "path": "package.json",
+      "gitBlobContentSha256": "41413e71a849260ae7b5fb7e2eb1a33fb18a6af691f56225962332a4540648c5",
+      "baselineSha256": "5d5cd3cbc5bf91fe325ec496dbfdcdd30d4f00ab4fb8dc10bc73f0ade1869a25",
+      "candidateSha256": "28a7e6c9a5a9441c1b5908c5ce37f082d5b92c01e277d98cc9c808206945f962"
+    },
+    {
+      "path": "package.json.meta",
+      "gitBlobContentSha256": "2b1367a425848d6bcefc4d9805dae3330341ffeb278803334c41b11029dc7566",
+      "baselineSha256": "05eec201ff0e3d84f8a5dc9820559d85d851c73e8a983b7a894071f34d6d56d4",
+      "candidateSha256": "05eec201ff0e3d84f8a5dc9820559d85d851c73e8a983b7a894071f34d6d56d4"
+    }
+  ],
+  "api": {
+    "assembly": "GGFramework.GGNetwork.Runtime",
+    "types": 6,
+    "sha256": "81ca6b2ad5018e9360598c70519606ad9e6793bf27fc8d93e7fd24a9e145d112"
+  },
+  "fixture": {
+    "prepare.mjs": "161748ffad92275eb41690436d99d74f616d83c2afe35de5a0b663e25ffb2ea8",
+    "run.ps1": "d99354b947d4a3b041aa16ac6b505e6d3d978d7e0a439162cd200a088f537489",
+    "server.mjs": "d45c887df6aa2be88bbfeb35e9f6be9c16d476da765cb6770b2b87d864949a5b",
+    "clean/Assets/TransportAcceptance.cs": "96816200f56ebfa3894ce2194c4f937334434b12f0ec0c10ca416d56f35da4ee",
+    "clean/Assets/Editor/TransportAcceptanceEditor.cs": "577814dbe7d5cb57e2a171707911cf496eb76600af04e58965a0fa111e610c35",
+    "prepare-demo.mjs": "f8e5e6e015df590d00f6dd828566fbb88c453a060bacccc67e856d49f7eb5a9e",
+    "run-demo.ps1": "f3e9c29c8615012e16204b8e346509bab8268cb4343af1cf3809328ca08c6f14"
+  },
+  "stageRuns": {
+    "clean": {
+      "build": {
+        "result": "PASS",
+        "stage": "clean",
+        "package": "com.gonglei.ggframework.ggnetwork.transport@1.0.0-rc.1",
+        "source": "LocalTarball",
+        "assembly": "GGFramework.GGNetwork.Runtime",
+        "dependency": "com.unity.modules.unitywebrequest@1.0.0",
+        "platform": "StandaloneWindows64",
+        "backend": "Mono",
+        "unity": "6000.3.13f1",
+        "fingerprint": "8617fc195066269448f4351e3eb7089f|4dd864f9496e593438d93038e1267fe1|624c2aa226ba8bfb07bfa6d0d21b761f9949289c4ae1a2153c69623031df22d0|c88dc0c46c31819885247eabbb194b00f520910b52e163c0c03fc8fde13a79be|7d086b7c38917cc7cfb2d670b94c7b98c4015464341ff839de4c14e7312222ce"
+      },
+      "buildReportSha256": "1ac6553e8e8a577f445275b726c96028144faa522c3f5fa45a7cb4d772619c1d",
+      "lock": {
+        "dependencies": {
+          "com.gonglei.ggframework.ggnetwork.transport": {
+            "version": "file:../../com.gonglei.ggframework.ggnetwork.transport-1.0.0-rc.1.tgz",
+            "depth": 0,
+            "source": "local-tarball",
+            "dependencies": {
+              "com.unity.modules.unitywebrequest": "1.0.0"
+            }
+          },
+          "com.unity.modules.unitywebrequest": {
+            "version": "1.0.0",
+            "depth": 1,
+            "source": "builtin",
+            "dependencies": {}
+          }
+        }
+      },
+      "lockSha256": "30f68d5a554e9aa06ceec339e86864ff4a11f50997cf491f6834b93ae0a06e20",
+      "rounds": [
+        {
+          "run": 1,
+          "passed": 29,
+          "failed": 0,
+          "skipped": 0,
+          "resultSha256": "5031e752f7b1408c6e86b3d94c8eb9fc27c750bed3c36c8120688c6f5bda7814",
+          "assertions": [
+            "Windows x64 Mono Player",
+            "serialized scene and prefab loaded",
+            "worker dispatch, repeated SendAsync returns same task, sent once",
+            "response snapshot survives release and clones bytes",
+            "server saw a single request",
+            "HTTP 404 is readable",
+            "raw POST copies request body",
+            "default redirect follows",
+            "redirectLimit=0 stays on original route",
+            "timeout produces connection-error snapshot distinct from cancellation",
+            "verified HTTPS using default certificate handler 200 ",
+            "pre-cancelled token opens no native request",
+            "unsent exchange abort",
+            "worker cancellation clears ownership and releases native once",
+            "queued download accepts cancel only once",
+            "queued cancellation cleanup",
+            "streaming leaves old target intact until commit",
+            "cross-client normalized-path conflict rejected once",
+            "active stream cancellation accepted",
+            "active cancel releases path, suppresses callback, peer finishes",
+            "released target can be reused and replaced with exactly one success callback",
+            "HTTP 503 preserves old file and reports failure once",
+            "retry delay cancellation accepted and prior partial cleaned",
+            "no retry or completion after cancellation",
+            "retry cancellation releases target and callbacks stay on main thread",
+            "host OnDestroy cancels and cleans only its own operations",
+            "shared driver exists",
+            "driver destruction drains current transfers",
+            "new consumer reconnects after driver destruction"
+          ],
+          "observedRedirectStatus": "302"
+        },
+        {
+          "run": 2,
+          "passed": 29,
+          "failed": 0,
+          "skipped": 0,
+          "resultSha256": "5031e752f7b1408c6e86b3d94c8eb9fc27c750bed3c36c8120688c6f5bda7814",
+          "assertions": [
+            "Windows x64 Mono Player",
+            "serialized scene and prefab loaded",
+            "worker dispatch, repeated SendAsync returns same task, sent once",
+            "response snapshot survives release and clones bytes",
+            "server saw a single request",
+            "HTTP 404 is readable",
+            "raw POST copies request body",
+            "default redirect follows",
+            "redirectLimit=0 stays on original route",
+            "timeout produces connection-error snapshot distinct from cancellation",
+            "verified HTTPS using default certificate handler 200 ",
+            "pre-cancelled token opens no native request",
+            "unsent exchange abort",
+            "worker cancellation clears ownership and releases native once",
+            "queued download accepts cancel only once",
+            "queued cancellation cleanup",
+            "streaming leaves old target intact until commit",
+            "cross-client normalized-path conflict rejected once",
+            "active stream cancellation accepted",
+            "active cancel releases path, suppresses callback, peer finishes",
+            "released target can be reused and replaced with exactly one success callback",
+            "HTTP 503 preserves old file and reports failure once",
+            "retry delay cancellation accepted and prior partial cleaned",
+            "no retry or completion after cancellation",
+            "retry cancellation releases target and callbacks stay on main thread",
+            "host OnDestroy cancels and cleans only its own operations",
+            "shared driver exists",
+            "driver destruction drains current transfers",
+            "new consumer reconnects after driver destruction"
+          ],
+          "observedRedirectStatus": "302"
+        }
+      ]
+    },
+    "baseline": {
+      "build": {
+        "result": "PASS",
+        "stage": "baseline",
+        "package": "com.gonglei.ggframework.ggnetwork.transport@0.1.0-preview.5",
+        "source": "LocalTarball",
+        "assembly": "GGFramework.GGNetwork.Runtime",
+        "dependency": "com.unity.modules.unitywebrequest@1.0.0",
+        "platform": "StandaloneWindows64",
+        "backend": "Mono",
+        "unity": "6000.3.13f1",
+        "fingerprint": "205b7fb5ff18d2b46a3a3ce6ec1b43af|a37b11087a0c6a34eb7eee36723e78da|7c55851d5e3a3623bdb73ea03c598cf3fb9dac3115c94def33c790c74c4882e3|720482765f79b289e55e26e3036b0992565871459d239a0b08e1a7b0d9627bb2|7d086b7c38917cc7cfb2d670b94c7b98c4015464341ff839de4c14e7312222ce"
+      },
+      "buildReportSha256": "5e09de39d7be12ac76277d0ffbbeeb8eb9794b0d6195e142aa13b0f525465e94",
+      "lock": {
+        "dependencies": {
+          "com.gonglei.ggframework.ggnetwork.transport": {
+            "version": "file:../../com.gonglei.ggframework.ggnetwork.transport-0.1.0-preview.5.tgz",
+            "depth": 0,
+            "source": "local-tarball",
+            "dependencies": {
+              "com.unity.modules.unitywebrequest": "1.0.0"
+            }
+          },
+          "com.unity.modules.unitywebrequest": {
+            "version": "1.0.0",
+            "depth": 1,
+            "source": "builtin",
+            "dependencies": {}
+          }
+        }
+      },
+      "lockSha256": "07c05c732d8a95e72ac2537dc9ea43cb547732635c86b7dd0b17bb280860ff58",
+      "rounds": [
+        {
+          "run": 1,
+          "passed": 29,
+          "failed": 0,
+          "skipped": 0,
+          "resultSha256": "5031e752f7b1408c6e86b3d94c8eb9fc27c750bed3c36c8120688c6f5bda7814",
+          "assertions": [
+            "Windows x64 Mono Player",
+            "serialized scene and prefab loaded",
+            "worker dispatch, repeated SendAsync returns same task, sent once",
+            "response snapshot survives release and clones bytes",
+            "server saw a single request",
+            "HTTP 404 is readable",
+            "raw POST copies request body",
+            "default redirect follows",
+            "redirectLimit=0 stays on original route",
+            "timeout produces connection-error snapshot distinct from cancellation",
+            "verified HTTPS using default certificate handler 200 ",
+            "pre-cancelled token opens no native request",
+            "unsent exchange abort",
+            "worker cancellation clears ownership and releases native once",
+            "queued download accepts cancel only once",
+            "queued cancellation cleanup",
+            "streaming leaves old target intact until commit",
+            "cross-client normalized-path conflict rejected once",
+            "active stream cancellation accepted",
+            "active cancel releases path, suppresses callback, peer finishes",
+            "released target can be reused and replaced with exactly one success callback",
+            "HTTP 503 preserves old file and reports failure once",
+            "retry delay cancellation accepted and prior partial cleaned",
+            "no retry or completion after cancellation",
+            "retry cancellation releases target and callbacks stay on main thread",
+            "host OnDestroy cancels and cleans only its own operations",
+            "shared driver exists",
+            "driver destruction drains current transfers",
+            "new consumer reconnects after driver destruction"
+          ],
+          "observedRedirectStatus": "302"
+        }
+      ]
+    },
+    "upgrade": {
+      "build": {
+        "result": "PASS",
+        "stage": "upgrade",
+        "package": "com.gonglei.ggframework.ggnetwork.transport@1.0.0-rc.1",
+        "source": "LocalTarball",
+        "assembly": "GGFramework.GGNetwork.Runtime",
+        "dependency": "com.unity.modules.unitywebrequest@1.0.0",
+        "platform": "StandaloneWindows64",
+        "backend": "Mono",
+        "unity": "6000.3.13f1",
+        "fingerprint": "205b7fb5ff18d2b46a3a3ce6ec1b43af|a37b11087a0c6a34eb7eee36723e78da|7c55851d5e3a3623bdb73ea03c598cf3fb9dac3115c94def33c790c74c4882e3|720482765f79b289e55e26e3036b0992565871459d239a0b08e1a7b0d9627bb2|7d086b7c38917cc7cfb2d670b94c7b98c4015464341ff839de4c14e7312222ce"
+      },
+      "buildReportSha256": "9cb273b736266aaac7334e808a050a93230244fe7a90a94d13d459d3481e7ac9",
+      "lock": {
+        "dependencies": {
+          "com.gonglei.ggframework.ggnetwork.transport": {
+            "version": "file:../../com.gonglei.ggframework.ggnetwork.transport-1.0.0-rc.1.tgz",
+            "depth": 0,
+            "source": "local-tarball",
+            "dependencies": {
+              "com.unity.modules.unitywebrequest": "1.0.0"
+            }
+          },
+          "com.unity.modules.unitywebrequest": {
+            "version": "1.0.0",
+            "depth": 1,
+            "source": "builtin",
+            "dependencies": {}
+          }
+        }
+      },
+      "lockSha256": "30f68d5a554e9aa06ceec339e86864ff4a11f50997cf491f6834b93ae0a06e20",
+      "rounds": [
+        {
+          "run": 1,
+          "passed": 29,
+          "failed": 0,
+          "skipped": 0,
+          "resultSha256": "5031e752f7b1408c6e86b3d94c8eb9fc27c750bed3c36c8120688c6f5bda7814",
+          "assertions": [
+            "Windows x64 Mono Player",
+            "serialized scene and prefab loaded",
+            "worker dispatch, repeated SendAsync returns same task, sent once",
+            "response snapshot survives release and clones bytes",
+            "server saw a single request",
+            "HTTP 404 is readable",
+            "raw POST copies request body",
+            "default redirect follows",
+            "redirectLimit=0 stays on original route",
+            "timeout produces connection-error snapshot distinct from cancellation",
+            "verified HTTPS using default certificate handler 200 ",
+            "pre-cancelled token opens no native request",
+            "unsent exchange abort",
+            "worker cancellation clears ownership and releases native once",
+            "queued download accepts cancel only once",
+            "queued cancellation cleanup",
+            "streaming leaves old target intact until commit",
+            "cross-client normalized-path conflict rejected once",
+            "active stream cancellation accepted",
+            "active cancel releases path, suppresses callback, peer finishes",
+            "released target can be reused and replaced with exactly one success callback",
+            "HTTP 503 preserves old file and reports failure once",
+            "retry delay cancellation accepted and prior partial cleaned",
+            "no retry or completion after cancellation",
+            "retry cancellation releases target and callbacks stay on main thread",
+            "host OnDestroy cancels and cleans only its own operations",
+            "shared driver exists",
+            "driver destruction drains current transfers",
+            "new consumer reconnects after driver destruction"
+          ],
+          "observedRedirectStatus": "302"
+        }
+      ]
+    },
+    "rollback": {
+      "build": {
+        "result": "PASS",
+        "stage": "rollback",
+        "package": "com.gonglei.ggframework.ggnetwork.transport@0.1.0-preview.5",
+        "source": "LocalTarball",
+        "assembly": "GGFramework.GGNetwork.Runtime",
+        "dependency": "com.unity.modules.unitywebrequest@1.0.0",
+        "platform": "StandaloneWindows64",
+        "backend": "Mono",
+        "unity": "6000.3.13f1",
+        "fingerprint": "205b7fb5ff18d2b46a3a3ce6ec1b43af|a37b11087a0c6a34eb7eee36723e78da|7c55851d5e3a3623bdb73ea03c598cf3fb9dac3115c94def33c790c74c4882e3|720482765f79b289e55e26e3036b0992565871459d239a0b08e1a7b0d9627bb2|7d086b7c38917cc7cfb2d670b94c7b98c4015464341ff839de4c14e7312222ce"
+      },
+      "buildReportSha256": "4753ce06cc40114213fb61ee06eea826db9d8cebf1d07d0ed9aa14b3cc1dccdb",
+      "lock": {
+        "dependencies": {
+          "com.gonglei.ggframework.ggnetwork.transport": {
+            "version": "file:../../com.gonglei.ggframework.ggnetwork.transport-0.1.0-preview.5.tgz",
+            "depth": 0,
+            "source": "local-tarball",
+            "dependencies": {
+              "com.unity.modules.unitywebrequest": "1.0.0"
+            }
+          },
+          "com.unity.modules.unitywebrequest": {
+            "version": "1.0.0",
+            "depth": 1,
+            "source": "builtin",
+            "dependencies": {}
+          }
+        }
+      },
+      "lockSha256": "07c05c732d8a95e72ac2537dc9ea43cb547732635c86b7dd0b17bb280860ff58",
+      "rounds": [
+        {
+          "run": 1,
+          "passed": 29,
+          "failed": 0,
+          "skipped": 0,
+          "resultSha256": "5031e752f7b1408c6e86b3d94c8eb9fc27c750bed3c36c8120688c6f5bda7814",
+          "assertions": [
+            "Windows x64 Mono Player",
+            "serialized scene and prefab loaded",
+            "worker dispatch, repeated SendAsync returns same task, sent once",
+            "response snapshot survives release and clones bytes",
+            "server saw a single request",
+            "HTTP 404 is readable",
+            "raw POST copies request body",
+            "default redirect follows",
+            "redirectLimit=0 stays on original route",
+            "timeout produces connection-error snapshot distinct from cancellation",
+            "verified HTTPS using default certificate handler 200 ",
+            "pre-cancelled token opens no native request",
+            "unsent exchange abort",
+            "worker cancellation clears ownership and releases native once",
+            "queued download accepts cancel only once",
+            "queued cancellation cleanup",
+            "streaming leaves old target intact until commit",
+            "cross-client normalized-path conflict rejected once",
+            "active stream cancellation accepted",
+            "active cancel releases path, suppresses callback, peer finishes",
+            "released target can be reused and replaced with exactly one success callback",
+            "HTTP 503 preserves old file and reports failure once",
+            "retry delay cancellation accepted and prior partial cleaned",
+            "no retry or completion after cancellation",
+            "retry cancellation releases target and callbacks stay on main thread",
+            "host OnDestroy cancels and cleans only its own operations",
+            "shared driver exists",
+            "driver destruction drains current transfers",
+            "new consumer reconnects after driver destruction"
+          ],
+          "observedRedirectStatus": "302"
+        }
+      ]
+    }
+  },
+  "demo": {
+    "demoCommit": "221a7a0b6d7199e3f734144697f0405271d410dc",
+    "transport": {
+      "tag": "1.0.0-rc.1",
+      "file": "com.gonglei.ggframework.ggnetwork.transport-1.0.0-rc.1.tgz",
+      "version": "1.0.0-rc.1",
+      "sha256": "de0f04be559c7e6a2fb3000723be442f53002071bc5d703a6a6496dc85bc90e9"
+    },
+    "otherPackages": {
+      "com.gonglei.ggframework.core": {
+        "commit": "7bb636fafc54521676da4e7ac08a7d98e4ad9876",
+        "version": "0.4.0-preview.3"
+      },
+      "com.gonglei.ggframework.core.audio": {
+        "commit": "10dcb4e05dfaed3fdb683028c5400360c44bd49d",
+        "version": "0.1.0-preview.2"
+      },
+      "com.gonglei.ggframework.core.persistence": {
+        "commit": "10dcb4e05dfaed3fdb683028c5400360c44bd49d",
+        "version": "0.1.0-preview.1"
+      },
+      "com.gonglei.ggframework.ggnetwork.httpdns": {
+        "commit": "35d90b2221ff6f0fc2bf077672cc417347040cf1",
+        "version": "0.1.0-preview.2"
+      },
+      "com.gonglei.ggframework.ggnetwork.websocket": {
+        "commit": "faaf563ac508046e2b88c02e8c33be65392bfa4e",
+        "version": "0.1.0-preview.1"
+      },
+      "com.gonglei.ggframework.ggresource.groups": {
+        "commit": "747d8a0dc0897d4e116f434cf1a2a0c07aea7995",
+        "version": "0.1.0-preview.1"
+      },
+      "com.gonglei.ggframework.ggresource.nativebundles": {
+        "commit": "666856737c5a4653ebd8dcea181aae4edcd69c79",
+        "version": "0.1.0-preview.1"
+      },
+      "com.gonglei.ggframework.ggresource.versioning": {
+        "commit": "fb82f48dd87934ad800cc98716f3bf1b920df46a",
+        "version": "0.1.0-preview.1"
+      },
+      "com.gonglei.ggframework.ggui.ugui": {
+        "commit": "e9fd344bde99ac684ffe63c7fc21e8a278a23066",
+        "version": "0.1.0-preview.4"
+      },
+      "com.gonglei.ggframework.gguser.auth": {
+        "commit": "26f93c5918e0f31f1af9fa39984c61cb039e7f1f",
+        "version": "0.1.0-preview.1"
+      },
+      "com.gonglei.ggframework.gguser.auth.ggnetwork": {
+        "commit": "26f93c5918e0f31f1af9fa39984c61cb039e7f1f",
+        "version": "0.1.0-preview.1"
+      },
+      "com.gonglei.ggframework.gguser.channels": {
+        "commit": "f30d0c8ce2b3c7e17995469e65a0a0c2ee6957b7",
+        "version": "0.1.0-preview.1"
+      }
+    },
+    "editMode": {
+      "passed": 158,
+      "total": 158,
+      "failed": 0,
+      "skipped": 0,
+      "reportSha256": "61eb5b0cb733239593a239c28ab482c32ca12e85e9acd71b2815dbd64cb6718f",
+      "lock": {
+        "data": {
+          "dependencies": {
+            "com.gonglei.ggframework.core": {
+              "version": "file:<qualification-root>/demo-pins/com.gonglei.ggframework.core",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {}
+            },
+            "com.gonglei.ggframework.core.audio": {
+              "version": "file:<qualification-root>/demo-pins/com.gonglei.ggframework.core.audio/Optional~/Audio",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.modules.audio": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.core.persistence": {
+              "version": "file:<qualification-root>/demo-pins/com.gonglei.ggframework.core.persistence/Optional~/Persistence",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {}
+            },
+            "com.gonglei.ggframework.ggnetwork.httpdns": {
+              "version": "file:<qualification-root>/demo-pins/com.gonglei.ggframework.ggnetwork.httpdns/HttpDNS",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.gonglei.ggframework.ggnetwork.transport": "0.1.0-preview.5",
+                "com.unity.modules.jsonserialize": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.ggnetwork.transport": {
+              "version": "file:<qualification-root>/com.gonglei.ggframework.ggnetwork.transport-1.0.0-rc.1.tgz",
+              "depth": 0,
+              "source": "local-tarball",
+              "dependencies": {
+                "com.unity.modules.unitywebrequest": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.ggnetwork.websocket": {
+              "version": "file:<qualification-root>/demo-pins/com.gonglei.ggframework.ggnetwork.websocket/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {}
+            },
+            "com.gonglei.ggframework.ggresource.groups": {
+              "version": "file:<qualification-root>/demo-pins/com.gonglei.ggframework.ggresource.groups/GGResource/Packages/com.gonglei.ggframework.ggresource.groups",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {}
+            },
+            "com.gonglei.ggframework.ggresource.nativebundles": {
+              "version": "file:<qualification-root>/demo-pins/com.gonglei.ggframework.ggresource.nativebundles/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.modules.assetbundle": "1.0.0",
+                "com.unity.modules.unitywebrequest": "1.0.0",
+                "com.unity.modules.unitywebrequestassetbundle": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.ggresource.versioning": {
+              "version": "file:<qualification-root>/demo-pins/com.gonglei.ggframework.ggresource.versioning/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.modules.jsonserialize": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.ggui.ugui": {
+              "version": "file:<qualification-root>/demo-pins/com.gonglei.ggframework.ggui.ugui/UGUI",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.ugui": "2.0.0",
+                "com.unity.modules.animation": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.gguser.auth": {
+              "version": "file:<qualification-root>/demo-pins/com.gonglei.ggframework.gguser.auth/GGUser/Packages/com.gonglei.ggframework.gguser.auth",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.nuget.newtonsoft-json": "3.2.2"
+              }
+            },
+            "com.gonglei.ggframework.gguser.auth.ggnetwork": {
+              "version": "file:<qualification-root>/demo-pins/com.gonglei.ggframework.gguser.auth.ggnetwork/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.gonglei.ggframework.gguser.auth": "0.1.0-preview.1",
+                "com.gonglei.ggframework.ggnetwork.transport": "0.1.0-preview.3"
+              }
+            },
+            "com.gonglei.ggframework.gguser.channels": {
+              "version": "file:<qualification-root>/demo-pins/com.gonglei.ggframework.gguser.channels/GGUser/Packages/com.gonglei.ggframework.gguser.channels",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.gonglei.ggframework.core": "0.2.0"
+              }
+            },
+            "com.unity.2d.sprite": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.2d.tilemap": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.tilemap": "1.0.0",
+                "com.unity.modules.uielements": "1.0.0"
+              }
+            },
+            "com.unity.ads": {
+              "version": "4.16.4",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.ugui": "1.0.0",
+                "com.unity.modules.androidjni": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.ai.navigation": {
+              "version": "2.0.12",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.modules.ai": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.analytics": {
+              "version": "3.8.2",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.ugui": "1.0.0",
+                "com.unity.services.analytics": "1.0.4"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.collab-proxy": {
+              "version": "2.12.4",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {},
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.ext.nunit": {
+              "version": "2.0.5",
+              "depth": 1,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.ide.rider": {
+              "version": "3.0.39",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.ext.nunit": "1.0.6"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.ide.visualstudio": {
+              "version": "2.0.26",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.test-framework": "1.1.33"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.ide.vscode": {
+              "version": "1.2.3",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {},
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.multiplayer.center": {
+              "version": "1.0.1",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.uielements": "1.0.0"
+              }
+            },
+            "com.unity.nuget.newtonsoft-json": {
+              "version": "3.2.2",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {},
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.purchasing": {
+              "version": "4.15.0",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.ugui": "1.0.0",
+                "com.unity.services.core": "1.12.5",
+                "com.unity.modules.androidjni": "1.0.0",
+                "com.unity.modules.jsonserialize": "1.0.0",
+                "com.unity.modules.unitywebrequest": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.services.analytics": {
+              "version": "6.3.0",
+              "depth": 1,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.ugui": "1.0.0",
+                "com.unity.services.core": "1.16.0",
+                "com.unity.modules.jsonserialize": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.services.core": {
+              "version": "1.16.0",
+              "depth": 1,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.modules.androidjni": "1.0.0",
+                "com.unity.nuget.newtonsoft-json": "3.2.1",
+                "com.unity.modules.unitywebrequest": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.test-framework": {
+              "version": "1.6.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.ext.nunit": "2.0.3",
+                "com.unity.modules.imgui": "1.0.0",
+                "com.unity.modules.jsonserialize": "1.0.0"
+              }
+            },
+            "com.unity.timeline": {
+              "version": "1.8.12",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.modules.audio": "1.0.0",
+                "com.unity.modules.director": "1.0.0",
+                "com.unity.modules.animation": "1.0.0",
+                "com.unity.modules.particlesystem": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.ugui": {
+              "version": "2.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.ui": "1.0.0",
+                "com.unity.modules.imgui": "1.0.0"
+              }
+            },
+            "com.unity.xr.legacyinputhelpers": {
+              "version": "2.1.13",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.modules.vr": "1.0.0",
+                "com.unity.modules.xr": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.modules.accessibility": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.adaptiveperformance": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.subsystems": "1.0.0"
+              }
+            },
+            "com.unity.modules.ai": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.androidjni": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.animation": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.assetbundle": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.audio": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.cloth": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.physics": "1.0.0"
+              }
+            },
+            "com.unity.modules.director": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.audio": "1.0.0",
+                "com.unity.modules.animation": "1.0.0"
+              }
+            },
+            "com.unity.modules.hierarchycore": {
+              "version": "1.0.0",
+              "depth": 1,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.imageconversion": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.imgui": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.jsonserialize": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.particlesystem": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.physics": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.physics2d": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.screencapture": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.imageconversion": "1.0.0"
+              }
+            },
+            "com.unity.modules.subsystems": {
+              "version": "1.0.0",
+              "depth": 1,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.jsonserialize": "1.0.0"
+              }
+            },
+            "com.unity.modules.terrain": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.terrainphysics": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.physics": "1.0.0",
+                "com.unity.modules.terrain": "1.0.0"
+              }
+            },
+            "com.unity.modules.tilemap": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.physics2d": "1.0.0"
+              }
+            },
+            "com.unity.modules.ui": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.uielements": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.ui": "1.0.0",
+                "com.unity.modules.imgui": "1.0.0",
+                "com.unity.modules.jsonserialize": "1.0.0",
+                "com.unity.modules.hierarchycore": "1.0.0",
+                "com.unity.modules.physics": "1.0.0"
+              }
+            },
+            "com.unity.modules.umbra": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.unityanalytics": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.unitywebrequest": "1.0.0",
+                "com.unity.modules.jsonserialize": "1.0.0"
+              }
+            },
+            "com.unity.modules.unitywebrequest": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.unitywebrequestassetbundle": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.assetbundle": "1.0.0",
+                "com.unity.modules.unitywebrequest": "1.0.0"
+              }
+            },
+            "com.unity.modules.unitywebrequestaudio": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.unitywebrequest": "1.0.0",
+                "com.unity.modules.audio": "1.0.0"
+              }
+            },
+            "com.unity.modules.unitywebrequesttexture": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.unitywebrequest": "1.0.0",
+                "com.unity.modules.imageconversion": "1.0.0"
+              }
+            },
+            "com.unity.modules.unitywebrequestwww": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.unitywebrequest": "1.0.0",
+                "com.unity.modules.unitywebrequestassetbundle": "1.0.0",
+                "com.unity.modules.unitywebrequestaudio": "1.0.0",
+                "com.unity.modules.audio": "1.0.0",
+                "com.unity.modules.assetbundle": "1.0.0",
+                "com.unity.modules.imageconversion": "1.0.0"
+              }
+            },
+            "com.unity.modules.vectorgraphics": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.uielements": "1.0.0",
+                "com.unity.modules.imageconversion": "1.0.0",
+                "com.unity.modules.imgui": "1.0.0"
+              }
+            },
+            "com.unity.modules.vehicles": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.physics": "1.0.0"
+              }
+            },
+            "com.unity.modules.video": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.audio": "1.0.0",
+                "com.unity.modules.ui": "1.0.0",
+                "com.unity.modules.unitywebrequest": "1.0.0"
+              }
+            },
+            "com.unity.modules.vr": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.jsonserialize": "1.0.0",
+                "com.unity.modules.physics": "1.0.0",
+                "com.unity.modules.xr": "1.0.0"
+              }
+            },
+            "com.unity.modules.wind": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.xr": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.physics": "1.0.0",
+                "com.unity.modules.jsonserialize": "1.0.0",
+                "com.unity.modules.subsystems": "1.0.0"
+              }
+            }
+          }
+        },
+        "sha256": "5110b85d6b4d3833934853f5db8a5e1f1b540c935781287fc41c814e2b993ced"
+      }
+    },
+    "playerSmoke": {
+      "passed": 103,
+      "failed": 0,
+      "reportSha256": "f26b9e351dc6615e76dc6e70236c51d10832b73932788ba1c97fc0dbd5bf82d8",
+      "assertions": [
+        "PASS: FSM guard rejects without coins",
+        "PASS: Typed event delivers payload",
+        "PASS: Unsubscribe stops delivery",
+        "PASS: FSM guard permits after event",
+        "PASS: Pool reuses same instance",
+        "PASS: Async completion observed on main thread",
+        "PASS: Audio reuses two voices for three effect plays",
+        "PASS: Audio pauses music and holds its position",
+        "PASS: Audio resumes music from the paused position",
+        "PASS: Persistence rejects stale write and retains backup (run 1)",
+        "PASS: Persistence rejects stale write and retains backup (run 2)",
+        "PASS: GGResource Groups loads a runtime copy from Unity Resources",
+        "PASS: Resource cache preserves identity and retains",
+        "PASS: Missing Resources read preserves the retained cache entry",
+        "PASS: Shared resource survives first release",
+        "PASS: Final Groups release destroys the runtime copy and preserves its source",
+        "PASS: Missing Resources read finishes with an empty cache",
+        "PASS: Successful Resources reload recovers after a miss",
+        "PASS: Manifest and real AssetBundle: AssetBundle 加载成功：{",
+        "PASS: Both group batches complete in parallel",
+        "PASS: First group release preserves the shared asset and its bundles",
+        "PASS: Final group release destroys the shared asset and unloads both bundles",
+        "PASS: File download streams and commits the complete large payload",
+        "PASS: Active file download accepted cancellation",
+        "PASS: File download cancels an active transfer and removes its temporary file",
+        "PASS: Waiting file download accepted cancellation",
+        "PASS: File download cancels during retry wait without another request",
+        "PASS: File download failure preserves the original file and removes its temporary file",
+        "PASS: File download owner disposes its active transfer",
+        "PASS: File download owner closes independently and can reopen the same destination",
+        "PASS: HttpDNS concurrent loopback lookups send one resolver request",
+        "PASS: HttpDNS reuses a cached answer before its TTL",
+        "PASS: HttpDNS requests a fresh answer at the TTL boundary",
+        "PASS: HttpDNS failure discards expired data and sends the request to the original domain",
+        "PASS: HttpDNS disposal cancels waiters and discards a late loopback answer",
+        "PASS: Legacy HTTP GET keeps signing, headers, handle state and main-thread callbacks",
+        "PASS: Legacy ToLua POST keeps JSON signing, UTF-8 body and string callback",
+        "PASS: Legacy HTTP POST overloads preserve string form and WWWForm multipart data",
+        "PASS: Legacy HTTP retry reports HTTP status to C# and ToLua and sends one confirmed retry",
+        "PASS: Legacy HTTP business warnings, declined retries and aborts preserve callback behavior",
+        "PASS: Legacy HTTP timeouts complete the handle and request retry confirmation",
+        "PASS: ToLua low-level GET and POST return readable Demo request handles",
+        "PASS: ToLua HTTP and download Abort notify their handle callbacks exactly once",
+        "PASS: Legacy DownloadSystem leaves .NET certificate validation untouched",
+        "PASS: Legacy DownloadSystem reports progress while preserving the installed file",
+        "PASS: Legacy DownloadSystem reports total bytes and completes once after committing the file",
+        "PASS: Legacy DownloadSystem Abort and ClearDownLoad each notify cancellation once after cleanup",
+        "PASS: Legacy DownloadSystem failure preserves the original and cancelled retries never resend",
+        "PASS: Legacy PackageSystem startup callbacks still complete immediately",
+        "PASS: Legacy PackageSystem retries and syncs the manifest, file and version",
+        "PASS: Legacy PackageSystem preserves its progress and completion callbacks",
+        "PASS: Legacy PackageSystem cancels a partial transfer and preserves the installed cache",
+        "PASS: Legacy PackageSystem reports failure once and preserves staged and installed files",
+        "PASS: Native HTTP loader reads the loopback Bundle",
+        "PASS: Hot update downloads the v1 manifest and Bundle over HTTP",
+        "PASS: Hot update activates v1 and reads its real Bundle",
+        "PASS: Hot update switches to v2 and keeps v1",
+        "PASS: Hot update rejects corrupt v3 and still reads v2",
+        "PASS: Hot update recovers the v1 Bundle after active v2 is lost",
+        "PASS: Budget cache protects active textures above budget",
+        "PASS: Budget scope retains A and destroys idle B",
+        "PASS: Zero budget still preserves protected textures",
+        "PASS: Ending budget scope releases all idle textures",
+        "PASS: Budget LRU touch keeps newest idle A",
+        "PASS: Budget queue deduplicates and bounds admission",
+        "PASS: Budget queue completion pumps FIFO C",
+        "PASS: Budget queue ignores duplicate completion",
+        "PASS: Budget queue rejects cancelled same-key callback",
+        "PASS: Budget queue applies concurrency changes",
+        "PASS: Budget queue reaches empty terminal state",
+        "PASS: Packaged GGUI opens a window owned by the current page",
+        "PASS: HideAllWindows tolerates dictionary removal",
+        "PASS: Back restores page and hides owned window without dialog",
+        "PASS: Packaged GGUI ignores the previous page result when opening Inventory",
+        "PASS: Packaged GGUI ignores the previous page result when opening Home",
+        "PASS: Channel SDK emits one login failure",
+        "PASS: Channel SDK retries login successfully",
+        "PASS: Channel SDK emits one payment success",
+        "PASS: Channel SDK emits one payment failure",
+        "PASS: Channel SDK emits one payment cancellation",
+        "PASS: Channel SDK emits one logout and clears the session",
+        "PASS: Channel SDK can relogin with the saved UID",
+        "PASS: Game server login reads the protected profile",
+        "PASS: Game server 401 refreshes and retries",
+        "PASS: Rejected game server refresh requires a fresh login",
+        "PASS: Fresh game server login restores access",
+        "PASS: Game server logout revokes the session",
+        "PASS: Concurrent game server 401 responses share one refresh",
+        "PASS: Late successful refresh cannot restore a logged-out game server session",
+        "PASS: WebSocket handshake returns a session and initial push",
+        "PASS: WebSocket request echoes Unicode",
+        "PASS: WebSocket notification receives server push",
+        "PASS: WebSocket peer close reconnects with a new session",
+        "PASS: WebSocket request succeeds after reconnect",
+        "PASS: WebSocket disconnect cancels a pending reconnect",
+        "PASS: WebSocket ignores a late push from a previous session",
+        "PASS: Real loopback HTTP 200",
+        "PASS: Business error feedback",
+        "PASS: Manual HTTP retry sends exactly one request",
+        "PASS: Cancel retry leaves HTTP idle",
+        "PASS: Cancel in-flight HTTP request clears the active attempt",
+        "PASS: HTTP recovers after failure",
+        "PASS: ToLua executes editable rule and returns result"
+      ],
+      "lock": {
+        "data": {
+          "dependencies": {
+            "com.gonglei.ggframework.core": {
+              "version": "file:<qualification-root>/demo-pins/com.gonglei.ggframework.core",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {}
+            },
+            "com.gonglei.ggframework.core.audio": {
+              "version": "file:<qualification-root>/demo-pins/com.gonglei.ggframework.core.audio/Optional~/Audio",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.modules.audio": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.core.persistence": {
+              "version": "file:<qualification-root>/demo-pins/com.gonglei.ggframework.core.persistence/Optional~/Persistence",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {}
+            },
+            "com.gonglei.ggframework.ggnetwork.httpdns": {
+              "version": "file:<qualification-root>/demo-pins/com.gonglei.ggframework.ggnetwork.httpdns/HttpDNS",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.gonglei.ggframework.ggnetwork.transport": "0.1.0-preview.5",
+                "com.unity.modules.jsonserialize": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.ggnetwork.transport": {
+              "version": "file:<qualification-root>/com.gonglei.ggframework.ggnetwork.transport-1.0.0-rc.1.tgz",
+              "depth": 0,
+              "source": "local-tarball",
+              "dependencies": {
+                "com.unity.modules.unitywebrequest": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.ggnetwork.websocket": {
+              "version": "file:<qualification-root>/demo-pins/com.gonglei.ggframework.ggnetwork.websocket/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {}
+            },
+            "com.gonglei.ggframework.ggresource.groups": {
+              "version": "file:<qualification-root>/demo-pins/com.gonglei.ggframework.ggresource.groups/GGResource/Packages/com.gonglei.ggframework.ggresource.groups",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {}
+            },
+            "com.gonglei.ggframework.ggresource.nativebundles": {
+              "version": "file:<qualification-root>/demo-pins/com.gonglei.ggframework.ggresource.nativebundles/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.modules.assetbundle": "1.0.0",
+                "com.unity.modules.unitywebrequest": "1.0.0",
+                "com.unity.modules.unitywebrequestassetbundle": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.ggresource.versioning": {
+              "version": "file:<qualification-root>/demo-pins/com.gonglei.ggframework.ggresource.versioning/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.modules.jsonserialize": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.ggui.ugui": {
+              "version": "file:<qualification-root>/demo-pins/com.gonglei.ggframework.ggui.ugui/UGUI",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.ugui": "2.0.0",
+                "com.unity.modules.animation": "1.0.0"
+              }
+            },
+            "com.gonglei.ggframework.gguser.auth": {
+              "version": "file:<qualification-root>/demo-pins/com.gonglei.ggframework.gguser.auth/GGUser/Packages/com.gonglei.ggframework.gguser.auth",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.unity.nuget.newtonsoft-json": "3.2.2"
+              }
+            },
+            "com.gonglei.ggframework.gguser.auth.ggnetwork": {
+              "version": "file:<qualification-root>/demo-pins/com.gonglei.ggframework.gguser.auth.ggnetwork/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.gonglei.ggframework.gguser.auth": "0.1.0-preview.1",
+                "com.gonglei.ggframework.ggnetwork.transport": "0.1.0-preview.3"
+              }
+            },
+            "com.gonglei.ggframework.gguser.channels": {
+              "version": "file:<qualification-root>/demo-pins/com.gonglei.ggframework.gguser.channels/GGUser/Packages/com.gonglei.ggframework.gguser.channels",
+              "depth": 0,
+              "source": "local",
+              "dependencies": {
+                "com.gonglei.ggframework.core": "0.2.0"
+              }
+            },
+            "com.unity.2d.sprite": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.2d.tilemap": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.tilemap": "1.0.0",
+                "com.unity.modules.uielements": "1.0.0"
+              }
+            },
+            "com.unity.ads": {
+              "version": "4.16.4",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.ugui": "1.0.0",
+                "com.unity.modules.androidjni": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.ai.navigation": {
+              "version": "2.0.12",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.modules.ai": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.analytics": {
+              "version": "3.8.2",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.ugui": "1.0.0",
+                "com.unity.services.analytics": "1.0.4"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.collab-proxy": {
+              "version": "2.12.4",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {},
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.ext.nunit": {
+              "version": "2.0.5",
+              "depth": 1,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.ide.rider": {
+              "version": "3.0.39",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.ext.nunit": "1.0.6"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.ide.visualstudio": {
+              "version": "2.0.26",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.test-framework": "1.1.33"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.ide.vscode": {
+              "version": "1.2.3",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {},
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.multiplayer.center": {
+              "version": "1.0.1",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.uielements": "1.0.0"
+              }
+            },
+            "com.unity.nuget.newtonsoft-json": {
+              "version": "3.2.2",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {},
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.purchasing": {
+              "version": "4.15.0",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.ugui": "1.0.0",
+                "com.unity.services.core": "1.12.5",
+                "com.unity.modules.androidjni": "1.0.0",
+                "com.unity.modules.jsonserialize": "1.0.0",
+                "com.unity.modules.unitywebrequest": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.services.analytics": {
+              "version": "6.3.0",
+              "depth": 1,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.ugui": "1.0.0",
+                "com.unity.services.core": "1.16.0",
+                "com.unity.modules.jsonserialize": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.services.core": {
+              "version": "1.16.0",
+              "depth": 1,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.modules.androidjni": "1.0.0",
+                "com.unity.nuget.newtonsoft-json": "3.2.1",
+                "com.unity.modules.unitywebrequest": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.test-framework": {
+              "version": "1.6.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.ext.nunit": "2.0.3",
+                "com.unity.modules.imgui": "1.0.0",
+                "com.unity.modules.jsonserialize": "1.0.0"
+              }
+            },
+            "com.unity.timeline": {
+              "version": "1.8.12",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.modules.audio": "1.0.0",
+                "com.unity.modules.director": "1.0.0",
+                "com.unity.modules.animation": "1.0.0",
+                "com.unity.modules.particlesystem": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.ugui": {
+              "version": "2.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.ui": "1.0.0",
+                "com.unity.modules.imgui": "1.0.0"
+              }
+            },
+            "com.unity.xr.legacyinputhelpers": {
+              "version": "2.1.13",
+              "depth": 0,
+              "source": "registry",
+              "dependencies": {
+                "com.unity.modules.vr": "1.0.0",
+                "com.unity.modules.xr": "1.0.0"
+              },
+              "url": "https://packages.unity.com"
+            },
+            "com.unity.modules.accessibility": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.adaptiveperformance": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.subsystems": "1.0.0"
+              }
+            },
+            "com.unity.modules.ai": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.androidjni": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.animation": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.assetbundle": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.audio": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.cloth": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.physics": "1.0.0"
+              }
+            },
+            "com.unity.modules.director": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.audio": "1.0.0",
+                "com.unity.modules.animation": "1.0.0"
+              }
+            },
+            "com.unity.modules.hierarchycore": {
+              "version": "1.0.0",
+              "depth": 1,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.imageconversion": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.imgui": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.jsonserialize": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.particlesystem": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.physics": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.physics2d": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.screencapture": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.imageconversion": "1.0.0"
+              }
+            },
+            "com.unity.modules.subsystems": {
+              "version": "1.0.0",
+              "depth": 1,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.jsonserialize": "1.0.0"
+              }
+            },
+            "com.unity.modules.terrain": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.terrainphysics": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.physics": "1.0.0",
+                "com.unity.modules.terrain": "1.0.0"
+              }
+            },
+            "com.unity.modules.tilemap": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.physics2d": "1.0.0"
+              }
+            },
+            "com.unity.modules.ui": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.uielements": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.ui": "1.0.0",
+                "com.unity.modules.imgui": "1.0.0",
+                "com.unity.modules.jsonserialize": "1.0.0",
+                "com.unity.modules.hierarchycore": "1.0.0",
+                "com.unity.modules.physics": "1.0.0"
+              }
+            },
+            "com.unity.modules.umbra": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.unityanalytics": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.unitywebrequest": "1.0.0",
+                "com.unity.modules.jsonserialize": "1.0.0"
+              }
+            },
+            "com.unity.modules.unitywebrequest": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.unitywebrequestassetbundle": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.assetbundle": "1.0.0",
+                "com.unity.modules.unitywebrequest": "1.0.0"
+              }
+            },
+            "com.unity.modules.unitywebrequestaudio": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.unitywebrequest": "1.0.0",
+                "com.unity.modules.audio": "1.0.0"
+              }
+            },
+            "com.unity.modules.unitywebrequesttexture": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.unitywebrequest": "1.0.0",
+                "com.unity.modules.imageconversion": "1.0.0"
+              }
+            },
+            "com.unity.modules.unitywebrequestwww": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.unitywebrequest": "1.0.0",
+                "com.unity.modules.unitywebrequestassetbundle": "1.0.0",
+                "com.unity.modules.unitywebrequestaudio": "1.0.0",
+                "com.unity.modules.audio": "1.0.0",
+                "com.unity.modules.assetbundle": "1.0.0",
+                "com.unity.modules.imageconversion": "1.0.0"
+              }
+            },
+            "com.unity.modules.vectorgraphics": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.uielements": "1.0.0",
+                "com.unity.modules.imageconversion": "1.0.0",
+                "com.unity.modules.imgui": "1.0.0"
+              }
+            },
+            "com.unity.modules.vehicles": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.physics": "1.0.0"
+              }
+            },
+            "com.unity.modules.video": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.audio": "1.0.0",
+                "com.unity.modules.ui": "1.0.0",
+                "com.unity.modules.unitywebrequest": "1.0.0"
+              }
+            },
+            "com.unity.modules.vr": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.jsonserialize": "1.0.0",
+                "com.unity.modules.physics": "1.0.0",
+                "com.unity.modules.xr": "1.0.0"
+              }
+            },
+            "com.unity.modules.wind": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {}
+            },
+            "com.unity.modules.xr": {
+              "version": "1.0.0",
+              "depth": 0,
+              "source": "builtin",
+              "dependencies": {
+                "com.unity.modules.physics": "1.0.0",
+                "com.unity.modules.jsonserialize": "1.0.0",
+                "com.unity.modules.subsystems": "1.0.0"
+              }
+            }
+          }
+        },
+        "sha256": "5110b85d6b4d3833934853f5db8a5e1f1b540c935781287fc41c814e2b993ced"
+      }
+    }
+  }
+}

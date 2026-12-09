@@ -1,0 +1,51 @@
+GGFramework.GGNetwork.Transport.FileDownloadClient
+  DownloadTask Download(System.String, System.String, System.Action`1[System.Single], System.Action`1[System.Int32], System.Action`1[System.String])
+  Void .ctor(Int32, Int32, Double)
+  Void CancelAll()
+  Void Dispose()
+GGFramework.GGNetwork.Transport.FileDownloadClient+DownloadTask
+  Boolean Cancel()
+  Boolean IsCancellationRequested
+  Boolean IsDone
+  Boolean IsWaitingToRetry
+GGFramework.GGNetwork.Transport.RawHttpClient
+  Boolean IsClosed
+  GGFramework.GGNetwork.Transport.RawHttpExchange Create(GGFramework.GGNetwork.Transport.RawHttpRequest)
+  Int32 CancelledCount
+  Int32 CompletedCount
+  Int32 CreatedCount
+  Int32 InFlightCount
+  Int32 ReleasedNativeCount
+  Int32 StartedCount
+  Void .ctor()
+  Void Dispose()
+GGFramework.GGNetwork.Transport.RawHttpExchange
+  Boolean IsDone
+  GGFramework.GGNetwork.Transport.RawHttpResponse Response
+  System.Collections.IEnumerator Send()
+  System.Threading.Tasks.Task`1[GGFramework.GGNetwork.Transport.RawHttpResponse] Completion
+  System.Threading.Tasks.Task`1[GGFramework.GGNetwork.Transport.RawHttpResponse] SendAsync(System.Threading.CancellationToken)
+  Void Abort()
+  Void Dispose()
+GGFramework.GGNetwork.Transport.RawHttpRequest
+  Boolean ExplicitCookiesOnly
+  Int32 TimeoutSeconds
+  System.Collections.Generic.IReadOnlyDictionary`2[System.String,System.String] Headers
+  System.Nullable`1[System.Int32] RedirectLimit
+  System.String Method
+  System.String Url
+  Void .ctor(System.String, System.String, Byte[], System.Collections.Generic.IEnumerable`1[System.Collections.Generic.KeyValuePair`2[System.String,System.String]], Int32, Boolean, System.Collections.Generic.IEnumerable`1[UnityEngine.Networking.IMultipartFormSection], System.Nullable`1[System.Int32])
+GGFramework.GGNetwork.Transport.RawHttpResponse
+  Boolean Cancelled
+  Boolean Succeeded
+  Byte[] Bytes
+  GGFramework.GGNetwork.Transport.RawHttpResponse Capture(UnityEngine.Networking.UnityWebRequest)
+  Int32 CompletionThreadId
+  Int64 StatusCode
+  Result Result
+  System.Collections.Generic.IReadOnlyDictionary`2[System.String,System.String] Headers
+  System.String Error
+  System.String Header(System.String)
+  System.String Text
+  System.String Url
+  UInt64 DownloadedBytes

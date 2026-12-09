@@ -35,10 +35,16 @@
 
 ## GGNetwork Transport
 
-- [ ] 锁定 `RawHttpClient`、请求和响应快照、`FileDownloadClient` 的契约。对照线程派发、单次发送、HTTP 错误、超时、取消、释放和回调行为。重试提示、业务错误处理、WebSocket 和 HttpDNS 各有独立范围。
-- [ ] 在 Player 验证实际 HTTPS、状态码与响应快照、重定向策略。验证未发送、进行中、等待重试、宿主销毁各阶段的取消。取消后资源释放且没有重复完成回调。
-- [ ] 验证流式落盘、成功替换、失败保留旧文件、临时文件清理、同一目标互斥。中断后允许重新发起任务，另一个宿主的任务继续正常。
-- [ ] 用独立宿主从固定候选包安装、升级、回退。以独立包范围核对程序集与依赖。
+**2026-12-09 实测候选 `1.0.0-rc.1`。** 同一候选 tarball 用于独立干净安装、升级阶段和 Demo。
+
+- [x] 明确首发 API 与支持范围。覆盖 raw HTTP 请求和响应快照、流式文件下载及宿主释放。实测环境为 Windows 上的 Unity `6000.3.13f1` 编辑器和 x64 Mono Player。独立包只依赖 Unity 内置 UnityWebRequest 模块。
+- [x] 全新独立宿主编译、构建并两次启动 Windows Player，每次 29 项断言通过。在 Player 实测默认信任链 HTTPS、状态码和快照、重定向、超时、单次发送与各阶段取消。
+- [x] 独立宿主验证流式落盘、成功替换、失败保留旧文件、临时文件清理、同目标互斥、取消后重用、回调线程与宿主隔离。
+- [x] 同一迁移宿主完成 `0.1.0-preview.5 → 1.0.0-rc.1 → 0.1.0-preview.5`。各阶段均构建并运行 Player，场景、Prefab 和旧缓存内容一致。回退锁文件与基线一致。
+- [x] 隔离 Demo 仅替换 Transport，Edit Mode 158/158 通过，Windows x64 Mono Player 冒烟 103 项通过。
+- [ ] 由维护人批准稳定成员、授权和支持范围。正式标签回读实际分发包与锁文件，首批正式组合另跑完整 Demo 回归。
+
+[Transport RC.1 验收记录](transport-rc1-verification.md) · [结果与校验值](evidence/transport-1.0.0-rc.1-results.json)
 
 ## GGUI UGUI/TMP
 
