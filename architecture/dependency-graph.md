@@ -24,7 +24,7 @@ graph TD
 
 ## 2. 当前依赖图（Phase 2 已完成：UPM git URL 单一源）
 
-Core 作为共享基础类的单一源，**5 个消费方均已**经 UPM git URL 引用并删除本地副本。
+Phase 2 完成了当时五个工程对 Core 的 UPM Git 接线。GGRendering 的 Effects 预览包也声明了 Core 依赖，安装时由宿主显式提供对应的 Core Git 版本。
 
 ```mermaid
 graph TD
@@ -35,6 +35,8 @@ graph TD
     GGUI -->|UPM git URL| Core
     GGUser -->|UPM git URL| Core
     Demo -->|UPM git URL| Core
+    Demo -->|固定 UPM Git 提交| Effects[GGRendering Effects]
+    Effects -->|Core 对象池| Core
 
     GGNetwork -->|UPM| ILRuntime[com.ourpalm.ilruntime]
 ```
@@ -64,6 +66,23 @@ flowchart LR
 实线表示包依赖，虚线表示完整工程的兼容入口复用同一份解析器源码。
 Demo 回环页通过已发布的 HttpDNS 包体验首次解析、缓存命中、TTL 刷新和失败后保留原域名。 [GGNetwork 架构图](https://github.com/gonglei007/GGFramework-GGNetwork/blob/main/README.md#架构) · [Demo HttpDNS 实验](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md#httpdns-回环体验)
 
+### Effects 的包依赖与命中特效
+
+```mermaid
+flowchart LR
+    Hit["Demo · 渲染 / 特效"]
+    Effects["GGRendering Effects UPM<br/>0.1.0-preview.1"]
+    Core["Core v0.4.0-preview.3<br/>Pool&lt;GameObject&gt;"]
+    Groups["GGResource Groups UPM<br/>0.1.0-preview.1"]
+    Prefab["Unity Resources<br/>命中粒子 Prefab"]
+    Hit -->|"直接固定到 15aefbc"| Effects
+    Hit -->|"Demo 适配器直接使用 747d8a0"| Groups
+    Effects -->|"包依赖 · 池化实例"| Core
+    Groups -->|"Demo 注入异步读取后端"| Prefab
+```
+
+Demo 适配器调用 `Resources.LoadAsync<GameObject>` 作为 Groups 的读取后端，并通过 `Listen(..., retain: true)` 持有 Prefab。Effects 接收适配器交付的 `EffectPrefabLease`，复用 Core 的 `Pool<GameObject>` 来管理播放、停止、归池和场景卸载清理。Effects 的框架包依赖为 Core，GGResource Groups 由 Demo 单独声明。 [Effects 包说明](https://github.com/gonglei007/GGFramework-GGRendering/blob/v0.1.0-preview.1/Effects/README.md) · [Demo 命中特效](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/effects-showcase.md)
+
 ## 3. Unity 版本矩阵
 
 | 仓库 | Unity 版本 | 默认分支 | Core 版本与声明 |
@@ -73,13 +92,14 @@ Demo 回环页通过已发布的 HttpDNS 包体验首次解析、缓存命中、
 | GGFramework-GGNetwork | 6000.3.13f1 | main | `v0.4.0-preview.3` · [manifest](https://github.com/gonglei007/GGFramework-GGNetwork/blob/main/GGNetwork/Packages/manifest.json) |
 | GGFramework-GGUI | 6000.3.13f1 | main | `v0.1.1` · [manifest](https://github.com/gonglei007/GGFramework-GGUI/blob/main/GGUI/Packages/manifest.json) |
 | GGFramework-GGUser | 6000.3.13f1 | main | `v0.2.0` · [manifest](https://github.com/gonglei007/GGFramework-GGUser/blob/main/GGUser/Packages/manifest.json) |
+| GGFramework-GGRendering | Effects 包声明 6000.3，验证使用 6000.3.13f1 | main | Effects `0.1.0-preview.1` 依赖 Core `0.4.0-preview.3` · [预览发布](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.1) · [包清单](https://github.com/gonglei007/GGFramework-GGRendering/blob/v0.1.0-preview.1/Effects/package.json) |
 | GGFramework-Demo | 6000.3.13f1 | main | `v0.4.0-preview.3`；Audio / Persistence 固定到 Core `10dcb4e` · [manifest](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/manifest.json) · [锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/packages-lock.json) |
 
 消费方以各工程的 manifest 与锁文件为准。Phase 2 当时统一采用 `v0.1.1`，后续各工程独立升级。
 
 ### Demo 独立包与兼容代码
 
-Demo 的 [manifest](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/manifest.json) 声明直接依赖，[锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/packages-lock.json) 记录实际解析。四个模块的发布仓维护各包接口，Demo 维护场景、回环服务、适配脚本和体验步骤。
+Demo 的 [manifest](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/manifest.json) 声明直接依赖，[锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/packages-lock.json) 记录实际解析。各包的发布仓维护接口，Demo 维护场景、回环服务、适配脚本和体验步骤。
 
 | 来源仓 | Demo 直接包与固定版本 | Demo 中的使用入口 |
 | --- | --- | --- |
@@ -88,6 +108,7 @@ Demo 的 [manifest](https://github.com/gonglei007/GGFramework-Demo/blob/main/uni
 | GGNetwork | Transport `0.1.0-preview.5`（`c988306`）；[HttpDNS `0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGNetwork/tree/httpdns-v0.1.0-preview.2/HttpDNS)（[`35d90b2`](https://github.com/gonglei007/GGFramework-GGNetwork/commit/35d90b2221ff6f0fc2bf077672cc417347040cf1)）；WebSocket `0.1.0-preview.1`（`faaf563`） | 回环 HTTP、文件下载、域名解析与回退、Pomelo 长连接 |
 | GGUI | UGUI `0.1.0-preview.4`（`e9fd344`） | 大厅导航、窗口、独立 UGUI 场景 |
 | GGUser | Game Server Auth 与 GGNetwork 适配器 `0.1.0-preview.1`（`26f93c5`）；Channel SDK Lifecycle `0.1.0-preview.1`（`f30d0c8`） | Token 刷新与重登、模拟渠道和支付 |
+| GGRendering | [Effects `0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.1)（[`15aefbc`](https://github.com/gonglei007/GGFramework-GGRendering/commit/15aefbcd5dd36bb46446e01b717aec134f80bf4c)） | [命中特效](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/effects-showcase.md)，覆盖异步加载、播放、提前停止、实例复用和场景卸载 |
 
 旧业务场景、部分旧热更 Prefab、Loxodon Simulation 与 ToLua 绑定继续使用兼容实现。旧 `HttpNetworkSystem`、`DownloadSystem` 和 `PackageSystem` 的资源下载已使用 Transport。旧 C# 与 ToLua 请求入口使用 Demo 自有请求句柄。完整 GGNetwork 工程中的 `HTTPDNSSystem` 与 Demo 中的独立包使用同一份解析器源码。具体体验与代码边界见 [Demo 体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md)。
 

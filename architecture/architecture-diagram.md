@@ -21,6 +21,7 @@ graph TD
         GGNetwork["GGNetwork<br/>HTTP / WS / Download"]
         GGUI["GGUI<br/>UI 框架"]
         GGUser["GGUser<br/>用户系统"]
+        Effects["GGRendering<br/>Effects 场景特效"]
     end
 
     subgraph L2["基础设施层（单一源）"]
@@ -40,15 +41,18 @@ graph TD
     Demo --> GGNetwork
     Demo --> GGUI
     Demo --> GGUser
+    Demo -->|"命中特效"| Effects
     Game --> GGResource
     Game --> GGNetwork
     Game --> GGUI
     Game --> GGUser
+    Game --> Effects
 
     GGResource --> Core
     GGNetwork --> Core
     GGUI --> Core
     GGUser --> Core
+    Effects -->|"对象池"| Core
 
     GGNetwork --> ILRuntime
     GGNetwork --> SimpleJson

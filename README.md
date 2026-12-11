@@ -6,7 +6,7 @@ GGFramework 跨模块架构的统一维护入口，集中记录模块职责、�
 
 ## 项目导航
 
-[Demo 体验](https://github.com/gonglei007/GGFramework-Demo) · **架构文档** · [Core](https://github.com/gonglei007/GGFramework-Core) · [GGResource](https://github.com/gonglei007/GGFramework-GGResource) · [GGNetwork](https://github.com/gonglei007/GGFramework-GGNetwork) · [GGUI](https://github.com/gonglei007/GGFramework-GGUI) · [GGUser](https://github.com/gonglei007/GGFramework-GGUser)
+[Demo 体验](https://github.com/gonglei007/GGFramework-Demo) · **架构文档** · [Core](https://github.com/gonglei007/GGFramework-Core) · [GGResource](https://github.com/gonglei007/GGFramework-GGResource) · [GGNetwork](https://github.com/gonglei007/GGFramework-GGNetwork) · [GGUI](https://github.com/gonglei007/GGFramework-GGUI) · [GGUser](https://github.com/gonglei007/GGFramework-GGUser) · [GGRendering](https://github.com/gonglei007/GGFramework-GGRendering)
 
 > **先体验整体框架**：[打开独立 Demo](https://github.com/gonglei007/GGFramework-Demo#快速开始)，体验资源、HTTP、UI、用户 SDK 与 Lua 的集成流程。[操作指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md) · [验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-verification.md)。
 
@@ -86,6 +86,9 @@ flowchart TB
         UI["GGUI"]
         User["GGUser"]
     end
+    subgraph RenderingRepo["GGFramework-GGRendering 仓库"]
+        Effects["Effects 预览 UPM 包"]
+    end
     subgraph DemoRepo["GGFramework-Demo 仓库"]
         Demo["开发者体验大厅"]
         Copies["Demo 内的集成源码副本"]
@@ -97,6 +100,8 @@ flowchart TB
     Demo -->|"Transport / HttpDNS / WebSocket"| Network
     Demo -->|"UGUI"| UI
     Demo -->|"Channel SDK / Game Server Auth + adapter"| User
+    Demo -->|"Effects · 命中特效"| Effects
+    Effects -->|"复用对象池"| Core
     Modules -->|"各模块均引用"| Core
     UI -.-> Resource
     Copies -.-> Resource
@@ -106,6 +111,8 @@ flowchart TB
 ```
 
 Demo 大厅通过 UPM 使用 Core 与各模块的独立包。旧 `ggsource` 场景、ToLua 绑定和旧热更 Prefab 仍保留兼容代码，其中旧 HTTP 和文件下载已经共用 Transport。GGUI 完整工程也保留资源实现副本。当前消费版本、固定提交与兼容边界见 [依赖图与矩阵](architecture/dependency-graph.md#demo-独立包与兼容代码)。
+
+Demo 的命中特效通过自身适配器使用 GGResource Groups 异步取得 Prefab 租约，再交给 Effects 管理播放、回收与场景清理。 [Effects 依赖关系](architecture/dependency-graph.md#effects-的包依赖与命中特效)
 
 ## 快速开始
 
@@ -123,6 +130,7 @@ Demo 大厅通过 UPM 使用 Core 与各模块的独立包。旧 `ggsource` 场�
 | GGNetwork | HTTP、WebSocket、HttpDNS、下载，提供独立 UPM 包和完整工程入口 | [接入方式](https://github.com/gonglei007/GGFramework-GGNetwork/blob/main/documents/quickstart.md) · [HttpDNS 依赖关系](architecture/dependency-graph.md#httpdns-的包依赖与兼容入口) |
 | GGUI | UGUI 分层、页面栈与窗口独立 UPM 包，另有 NGUI 完整工程 | [选择 UI 接入方式](https://github.com/gonglei007/GGFramework-GGUI#快速开始) |
 | GGUser | 渠道 SDK 生命周期、游戏服会话和 GGNetwork 认证适配独立 UPM 包，另有旧 SDK 与聚合平台完整工程 | [选择登录路径](https://github.com/gonglei007/GGFramework-GGUser#快速开始) · [游戏服会话](https://github.com/gonglei007/GGFramework-GGUser/blob/main/documents/game-server-session.md) |
+| GGRendering | 场景特效的独立 UPM 预览包，管理异步获取后的播放、实例复用和场景清理 | [Effects 预览发布](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.1) · [Demo 命中特效](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/effects-showcase.md) |
 | Demo | 独立 UPM 包集成、旧场景兼容与体验入口 | [体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md) |
 | Docs | 跨模块架构与 ADR | [技术方案](architecture/technical-solution.md) |
 
