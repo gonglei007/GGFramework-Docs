@@ -10,6 +10,22 @@ GGFramework 跨模块架构的统一维护入口，集中记录模块职责、�
 
 > **先体验整体框架**：[打开独立 Demo](https://github.com/gonglei007/GGFramework-Demo#快速开始)，体验资源、HTTP、UI、用户 SDK 与 Lua 的集成流程。[操作指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md) · [验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-verification.md)。
 
+## 项目完成度
+
+核对日期 **2026-12-11**。按已有交付和验收证据记录完成度。同一仓库内的独立包、完整工程和正式分发可以处于不同阶段。
+
+| 项目 | 当前阶段 | 已交付与验证 | 剩余工作 |
+| --- | --- | --- | --- |
+| **Core** | 现有稳定版 `v0.3.0`。`1.0.0` 待放行 | 共享运行时、代次令牌、预算缓存、请求准入和 GZip 已交付。首批候选完成双 Unity 版本独立宿主、升级回退及 Windows Player 验证。 [Core 候选验收](roadmap/core-rc2-verification.md) | 确认首发 API、支持范围和分发授权，回读最终构件。Audio、Persistence 独立验收。 |
+| **GGResource** | 三个独立包已进入预览 | Groups、Native AssetBundles、Version Store 均有 `0.1.0-preview.1`。Demo 已验证分组隔离、依赖加载、资源释放，以及热更校验失败后的版本回退。 [分组体验](https://github.com/gonglei007/GGFramework-Demo/blob/367e7544cbf82e1d897a0951f32b72a821f81ab6/documents/resource-groups-showcase.md) · [组合回归](roadmap/first-wave-1.0.0-distribution-verification.md) | 分别补三个包的独立候选安装、升级回退和支持矩阵，记录 `main` 新增资源获取句柄的验收。 |
+| **GGNetwork** | Transport `1.0.0` 待放行。HttpDNS、WebSocket 已进入预览 | Transport 已验证 HTTPS、取消、流式下载与文件保全，并进入首批组合回归。HttpDNS 和 WebSocket 可在 Demo 使用回环服务体验。 [Transport 验收](roadmap/transport-rc1-verification.md) · [网络模块说明](https://github.com/gonglei007/GGFramework-GGNetwork/blob/193ac951935fa242d5607bdf839bb070591cda60/README.md) | 关闭 Transport 授权及正式分发验收项。HttpDNS、WebSocket 分别补独立候选证据。BestHTTP 和 EagleEye 仍需对应插件及真实服务验证。 |
+| **GGUI** | UGUI/TMP `1.0.0` 待放行。完整工程单独验收 | 独立包通过 Prefab 升级回退、多宿主隔离和图形 Player 回归。完整工程 Flight Control 示例另有 Windows Player 画面。 [UGUI/TMP 验收](roadmap/ugui-rc1-verification.md) · [完整工程示例](https://github.com/gonglei007/GGFramework-GGUI/blob/4e6812b01cdd83713e6245999117d326ebe8f1a5/README.md) | 实体键鼠待验。确认授权及正式支持范围。完整工程的 NGUI、资源接入和新增 UI 示例按各自范围验收。 |
+| **GGUser** | 会话与渠道包已进入预览 | 游戏服认证、GGNetwork 适配和渠道 SDK 生命周期已接入 Demo，覆盖回环认证、刷新、登出及模拟支付。 [会话与测试说明](https://github.com/gonglei007/GGFramework-GGUser/blob/1c9bab33014f5710e9afed24b3803157a7b6814c/documents/game-server-session.md) | 补真实渠道真机和支付沙箱验收，推进聚合平台适配器及生产网关。 |
+| **Demo** | 集成体验可用。首批组合已实测 | 单独克隆即可运行，覆盖新 UPM 集成和旧场景兼容。UGUI 焦点测试修正已合入 `main`。隔离检出使用三份 `1.0.0` 待分发包通过完整九阶段。 [体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/367e7544cbf82e1d897a0951f32b72a821f81ab6/documents/showcase-guide.md) · [组合报告](roadmap/first-wave-1.0.0-distribution-verification.md) | 待正式分发物可用后更新依赖锁，并用实际分发组合复跑。 |
+| **Docs** | 文档入口已落地，持续维护 | 已纳入架构图、依赖版本矩阵、ADR、发布路线图及验收证据。 [依赖图与版本矩阵](architecture/dependency-graph.md) · [验收清单](roadmap/release-acceptance-checklist.md) | 随正式标签同步版本矩阵、依赖图及放行证据。 |
+
+首批 Core、Transport 和 UGUI/TMP 的三份 `1.0.0` 待分发归档已通过组合回归。正式发布仍待维护人确认公开分发授权、随包许可证和支持范围。 [首批分发验收](roadmap/first-wave-1.0.0-distribution-verification.md) · [正式版路线图](roadmap/stable-release-roadmap.md)
+
 ## 模块关系
 
 各仓库独立维护。**实线表示 UPM 包依赖，虚线指向源码副本的来源仓库**。
