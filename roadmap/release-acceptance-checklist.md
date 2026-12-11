@@ -87,6 +87,15 @@
 
 [待分发包验收](first-wave-1.0.0-distribution-verification.md) · [归档 SHA-256、锁文件与实测证据](evidence/first-wave-1.0.0-qualification.json) · [首批放行任务与验收条件](project-milestone-backlog.md#首批三个包)
 
+### 2026-12-11 · P0 实测
+
+- [x] A1–A2 冻结三个待分发 tarball 的首发范围草案，逐文件核对归档、源码、SHA-256 和随包授权缺项。
+- [x] A3 用已推送的 Demo `367e754` 实测预览组合 → 本地 1.0.0 × 3 → 预览组合；回退锁逐字节恢复，三个独立消费宿主显式固定 1.0.0 后解析并编译通过。
+- [x] A4 Demo 九阶段、样例 Bundle 缺件对照、本轮 Core 2021.3 干净 Edit Mode 和 D3D11 UGUI 自动复验通过。
+- [ ] C1–C4 待确认授权、API 与维护责任、GGUI 实体键鼠、旧依赖与正式入口。三个包仍在 R3（60%）。
+
+[P0 复验和待确认事项](first-wave-p0-recheck.md) · [本轮机器证据](evidence/first-wave-p0-recheck.json)
+
 ## 候选证据记录
 
 每包每轮填写一份。历史结果可以引用，标明原版本和适用范围。

@@ -10,6 +10,8 @@
 
 Core 主包、GGNetwork Transport、GGUI UGUI/TMP 均已完成 R1 范围与基线、R2 候选验证、R3 构件与自动回归，正式发布准备度为 **60%（3/5）**。R4 人工放行完成后记为 **80%**。R5 完成实际分发物的公开入口回读与复验后记为 **100%**。当前使用本地 1.0.0 归档通过的九阶段回归，是 R3 的证据。Demo 的 UGUI 测试修正后续已合入公开提交 367e754，正式复验还需固定新的精确锁文件。 [首批分发验收](first-wave-1.0.0-distribution-verification.md) · [Demo 测试修正](https://github.com/gonglei007/GGFramework-Demo/blob/367e7544cbf82e1d897a0951f32b72a821f81ab6/unity_project/Assets/FrameworkShowcase/Tests/Editor/UguiShowcaseTests.cs)
 
+2026-12-11 已按公开 Demo 提交 `367e754` 完成 A1–A4 的本地复验。R4 所需的人工决定和实体输入仍开放。 [P0 实测、冻结范围与待确认事项](first-wave-p0-recheck.md)
+
 ### P0 可直接推进
 
 | 任务 | 验收条件 |

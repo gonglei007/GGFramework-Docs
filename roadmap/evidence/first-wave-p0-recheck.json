@@ -1,0 +1,3907 @@
+{
+  "packages": {
+    "com.gonglei.ggframework.core": {
+      "version": "1.0.0",
+      "file": "com.gonglei.ggframework.core-1.0.0.tgz",
+      "sha256": "80bcc79242cda91371960f9614f08df71e0da399551822d70dafa4527b179089",
+      "bytes": 46382,
+      "source": {
+        "repository": "GGFramework-Core",
+        "commit": "7bb636fafc54521676da4e7ac08a7d98e4ad9876",
+        "path": "",
+        "runtimeGitAuthorNames": [
+          "gonglei"
+        ],
+        "byteMatches": 0,
+        "lineEndingOnlyMatches": [
+          "Runtime/BudgetedResourceCache.cs",
+          "Runtime/BudgetedResourceCache.cs.meta",
+          "Runtime/CoroutineUtil.cs",
+          "Runtime/CoroutineUtil.cs.meta",
+          "Runtime/EventBus.cs",
+          "Runtime/EventBus.cs.meta",
+          "Runtime/FormatUtil.cs",
+          "Runtime/FormatUtil.cs.meta",
+          "Runtime/GGFramework.Core.Runtime.asmdef",
+          "Runtime/GGFramework.Core.Runtime.asmdef.meta",
+          "Runtime/GZipText.cs",
+          "Runtime/GZipText.cs.meta",
+          "Runtime/GenerationScope.cs",
+          "Runtime/GenerationScope.cs.meta",
+          "Runtime/MainThreadDispatcher.cs",
+          "Runtime/MainThreadDispatcher.cs.meta",
+          "Runtime/NetUtil.cs",
+          "Runtime/NetUtil.cs.meta",
+          "Runtime/ObjectPool.cs",
+          "Runtime/ObjectPool.cs.meta",
+          "Runtime/PersistentPathResolver.cs",
+          "Runtime/PersistentPathResolver.cs.meta",
+          "Runtime/ResourceRequestQueue.cs",
+          "Runtime/ResourceRequestQueue.cs.meta",
+          "Runtime/Singleton.cs",
+          "Runtime/Singleton.cs.meta",
+          "Runtime/StateMachine.cs",
+          "Runtime/StateMachine.cs.meta",
+          "Runtime/TaskSystem.cs",
+          "Runtime/TaskSystem.cs.meta"
+        ],
+        "licenseLikePathsAtSourceCommit": [],
+        "runtimeHeaderMarkers": []
+      },
+      "unityDeclaration": "2021.3",
+      "dependencies": {},
+      "assemblies": [
+        "GGFramework.Core.Runtime"
+      ],
+      "publicApiInventory": "roadmap/evidence/core-1.0.0-rc.2-api.txt",
+      "publicApiInventorySha256": "77afb47aeeeb9f5281308327caf46c6849d97110e92ec979281a9e1a1b930837",
+      "archiveLicensePaths": [],
+      "manifestLicense": null,
+      "rcArchiveSha256": "6d62f0bf854026be312fb4a0ebf92bafd950b110a20eff325ebe5f3bdace1f2b",
+      "changesFromRc": [
+        "CHANGELOG.md",
+        "Documentation~/resource-management.md",
+        "README.md",
+        "package.json"
+      ],
+      "files": [
+        {
+          "path": "CHANGELOG.md",
+          "sha256": "01de4c3264f0fa3277a464ee6a2a85d022f88b9fea049c6f7e35a3642087b92b"
+        },
+        {
+          "path": "CHANGELOG.md.meta",
+          "sha256": "9426c3a372ee28cc6d97df4f762df092fdfe36628dd571f6a7a7631d1f5864e2"
+        },
+        {
+          "path": "Documentation~/generation-token.md",
+          "sha256": "db8f8007815eaf813d1debd9eaa148f4d82f915d15c89c6046a3f94e791cc3db"
+        },
+        {
+          "path": "Documentation~/preview-0.4.0-validation.json",
+          "sha256": "015e81c170a37d7bc50105b73ae5e948e4c508740d314dba54e74c9a7ce973e8"
+        },
+        {
+          "path": "Documentation~/preview-0.4.0-validation.md",
+          "sha256": "6ff44a8e9f0e2019d6de2b238c03c889d6825dd3c3ce47c786ae671538004597"
+        },
+        {
+          "path": "Documentation~/resource-management.md",
+          "sha256": "7daf833a3dbdd0d237914aeb92011def00bae96d8524682a4cd247ba274fa208"
+        },
+        {
+          "path": "README.md",
+          "sha256": "add87c18fae37f782465e47bd79e8bb161e7d7c2702a0dea67165e14e434616c"
+        },
+        {
+          "path": "README.md.meta",
+          "sha256": "51ec008b91e4cf2756b0f86fc63331c39e7770cc5eaf8cc7c06e5a64ccf6dae7"
+        },
+        {
+          "path": "Runtime.meta",
+          "sha256": "69a619894ffcab6603e2e25e6be390bcaeb0ce0b074e4da69cf61fcd6d30c65d"
+        },
+        {
+          "path": "Runtime/BudgetedResourceCache.cs",
+          "sha256": "20c0cb58ffb82f3e3e3414ea538196fbf5ffb76db23d98562350b0591f4ba498"
+        },
+        {
+          "path": "Runtime/BudgetedResourceCache.cs.meta",
+          "sha256": "d0ddf3f029744f52340512f0a5cce7c52cfcd79649aaf1022437953f13793694"
+        },
+        {
+          "path": "Runtime/CoroutineUtil.cs",
+          "sha256": "4dd6fbb3f158c1cec2ad665c134f332f0e0f67bdf1a7440ca94740e197abecc8"
+        },
+        {
+          "path": "Runtime/CoroutineUtil.cs.meta",
+          "sha256": "669952ae443081559773dc12ffe892510e096dddecde9d830204b00b640d1c77"
+        },
+        {
+          "path": "Runtime/EventBus.cs",
+          "sha256": "cdeabc77530137a0beff0be35cf2d4b68b8472b094afe2c48f661bec4db2b696"
+        },
+        {
+          "path": "Runtime/EventBus.cs.meta",
+          "sha256": "ede042fcb11abec85e4709d0e4987fb71888947edf3fa5e7e31110239915d1c7"
+        },
+        {
+          "path": "Runtime/FormatUtil.cs",
+          "sha256": "222714185b9b487d52eb601d042db87a5bb9799bc301e3594c3e766d3d649fc4"
+        },
+        {
+          "path": "Runtime/FormatUtil.cs.meta",
+          "sha256": "01036da7c8722cab1125fe8d6f905017eccc4be95747f587168d91263d0a6557"
+        },
+        {
+          "path": "Runtime/GGFramework.Core.Runtime.asmdef",
+          "sha256": "d237e9c475fd787a35ecf229727f9cff6c6724cf8db51342cec58acec1eeb83c"
+        },
+        {
+          "path": "Runtime/GGFramework.Core.Runtime.asmdef.meta",
+          "sha256": "19839c51f502725548dbbb890d060626f6a760b8c3aaebe5f401ae1c96dea1f6"
+        },
+        {
+          "path": "Runtime/GZipText.cs",
+          "sha256": "b9dec534a78970c52fd9553beda2823c5d667cf102be0ba1d4c1fe26731da573"
+        },
+        {
+          "path": "Runtime/GZipText.cs.meta",
+          "sha256": "123dddc47a7b954a9c208f1b242d2021a6ebfb85f4b89e53696ddd96ed403ded"
+        },
+        {
+          "path": "Runtime/GenerationScope.cs",
+          "sha256": "dd11ad578279063d5acbf31597a583e6492d175877f5e0f73a2ff44aa0fb374f"
+        },
+        {
+          "path": "Runtime/GenerationScope.cs.meta",
+          "sha256": "675ce3e74e5144cb9dceeaa33aa9ca5724a3611e08e9538d046b9d1f23cf3c76"
+        },
+        {
+          "path": "Runtime/MainThreadDispatcher.cs",
+          "sha256": "f058c20e9ace41b0ee1281a17b6e7886f2b815cb64323bfccf8b3d9ffc159ef5"
+        },
+        {
+          "path": "Runtime/MainThreadDispatcher.cs.meta",
+          "sha256": "91d8baf541eb989f4dd7079354ec48d546b4bb751a8d8585d9109af2738daee5"
+        },
+        {
+          "path": "Runtime/NetUtil.cs",
+          "sha256": "aa99c41ea638b21d8b58540427688dc1ad9f4406fc196ee2f3de010b15c1b310"
+        },
+        {
+          "path": "Runtime/NetUtil.cs.meta",
+          "sha256": "69acc07558a43738f843e0364aae48202364060261aab2b8cb207776118319f9"
+        },
+        {
+          "path": "Runtime/ObjectPool.cs",
+          "sha256": "55b659c4fba84767b071ea6ff437582edeadb3f5595b6927c1d50082453a704a"
+        },
+        {
+          "path": "Runtime/ObjectPool.cs.meta",
+          "sha256": "8da9303afed767f7ad03dad48419b62698f7ae965278e5214438a0aa75f49530"
+        },
+        {
+          "path": "Runtime/PersistentPathResolver.cs",
+          "sha256": "da9221429498c5231c41ba0afd9c29430bb5697f515ea72ef2fd4e4c92f004a9"
+        },
+        {
+          "path": "Runtime/PersistentPathResolver.cs.meta",
+          "sha256": "c26520e0c2f5e1a45123a88f19e07c9d04898a84d932984312484ce40e5d6b3d"
+        },
+        {
+          "path": "Runtime/ResourceRequestQueue.cs",
+          "sha256": "1c42df3e7d66251830c0d7e13a997e7eb13c49cd35e6944ab8e1e8f5ad4b8850"
+        },
+        {
+          "path": "Runtime/ResourceRequestQueue.cs.meta",
+          "sha256": "88dd29085f2eaa94db7eeefbfbc352ec9d708abac4b3562e8b6de22069aeb388"
+        },
+        {
+          "path": "Runtime/Singleton.cs",
+          "sha256": "a86dfb151a36fa3d430d390d0ed8d5d434c5250c874d496ea7eb5379cea4fbc8"
+        },
+        {
+          "path": "Runtime/Singleton.cs.meta",
+          "sha256": "6e0becac8c7f5d2f4aa8f2e1f9c931f4c611c207da462d1168c530485539b11e"
+        },
+        {
+          "path": "Runtime/StateMachine.cs",
+          "sha256": "889700971e8dcb96a5fa9f285263b2b494d89a294665a84d4fd4514048065c5b"
+        },
+        {
+          "path": "Runtime/StateMachine.cs.meta",
+          "sha256": "6e5360225714cc07c838cbc26cef742f25628ff87a444fa189706fb159cb1674"
+        },
+        {
+          "path": "Runtime/TaskSystem.cs",
+          "sha256": "1248f323cd214c1fa83ede1be5b194df8317ee45bc5eba5140dfb8bdfef25013"
+        },
+        {
+          "path": "Runtime/TaskSystem.cs.meta",
+          "sha256": "2e792cee01ce6e8a76dd0c689cdcd3d19be72a7d62a1c266fc04cb8b1e9691dd"
+        },
+        {
+          "path": "Tests.meta",
+          "sha256": "079d971ecdf81a5f9118e617d83715c9d1a2a4fb6e78cd0924454a5d8de46b11"
+        },
+        {
+          "path": "Tests/CoreStructureTests.cs",
+          "sha256": "23064db3d1ba49ebc61e4edd4fdf2f1983bcccbc1469e5fc6fc92f8d38e8baa5"
+        },
+        {
+          "path": "Tests/CoreStructureTests.cs.meta",
+          "sha256": "23131247ea5f0aff47075d04723827677d60bffbf54d68a611036c3b07ff0b3d"
+        },
+        {
+          "path": "Tests/EventBusTests.cs",
+          "sha256": "77c97b90813e65e6ae27d425a5d59c689b48d2fbec067202f66666fa9f23f4ee"
+        },
+        {
+          "path": "Tests/EventBusTests.cs.meta",
+          "sha256": "b8d850b4e0f0e7d623a49958a82b5a05b50cec2e5834998b173d04528dbb9ad1"
+        },
+        {
+          "path": "Tests/FormatUtilTests.cs",
+          "sha256": "9841de91744c0cd8d84177edcd6c4c5d99ded6a0f43082f5ac3cab666b00d8f8"
+        },
+        {
+          "path": "Tests/FormatUtilTests.cs.meta",
+          "sha256": "2237ef91419cc0f032ff0a52017e2c873ee76690d7fbf5387f80997b603090ed"
+        },
+        {
+          "path": "Tests/GGFramework.Core.Tests.asmdef",
+          "sha256": "1924173c5238ba95b834e8b0f5ea5e4983db0f3758bb02591c307e020a2bbb71"
+        },
+        {
+          "path": "Tests/GGFramework.Core.Tests.asmdef.meta",
+          "sha256": "ef14a819dbd84de6e53bfbf4caae33322f0c3637cbef64fc4bd38593daa58a63"
+        },
+        {
+          "path": "Tests/GTaskTests.cs",
+          "sha256": "021873e90a475fcbf3a53394004fe8065375401371b5906e556e7d0e656cbf9d"
+        },
+        {
+          "path": "Tests/GTaskTests.cs.meta",
+          "sha256": "a23ddec96aa48f361b1980c3ae37e51ded361d3793e5e44a6fee67df97429518"
+        },
+        {
+          "path": "Tests/GZipTextTests.cs",
+          "sha256": "470220dde5b3b7ab44cfe8b3809d487feb17551b41147f319460be60a1948e9c"
+        },
+        {
+          "path": "Tests/GZipTextTests.cs.meta",
+          "sha256": "cf7f20aefdf120cdc4f35bf7e09bb8ebd51047b94af5a16070f8d589e43698d1"
+        },
+        {
+          "path": "Tests/GenerationScopeTests.cs",
+          "sha256": "2813239c2fa8b9d6a6b826f96937df7bd70ebdae1baf087c5ee91235b596e0bf"
+        },
+        {
+          "path": "Tests/GenerationScopeTests.cs.meta",
+          "sha256": "b84beafbff2828527300b4b52758fb112721ab3d4ee657fe8db5e6fed9c1e6dc"
+        },
+        {
+          "path": "Tests/MainThreadDispatcherTests.cs",
+          "sha256": "fdd650d64309940405ce961ea7d5a83525bafd09ac7e6af9e997ee57ea8e79fd"
+        },
+        {
+          "path": "Tests/MainThreadDispatcherTests.cs.meta",
+          "sha256": "5b02bb3eedcb8c771c9daaa1b883783501321c82975fa0d3ab98dd584d45ef8c"
+        },
+        {
+          "path": "Tests/NetUtilTests.cs",
+          "sha256": "99b45a93b0958e6b0fce97097ba3a552977c3ef6b75c36f0e10e35cfad52555a"
+        },
+        {
+          "path": "Tests/NetUtilTests.cs.meta",
+          "sha256": "dad7f0ab99c16ffd27cc86bd05e1e400c36145573d65ff9f4d87e0b4aff39021"
+        },
+        {
+          "path": "Tests/ObjectPoolTests.cs",
+          "sha256": "23d378f789a02c65546873cfdcc0fe65d2cf95c64c4565b66206d9a422ff50dc"
+        },
+        {
+          "path": "Tests/ObjectPoolTests.cs.meta",
+          "sha256": "172d898680627ba9c53a336c4921075d339071781e37f7892a2dee9478ca5293"
+        },
+        {
+          "path": "Tests/PersistentPathResolverTests.cs",
+          "sha256": "27fd534baad830d263006e05c7ec6d3963f100aba10e43afe02ff970cb577c8c"
+        },
+        {
+          "path": "Tests/PersistentPathResolverTests.cs.meta",
+          "sha256": "02bb3ad46c1a431fbab2f132b5fb4e979a8ee3a9d64104a46939d749b23d01e0"
+        },
+        {
+          "path": "Tests/ResourceManagementScenarios.cs",
+          "sha256": "887744c1293b8d8914d4c2129d566d044b4399537d599929f56f4e8bba1abf12"
+        },
+        {
+          "path": "Tests/ResourceManagementScenarios.cs.meta",
+          "sha256": "4fc21db5ae124870259a009d66a5ff527552b717e65de9e7c1c9c6106a19e104"
+        },
+        {
+          "path": "Tests/ResourceManagementTests.cs",
+          "sha256": "852d4fd80f35f88ffd89611c162dd0c7b7deb00e9a2961de9c2d18d56fa9dda3"
+        },
+        {
+          "path": "Tests/ResourceManagementTests.cs.meta",
+          "sha256": "651861b6ff7785456147ddf6977a513e5de7029294244a40a5bafb437da5aa33"
+        },
+        {
+          "path": "Tests/SingletonLifetimeTests.cs",
+          "sha256": "693974479f58a2ee26339d23696f4c9fb17f04295af4a11ab5da606d589a7eb2"
+        },
+        {
+          "path": "Tests/SingletonLifetimeTests.cs.meta",
+          "sha256": "525deebf54384b7ac9930a412716a6ab23044c075d59997029dd6b2a30c45e67"
+        },
+        {
+          "path": "Tests/StateMachineTests.cs",
+          "sha256": "07e9411e23dc1020cdc92995fa99dd5821d3a66d36b550d713a6a317c4d93b4a"
+        },
+        {
+          "path": "Tests/StateMachineTests.cs.meta",
+          "sha256": "17ba55bbd4a996f904d54e218dd5eea31639c444746b3d2be07426c400207f4d"
+        },
+        {
+          "path": "Tests/TaskSystemTests.cs",
+          "sha256": "7d4d317013190d35dc1bdf10fb9a7c0e9a2f137315e12ebd12f8c218633ab2d4"
+        },
+        {
+          "path": "Tests/TaskSystemTests.cs.meta",
+          "sha256": "6f246b125c67f39f28386e7c99f37b0f54bf4421122fa648c96fed2f3f9f6ebd"
+        },
+        {
+          "path": "package.json",
+          "sha256": "5e5665a322b5d5421baa3a98f96c42b1c0c1b4263362075a3ef1bdb836afcc16"
+        },
+        {
+          "path": "package.json.meta",
+          "sha256": "726520a55c8aec90dc49a68df4040298021f9abfa61e83b21b7e5257c2006e53"
+        }
+      ]
+    },
+    "com.gonglei.ggframework.ggnetwork.transport": {
+      "version": "1.0.0",
+      "file": "com.gonglei.ggframework.ggnetwork.transport-1.0.0.tgz",
+      "sha256": "d31851f3ed574ec35164b735848e995df749d33816c876d7312fb06a5b2facd2",
+      "bytes": 10334,
+      "source": {
+        "repository": "GGFramework-GGNetwork",
+        "commit": "c9883069717586a478aa5c21b57b15553da566f1",
+        "path": "Transport",
+        "runtimeGitAuthorNames": [
+          "gonglei"
+        ],
+        "byteMatches": 1,
+        "lineEndingOnlyMatches": [
+          "Runtime/GGFramework.GGNetwork.Runtime.asmdef",
+          "Runtime/GGFramework.GGNetwork.Runtime.asmdef.meta",
+          "Runtime/HttpRequestDriver.cs",
+          "Runtime/HttpRequestDriver.cs.meta",
+          "Runtime/Raw.meta",
+          "Runtime/Raw/FileDownloadClient.cs",
+          "Runtime/Raw/RawHttpClient.cs",
+          "Runtime/Raw/RawHttpClient.cs.meta",
+          "Runtime/Raw/RawHttpExchange.cs",
+          "Runtime/Raw/RawHttpExchange.cs.meta",
+          "Runtime/Raw/RawHttpRequest.cs",
+          "Runtime/Raw/RawHttpRequest.cs.meta",
+          "Runtime/Raw/RawHttpResponse.cs",
+          "Runtime/Raw/RawHttpResponse.cs.meta"
+        ],
+        "licenseLikePathsAtSourceCommit": [
+          "GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket/Third Party Notices.md",
+          "GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket/Third Party Notices.md.meta"
+        ],
+        "runtimeHeaderMarkers": []
+      },
+      "unityDeclaration": "6000.3",
+      "dependencies": {
+        "com.unity.modules.unitywebrequest": "1.0.0"
+      },
+      "assemblies": [
+        "GGFramework.GGNetwork.Runtime"
+      ],
+      "publicApiInventory": "roadmap/evidence/transport-1.0.0-rc.1-api.txt",
+      "publicApiInventorySha256": "81ca6b2ad5018e9360598c70519606ad9e6793bf27fc8d93e7fd24a9e145d112",
+      "archiveLicensePaths": [],
+      "manifestLicense": null,
+      "rcArchiveSha256": "de0f04be559c7e6a2fb3000723be442f53002071bc5d703a6a6496dc85bc90e9",
+      "changesFromRc": [
+        "CHANGELOG.md",
+        "CHANGELOG.md.meta",
+        "README.md",
+        "package.json"
+      ],
+      "files": [
+        {
+          "path": "CHANGELOG.md",
+          "sha256": "b31a2d0a9c6b784c05c224048123ca03a108b27f6f5657f5266cddf0b3a3cfe0"
+        },
+        {
+          "path": "CHANGELOG.md.meta",
+          "sha256": "81fde97daf12d13ce69a24c0947aa1fe4b7ce60092f97996e4a896c43273826f"
+        },
+        {
+          "path": "README.md",
+          "sha256": "29ca002c0d77fdca0375f1b2f643dede43490487a6b016fed5568c4e04ff2c05"
+        },
+        {
+          "path": "README.md.meta",
+          "sha256": "f94687e98309feea5aceafeb251c41b7041a70465467d27c819cdae5251b0722"
+        },
+        {
+          "path": "Runtime.meta",
+          "sha256": "c610fc2cd9c40a90a1ea0013ea91313c71f70ddc3d4a9f8cc687154154dabd9c"
+        },
+        {
+          "path": "Runtime/GGFramework.GGNetwork.Runtime.asmdef",
+          "sha256": "3c4278262514fb5f24287500bb42e20901dba921867e809fc9c4c67bb047c3ed"
+        },
+        {
+          "path": "Runtime/GGFramework.GGNetwork.Runtime.asmdef.meta",
+          "sha256": "67249617dbe7612edcfc432454378b434d6d4dd27003478fe5e479b46ab19b00"
+        },
+        {
+          "path": "Runtime/HttpRequestDriver.cs",
+          "sha256": "34c312d8bcbe6c38d7adae7d3c6be3fc319befa6ea17c57ceaf9479c0598aa7d"
+        },
+        {
+          "path": "Runtime/HttpRequestDriver.cs.meta",
+          "sha256": "182e35a52ef6085ba3f50405fa20551a2f03a194dde49da59e792e84588203ed"
+        },
+        {
+          "path": "Runtime/Raw.meta",
+          "sha256": "86801f5d0514cf39c6735d4b0ec0253307fcba5291286a77e99bc22f76bfb7c8"
+        },
+        {
+          "path": "Runtime/Raw/FileDownloadClient.cs",
+          "sha256": "b4dfd36e767b34969edcc101f81b3fdfbe3e65883ff25022b1bfefdcdae38230"
+        },
+        {
+          "path": "Runtime/Raw/FileDownloadClient.cs.meta",
+          "sha256": "d152d04b7e4124264ffdf21f9762cfda2893cc7304c286a00100c3e5ccaa66ae"
+        },
+        {
+          "path": "Runtime/Raw/RawHttpClient.cs",
+          "sha256": "8de47981df536668ca08d381eebfe45c6c5bd40c6780dc7e0c3e91695274a066"
+        },
+        {
+          "path": "Runtime/Raw/RawHttpClient.cs.meta",
+          "sha256": "8283154387664f8e97e90aaa60f79dcb47bedbf7b1ca1803963ffa0326ed8069"
+        },
+        {
+          "path": "Runtime/Raw/RawHttpExchange.cs",
+          "sha256": "30214cfc6f089598a3f122c5c79739f6c6d75046f006e1731dc4f6a6e0bf2a9b"
+        },
+        {
+          "path": "Runtime/Raw/RawHttpExchange.cs.meta",
+          "sha256": "2760594e257de6e33681c939699423ac46060e5b2e916c3b845747c7725179bc"
+        },
+        {
+          "path": "Runtime/Raw/RawHttpRequest.cs",
+          "sha256": "c12999809bc8958a9f69aa2417e3a3d23bf19e7b15c48c273c153fe56600201d"
+        },
+        {
+          "path": "Runtime/Raw/RawHttpRequest.cs.meta",
+          "sha256": "45bcc41792b80d411d63c723e5098ae78cb8712f83ac650340f7abbc41658521"
+        },
+        {
+          "path": "Runtime/Raw/RawHttpResponse.cs",
+          "sha256": "c27accb3c0206fa5340ea0476a3a782fa7cfc0d9bec65ee2ff22aed4d5289533"
+        },
+        {
+          "path": "Runtime/Raw/RawHttpResponse.cs.meta",
+          "sha256": "76d7e31d5312fc7c45b3afaa152a27760fa0696db89d43128e82f55e040dd712"
+        },
+        {
+          "path": "package.json",
+          "sha256": "cf5849540c42cb6fa1cd87cb38a4f1d5707218df68a163a929066d4c01f7832e"
+        },
+        {
+          "path": "package.json.meta",
+          "sha256": "05eec201ff0e3d84f8a5dc9820559d85d851c73e8a983b7a894071f34d6d56d4"
+        }
+      ]
+    },
+    "com.gonglei.ggframework.ggui.ugui": {
+      "version": "1.0.0",
+      "file": "com.gonglei.ggframework.ggui.ugui-1.0.0.tgz",
+      "sha256": "8179b9bcf683cac1c5df56d1ec1ca4b57011dbe9eadf8a0c3ede2a5ff18cfa00",
+      "bytes": 31329,
+      "source": {
+        "repository": "GGFramework-GGUI",
+        "commit": "e9fd344bde99ac684ffe63c7fc21e8a278a23066",
+        "path": "UGUI",
+        "runtimeGitAuthorNames": [
+          "gonglei"
+        ],
+        "byteMatches": 0,
+        "lineEndingOnlyMatches": [
+          "Runtime/Abstraction.meta",
+          "Runtime/Abstraction/IUIButton.cs",
+          "Runtime/Abstraction/IUIButton.cs.meta",
+          "Runtime/Abstraction/IUIImplementation.cs",
+          "Runtime/Abstraction/IUIImplementation.cs.meta",
+          "Runtime/Abstraction/IUILayerOrdering.cs",
+          "Runtime/Abstraction/IUILayerOrdering.cs.meta",
+          "Runtime/Abstraction/IUILayoutGroup.cs",
+          "Runtime/Abstraction/IUILayoutGroup.cs.meta",
+          "Runtime/Abstraction/IUIProgressBar.cs",
+          "Runtime/Abstraction/IUIProgressBar.cs.meta",
+          "Runtime/Abstraction/IUIText.cs",
+          "Runtime/Abstraction/IUIText.cs.meta",
+          "Runtime/Abstraction/IUITweener.cs",
+          "Runtime/Abstraction/IUITweener.cs.meta",
+          "Runtime/Adaptors.meta",
+          "Runtime/Adaptors/TextAdaptor.cs",
+          "Runtime/Adaptors/TextAdaptor.cs.meta",
+          "Runtime/Bridge.meta",
+          "Runtime/Bridge/IFunction.cs",
+          "Runtime/Bridge/IFunction.cs.meta",
+          "Runtime/GGFramework.GGUI.Runtime.asmdef",
+          "Runtime/GGFramework.GGUI.Runtime.asmdef.meta",
+          "Runtime/Hosting.meta",
+          "Runtime/Hosting/UIHost.cs",
+          "Runtime/Hosting/UIHost.cs.meta",
+          "Runtime/Hosting/UIImplementationResolver.cs",
+          "Runtime/Hosting/UIImplementationResolver.cs.meta",
+          "Runtime/Implementation.meta",
+          "Runtime/Implementation/UGUI.meta",
+          "Runtime/Implementation/UGUI/ModalFocusScope.cs",
+          "Runtime/Implementation/UGUI/ModalFocusScope.cs.meta",
+          "Runtime/Implementation/UGUI/SpatialNavigation.cs",
+          "Runtime/Implementation/UGUI/SpatialNavigation.cs.meta",
+          "Runtime/Implementation/UGUI/UGUIButtonMotion.cs",
+          "Runtime/Implementation/UGUI/UGUIButtonMotion.cs.meta",
+          "Runtime/Implementation/UGUI/UGUIButtonVisual.cs",
+          "Runtime/Implementation/UGUI/UGUIButtonVisual.cs.meta",
+          "Runtime/Implementation/UGUI/UGUIClickRelay.cs",
+          "Runtime/Implementation/UGUI/UGUIClickRelay.cs.meta",
+          "Runtime/Implementation/UGUI/UGUIControls.cs",
+          "Runtime/Implementation/UGUI/UGUIControls.cs.meta",
+          "Runtime/Implementation/UGUI/UGUIFade.cs",
+          "Runtime/Implementation/UGUI/UGUIFade.cs.meta",
+          "Runtime/Implementation/UGUI/UGUIFocusRing.cs",
+          "Runtime/Implementation/UGUI/UGUIFocusRing.cs.meta",
+          "Runtime/Implementation/UGUI/UGUIHoldGesture.cs",
+          "Runtime/Implementation/UGUI/UGUIHoldGesture.cs.meta",
+          "Runtime/Implementation/UGUI/UGUIImplementation.cs",
+          "Runtime/Implementation/UGUI/UGUIImplementation.cs.meta",
+          "Runtime/Implementation/UGUI/ViewportGeometry.cs",
+          "Runtime/Implementation/UGUI/ViewportGeometry.cs.meta",
+          "Runtime/Systems.meta",
+          "Runtime/Systems/UISystem.cs",
+          "Runtime/Systems/UISystem.cs.meta",
+          "Runtime/UIBase.cs",
+          "Runtime/UIBase.cs.meta",
+          "Runtime/UIComponent.cs",
+          "Runtime/UIComponent.cs.meta",
+          "Runtime/UIDialog.cs",
+          "Runtime/UIDialog.cs.meta",
+          "Runtime/UILoading.cs",
+          "Runtime/UILoading.cs.meta",
+          "Runtime/UIPage.cs",
+          "Runtime/UIPage.cs.meta",
+          "Runtime/UIWaiting.cs",
+          "Runtime/UIWaiting.cs.meta",
+          "Runtime/UIWindow.cs",
+          "Runtime/UIWindow.cs.meta",
+          "Runtime/Utils.meta",
+          "Runtime/Utils/UIAnimationClipEvent.cs",
+          "Runtime/Utils/UIAnimationClipEvent.cs.meta"
+        ],
+        "licenseLikePathsAtSourceCommit": [
+          "GGUI/Assets/LocalPackages/LoxodonFramework/Notices.txt",
+          "GGUI/Assets/LocalPackages/LoxodonFramework/Notices.txt.meta"
+        ],
+        "runtimeHeaderMarkers": []
+      },
+      "unityDeclaration": "6000.3",
+      "dependencies": {
+        "com.unity.ugui": "2.0.0",
+        "com.unity.modules.animation": "1.0.0"
+      },
+      "assemblies": [
+        "GGFramework.GGUI.Runtime"
+      ],
+      "publicApiInventory": "roadmap/evidence/ugui-1.0.0-rc.1-api.txt",
+      "publicApiInventorySha256": "1fc195c345e348a8c1e9f810db969e4bb12ff2bca616e4ed7dac4d5a5ef0fc2e",
+      "archiveLicensePaths": [],
+      "manifestLicense": null,
+      "rcArchiveSha256": "423c96ea85d03fc476fde39953b894503b6e7107a0c29c44be9d89332532b3a6",
+      "changesFromRc": [
+        "CHANGELOG.md",
+        "CHANGELOG.md.meta",
+        "README.md",
+        "package.json"
+      ],
+      "files": [
+        {
+          "path": "CHANGELOG.md",
+          "sha256": "f012e96deeb9c687b039bbe11cbf3748bd8705f2fab22b993644628028669552"
+        },
+        {
+          "path": "CHANGELOG.md.meta",
+          "sha256": "c336fcb58a20d856f85f7eb5c6b7431b31a4b7c9a96f81d25ca0b5c39b06037a"
+        },
+        {
+          "path": "README.md",
+          "sha256": "2db1bd65512f069fb8cd446a22534721b585cbdb7caca4acf07a99f0116efbca"
+        },
+        {
+          "path": "README.md.meta",
+          "sha256": "0fb834030df3288f2f2579cc16c8440f66968ba4511aa3bb0bbc47b737f81e84"
+        },
+        {
+          "path": "Runtime.meta",
+          "sha256": "5ccb66d4d14f12f0bac047623b445e16f6cc2ea55558c62a33ea1602e742f398"
+        },
+        {
+          "path": "Runtime/Abstraction.meta",
+          "sha256": "d24e9fe141a722cfceaedccc13019da64c04583c046f6b520724e4b12a3fb4ee"
+        },
+        {
+          "path": "Runtime/Abstraction/IUIButton.cs",
+          "sha256": "5e1483c76f882b83003a2301a65e2d36c8683934672b0c98b41af463003f6c53"
+        },
+        {
+          "path": "Runtime/Abstraction/IUIButton.cs.meta",
+          "sha256": "6b6a25f5e162275dda41d3b4af8645bdcfaefefb36f575ddbe8a470eeb4f729a"
+        },
+        {
+          "path": "Runtime/Abstraction/IUIImplementation.cs",
+          "sha256": "d009a1b9f791888432f2f243399271a34b3994654d6d995207a6687c81fe6884"
+        },
+        {
+          "path": "Runtime/Abstraction/IUIImplementation.cs.meta",
+          "sha256": "6a4722017656a0b225f6f05da1959a042bbad0d42f2c4ff6be873f7e0fc8d9bd"
+        },
+        {
+          "path": "Runtime/Abstraction/IUILayerOrdering.cs",
+          "sha256": "9f0dc63f77a20d4f5dcd1c9ff8c47ff8618241c8ecc22ef19216d1a8c94a7488"
+        },
+        {
+          "path": "Runtime/Abstraction/IUILayerOrdering.cs.meta",
+          "sha256": "837ff90ea47c3a8c24d0393281f726b07520faab6a063e65a5325cd56b0813a8"
+        },
+        {
+          "path": "Runtime/Abstraction/IUILayoutGroup.cs",
+          "sha256": "51de247dcb667974ac95cfe5eb37a99e59f7f374c5e17b0892664baa08c4d127"
+        },
+        {
+          "path": "Runtime/Abstraction/IUILayoutGroup.cs.meta",
+          "sha256": "fe08ad39da9bcf660608a09d5215943dd1fca67e711896dc11cea4fe40e8da24"
+        },
+        {
+          "path": "Runtime/Abstraction/IUIProgressBar.cs",
+          "sha256": "13a097a474525f3275200871dae831859a9dd1109a892cd7eb4aca1d33d90d73"
+        },
+        {
+          "path": "Runtime/Abstraction/IUIProgressBar.cs.meta",
+          "sha256": "347d494ab97968f13bfb4c9a64260ef83eb4c17e0e95277971930120484c19e8"
+        },
+        {
+          "path": "Runtime/Abstraction/IUIText.cs",
+          "sha256": "852c6abe4d478dd4a02b6a90989f73500e3c335bd9104cb03d8670ba889c8e04"
+        },
+        {
+          "path": "Runtime/Abstraction/IUIText.cs.meta",
+          "sha256": "5a9a32b9f48d6886d6f73d21675d6b703c720ff28a2fadee325e40a32a393e4f"
+        },
+        {
+          "path": "Runtime/Abstraction/IUITweener.cs",
+          "sha256": "dfdcca09ed0adb891ab0a566fd65888b21f41bdbe16785d5038729389881e577"
+        },
+        {
+          "path": "Runtime/Abstraction/IUITweener.cs.meta",
+          "sha256": "229542e59adb1c4b272eb3677cad003630ae95495153dafe416e6900b0359638"
+        },
+        {
+          "path": "Runtime/Adaptors.meta",
+          "sha256": "98f6a945bef6eea22be06ede30f43d2d669b68e6f140ecb60b5a3868d236bb7f"
+        },
+        {
+          "path": "Runtime/Adaptors/TextAdaptor.cs",
+          "sha256": "c9a95458ab23a3bfa386ead5cfcbfae5b26fce6acf59d7ab297ce486bd7a9b16"
+        },
+        {
+          "path": "Runtime/Adaptors/TextAdaptor.cs.meta",
+          "sha256": "a2898c7b405bb08973dee40ff218ef04ff7b6c7e28d2ddc0737a7335d59e2f8c"
+        },
+        {
+          "path": "Runtime/Bridge.meta",
+          "sha256": "82d383fee133685014e0c4af2b12a4fdfbf929851501bda8a8259e948d49b803"
+        },
+        {
+          "path": "Runtime/Bridge/IFunction.cs",
+          "sha256": "940806b57b05fca46b9693cbfc9b6f38c9d9efa22c2df2ef91d06aacdc9afb68"
+        },
+        {
+          "path": "Runtime/Bridge/IFunction.cs.meta",
+          "sha256": "f7b02f4e4a4be071001e197e4245e4a7c223d3b6565f38084fdd18bd988d5f93"
+        },
+        {
+          "path": "Runtime/GGFramework.GGUI.Runtime.asmdef",
+          "sha256": "99ceb2124da6fd7ee7000b0a9849a71dbcbfe4818c949da911dc87d90301f0c0"
+        },
+        {
+          "path": "Runtime/GGFramework.GGUI.Runtime.asmdef.meta",
+          "sha256": "dce87c63709638a3731eddfbcd17854263243b86585978ae019021161a79fc90"
+        },
+        {
+          "path": "Runtime/Hosting.meta",
+          "sha256": "674cb87e40b3c6ae17772f80f38ef40ec613cf2f039cf0f883b0b5bf065c1656"
+        },
+        {
+          "path": "Runtime/Hosting/UIHost.cs",
+          "sha256": "d5e3783b7939023a1a061152fa36ba533f999fd93380646f9f9dbd8fd696acf2"
+        },
+        {
+          "path": "Runtime/Hosting/UIHost.cs.meta",
+          "sha256": "0cb165f144a57babd58cce7a22b04f854feabf804e0d445141e613a4523fbc16"
+        },
+        {
+          "path": "Runtime/Hosting/UIImplementationResolver.cs",
+          "sha256": "b1f6f1303fbf45f17a543c65859b64b0964b33585438929f66617f193399b661"
+        },
+        {
+          "path": "Runtime/Hosting/UIImplementationResolver.cs.meta",
+          "sha256": "a160f90026d93fbcb163634b2cf650c04a71c37d299e5445bf381bba9bda5153"
+        },
+        {
+          "path": "Runtime/Implementation.meta",
+          "sha256": "f40ebce8cf9a3145f349984b93e34e5435088d538cd3daaa540acc871bce3403"
+        },
+        {
+          "path": "Runtime/Implementation/UGUI.meta",
+          "sha256": "624e5295a3bac0c79b8ac24bbb7ffea319af636aebff7ed81909877e19e829ce"
+        },
+        {
+          "path": "Runtime/Implementation/UGUI/ModalFocusScope.cs",
+          "sha256": "6830c23f1476482179afa73ca8e63234a35e0ac517a4f0810ec50315b223f835"
+        },
+        {
+          "path": "Runtime/Implementation/UGUI/ModalFocusScope.cs.meta",
+          "sha256": "65e7ce53e7fcf5f12d27bdd15b8b858185afc4b6f1ed31229436a9ab767bdbb2"
+        },
+        {
+          "path": "Runtime/Implementation/UGUI/SpatialNavigation.cs",
+          "sha256": "e2f02fb08492dc2616c3d1affa9dd9b99f25a3758d3c96dd8b6f71d58e02b3cc"
+        },
+        {
+          "path": "Runtime/Implementation/UGUI/SpatialNavigation.cs.meta",
+          "sha256": "24e93ea9db45ae087423a5afce4ad4c19fda0a1fa9743ccbdaf2f68b48fc06b2"
+        },
+        {
+          "path": "Runtime/Implementation/UGUI/UGUIButtonMotion.cs",
+          "sha256": "78ca364cb1e20d0d24708dcd414c0150dd8f34b5bab8c03a6078a79acebaddb3"
+        },
+        {
+          "path": "Runtime/Implementation/UGUI/UGUIButtonMotion.cs.meta",
+          "sha256": "1483965933baf579540a54968772427b52199de14c83eee814ad3945826e9f38"
+        },
+        {
+          "path": "Runtime/Implementation/UGUI/UGUIButtonVisual.cs",
+          "sha256": "ba439a5efce13dd1b0db6d25eac727dfd85ae80097fd67930b1767f51fb64f23"
+        },
+        {
+          "path": "Runtime/Implementation/UGUI/UGUIButtonVisual.cs.meta",
+          "sha256": "fb3fb9431abd886070fe2d97369de4ed99d74861d2e0f57a4dfe1c75f1435ca7"
+        },
+        {
+          "path": "Runtime/Implementation/UGUI/UGUIClickRelay.cs",
+          "sha256": "9f36a810535101431a480865dd53e98c65ae3d72aaa5498d6e5326a8079621f5"
+        },
+        {
+          "path": "Runtime/Implementation/UGUI/UGUIClickRelay.cs.meta",
+          "sha256": "711bb673b07ee04aa3ff17aef4d571b9e118705b8b5f480ebb342625c702dfce"
+        },
+        {
+          "path": "Runtime/Implementation/UGUI/UGUIControls.cs",
+          "sha256": "fc5f8705fa041723dfb249b89b73144f214cf92fa1b62d154c5f2ec1fdb90e9a"
+        },
+        {
+          "path": "Runtime/Implementation/UGUI/UGUIControls.cs.meta",
+          "sha256": "68cb990bab7046b3a7f89476e5a001e00aae3dd9dc1563c690bee3e947285d8d"
+        },
+        {
+          "path": "Runtime/Implementation/UGUI/UGUIFade.cs",
+          "sha256": "a8b14412c67941867f9dd3ebb010647d91da636997d5735e7c1e941d1eb534d4"
+        },
+        {
+          "path": "Runtime/Implementation/UGUI/UGUIFade.cs.meta",
+          "sha256": "cf674b7e7476dc72ac37b1457200dcef7399661c0ae224a1f26e346acf795d29"
+        },
+        {
+          "path": "Runtime/Implementation/UGUI/UGUIFocusRing.cs",
+          "sha256": "e4aca9627303cef52b25a7d64c939e2ec32f0f69b405bae0164b419465cc4361"
+        },
+        {
+          "path": "Runtime/Implementation/UGUI/UGUIFocusRing.cs.meta",
+          "sha256": "de2273a5435ecbe8eda5ee843a1f99bcd804ba16023d4c7140a590bf6bb26716"
+        },
+        {
+          "path": "Runtime/Implementation/UGUI/UGUIHoldGesture.cs",
+          "sha256": "db00d7daf57f369e5f22d2c4c39bf96ffd25c720b3f66c53b62779ffe291e93d"
+        },
+        {
+          "path": "Runtime/Implementation/UGUI/UGUIHoldGesture.cs.meta",
+          "sha256": "606034fdb9e0cdc3399f162fcb7dbe1e94c4a89c74a82920bf91cf8f1ed06ff4"
+        },
+        {
+          "path": "Runtime/Implementation/UGUI/UGUIImplementation.cs",
+          "sha256": "0034647c9d1d1258b711dd9d1e3bc82e8e2d368bfc821ebc2dc2c245406b6b61"
+        },
+        {
+          "path": "Runtime/Implementation/UGUI/UGUIImplementation.cs.meta",
+          "sha256": "daf996fa412ca670546c0f2d725063992b117e064de974289ab9f4561edaa4f7"
+        },
+        {
+          "path": "Runtime/Implementation/UGUI/ViewportGeometry.cs",
+          "sha256": "e9c0c7046011b5f900802bd2fc957a967716840b5c698e9806c2f5303ffd2ae7"
+        },
+        {
+          "path": "Runtime/Implementation/UGUI/ViewportGeometry.cs.meta",
+          "sha256": "f4b81d759ede883e8e123a043b8dee6481b593c6964e67b4e203be9ef287080b"
+        },
+        {
+          "path": "Runtime/Systems.meta",
+          "sha256": "7ebd902f436654abb0bcd4e0b67dab20eaf430c1c324f4fa77ac2d5480134f44"
+        },
+        {
+          "path": "Runtime/Systems/UISystem.cs",
+          "sha256": "1f354d22fe02d749c001fafd1ff938a703eae9bb7fde794e3627a63339c15d7a"
+        },
+        {
+          "path": "Runtime/Systems/UISystem.cs.meta",
+          "sha256": "f78f811835d36507f4250b04b7181f7c21df0a19355eb0611e311c652c0d4bad"
+        },
+        {
+          "path": "Runtime/UIBase.cs",
+          "sha256": "7e9589a34bf0a9ef2c0fd51a3badd7a7b5cfae8956e446eb3ecd8f945a9519ab"
+        },
+        {
+          "path": "Runtime/UIBase.cs.meta",
+          "sha256": "bfd63a255e58c19eecfc2b34f0f8fbbef0400d0a2227f495b2929e1c0779c72b"
+        },
+        {
+          "path": "Runtime/UIComponent.cs",
+          "sha256": "a41df211883245131c7df4f51b2a002acc34fe4c48497607896f66c2c8e9e07e"
+        },
+        {
+          "path": "Runtime/UIComponent.cs.meta",
+          "sha256": "2c08387220d8ff3f6be936870f9b5d9c2b213399ea66346271056e8da63b3d2d"
+        },
+        {
+          "path": "Runtime/UIDialog.cs",
+          "sha256": "7fb630032482fe06ff4d22eb15ce838267924ed1ebae97a58eb5e9dc304b7df2"
+        },
+        {
+          "path": "Runtime/UIDialog.cs.meta",
+          "sha256": "a95e3e5591a028cbfad413fa9fc27e4668fe3319c219418994b489f78407bb9c"
+        },
+        {
+          "path": "Runtime/UILoading.cs",
+          "sha256": "c6f8dd7418523737b22a7504a45a87656c55f17dbe0d2fbb3c783022499ee54f"
+        },
+        {
+          "path": "Runtime/UILoading.cs.meta",
+          "sha256": "5621e4ba35a7bbceea46333ba0c8578f86818ceeaa0e9b4dd8bf26c586ab9dc7"
+        },
+        {
+          "path": "Runtime/UIPage.cs",
+          "sha256": "edad8d5da4232c636007cbc87ef213987a4f5bbe7ca36cad023966cc1118fca0"
+        },
+        {
+          "path": "Runtime/UIPage.cs.meta",
+          "sha256": "5dd47f6f70b1799c3b7b53704afd26bd24d86f5e872b8f93ec0c4a0e1bf06a64"
+        },
+        {
+          "path": "Runtime/UIWaiting.cs",
+          "sha256": "f046545ad7db92a9f156bf1445d4b7c554c5eab19609894ef0819810a3d9fd21"
+        },
+        {
+          "path": "Runtime/UIWaiting.cs.meta",
+          "sha256": "f78f972c5a9ef4db8bdb37438114aa3f7396371d772898a18bfdf154450fdf20"
+        },
+        {
+          "path": "Runtime/UIWindow.cs",
+          "sha256": "c8de822b2e9d3b1b0f2d593a33ae61f98403adb7de839f768716d203e85fc917"
+        },
+        {
+          "path": "Runtime/UIWindow.cs.meta",
+          "sha256": "371e162b772f04dc32831bac7ed7385de833e61054f155d3e5209a87686d9e99"
+        },
+        {
+          "path": "Runtime/Utils.meta",
+          "sha256": "e8d1524b6a3be3c04c3583c5b4cf8586e3a4fc503e42d41635f9f18007ab60c0"
+        },
+        {
+          "path": "Runtime/Utils/UIAnimationClipEvent.cs",
+          "sha256": "2bd6cf752b32fb98ba62ac821f9b9ea87070081498e7b5aa08d5649c66738099"
+        },
+        {
+          "path": "Runtime/Utils/UIAnimationClipEvent.cs.meta",
+          "sha256": "3a6659cb830f0173abfdd6cc81ca036d8db9aeb7f510662da6517543eda3f98f"
+        },
+        {
+          "path": "package.json",
+          "sha256": "08e64277ba09d971a761b89301fbc9459ceb2e6a2900d6e1ec00875308508fec"
+        },
+        {
+          "path": "package.json.meta",
+          "sha256": "dd086211bf23ac87ac8e3bf8cb733127c32accf6e8f15490c2e07cce74730943"
+        }
+      ]
+    }
+  },
+  "consumers": {
+    "com.gonglei.ggframework.ggnetwork.httpdns": {
+      "source": {
+        "repo": "GGFramework-GGNetwork",
+        "commit": "35d90b2221ff6f0fc2bf077672cc417347040cf1",
+        "version": "0.1.0-preview.2",
+        "part": "HttpDNS",
+        "manifestSha256": "d8becdc99ca5ff239dbcc8468ae1f97d8ce61291eb5c17a99253243861acfd13"
+      },
+      "gitManifestSha256": "6e3db9ff51d1a211b5c63613167cc297644839441886f558e9c1ee05da2d1191",
+      "declaredDependencies": {
+        "com.gonglei.ggframework.ggnetwork.transport": "0.1.0-preview.5",
+        "com.unity.modules.jsonserialize": "1.0.0"
+      },
+      "standalone": {
+        "readback": {
+          "sha256": "cf8fb48d21fc162be3a2a665b949bfe6d2c12ab17fc419eb6e6fdc3accae415f",
+          "lines": [
+            "result=PASS",
+            "unity=6000.3.13f1",
+            "com.gonglei.ggframework.ggnetwork.transport|1.0.0|LocalTarball|GGFramework.GGNetwork.Runtime",
+            "com.gonglei.ggframework.ggnetwork.httpdns|0.1.0-preview.2|Local|GGFramework.GGNetwork.HttpDns"
+          ]
+        },
+        "lock": {
+          "sha256": "9c59b210c09e3f32cb05c818e872d3a61d51eca12b742e7f9650aedb00038017",
+          "contents": {
+            "dependencies": {
+              "com.gonglei.ggframework.ggnetwork.httpdns": {
+                "version": "file:../../../pins/com.gonglei.ggframework.ggnetwork.httpdns/HttpDNS",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.gonglei.ggframework.ggnetwork.transport": "0.1.0-preview.5",
+                  "com.unity.modules.jsonserialize": "1.0.0"
+                }
+              },
+              "com.gonglei.ggframework.ggnetwork.transport": {
+                "version": "file:../../../validated-archives/com.gonglei.ggframework.ggnetwork.transport-1.0.0.tgz",
+                "depth": 0,
+                "source": "local-tarball",
+                "dependencies": {
+                  "com.unity.modules.unitywebrequest": "1.0.0"
+                }
+              },
+              "com.unity.modules.jsonserialize": {
+                "version": "1.0.0",
+                "depth": 1,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.unitywebrequest": {
+                "version": "1.0.0",
+                "depth": 1,
+                "source": "builtin",
+                "dependencies": {}
+              }
+            }
+          }
+        }
+      },
+      "declaredMinimumProbe": {
+        "source": {
+          "repository": "GGFramework-GGNetwork",
+          "tag": "transport-v0.1.0-preview.5",
+          "commit": "c9883069717586a478aa5c21b57b15553da566f1",
+          "version": "0.1.0-preview.5",
+          "manifestSha256": "5d5cd3cbc5bf91fe325ec496dbfdcdd30d4f00ab4fb8dc10bc73f0ade1869a25"
+        },
+        "lock": {
+          "sha256": "46621ab78829ef9ba185555e8ddeb71670a1413ed97bf7f69f54b137f3a90a0d",
+          "contents": {
+            "dependencies": {
+              "com.gonglei.ggframework.ggnetwork.httpdns": {
+                "version": "file:../../../pins/com.gonglei.ggframework.ggnetwork.httpdns/HttpDNS",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.gonglei.ggframework.ggnetwork.transport": "0.1.0-preview.5",
+                  "com.unity.modules.jsonserialize": "1.0.0"
+                }
+              },
+              "com.gonglei.ggframework.ggnetwork.transport": {
+                "version": "file:../../../min-sources/httpdns",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.unity.modules.unitywebrequest": "1.0.0"
+                }
+              },
+              "com.unity.modules.jsonserialize": {
+                "version": "1.0.0",
+                "depth": 1,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.unitywebrequest": {
+                "version": "1.0.0",
+                "depth": 1,
+                "source": "builtin",
+                "dependencies": {}
+              }
+            }
+          }
+        },
+        "readback": {
+          "sha256": "6ac7e6010c6be6852102d645f7e9611e9e6c27909d30a37c8d99afb5d23221c4",
+          "lines": [
+            "result=PASS",
+            "unity=6000.3.13f1",
+            "com.gonglei.ggframework.ggnetwork.transport|0.1.0-preview.5|Local|GGFramework.GGNetwork.Runtime",
+            "com.gonglei.ggframework.ggnetwork.httpdns|0.1.0-preview.2|Local|GGFramework.GGNetwork.HttpDns"
+          ]
+        }
+      }
+    },
+    "com.gonglei.ggframework.gguser.auth.ggnetwork": {
+      "source": {
+        "repo": "GGFramework-GGUser",
+        "commit": "26f93c5918e0f31f1af9fa39984c61cb039e7f1f",
+        "version": "0.1.0-preview.1",
+        "part": "GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork",
+        "manifestSha256": "aa161d5e13d69a8b761d65067b229a16800a7d631f777fc77bab95973d82b56f"
+      },
+      "gitManifestSha256": "0edfdb6f50a2d5301cbe1e3df0899b535f7e67d9ae076f4c35c2edee9d2ae8ea",
+      "declaredDependencies": {
+        "com.gonglei.ggframework.gguser.auth": "0.1.0-preview.1",
+        "com.gonglei.ggframework.ggnetwork.transport": "0.1.0-preview.3"
+      },
+      "standalone": {
+        "readback": {
+          "sha256": "9a74af9916912fd13cd2ff7e5051ff56ad0036f3ce13f5a1edc60b28356d55a5",
+          "lines": [
+            "result=PASS",
+            "unity=6000.3.13f1",
+            "com.gonglei.ggframework.ggnetwork.transport|1.0.0|LocalTarball|GGFramework.GGNetwork.Runtime",
+            "com.gonglei.ggframework.gguser.auth.ggnetwork|0.1.0-preview.1|Local|GGFramework.GGUser.Auth.GGNetwork",
+            "com.gonglei.ggframework.gguser.auth|0.1.0-preview.1|Local|GGFramework.GGUser.Auth"
+          ]
+        },
+        "lock": {
+          "sha256": "c78998526b5f7519b7bd4ab79b9315b1fee6954d4602f4a60faeec2acf19d90d",
+          "contents": {
+            "dependencies": {
+              "com.gonglei.ggframework.ggnetwork.transport": {
+                "version": "file:../../../validated-archives/com.gonglei.ggframework.ggnetwork.transport-1.0.0.tgz",
+                "depth": 0,
+                "source": "local-tarball",
+                "dependencies": {
+                  "com.unity.modules.unitywebrequest": "1.0.0"
+                }
+              },
+              "com.gonglei.ggframework.gguser.auth": {
+                "version": "file:../../../pins/com.gonglei.ggframework.gguser.auth/GGUser/Packages/com.gonglei.ggframework.gguser.auth",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.unity.nuget.newtonsoft-json": "3.2.2"
+                }
+              },
+              "com.gonglei.ggframework.gguser.auth.ggnetwork": {
+                "version": "file:../../../pins/com.gonglei.ggframework.gguser.auth.ggnetwork/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.gonglei.ggframework.gguser.auth": "0.1.0-preview.1",
+                  "com.gonglei.ggframework.ggnetwork.transport": "0.1.0-preview.3"
+                }
+              },
+              "com.unity.nuget.newtonsoft-json": {
+                "version": "3.2.2",
+                "depth": 1,
+                "source": "registry",
+                "dependencies": {},
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.modules.jsonserialize": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.unitywebrequest": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              }
+            }
+          }
+        }
+      },
+      "declaredMinimumProbe": {
+        "source": {
+          "repository": "GGFramework-GGNetwork",
+          "tag": "transport-v0.1.0-preview.3",
+          "commit": "6cffb548ece7068e66fe8e3b187971e7eed7c65c",
+          "version": "0.1.0-preview.3",
+          "manifestSha256": "068daf2de44b3085ebfa4c12611c0d33ded6b27fe0537a195f37c51735c1626a"
+        },
+        "lock": {
+          "sha256": "b834af499ae8770a9f9d5b8f1e3d4f500b3cdac691f9e7a6b746178f6c5e658f",
+          "contents": {
+            "dependencies": {
+              "com.gonglei.ggframework.ggnetwork.transport": {
+                "version": "file:../../../min-sources/auth-adapter",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.unity.modules.unitywebrequest": "1.0.0"
+                }
+              },
+              "com.gonglei.ggframework.gguser.auth": {
+                "version": "file:../../../pins/com.gonglei.ggframework.gguser.auth/GGUser/Packages/com.gonglei.ggframework.gguser.auth",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.unity.nuget.newtonsoft-json": "3.2.2"
+                }
+              },
+              "com.gonglei.ggframework.gguser.auth.ggnetwork": {
+                "version": "file:../../../pins/com.gonglei.ggframework.gguser.auth.ggnetwork/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.gonglei.ggframework.gguser.auth": "0.1.0-preview.1",
+                  "com.gonglei.ggframework.ggnetwork.transport": "0.1.0-preview.3"
+                }
+              },
+              "com.unity.nuget.newtonsoft-json": {
+                "version": "3.2.2",
+                "depth": 1,
+                "source": "registry",
+                "dependencies": {},
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.modules.jsonserialize": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.unitywebrequest": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              }
+            }
+          }
+        },
+        "readback": {
+          "sha256": "efd4dd3ef57ed4f422ecf685e4c6e264f9fa4d79190f885624fbe5949865264b",
+          "lines": [
+            "result=PASS",
+            "unity=6000.3.13f1",
+            "com.gonglei.ggframework.ggnetwork.transport|0.1.0-preview.3|Local|GGFramework.GGNetwork.Runtime",
+            "com.gonglei.ggframework.gguser.auth.ggnetwork|0.1.0-preview.1|Local|GGFramework.GGUser.Auth.GGNetwork",
+            "com.gonglei.ggframework.gguser.auth|0.1.0-preview.1|Local|GGFramework.GGUser.Auth"
+          ]
+        }
+      }
+    },
+    "com.gonglei.ggframework.gguser.channels": {
+      "source": {
+        "repo": "GGFramework-GGUser",
+        "commit": "f30d0c8ce2b3c7e17995469e65a0a0c2ee6957b7",
+        "version": "0.1.0-preview.1",
+        "part": "GGUser/Packages/com.gonglei.ggframework.gguser.channels",
+        "manifestSha256": "8c7d3a801b29ac26b0a797b518d979e48afe2b72a777f495e00c6c9017e4a19e"
+      },
+      "gitManifestSha256": "fb99afb13b62ddf5689b1d7c1368ca62e585af899700ce99b8d270ae90f4f795",
+      "declaredDependencies": {
+        "com.gonglei.ggframework.core": "0.2.0"
+      },
+      "standalone": {
+        "readback": {
+          "sha256": "7170ad01cf1b78aca2091204834b44299f945c5e4567f9dfb5a347f0db6c14dd",
+          "lines": [
+            "result=PASS",
+            "unity=6000.3.13f1",
+            "com.gonglei.ggframework.core|1.0.0|LocalTarball|GGFramework.Core.Runtime",
+            "com.gonglei.ggframework.gguser.channels|0.1.0-preview.1|Local|GGFramework.GGUser.Channels"
+          ]
+        },
+        "lock": {
+          "sha256": "c7d7a0ddd9f121536d8a7c5b1d7d08c546461d056eaadcde29d7bb00ba628a04",
+          "contents": {
+            "dependencies": {
+              "com.gonglei.ggframework.core": {
+                "version": "file:../../../validated-archives/com.gonglei.ggframework.core-1.0.0.tgz",
+                "depth": 0,
+                "source": "local-tarball",
+                "dependencies": {}
+              },
+              "com.gonglei.ggframework.gguser.channels": {
+                "version": "file:../../../pins/com.gonglei.ggframework.gguser.channels/GGUser/Packages/com.gonglei.ggframework.gguser.channels",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.gonglei.ggframework.core": "0.2.0"
+                }
+              }
+            }
+          }
+        }
+      },
+      "declaredMinimumProbe": {
+        "source": {
+          "repository": "GGFramework-Core",
+          "tag": "v0.2.0",
+          "commit": "439f5fae6a00dad4f2e8d765a0c5a22ab4a36cd7",
+          "version": "0.2.0",
+          "manifestSha256": "4f80541500dbbace88c17fba5e6d5dace2c86a75a88c404747184710e7acc503"
+        },
+        "lock": {
+          "sha256": "3228c22cfaa45441737dfe8ea026cc0287537839fa8f1cecc61a28f51262472b",
+          "contents": {
+            "dependencies": {
+              "com.gonglei.ggframework.core": {
+                "version": "file:../../../min-sources/channels",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {}
+              },
+              "com.gonglei.ggframework.gguser.channels": {
+                "version": "file:../../../pins/com.gonglei.ggframework.gguser.channels/GGUser/Packages/com.gonglei.ggframework.gguser.channels",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.gonglei.ggframework.core": "0.2.0"
+                }
+              }
+            }
+          }
+        },
+        "readback": {
+          "sha256": "abe6f301fc9ffe07c1af7d2dd7477725a0cd4d1309e65aacbc6cff8d26446cb6",
+          "lines": [
+            "result=PASS",
+            "unity=6000.3.13f1",
+            "com.gonglei.ggframework.core|0.2.0|Local|GGFramework.Core.Runtime",
+            "com.gonglei.ggframework.gguser.channels|0.1.0-preview.1|Local|GGFramework.GGUser.Channels"
+          ]
+        }
+      }
+    }
+  },
+  "combination": {
+    "demoCommit": "367e7544cbf82e1d897a0951f32b72a821f81ab6",
+    "runnerContractSha256": "a2db942a0e9eeb3d6d4da64240f49118004eeb88d16ca4a1a34e42868f2a1a24",
+    "testPlatform": "Unity 6000.3.13f1 / Windows x64 Mono",
+    "otherFrameworkPins": {
+      "com.gonglei.ggframework.core.audio": {
+        "repo": "GGFramework-Core",
+        "commit": "10dcb4e05dfaed3fdb683028c5400360c44bd49d",
+        "version": "0.1.0-preview.2",
+        "part": "Optional~/Audio",
+        "manifestSha256": "c735a7d4eb669a778c17f7b4fa11b6af43a684a877bb18934c9d5495526c3896"
+      },
+      "com.gonglei.ggframework.core.persistence": {
+        "repo": "GGFramework-Core",
+        "commit": "10dcb4e05dfaed3fdb683028c5400360c44bd49d",
+        "version": "0.1.0-preview.1",
+        "part": "Optional~/Persistence",
+        "manifestSha256": "308e86c81d45cb113c7c645114743f63b33de92f20f250dd7b26be024d8caf20"
+      },
+      "com.gonglei.ggframework.ggnetwork.httpdns": {
+        "repo": "GGFramework-GGNetwork",
+        "commit": "35d90b2221ff6f0fc2bf077672cc417347040cf1",
+        "version": "0.1.0-preview.2",
+        "part": "HttpDNS",
+        "manifestSha256": "d8becdc99ca5ff239dbcc8468ae1f97d8ce61291eb5c17a99253243861acfd13"
+      },
+      "com.gonglei.ggframework.ggnetwork.websocket": {
+        "repo": "GGFramework-GGNetwork",
+        "commit": "faaf563ac508046e2b88c02e8c33be65392bfa4e",
+        "version": "0.1.0-preview.1",
+        "part": "GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket",
+        "manifestSha256": "5a2e3865db68baba7623638303dba349af9f9fcaee0668ad06606db872a7a398"
+      },
+      "com.gonglei.ggframework.ggresource.groups": {
+        "repo": "GGFramework-GGResource",
+        "commit": "747d8a0dc0897d4e116f434cf1a2a0c07aea7995",
+        "version": "0.1.0-preview.1",
+        "part": "GGResource/Packages/com.gonglei.ggframework.ggresource.groups",
+        "manifestSha256": "939aa11162f09ee7537a0cbfab3d97541a98faa066472348c5454ef81ad4e1e5"
+      },
+      "com.gonglei.ggframework.ggresource.nativebundles": {
+        "repo": "GGFramework-GGResource",
+        "commit": "666856737c5a4653ebd8dcea181aae4edcd69c79",
+        "version": "0.1.0-preview.1",
+        "part": "GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles",
+        "manifestSha256": "86d4b5f44e4206fa72c348bd6bc49c7ad5f9bdf46dfc9b3b8bc5ada19df97c70"
+      },
+      "com.gonglei.ggframework.ggresource.versioning": {
+        "repo": "GGFramework-GGResource",
+        "commit": "fb82f48dd87934ad800cc98716f3bf1b920df46a",
+        "version": "0.1.0-preview.1",
+        "part": "GGResource/Packages/com.gonglei.ggframework.ggresource.versioning",
+        "manifestSha256": "168b4daae28c7702d1bc519527f08058f51726a9ae50745510e5ac0db8e8cf4e"
+      },
+      "com.gonglei.ggframework.gguser.auth": {
+        "repo": "GGFramework-GGUser",
+        "commit": "26f93c5918e0f31f1af9fa39984c61cb039e7f1f",
+        "version": "0.1.0-preview.1",
+        "part": "GGUser/Packages/com.gonglei.ggframework.gguser.auth",
+        "manifestSha256": "d79eb5a17731a0f558e163f7c6218dde0a82f29a42257ab84ef23923333cfe43"
+      },
+      "com.gonglei.ggframework.gguser.auth.ggnetwork": {
+        "repo": "GGFramework-GGUser",
+        "commit": "26f93c5918e0f31f1af9fa39984c61cb039e7f1f",
+        "version": "0.1.0-preview.1",
+        "part": "GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork",
+        "manifestSha256": "aa161d5e13d69a8b761d65067b229a16800a7d631f777fc77bab95973d82b56f"
+      },
+      "com.gonglei.ggframework.gguser.channels": {
+        "repo": "GGFramework-GGUser",
+        "commit": "f30d0c8ce2b3c7e17995469e65a0a0c2ee6957b7",
+        "version": "0.1.0-preview.1",
+        "part": "GGUser/Packages/com.gonglei.ggframework.gguser.channels",
+        "manifestSha256": "8c7d3a801b29ac26b0a797b518d979e48afe2b72a777f495e00c6c9017e4a19e"
+      }
+    },
+    "manifests": {
+      "baseline": {
+        "testables": [
+          "com.gonglei.ggframework.core",
+          "com.gonglei.ggframework.core.audio",
+          "com.gonglei.ggframework.core.persistence",
+          "com.gonglei.ggframework.ggresource.versioning",
+          "com.gonglei.ggframework.gguser.channels"
+        ],
+        "dependencies": {
+          "com.gonglei.ggframework.core": "file:../../../pins/com.gonglei.ggframework.core",
+          "com.gonglei.ggframework.core.audio": "file:../../../pins/com.gonglei.ggframework.core.audio/Optional~/Audio",
+          "com.gonglei.ggframework.core.persistence": "file:../../../pins/com.gonglei.ggframework.core.persistence/Optional~/Persistence",
+          "com.gonglei.ggframework.ggnetwork.httpdns": "file:../../../pins/com.gonglei.ggframework.ggnetwork.httpdns/HttpDNS",
+          "com.gonglei.ggframework.ggnetwork.transport": "file:../../../pins/com.gonglei.ggframework.ggnetwork.transport/Transport",
+          "com.gonglei.ggframework.ggnetwork.websocket": "file:../../../pins/com.gonglei.ggframework.ggnetwork.websocket/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket",
+          "com.gonglei.ggframework.ggresource.groups": "file:../../../pins/com.gonglei.ggframework.ggresource.groups/GGResource/Packages/com.gonglei.ggframework.ggresource.groups",
+          "com.gonglei.ggframework.ggresource.nativebundles": "file:../../../pins/com.gonglei.ggframework.ggresource.nativebundles/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles",
+          "com.gonglei.ggframework.ggresource.versioning": "file:../../../pins/com.gonglei.ggframework.ggresource.versioning/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning",
+          "com.gonglei.ggframework.ggui.ugui": "file:../../../pins/com.gonglei.ggframework.ggui.ugui/UGUI",
+          "com.gonglei.ggframework.gguser.auth": "file:../../../pins/com.gonglei.ggframework.gguser.auth/GGUser/Packages/com.gonglei.ggframework.gguser.auth",
+          "com.gonglei.ggframework.gguser.auth.ggnetwork": "file:../../../pins/com.gonglei.ggframework.gguser.auth.ggnetwork/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork",
+          "com.gonglei.ggframework.gguser.channels": "file:../../../pins/com.gonglei.ggframework.gguser.channels/GGUser/Packages/com.gonglei.ggframework.gguser.channels",
+          "com.unity.2d.sprite": "1.0.0",
+          "com.unity.2d.tilemap": "1.0.0",
+          "com.unity.ads": "4.16.4",
+          "com.unity.ai.navigation": "2.0.12",
+          "com.unity.analytics": "3.8.2",
+          "com.unity.collab-proxy": "2.12.4",
+          "com.unity.ide.rider": "3.0.39",
+          "com.unity.ide.visualstudio": "2.0.26",
+          "com.unity.ide.vscode": "1.2.3",
+          "com.unity.multiplayer.center": "1.0.1",
+          "com.unity.nuget.newtonsoft-json": "3.2.2",
+          "com.unity.purchasing": "4.15.0",
+          "com.unity.test-framework": "1.6.0",
+          "com.unity.timeline": "1.8.12",
+          "com.unity.ugui": "2.0.0",
+          "com.unity.xr.legacyinputhelpers": "2.1.13",
+          "com.unity.modules.accessibility": "1.0.0",
+          "com.unity.modules.adaptiveperformance": "1.0.0",
+          "com.unity.modules.ai": "1.0.0",
+          "com.unity.modules.androidjni": "1.0.0",
+          "com.unity.modules.animation": "1.0.0",
+          "com.unity.modules.assetbundle": "1.0.0",
+          "com.unity.modules.audio": "1.0.0",
+          "com.unity.modules.cloth": "1.0.0",
+          "com.unity.modules.director": "1.0.0",
+          "com.unity.modules.imageconversion": "1.0.0",
+          "com.unity.modules.imgui": "1.0.0",
+          "com.unity.modules.jsonserialize": "1.0.0",
+          "com.unity.modules.particlesystem": "1.0.0",
+          "com.unity.modules.physics": "1.0.0",
+          "com.unity.modules.physics2d": "1.0.0",
+          "com.unity.modules.screencapture": "1.0.0",
+          "com.unity.modules.terrain": "1.0.0",
+          "com.unity.modules.terrainphysics": "1.0.0",
+          "com.unity.modules.tilemap": "1.0.0",
+          "com.unity.modules.ui": "1.0.0",
+          "com.unity.modules.uielements": "1.0.0",
+          "com.unity.modules.umbra": "1.0.0",
+          "com.unity.modules.unityanalytics": "1.0.0",
+          "com.unity.modules.unitywebrequest": "1.0.0",
+          "com.unity.modules.unitywebrequestassetbundle": "1.0.0",
+          "com.unity.modules.unitywebrequestaudio": "1.0.0",
+          "com.unity.modules.unitywebrequesttexture": "1.0.0",
+          "com.unity.modules.unitywebrequestwww": "1.0.0",
+          "com.unity.modules.vectorgraphics": "1.0.0",
+          "com.unity.modules.vehicles": "1.0.0",
+          "com.unity.modules.video": "1.0.0",
+          "com.unity.modules.vr": "1.0.0",
+          "com.unity.modules.wind": "1.0.0",
+          "com.unity.modules.xr": "1.0.0"
+        }
+      },
+      "candidate": {
+        "testables": [
+          "com.gonglei.ggframework.core",
+          "com.gonglei.ggframework.core.audio",
+          "com.gonglei.ggframework.core.persistence",
+          "com.gonglei.ggframework.ggresource.versioning",
+          "com.gonglei.ggframework.gguser.channels"
+        ],
+        "dependencies": {
+          "com.gonglei.ggframework.core": "file:../../../validated-archives/com.gonglei.ggframework.core-1.0.0.tgz",
+          "com.gonglei.ggframework.core.audio": "file:../../../pins/com.gonglei.ggframework.core.audio/Optional~/Audio",
+          "com.gonglei.ggframework.core.persistence": "file:../../../pins/com.gonglei.ggframework.core.persistence/Optional~/Persistence",
+          "com.gonglei.ggframework.ggnetwork.httpdns": "file:../../../pins/com.gonglei.ggframework.ggnetwork.httpdns/HttpDNS",
+          "com.gonglei.ggframework.ggnetwork.transport": "file:../../../validated-archives/com.gonglei.ggframework.ggnetwork.transport-1.0.0.tgz",
+          "com.gonglei.ggframework.ggnetwork.websocket": "file:../../../pins/com.gonglei.ggframework.ggnetwork.websocket/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket",
+          "com.gonglei.ggframework.ggresource.groups": "file:../../../pins/com.gonglei.ggframework.ggresource.groups/GGResource/Packages/com.gonglei.ggframework.ggresource.groups",
+          "com.gonglei.ggframework.ggresource.nativebundles": "file:../../../pins/com.gonglei.ggframework.ggresource.nativebundles/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles",
+          "com.gonglei.ggframework.ggresource.versioning": "file:../../../pins/com.gonglei.ggframework.ggresource.versioning/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning",
+          "com.gonglei.ggframework.ggui.ugui": "file:../../../validated-archives/com.gonglei.ggframework.ggui.ugui-1.0.0.tgz",
+          "com.gonglei.ggframework.gguser.auth": "file:../../../pins/com.gonglei.ggframework.gguser.auth/GGUser/Packages/com.gonglei.ggframework.gguser.auth",
+          "com.gonglei.ggframework.gguser.auth.ggnetwork": "file:../../../pins/com.gonglei.ggframework.gguser.auth.ggnetwork/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork",
+          "com.gonglei.ggframework.gguser.channels": "file:../../../pins/com.gonglei.ggframework.gguser.channels/GGUser/Packages/com.gonglei.ggframework.gguser.channels",
+          "com.unity.2d.sprite": "1.0.0",
+          "com.unity.2d.tilemap": "1.0.0",
+          "com.unity.ads": "4.16.4",
+          "com.unity.ai.navigation": "2.0.12",
+          "com.unity.analytics": "3.8.2",
+          "com.unity.collab-proxy": "2.12.4",
+          "com.unity.ide.rider": "3.0.39",
+          "com.unity.ide.visualstudio": "2.0.26",
+          "com.unity.ide.vscode": "1.2.3",
+          "com.unity.multiplayer.center": "1.0.1",
+          "com.unity.nuget.newtonsoft-json": "3.2.2",
+          "com.unity.purchasing": "4.15.0",
+          "com.unity.test-framework": "1.6.0",
+          "com.unity.timeline": "1.8.12",
+          "com.unity.ugui": "2.0.0",
+          "com.unity.xr.legacyinputhelpers": "2.1.13",
+          "com.unity.modules.accessibility": "1.0.0",
+          "com.unity.modules.adaptiveperformance": "1.0.0",
+          "com.unity.modules.ai": "1.0.0",
+          "com.unity.modules.androidjni": "1.0.0",
+          "com.unity.modules.animation": "1.0.0",
+          "com.unity.modules.assetbundle": "1.0.0",
+          "com.unity.modules.audio": "1.0.0",
+          "com.unity.modules.cloth": "1.0.0",
+          "com.unity.modules.director": "1.0.0",
+          "com.unity.modules.imageconversion": "1.0.0",
+          "com.unity.modules.imgui": "1.0.0",
+          "com.unity.modules.jsonserialize": "1.0.0",
+          "com.unity.modules.particlesystem": "1.0.0",
+          "com.unity.modules.physics": "1.0.0",
+          "com.unity.modules.physics2d": "1.0.0",
+          "com.unity.modules.screencapture": "1.0.0",
+          "com.unity.modules.terrain": "1.0.0",
+          "com.unity.modules.terrainphysics": "1.0.0",
+          "com.unity.modules.tilemap": "1.0.0",
+          "com.unity.modules.ui": "1.0.0",
+          "com.unity.modules.uielements": "1.0.0",
+          "com.unity.modules.umbra": "1.0.0",
+          "com.unity.modules.unityanalytics": "1.0.0",
+          "com.unity.modules.unitywebrequest": "1.0.0",
+          "com.unity.modules.unitywebrequestassetbundle": "1.0.0",
+          "com.unity.modules.unitywebrequestaudio": "1.0.0",
+          "com.unity.modules.unitywebrequesttexture": "1.0.0",
+          "com.unity.modules.unitywebrequestwww": "1.0.0",
+          "com.unity.modules.vectorgraphics": "1.0.0",
+          "com.unity.modules.vehicles": "1.0.0",
+          "com.unity.modules.video": "1.0.0",
+          "com.unity.modules.vr": "1.0.0",
+          "com.unity.modules.wind": "1.0.0",
+          "com.unity.modules.xr": "1.0.0"
+        }
+      }
+    },
+    "migration": {
+      "baseline": {
+        "migrationProbe": {
+          "sha256": "7535b165203b6f766c463dd5992d364006bca3da35304291c15789a0a0eb3074",
+          "lines": [
+            "result=PASS",
+            "stage=baseline",
+            "unity=6000.3.13f1",
+            "packageVersions=0.4.0-preview.3,0.1.0-preview.5,0.1.0-preview.4",
+            "profileSha256=c26b6a0d43b505b105562938e11c0b60acf568d4d646c673db0dc37d226b3001",
+            "baselineGzipSha256=1ed2762adcaf2f13b9087f1fb2d2794f350e875022b1d75589260310a71bbc75",
+            "package=com.gonglei.ggframework.core|0.4.0-preview.3|Local",
+            "package=com.gonglei.ggframework.ggnetwork.transport|0.1.0-preview.5|Local",
+            "package=com.gonglei.ggframework.ggui.ugui|0.1.0-preview.4|Local",
+            "asset=Assets/FrameworkShowcase/Scenes/UguiDemo.unity|5b01f7fb44824d9eac41106df7601fff|a84fad29ebb4f8e0d45dd7346388171f19bf8d6a0ef72c083456c31112e10879|0",
+            "asset=Assets/FrameworkShowcase/Scenes/FrameworkShowcase.unity|8c64b3820e6f3440cc00989b36656d94|19ca3a203926e2ca6754b7e6329d2d0332510a89bbf4e1de906cc9bdbf1f6e00|0",
+            "asset=Assets/Hotfix.Bundles/Framework/Prefab/Framework/UIDialog.prefab|924d97616cc14684f8a3c5c702ca2504|fcf15228b1d965702abf4b66f1defce1ed286c9b63ba8bc44f23005f540d3b7f|0",
+            "asset=Assets/Hotfix.Bundles/Framework/Prefab/Framework/UILoading.prefab|0df0e3401df5c064d8860a4fe410133c|8307a83247a597d857c765eea1d621d8de7675aed351f1160611ac993e4bd2de|0",
+            "asset=Assets/Hotfix.Bundles/Framework/Prefab/Framework/UIWaiting.prefab|f25cc5e5af4ac40f68654fefc43e7591|1cf5427ad18f53cd2cdb3a90b6e756640e8a19bdcdbf734b08271614a328ecfa|0"
+          ]
+        },
+        "lock": {
+          "sha256": "5f37838ec6bbac1e758af2ee6bca274615c5674f139c0ee45b361ecadeb2e2c3",
+          "contents": {
+            "dependencies": {
+              "com.gonglei.ggframework.core": {
+                "version": "file:../../../pins/com.gonglei.ggframework.core",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {}
+              },
+              "com.gonglei.ggframework.core.audio": {
+                "version": "file:../../../pins/com.gonglei.ggframework.core.audio/Optional~/Audio",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.unity.modules.audio": "1.0.0"
+                }
+              },
+              "com.gonglei.ggframework.core.persistence": {
+                "version": "file:../../../pins/com.gonglei.ggframework.core.persistence/Optional~/Persistence",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {}
+              },
+              "com.gonglei.ggframework.ggnetwork.httpdns": {
+                "version": "file:../../../pins/com.gonglei.ggframework.ggnetwork.httpdns/HttpDNS",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.gonglei.ggframework.ggnetwork.transport": "0.1.0-preview.5",
+                  "com.unity.modules.jsonserialize": "1.0.0"
+                }
+              },
+              "com.gonglei.ggframework.ggnetwork.transport": {
+                "version": "file:../../../pins/com.gonglei.ggframework.ggnetwork.transport/Transport",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.unity.modules.unitywebrequest": "1.0.0"
+                }
+              },
+              "com.gonglei.ggframework.ggnetwork.websocket": {
+                "version": "file:../../../pins/com.gonglei.ggframework.ggnetwork.websocket/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {}
+              },
+              "com.gonglei.ggframework.ggresource.groups": {
+                "version": "file:../../../pins/com.gonglei.ggframework.ggresource.groups/GGResource/Packages/com.gonglei.ggframework.ggresource.groups",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {}
+              },
+              "com.gonglei.ggframework.ggresource.nativebundles": {
+                "version": "file:../../../pins/com.gonglei.ggframework.ggresource.nativebundles/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.unity.modules.assetbundle": "1.0.0",
+                  "com.unity.modules.unitywebrequest": "1.0.0",
+                  "com.unity.modules.unitywebrequestassetbundle": "1.0.0"
+                }
+              },
+              "com.gonglei.ggframework.ggresource.versioning": {
+                "version": "file:../../../pins/com.gonglei.ggframework.ggresource.versioning/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.unity.modules.jsonserialize": "1.0.0"
+                }
+              },
+              "com.gonglei.ggframework.ggui.ugui": {
+                "version": "file:../../../pins/com.gonglei.ggframework.ggui.ugui/UGUI",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.unity.ugui": "2.0.0",
+                  "com.unity.modules.animation": "1.0.0"
+                }
+              },
+              "com.gonglei.ggframework.gguser.auth": {
+                "version": "file:../../../pins/com.gonglei.ggframework.gguser.auth/GGUser/Packages/com.gonglei.ggframework.gguser.auth",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.unity.nuget.newtonsoft-json": "3.2.2"
+                }
+              },
+              "com.gonglei.ggframework.gguser.auth.ggnetwork": {
+                "version": "file:../../../pins/com.gonglei.ggframework.gguser.auth.ggnetwork/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.gonglei.ggframework.gguser.auth": "0.1.0-preview.1",
+                  "com.gonglei.ggframework.ggnetwork.transport": "0.1.0-preview.3"
+                }
+              },
+              "com.gonglei.ggframework.gguser.channels": {
+                "version": "file:../../../pins/com.gonglei.ggframework.gguser.channels/GGUser/Packages/com.gonglei.ggframework.gguser.channels",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.gonglei.ggframework.core": "0.2.0"
+                }
+              },
+              "com.unity.2d.sprite": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.2d.tilemap": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.tilemap": "1.0.0",
+                  "com.unity.modules.uielements": "1.0.0"
+                }
+              },
+              "com.unity.ads": {
+                "version": "4.16.4",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.ugui": "1.0.0",
+                  "com.unity.modules.androidjni": "1.0.0"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.ai.navigation": {
+                "version": "2.0.12",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.modules.ai": "1.0.0"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.analytics": {
+                "version": "3.8.2",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.ugui": "1.0.0",
+                  "com.unity.services.analytics": "1.0.4"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.collab-proxy": {
+                "version": "2.12.4",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {},
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.ext.nunit": {
+                "version": "2.0.5",
+                "depth": 1,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.ide.rider": {
+                "version": "3.0.39",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.ext.nunit": "1.0.6"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.ide.visualstudio": {
+                "version": "2.0.26",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.test-framework": "1.1.33"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.ide.vscode": {
+                "version": "1.2.3",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {},
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.multiplayer.center": {
+                "version": "1.0.1",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.uielements": "1.0.0"
+                }
+              },
+              "com.unity.nuget.newtonsoft-json": {
+                "version": "3.2.2",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {},
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.purchasing": {
+                "version": "4.15.0",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.ugui": "1.0.0",
+                  "com.unity.services.core": "1.12.5",
+                  "com.unity.modules.androidjni": "1.0.0",
+                  "com.unity.modules.jsonserialize": "1.0.0",
+                  "com.unity.modules.unitywebrequest": "1.0.0"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.services.analytics": {
+                "version": "6.3.0",
+                "depth": 1,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.ugui": "1.0.0",
+                  "com.unity.services.core": "1.16.0",
+                  "com.unity.modules.jsonserialize": "1.0.0"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.services.core": {
+                "version": "1.16.0",
+                "depth": 1,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.modules.androidjni": "1.0.0",
+                  "com.unity.nuget.newtonsoft-json": "3.2.1",
+                  "com.unity.modules.unitywebrequest": "1.0.0"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.test-framework": {
+                "version": "1.6.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.ext.nunit": "2.0.3",
+                  "com.unity.modules.imgui": "1.0.0",
+                  "com.unity.modules.jsonserialize": "1.0.0"
+                }
+              },
+              "com.unity.timeline": {
+                "version": "1.8.12",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.modules.audio": "1.0.0",
+                  "com.unity.modules.director": "1.0.0",
+                  "com.unity.modules.animation": "1.0.0",
+                  "com.unity.modules.particlesystem": "1.0.0"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.ugui": {
+                "version": "2.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.ui": "1.0.0",
+                  "com.unity.modules.imgui": "1.0.0"
+                }
+              },
+              "com.unity.xr.legacyinputhelpers": {
+                "version": "2.1.13",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.modules.vr": "1.0.0",
+                  "com.unity.modules.xr": "1.0.0"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.modules.accessibility": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.adaptiveperformance": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.subsystems": "1.0.0"
+                }
+              },
+              "com.unity.modules.ai": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.androidjni": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.animation": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.assetbundle": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.audio": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.cloth": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.physics": "1.0.0"
+                }
+              },
+              "com.unity.modules.director": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.audio": "1.0.0",
+                  "com.unity.modules.animation": "1.0.0"
+                }
+              },
+              "com.unity.modules.hierarchycore": {
+                "version": "1.0.0",
+                "depth": 1,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.imageconversion": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.imgui": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.jsonserialize": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.particlesystem": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.physics": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.physics2d": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.screencapture": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.imageconversion": "1.0.0"
+                }
+              },
+              "com.unity.modules.subsystems": {
+                "version": "1.0.0",
+                "depth": 1,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.jsonserialize": "1.0.0"
+                }
+              },
+              "com.unity.modules.terrain": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.terrainphysics": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.physics": "1.0.0",
+                  "com.unity.modules.terrain": "1.0.0"
+                }
+              },
+              "com.unity.modules.tilemap": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.physics2d": "1.0.0"
+                }
+              },
+              "com.unity.modules.ui": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.uielements": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.ui": "1.0.0",
+                  "com.unity.modules.imgui": "1.0.0",
+                  "com.unity.modules.jsonserialize": "1.0.0",
+                  "com.unity.modules.hierarchycore": "1.0.0",
+                  "com.unity.modules.physics": "1.0.0"
+                }
+              },
+              "com.unity.modules.umbra": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.unityanalytics": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.unitywebrequest": "1.0.0",
+                  "com.unity.modules.jsonserialize": "1.0.0"
+                }
+              },
+              "com.unity.modules.unitywebrequest": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.unitywebrequestassetbundle": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.assetbundle": "1.0.0",
+                  "com.unity.modules.unitywebrequest": "1.0.0"
+                }
+              },
+              "com.unity.modules.unitywebrequestaudio": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.unitywebrequest": "1.0.0",
+                  "com.unity.modules.audio": "1.0.0"
+                }
+              },
+              "com.unity.modules.unitywebrequesttexture": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.unitywebrequest": "1.0.0",
+                  "com.unity.modules.imageconversion": "1.0.0"
+                }
+              },
+              "com.unity.modules.unitywebrequestwww": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.unitywebrequest": "1.0.0",
+                  "com.unity.modules.unitywebrequestassetbundle": "1.0.0",
+                  "com.unity.modules.unitywebrequestaudio": "1.0.0",
+                  "com.unity.modules.audio": "1.0.0",
+                  "com.unity.modules.assetbundle": "1.0.0",
+                  "com.unity.modules.imageconversion": "1.0.0"
+                }
+              },
+              "com.unity.modules.vectorgraphics": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.uielements": "1.0.0",
+                  "com.unity.modules.imageconversion": "1.0.0",
+                  "com.unity.modules.imgui": "1.0.0"
+                }
+              },
+              "com.unity.modules.vehicles": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.physics": "1.0.0"
+                }
+              },
+              "com.unity.modules.video": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.audio": "1.0.0",
+                  "com.unity.modules.ui": "1.0.0",
+                  "com.unity.modules.unitywebrequest": "1.0.0"
+                }
+              },
+              "com.unity.modules.vr": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.jsonserialize": "1.0.0",
+                  "com.unity.modules.physics": "1.0.0",
+                  "com.unity.modules.xr": "1.0.0"
+                }
+              },
+              "com.unity.modules.wind": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.xr": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.physics": "1.0.0",
+                  "com.unity.modules.jsonserialize": "1.0.0",
+                  "com.unity.modules.subsystems": "1.0.0"
+                }
+              }
+            }
+          }
+        }
+      },
+      "upgrade": {
+        "migrationProbe": {
+          "sha256": "eecfefd318cabbc0439c2a363a7a5124db75f4396f365af0a86b12234c699c97",
+          "lines": [
+            "result=PASS",
+            "stage=upgrade",
+            "unity=6000.3.13f1",
+            "packageVersions=1.0.0,1.0.0,1.0.0",
+            "profileSha256=78f3a393727eb567f47479022f1d3c1f49cc13ce0204a935e469e89c1b2e0d54",
+            "baselineGzipSha256=1ed2762adcaf2f13b9087f1fb2d2794f350e875022b1d75589260310a71bbc75",
+            "candidateGzipSha256=d24b5f25af57c252bbb0828e7234ac9aa07e0ea8706ac3d4df9c33f402b8eb7b",
+            "backupSha256=c26b6a0d43b505b105562938e11c0b60acf568d4d646c673db0dc37d226b3001",
+            "package=com.gonglei.ggframework.core|1.0.0|LocalTarball",
+            "package=com.gonglei.ggframework.ggnetwork.transport|1.0.0|LocalTarball",
+            "package=com.gonglei.ggframework.ggui.ugui|1.0.0|LocalTarball",
+            "asset=Assets/FrameworkShowcase/Scenes/UguiDemo.unity|5b01f7fb44824d9eac41106df7601fff|a84fad29ebb4f8e0d45dd7346388171f19bf8d6a0ef72c083456c31112e10879|0",
+            "asset=Assets/FrameworkShowcase/Scenes/FrameworkShowcase.unity|8c64b3820e6f3440cc00989b36656d94|19ca3a203926e2ca6754b7e6329d2d0332510a89bbf4e1de906cc9bdbf1f6e00|0",
+            "asset=Assets/Hotfix.Bundles/Framework/Prefab/Framework/UIDialog.prefab|924d97616cc14684f8a3c5c702ca2504|fcf15228b1d965702abf4b66f1defce1ed286c9b63ba8bc44f23005f540d3b7f|0",
+            "asset=Assets/Hotfix.Bundles/Framework/Prefab/Framework/UILoading.prefab|0df0e3401df5c064d8860a4fe410133c|8307a83247a597d857c765eea1d621d8de7675aed351f1160611ac993e4bd2de|0",
+            "asset=Assets/Hotfix.Bundles/Framework/Prefab/Framework/UIWaiting.prefab|f25cc5e5af4ac40f68654fefc43e7591|1cf5427ad18f53cd2cdb3a90b6e756640e8a19bdcdbf734b08271614a328ecfa|0"
+          ]
+        },
+        "lock": {
+          "sha256": "60ac7bbf43cb94cad7d2b261ee67a4ec8d11170e70026e47cc9a65841015b398",
+          "contents": {
+            "dependencies": {
+              "com.gonglei.ggframework.core": {
+                "version": "file:../../../validated-archives/com.gonglei.ggframework.core-1.0.0.tgz",
+                "depth": 0,
+                "source": "local-tarball",
+                "dependencies": {}
+              },
+              "com.gonglei.ggframework.core.audio": {
+                "version": "file:../../../pins/com.gonglei.ggframework.core.audio/Optional~/Audio",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.unity.modules.audio": "1.0.0"
+                }
+              },
+              "com.gonglei.ggframework.core.persistence": {
+                "version": "file:../../../pins/com.gonglei.ggframework.core.persistence/Optional~/Persistence",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {}
+              },
+              "com.gonglei.ggframework.ggnetwork.httpdns": {
+                "version": "file:../../../pins/com.gonglei.ggframework.ggnetwork.httpdns/HttpDNS",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.gonglei.ggframework.ggnetwork.transport": "0.1.0-preview.5",
+                  "com.unity.modules.jsonserialize": "1.0.0"
+                }
+              },
+              "com.gonglei.ggframework.ggnetwork.transport": {
+                "version": "file:../../../validated-archives/com.gonglei.ggframework.ggnetwork.transport-1.0.0.tgz",
+                "depth": 0,
+                "source": "local-tarball",
+                "dependencies": {
+                  "com.unity.modules.unitywebrequest": "1.0.0"
+                }
+              },
+              "com.gonglei.ggframework.ggnetwork.websocket": {
+                "version": "file:../../../pins/com.gonglei.ggframework.ggnetwork.websocket/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {}
+              },
+              "com.gonglei.ggframework.ggresource.groups": {
+                "version": "file:../../../pins/com.gonglei.ggframework.ggresource.groups/GGResource/Packages/com.gonglei.ggframework.ggresource.groups",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {}
+              },
+              "com.gonglei.ggframework.ggresource.nativebundles": {
+                "version": "file:../../../pins/com.gonglei.ggframework.ggresource.nativebundles/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.unity.modules.assetbundle": "1.0.0",
+                  "com.unity.modules.unitywebrequest": "1.0.0",
+                  "com.unity.modules.unitywebrequestassetbundle": "1.0.0"
+                }
+              },
+              "com.gonglei.ggframework.ggresource.versioning": {
+                "version": "file:../../../pins/com.gonglei.ggframework.ggresource.versioning/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.unity.modules.jsonserialize": "1.0.0"
+                }
+              },
+              "com.gonglei.ggframework.ggui.ugui": {
+                "version": "file:../../../validated-archives/com.gonglei.ggframework.ggui.ugui-1.0.0.tgz",
+                "depth": 0,
+                "source": "local-tarball",
+                "dependencies": {
+                  "com.unity.ugui": "2.0.0",
+                  "com.unity.modules.animation": "1.0.0"
+                }
+              },
+              "com.gonglei.ggframework.gguser.auth": {
+                "version": "file:../../../pins/com.gonglei.ggframework.gguser.auth/GGUser/Packages/com.gonglei.ggframework.gguser.auth",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.unity.nuget.newtonsoft-json": "3.2.2"
+                }
+              },
+              "com.gonglei.ggframework.gguser.auth.ggnetwork": {
+                "version": "file:../../../pins/com.gonglei.ggframework.gguser.auth.ggnetwork/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.gonglei.ggframework.gguser.auth": "0.1.0-preview.1",
+                  "com.gonglei.ggframework.ggnetwork.transport": "0.1.0-preview.3"
+                }
+              },
+              "com.gonglei.ggframework.gguser.channels": {
+                "version": "file:../../../pins/com.gonglei.ggframework.gguser.channels/GGUser/Packages/com.gonglei.ggframework.gguser.channels",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.gonglei.ggframework.core": "0.2.0"
+                }
+              },
+              "com.unity.2d.sprite": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.2d.tilemap": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.tilemap": "1.0.0",
+                  "com.unity.modules.uielements": "1.0.0"
+                }
+              },
+              "com.unity.ads": {
+                "version": "4.16.4",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.ugui": "1.0.0",
+                  "com.unity.modules.androidjni": "1.0.0"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.ai.navigation": {
+                "version": "2.0.12",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.modules.ai": "1.0.0"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.analytics": {
+                "version": "3.8.2",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.ugui": "1.0.0",
+                  "com.unity.services.analytics": "1.0.4"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.collab-proxy": {
+                "version": "2.12.4",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {},
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.ext.nunit": {
+                "version": "2.0.5",
+                "depth": 1,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.ide.rider": {
+                "version": "3.0.39",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.ext.nunit": "1.0.6"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.ide.visualstudio": {
+                "version": "2.0.26",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.test-framework": "1.1.33"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.ide.vscode": {
+                "version": "1.2.3",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {},
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.multiplayer.center": {
+                "version": "1.0.1",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.uielements": "1.0.0"
+                }
+              },
+              "com.unity.nuget.newtonsoft-json": {
+                "version": "3.2.2",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {},
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.purchasing": {
+                "version": "4.15.0",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.ugui": "1.0.0",
+                  "com.unity.services.core": "1.12.5",
+                  "com.unity.modules.androidjni": "1.0.0",
+                  "com.unity.modules.jsonserialize": "1.0.0",
+                  "com.unity.modules.unitywebrequest": "1.0.0"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.services.analytics": {
+                "version": "6.3.0",
+                "depth": 1,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.ugui": "1.0.0",
+                  "com.unity.services.core": "1.16.0",
+                  "com.unity.modules.jsonserialize": "1.0.0"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.services.core": {
+                "version": "1.16.0",
+                "depth": 1,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.modules.androidjni": "1.0.0",
+                  "com.unity.nuget.newtonsoft-json": "3.2.1",
+                  "com.unity.modules.unitywebrequest": "1.0.0"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.test-framework": {
+                "version": "1.6.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.ext.nunit": "2.0.3",
+                  "com.unity.modules.imgui": "1.0.0",
+                  "com.unity.modules.jsonserialize": "1.0.0"
+                }
+              },
+              "com.unity.timeline": {
+                "version": "1.8.12",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.modules.audio": "1.0.0",
+                  "com.unity.modules.director": "1.0.0",
+                  "com.unity.modules.animation": "1.0.0",
+                  "com.unity.modules.particlesystem": "1.0.0"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.ugui": {
+                "version": "2.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.ui": "1.0.0",
+                  "com.unity.modules.imgui": "1.0.0"
+                }
+              },
+              "com.unity.xr.legacyinputhelpers": {
+                "version": "2.1.13",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.modules.vr": "1.0.0",
+                  "com.unity.modules.xr": "1.0.0"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.modules.accessibility": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.adaptiveperformance": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.subsystems": "1.0.0"
+                }
+              },
+              "com.unity.modules.ai": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.androidjni": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.animation": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.assetbundle": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.audio": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.cloth": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.physics": "1.0.0"
+                }
+              },
+              "com.unity.modules.director": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.audio": "1.0.0",
+                  "com.unity.modules.animation": "1.0.0"
+                }
+              },
+              "com.unity.modules.hierarchycore": {
+                "version": "1.0.0",
+                "depth": 1,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.imageconversion": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.imgui": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.jsonserialize": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.particlesystem": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.physics": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.physics2d": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.screencapture": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.imageconversion": "1.0.0"
+                }
+              },
+              "com.unity.modules.subsystems": {
+                "version": "1.0.0",
+                "depth": 1,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.jsonserialize": "1.0.0"
+                }
+              },
+              "com.unity.modules.terrain": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.terrainphysics": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.physics": "1.0.0",
+                  "com.unity.modules.terrain": "1.0.0"
+                }
+              },
+              "com.unity.modules.tilemap": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.physics2d": "1.0.0"
+                }
+              },
+              "com.unity.modules.ui": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.uielements": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.ui": "1.0.0",
+                  "com.unity.modules.imgui": "1.0.0",
+                  "com.unity.modules.jsonserialize": "1.0.0",
+                  "com.unity.modules.hierarchycore": "1.0.0",
+                  "com.unity.modules.physics": "1.0.0"
+                }
+              },
+              "com.unity.modules.umbra": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.unityanalytics": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.unitywebrequest": "1.0.0",
+                  "com.unity.modules.jsonserialize": "1.0.0"
+                }
+              },
+              "com.unity.modules.unitywebrequest": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.unitywebrequestassetbundle": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.assetbundle": "1.0.0",
+                  "com.unity.modules.unitywebrequest": "1.0.0"
+                }
+              },
+              "com.unity.modules.unitywebrequestaudio": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.unitywebrequest": "1.0.0",
+                  "com.unity.modules.audio": "1.0.0"
+                }
+              },
+              "com.unity.modules.unitywebrequesttexture": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.unitywebrequest": "1.0.0",
+                  "com.unity.modules.imageconversion": "1.0.0"
+                }
+              },
+              "com.unity.modules.unitywebrequestwww": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.unitywebrequest": "1.0.0",
+                  "com.unity.modules.unitywebrequestassetbundle": "1.0.0",
+                  "com.unity.modules.unitywebrequestaudio": "1.0.0",
+                  "com.unity.modules.audio": "1.0.0",
+                  "com.unity.modules.assetbundle": "1.0.0",
+                  "com.unity.modules.imageconversion": "1.0.0"
+                }
+              },
+              "com.unity.modules.vectorgraphics": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.uielements": "1.0.0",
+                  "com.unity.modules.imageconversion": "1.0.0",
+                  "com.unity.modules.imgui": "1.0.0"
+                }
+              },
+              "com.unity.modules.vehicles": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.physics": "1.0.0"
+                }
+              },
+              "com.unity.modules.video": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.audio": "1.0.0",
+                  "com.unity.modules.ui": "1.0.0",
+                  "com.unity.modules.unitywebrequest": "1.0.0"
+                }
+              },
+              "com.unity.modules.vr": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.jsonserialize": "1.0.0",
+                  "com.unity.modules.physics": "1.0.0",
+                  "com.unity.modules.xr": "1.0.0"
+                }
+              },
+              "com.unity.modules.wind": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.xr": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.physics": "1.0.0",
+                  "com.unity.modules.jsonserialize": "1.0.0",
+                  "com.unity.modules.subsystems": "1.0.0"
+                }
+              }
+            }
+          }
+        }
+      },
+      "rollback": {
+        "migrationProbe": {
+          "sha256": "8c95d188e930d15973e516c7d3399ec1bf8b38998728985ca00e971312169866",
+          "lines": [
+            "result=PASS",
+            "stage=rollback",
+            "unity=6000.3.13f1",
+            "packageVersions=0.4.0-preview.3,0.1.0-preview.5,0.1.0-preview.4",
+            "profileSha256=78f3a393727eb567f47479022f1d3c1f49cc13ce0204a935e469e89c1b2e0d54",
+            "baselineGzipSha256=1ed2762adcaf2f13b9087f1fb2d2794f350e875022b1d75589260310a71bbc75",
+            "candidateGzipSha256=d24b5f25af57c252bbb0828e7234ac9aa07e0ea8706ac3d4df9c33f402b8eb7b",
+            "backupSha256=c26b6a0d43b505b105562938e11c0b60acf568d4d646c673db0dc37d226b3001",
+            "package=com.gonglei.ggframework.core|0.4.0-preview.3|Local",
+            "package=com.gonglei.ggframework.ggnetwork.transport|0.1.0-preview.5|Local",
+            "package=com.gonglei.ggframework.ggui.ugui|0.1.0-preview.4|Local",
+            "asset=Assets/FrameworkShowcase/Scenes/UguiDemo.unity|5b01f7fb44824d9eac41106df7601fff|a84fad29ebb4f8e0d45dd7346388171f19bf8d6a0ef72c083456c31112e10879|0",
+            "asset=Assets/FrameworkShowcase/Scenes/FrameworkShowcase.unity|8c64b3820e6f3440cc00989b36656d94|19ca3a203926e2ca6754b7e6329d2d0332510a89bbf4e1de906cc9bdbf1f6e00|0",
+            "asset=Assets/Hotfix.Bundles/Framework/Prefab/Framework/UIDialog.prefab|924d97616cc14684f8a3c5c702ca2504|fcf15228b1d965702abf4b66f1defce1ed286c9b63ba8bc44f23005f540d3b7f|0",
+            "asset=Assets/Hotfix.Bundles/Framework/Prefab/Framework/UILoading.prefab|0df0e3401df5c064d8860a4fe410133c|8307a83247a597d857c765eea1d621d8de7675aed351f1160611ac993e4bd2de|0",
+            "asset=Assets/Hotfix.Bundles/Framework/Prefab/Framework/UIWaiting.prefab|f25cc5e5af4ac40f68654fefc43e7591|1cf5427ad18f53cd2cdb3a90b6e756640e8a19bdcdbf734b08271614a328ecfa|0"
+          ]
+        },
+        "lock": {
+          "sha256": "5f37838ec6bbac1e758af2ee6bca274615c5674f139c0ee45b361ecadeb2e2c3",
+          "contents": {
+            "dependencies": {
+              "com.gonglei.ggframework.core": {
+                "version": "file:../../../pins/com.gonglei.ggframework.core",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {}
+              },
+              "com.gonglei.ggframework.core.audio": {
+                "version": "file:../../../pins/com.gonglei.ggframework.core.audio/Optional~/Audio",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.unity.modules.audio": "1.0.0"
+                }
+              },
+              "com.gonglei.ggframework.core.persistence": {
+                "version": "file:../../../pins/com.gonglei.ggframework.core.persistence/Optional~/Persistence",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {}
+              },
+              "com.gonglei.ggframework.ggnetwork.httpdns": {
+                "version": "file:../../../pins/com.gonglei.ggframework.ggnetwork.httpdns/HttpDNS",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.gonglei.ggframework.ggnetwork.transport": "0.1.0-preview.5",
+                  "com.unity.modules.jsonserialize": "1.0.0"
+                }
+              },
+              "com.gonglei.ggframework.ggnetwork.transport": {
+                "version": "file:../../../pins/com.gonglei.ggframework.ggnetwork.transport/Transport",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.unity.modules.unitywebrequest": "1.0.0"
+                }
+              },
+              "com.gonglei.ggframework.ggnetwork.websocket": {
+                "version": "file:../../../pins/com.gonglei.ggframework.ggnetwork.websocket/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {}
+              },
+              "com.gonglei.ggframework.ggresource.groups": {
+                "version": "file:../../../pins/com.gonglei.ggframework.ggresource.groups/GGResource/Packages/com.gonglei.ggframework.ggresource.groups",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {}
+              },
+              "com.gonglei.ggframework.ggresource.nativebundles": {
+                "version": "file:../../../pins/com.gonglei.ggframework.ggresource.nativebundles/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.unity.modules.assetbundle": "1.0.0",
+                  "com.unity.modules.unitywebrequest": "1.0.0",
+                  "com.unity.modules.unitywebrequestassetbundle": "1.0.0"
+                }
+              },
+              "com.gonglei.ggframework.ggresource.versioning": {
+                "version": "file:../../../pins/com.gonglei.ggframework.ggresource.versioning/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.unity.modules.jsonserialize": "1.0.0"
+                }
+              },
+              "com.gonglei.ggframework.ggui.ugui": {
+                "version": "file:../../../pins/com.gonglei.ggframework.ggui.ugui/UGUI",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.unity.ugui": "2.0.0",
+                  "com.unity.modules.animation": "1.0.0"
+                }
+              },
+              "com.gonglei.ggframework.gguser.auth": {
+                "version": "file:../../../pins/com.gonglei.ggframework.gguser.auth/GGUser/Packages/com.gonglei.ggframework.gguser.auth",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.unity.nuget.newtonsoft-json": "3.2.2"
+                }
+              },
+              "com.gonglei.ggframework.gguser.auth.ggnetwork": {
+                "version": "file:../../../pins/com.gonglei.ggframework.gguser.auth.ggnetwork/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.gonglei.ggframework.gguser.auth": "0.1.0-preview.1",
+                  "com.gonglei.ggframework.ggnetwork.transport": "0.1.0-preview.3"
+                }
+              },
+              "com.gonglei.ggframework.gguser.channels": {
+                "version": "file:../../../pins/com.gonglei.ggframework.gguser.channels/GGUser/Packages/com.gonglei.ggframework.gguser.channels",
+                "depth": 0,
+                "source": "local",
+                "dependencies": {
+                  "com.gonglei.ggframework.core": "0.2.0"
+                }
+              },
+              "com.unity.2d.sprite": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.2d.tilemap": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.tilemap": "1.0.0",
+                  "com.unity.modules.uielements": "1.0.0"
+                }
+              },
+              "com.unity.ads": {
+                "version": "4.16.4",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.ugui": "1.0.0",
+                  "com.unity.modules.androidjni": "1.0.0"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.ai.navigation": {
+                "version": "2.0.12",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.modules.ai": "1.0.0"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.analytics": {
+                "version": "3.8.2",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.ugui": "1.0.0",
+                  "com.unity.services.analytics": "1.0.4"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.collab-proxy": {
+                "version": "2.12.4",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {},
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.ext.nunit": {
+                "version": "2.0.5",
+                "depth": 1,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.ide.rider": {
+                "version": "3.0.39",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.ext.nunit": "1.0.6"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.ide.visualstudio": {
+                "version": "2.0.26",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.test-framework": "1.1.33"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.ide.vscode": {
+                "version": "1.2.3",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {},
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.multiplayer.center": {
+                "version": "1.0.1",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.uielements": "1.0.0"
+                }
+              },
+              "com.unity.nuget.newtonsoft-json": {
+                "version": "3.2.2",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {},
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.purchasing": {
+                "version": "4.15.0",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.ugui": "1.0.0",
+                  "com.unity.services.core": "1.12.5",
+                  "com.unity.modules.androidjni": "1.0.0",
+                  "com.unity.modules.jsonserialize": "1.0.0",
+                  "com.unity.modules.unitywebrequest": "1.0.0"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.services.analytics": {
+                "version": "6.3.0",
+                "depth": 1,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.ugui": "1.0.0",
+                  "com.unity.services.core": "1.16.0",
+                  "com.unity.modules.jsonserialize": "1.0.0"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.services.core": {
+                "version": "1.16.0",
+                "depth": 1,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.modules.androidjni": "1.0.0",
+                  "com.unity.nuget.newtonsoft-json": "3.2.1",
+                  "com.unity.modules.unitywebrequest": "1.0.0"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.test-framework": {
+                "version": "1.6.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.ext.nunit": "2.0.3",
+                  "com.unity.modules.imgui": "1.0.0",
+                  "com.unity.modules.jsonserialize": "1.0.0"
+                }
+              },
+              "com.unity.timeline": {
+                "version": "1.8.12",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.modules.audio": "1.0.0",
+                  "com.unity.modules.director": "1.0.0",
+                  "com.unity.modules.animation": "1.0.0",
+                  "com.unity.modules.particlesystem": "1.0.0"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.ugui": {
+                "version": "2.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.ui": "1.0.0",
+                  "com.unity.modules.imgui": "1.0.0"
+                }
+              },
+              "com.unity.xr.legacyinputhelpers": {
+                "version": "2.1.13",
+                "depth": 0,
+                "source": "registry",
+                "dependencies": {
+                  "com.unity.modules.vr": "1.0.0",
+                  "com.unity.modules.xr": "1.0.0"
+                },
+                "url": "https://packages.unity.com"
+              },
+              "com.unity.modules.accessibility": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.adaptiveperformance": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.subsystems": "1.0.0"
+                }
+              },
+              "com.unity.modules.ai": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.androidjni": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.animation": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.assetbundle": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.audio": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.cloth": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.physics": "1.0.0"
+                }
+              },
+              "com.unity.modules.director": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.audio": "1.0.0",
+                  "com.unity.modules.animation": "1.0.0"
+                }
+              },
+              "com.unity.modules.hierarchycore": {
+                "version": "1.0.0",
+                "depth": 1,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.imageconversion": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.imgui": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.jsonserialize": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.particlesystem": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.physics": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.physics2d": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.screencapture": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.imageconversion": "1.0.0"
+                }
+              },
+              "com.unity.modules.subsystems": {
+                "version": "1.0.0",
+                "depth": 1,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.jsonserialize": "1.0.0"
+                }
+              },
+              "com.unity.modules.terrain": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.terrainphysics": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.physics": "1.0.0",
+                  "com.unity.modules.terrain": "1.0.0"
+                }
+              },
+              "com.unity.modules.tilemap": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.physics2d": "1.0.0"
+                }
+              },
+              "com.unity.modules.ui": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.uielements": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.ui": "1.0.0",
+                  "com.unity.modules.imgui": "1.0.0",
+                  "com.unity.modules.jsonserialize": "1.0.0",
+                  "com.unity.modules.hierarchycore": "1.0.0",
+                  "com.unity.modules.physics": "1.0.0"
+                }
+              },
+              "com.unity.modules.umbra": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.unityanalytics": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.unitywebrequest": "1.0.0",
+                  "com.unity.modules.jsonserialize": "1.0.0"
+                }
+              },
+              "com.unity.modules.unitywebrequest": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.unitywebrequestassetbundle": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.assetbundle": "1.0.0",
+                  "com.unity.modules.unitywebrequest": "1.0.0"
+                }
+              },
+              "com.unity.modules.unitywebrequestaudio": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.unitywebrequest": "1.0.0",
+                  "com.unity.modules.audio": "1.0.0"
+                }
+              },
+              "com.unity.modules.unitywebrequesttexture": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.unitywebrequest": "1.0.0",
+                  "com.unity.modules.imageconversion": "1.0.0"
+                }
+              },
+              "com.unity.modules.unitywebrequestwww": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.unitywebrequest": "1.0.0",
+                  "com.unity.modules.unitywebrequestassetbundle": "1.0.0",
+                  "com.unity.modules.unitywebrequestaudio": "1.0.0",
+                  "com.unity.modules.audio": "1.0.0",
+                  "com.unity.modules.assetbundle": "1.0.0",
+                  "com.unity.modules.imageconversion": "1.0.0"
+                }
+              },
+              "com.unity.modules.vectorgraphics": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.uielements": "1.0.0",
+                  "com.unity.modules.imageconversion": "1.0.0",
+                  "com.unity.modules.imgui": "1.0.0"
+                }
+              },
+              "com.unity.modules.vehicles": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.physics": "1.0.0"
+                }
+              },
+              "com.unity.modules.video": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.audio": "1.0.0",
+                  "com.unity.modules.ui": "1.0.0",
+                  "com.unity.modules.unitywebrequest": "1.0.0"
+                }
+              },
+              "com.unity.modules.vr": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.jsonserialize": "1.0.0",
+                  "com.unity.modules.physics": "1.0.0",
+                  "com.unity.modules.xr": "1.0.0"
+                }
+              },
+              "com.unity.modules.wind": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {}
+              },
+              "com.unity.modules.xr": {
+                "version": "1.0.0",
+                "depth": 0,
+                "source": "builtin",
+                "dependencies": {
+                  "com.unity.modules.physics": "1.0.0",
+                  "com.unity.modules.jsonserialize": "1.0.0",
+                  "com.unity.modules.subsystems": "1.0.0"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "candidateUpmReadback": {
+      "sha256": "ccea9b4f2ca87afeb247c9ba4084f512a5c0a71e802ddca0887a3375cd042d60",
+      "lines": [
+        "result=PASS",
+        "unity=6000.3.13f1",
+        "unityUguiLicenseSha256=a8e0cae87b2edb8c205ae6c308f20b89a09f32d62bd4a3ff0343bb4724a4201e",
+        "com.gonglei.ggframework.core|1.0.0|LocalTarball|GGFramework.Core.Runtime|f817e85c15aad39630fbcfe593ae3cd2888ce2720046ab651cc264009defa261||add87c18fae37f782465e47bd79e8bb161e7d7c2702a0dea67165e14e434616c",
+        "com.gonglei.ggframework.ggnetwork.transport|1.0.0|LocalTarball|GGFramework.GGNetwork.Runtime|c99a7bc42cee7e0a81f278cb9c030445d67ad0626d398f1bf6f4b4caf7339c2b|com.unity.modules.unitywebrequest@1.0.0|29ca002c0d77fdca0375f1b2f643dede43490487a6b016fed5568c4e04ff2c05",
+        "com.gonglei.ggframework.ggui.ugui|1.0.0|LocalTarball|GGFramework.GGUI.Runtime|430cc5809ab514550252613a64f424193ad877cce360df4b94691049075822e9|com.unity.modules.animation@1.0.0,com.unity.ugui@2.0.0|2db1bd65512f069fb8cd446a22534721b585cbdb7caca4acf07a99f0116efbca"
+      ]
+    },
+    "candidateCachedFileReadback": {
+      "com.gonglei.ggframework.core": {
+        "verifiedRuntimeAndReadmeFiles": 31,
+        "version": "1.0.0"
+      },
+      "com.gonglei.ggframework.ggnetwork.transport": {
+        "verifiedRuntimeAndReadmeFiles": 16,
+        "version": "1.0.0"
+      },
+      "com.gonglei.ggframework.ggui.ugui": {
+        "verifiedRuntimeAndReadmeFiles": 73,
+        "version": "1.0.0"
+      }
+    },
+    "fixtureSourcesSha256": {
+      "FinalDistributionProbe.cs": "c1d44d96805547b7e00316a5a7d63a586316002818a88819ecb24b2c2a7efe54",
+      "ComboMigration.cs": "b64fc0fe0b9d3b3bb3e4dd1deaaefb39bd486ee0140213da5d19e83ca85ec7ce"
+    },
+    "regression": {
+      "publicReportSha256": "2e1d066ff062638cd855b869dce080c93a8cc6b4a102b2eca9a5e721f1ae1509",
+      "stages": [
+        {
+          "name": "sample-bundles",
+          "startedUtc": "2026-12-11T06:30:57.6672628+00:00",
+          "finishedUtc": "2026-12-11T06:31:48.3305549+00:00",
+          "exitCode": 0,
+          "mode": "method",
+          "graphicsEnabled": false,
+          "reports": [],
+          "producedFiles": [
+            {
+              "file": "Assets/StreamingAssets/ShowcaseBundles/manifest.json",
+              "sha256": "1d8b62ffa0d8ff7ab779b99aadc3934adcd8152b4643f8fded351ba2d62ed9b1"
+            },
+            {
+              "file": "Assets/StreamingAssets/ShowcaseBundles/showcasegroups-dependency",
+              "sha256": "9ac3c9cf77d33d3b4193e10251e32e9db3182a747d9d85af2229dd134c98398a"
+            },
+            {
+              "file": "Assets/StreamingAssets/ShowcaseBundles/HotUpdate/v3/checksums.json",
+              "sha256": "d1bce425d55045d1f2eb159645e2a4c8db64a80deb0351f2aa2a4826c209ff16"
+            }
+          ]
+        },
+        {
+          "name": "core-editmode",
+          "startedUtc": "2026-12-11T06:31:48.9810865+00:00",
+          "finishedUtc": "2026-12-11T06:33:59.8454989+00:00",
+          "exitCode": 0,
+          "mode": "nunit",
+          "graphicsEnabled": false,
+          "testPlatform": "EditMode",
+          "reports": [
+            {
+              "kind": "nunit",
+              "total": 158,
+              "passed": 158,
+              "failed": 0,
+              "skipped": 0,
+              "inconclusive": 0,
+              "rawReportSha256": "7137461d62a76a939ed44db9803b69ed96d4465aa4a0be4597b1f87d2d13030a"
+            }
+          ],
+          "producedFiles": []
+        },
+        {
+          "name": "optional-audio-playmode",
+          "startedUtc": "2026-12-11T06:34:00.3194511+00:00",
+          "finishedUtc": "2026-12-11T06:34:26.8727252+00:00",
+          "exitCode": 0,
+          "mode": "nunit",
+          "graphicsEnabled": true,
+          "testPlatform": "PlayMode",
+          "reports": [
+            {
+              "kind": "nunit",
+              "total": 15,
+              "passed": 15,
+              "failed": 0,
+              "skipped": 0,
+              "inconclusive": 0,
+              "rawReportSha256": "2ed38e63f59c75118f82d03e8aceec74cf761a3e4ceecdf077e7340f44d6de1c"
+            }
+          ],
+          "producedFiles": []
+        },
+        {
+          "name": "editor-smoke",
+          "startedUtc": "2026-12-11T06:34:27.2479587+00:00",
+          "finishedUtc": "2026-12-11T06:35:28.7933113+00:00",
+          "exitCode": 0,
+          "mode": "method",
+          "graphicsEnabled": true,
+          "reports": [
+            {
+              "kind": "text",
+              "passedAssertions": 104,
+              "requiredEvidence": [
+                "Audio reuses two voices for three effect plays",
+                "Audio pauses music and holds its position",
+                "Audio resumes music from the paused position",
+                "Manual HTTP retry sends exactly one request",
+                "Cancel in-flight HTTP request clears the active attempt",
+                "Channel SDK emits one login failure",
+                "Channel SDK retries login successfully",
+                "Channel SDK emits one payment success",
+                "Channel SDK emits one payment failure",
+                "Channel SDK emits one payment cancellation",
+                "Channel SDK emits one logout and clears the session",
+                "Channel SDK can relogin with the saved UID",
+                "Game server login reads the protected profile",
+                "Game server 401 refreshes and retries",
+                "Rejected game server refresh requires a fresh login",
+                "Fresh game server login restores access",
+                "Game server logout revokes the session",
+                "Concurrent game server 401 responses share one refresh",
+                "Late successful refresh cannot restore a logged-out game server session",
+                "WebSocket handshake returns a session and initial push",
+                "WebSocket request echoes Unicode",
+                "WebSocket notification receives server push",
+                "WebSocket peer close reconnects with a new session",
+                "WebSocket request succeeds after reconnect",
+                "WebSocket disconnect cancels a pending reconnect",
+                "WebSocket ignores a late push from a previous session",
+                "GGResource Groups loads a runtime copy from Unity Resources",
+                "Resource cache preserves identity and retains",
+                "Missing Resources read preserves the retained cache entry",
+                "Shared resource survives first release",
+                "Final Groups release destroys the runtime copy and preserves its source",
+                "Missing Resources read finishes with an empty cache",
+                "Successful Resources reload recovers after a miss",
+                "Both group batches complete in parallel",
+                "First group release preserves the shared asset and its bundles",
+                "Final group release destroys the shared asset and unloads both bundles",
+                "Native HTTP loader reads the loopback Bundle",
+                "Persistence rejects stale write and retains backup (run 1)",
+                "Persistence rejects stale write and retains backup (run 2)",
+                "File download streams and commits the complete large payload",
+                "File download cancels an active transfer and removes its temporary file",
+                "File download cancels during retry wait without another request",
+                "File download failure preserves the original file and removes its temporary file",
+                "File download owner closes independently and can reopen the same destination",
+                "Packaged GGUI opens a window owned by the current page",
+                "Back restores page and hides owned window without dialog",
+                "Packaged GGUI ignores the previous page result when opening Inventory",
+                "Packaged GGUI ignores the previous page result when opening Home",
+                "Legacy HTTP GET keeps signing, headers, handle state and main-thread callbacks",
+                "Legacy ToLua POST keeps JSON signing, UTF-8 body and string callback",
+                "Legacy HTTP POST overloads preserve string form and WWWForm multipart data",
+                "Legacy HTTP retry reports HTTP status to C# and ToLua and sends one confirmed retry",
+                "Legacy HTTP business warnings, declined retries and aborts preserve callback behavior",
+                "HttpDNS concurrent loopback lookups send one resolver request",
+                "HttpDNS reuses a cached answer before its TTL",
+                "HttpDNS requests a fresh answer at the TTL boundary",
+                "HttpDNS failure discards expired data and sends the request to the original domain",
+                "HttpDNS disposal cancels waiters and discards a late loopback answer",
+                "Legacy HTTP timeouts complete the handle and request retry confirmation",
+                "ToLua low-level GET and POST return readable Demo request handles",
+                "ToLua HTTP and download Abort notify their handle callbacks exactly once",
+                "Legacy DownloadSystem leaves .NET certificate validation untouched",
+                "Legacy DownloadSystem reports progress while preserving the installed file",
+                "Legacy DownloadSystem reports total bytes and completes once after committing the file",
+                "Legacy DownloadSystem Abort and ClearDownLoad each notify cancellation once after cleanup",
+                "Legacy DownloadSystem failure preserves the original and cancelled retries never resend",
+                "Legacy PackageSystem startup callbacks still complete immediately",
+                "Legacy PackageSystem retries and syncs the manifest, file and version",
+                "Legacy PackageSystem preserves its progress and completion callbacks",
+                "Legacy PackageSystem cancels a partial transfer and preserves the installed cache",
+                "Legacy PackageSystem reports failure once and preserves staged and installed files",
+                "Hot update downloads the v1 manifest and Bundle over HTTP",
+                "Hot update activates v1 and reads its real Bundle",
+                "Hot update switches to v2 and keeps v1",
+                "Hot update rejects corrupt v3 and still reads v2",
+                "Hot update recovers the v1 Bundle after active v2 is lost",
+                "Budget cache protects active textures above budget",
+                "Budget scope retains A and destroys idle B",
+                "Budget LRU touch keeps newest idle A",
+                "Budget queue deduplicates and bounds admission",
+                "Budget queue rejects cancelled same-key callback",
+                "Budget queue reaches empty terminal state"
+              ],
+              "rawReportSha256": "3d63724f6446c0142848fb6af48d68ca21e9d0273b18cd5d2aafc8c1b211d10a"
+            }
+          ],
+          "producedFiles": []
+        },
+        {
+          "name": "editor-lifecycle",
+          "startedUtc": "2026-12-11T06:35:29.3140748+00:00",
+          "finishedUtc": "2026-12-11T06:35:59.1124043+00:00",
+          "exitCode": 0,
+          "mode": "method",
+          "graphicsEnabled": true,
+          "reports": [
+            {
+              "kind": "text",
+              "passedAssertions": 42,
+              "requiredEvidence": [
+                "Exit releases audio and removes temporary save files",
+                "Channel SDK signs out before the showcase exits",
+                "Reopened showcase starts with a fresh signed-out channel SDK",
+                "Reopened showcase logs in once with the saved channel UID",
+                "Exit destroys the owned GGUI instance and its root",
+                "Exit destroys the owned page and window",
+                "Exit preserves another owner's UI registration",
+                "Exit releases all exclusive showcase cache holds",
+                "Borrowed pool instances are destroyed with their owner",
+                "Exit removes owned event subscriptions",
+                "Late background/coroutine results cannot update destroyed owner",
+                "Exit closes the loopback listener",
+                "Showcase can reopen in the same Play Mode session",
+                "Second exit destroys the new GGUI instance and its page",
+                "Exit clears budget cache and destroys owned textures",
+                "Exit invalidates budget request leases",
+                "Reopened budget state starts empty"
+              ],
+              "rawReportSha256": "824dae0d17af279bfe7fa567adf649e938f5348271d5df8265e5d6093094e662"
+            },
+            {
+              "kind": "text",
+              "passedAssertions": 42,
+              "requiredEvidence": [
+                "Exit releases audio and removes temporary save files",
+                "Channel SDK signs out before the showcase exits",
+                "Reopened showcase starts with a fresh signed-out channel SDK",
+                "Reopened showcase logs in once with the saved channel UID",
+                "Exit destroys the owned GGUI instance and its root",
+                "Exit destroys the owned page and window",
+                "Exit preserves another owner's UI registration",
+                "Exit releases all exclusive showcase cache holds",
+                "Borrowed pool instances are destroyed with their owner",
+                "Exit removes owned event subscriptions",
+                "Late background/coroutine results cannot update destroyed owner",
+                "Exit closes the loopback listener",
+                "Showcase can reopen in the same Play Mode session",
+                "Second exit destroys the new GGUI instance and its page",
+                "Exit clears budget cache and destroys owned textures",
+                "Exit invalidates budget request leases",
+                "Reopened budget state starts empty"
+              ],
+              "rawReportSha256": "824dae0d17af279bfe7fa567adf649e938f5348271d5df8265e5d6093094e662"
+            },
+            {
+              "kind": "text",
+              "passedAssertions": 42,
+              "requiredEvidence": [
+                "Exit releases audio and removes temporary save files",
+                "Channel SDK signs out before the showcase exits",
+                "Reopened showcase starts with a fresh signed-out channel SDK",
+                "Reopened showcase logs in once with the saved channel UID",
+                "Exit destroys the owned GGUI instance and its root",
+                "Exit destroys the owned page and window",
+                "Exit preserves another owner's UI registration",
+                "Exit releases all exclusive showcase cache holds",
+                "Borrowed pool instances are destroyed with their owner",
+                "Exit removes owned event subscriptions",
+                "Late background/coroutine results cannot update destroyed owner",
+                "Exit closes the loopback listener",
+                "Showcase can reopen in the same Play Mode session",
+                "Second exit destroys the new GGUI instance and its page",
+                "Editor settings restored; completed Play Mode exits=2",
+                "Exit clears budget cache and destroys owned textures",
+                "Exit invalidates budget request leases",
+                "Reopened budget state starts empty"
+              ],
+              "rawReportSha256": "e5ca42adad80f04c84eb9e4e21410149f31168180ef3f5a15fce9b5963f5ee60"
+            },
+            {
+              "kind": "text",
+              "passedAssertions": 3,
+              "requiredEvidence": [
+                "missing=0; UISprite=8; plain UIWidget=1"
+              ],
+              "rawReportSha256": "a45b658bd59b3036a1782bb1df2e3be622166c849e38992174c0b07fd4426fe7"
+            }
+          ],
+          "producedFiles": []
+        },
+        {
+          "name": "windows-player-build",
+          "startedUtc": "2026-12-11T06:35:59.5172343+00:00",
+          "finishedUtc": "2026-12-11T06:37:04.5765907+00:00",
+          "exitCode": 0,
+          "mode": "method",
+          "graphicsEnabled": false,
+          "reports": [],
+          "producedFiles": [
+            {
+              "file": "output/showcase/GGFrameworkDemo.exe",
+              "sha256": "47b23bfad0dbb1200a41daae299396c49924b87c0222e2e4258687a3505334a0"
+            }
+          ]
+        },
+        {
+          "name": "player-smoke",
+          "startedUtc": "2026-12-11T06:37:05.0521278+00:00",
+          "finishedUtc": "2026-12-11T06:37:58.9642323+00:00",
+          "exitCode": 0,
+          "mode": "player",
+          "graphicsEnabled": false,
+          "reports": [
+            {
+              "kind": "text",
+              "passedAssertions": 103,
+              "requiredEvidence": [
+                "Audio reuses two voices for three effect plays",
+                "Audio pauses music and holds its position",
+                "Audio resumes music from the paused position",
+                "Manual HTTP retry sends exactly one request",
+                "Cancel in-flight HTTP request clears the active attempt",
+                "Channel SDK emits one login failure",
+                "Channel SDK retries login successfully",
+                "Channel SDK emits one payment success",
+                "Channel SDK emits one payment failure",
+                "Channel SDK emits one payment cancellation",
+                "Channel SDK emits one logout and clears the session",
+                "Channel SDK can relogin with the saved UID",
+                "Game server login reads the protected profile",
+                "Game server 401 refreshes and retries",
+                "Rejected game server refresh requires a fresh login",
+                "Fresh game server login restores access",
+                "Game server logout revokes the session",
+                "Concurrent game server 401 responses share one refresh",
+                "Late successful refresh cannot restore a logged-out game server session",
+                "WebSocket handshake returns a session and initial push",
+                "WebSocket request echoes Unicode",
+                "WebSocket notification receives server push",
+                "WebSocket peer close reconnects with a new session",
+                "WebSocket request succeeds after reconnect",
+                "WebSocket disconnect cancels a pending reconnect",
+                "WebSocket ignores a late push from a previous session",
+                "GGResource Groups loads a runtime copy from Unity Resources",
+                "Resource cache preserves identity and retains",
+                "Missing Resources read preserves the retained cache entry",
+                "Shared resource survives first release",
+                "Final Groups release destroys the runtime copy and preserves its source",
+                "Missing Resources read finishes with an empty cache",
+                "Successful Resources reload recovers after a miss",
+                "Both group batches complete in parallel",
+                "First group release preserves the shared asset and its bundles",
+                "Final group release destroys the shared asset and unloads both bundles",
+                "Native HTTP loader reads the loopback Bundle",
+                "Persistence rejects stale write and retains backup (run 1)",
+                "Persistence rejects stale write and retains backup (run 2)",
+                "File download streams and commits the complete large payload",
+                "File download cancels an active transfer and removes its temporary file",
+                "File download cancels during retry wait without another request",
+                "File download failure preserves the original file and removes its temporary file",
+                "File download owner closes independently and can reopen the same destination",
+                "Packaged GGUI opens a window owned by the current page",
+                "Back restores page and hides owned window without dialog",
+                "Packaged GGUI ignores the previous page result when opening Inventory",
+                "Packaged GGUI ignores the previous page result when opening Home",
+                "Legacy HTTP GET keeps signing, headers, handle state and main-thread callbacks",
+                "Legacy ToLua POST keeps JSON signing, UTF-8 body and string callback",
+                "Legacy HTTP POST overloads preserve string form and WWWForm multipart data",
+                "Legacy HTTP retry reports HTTP status to C# and ToLua and sends one confirmed retry",
+                "Legacy HTTP business warnings, declined retries and aborts preserve callback behavior",
+                "HttpDNS concurrent loopback lookups send one resolver request",
+                "HttpDNS reuses a cached answer before its TTL",
+                "HttpDNS requests a fresh answer at the TTL boundary",
+                "HttpDNS failure discards expired data and sends the request to the original domain",
+                "HttpDNS disposal cancels waiters and discards a late loopback answer",
+                "Legacy HTTP timeouts complete the handle and request retry confirmation",
+                "ToLua low-level GET and POST return readable Demo request handles",
+                "ToLua HTTP and download Abort notify their handle callbacks exactly once",
+                "Legacy DownloadSystem leaves .NET certificate validation untouched",
+                "Legacy DownloadSystem reports progress while preserving the installed file",
+                "Legacy DownloadSystem reports total bytes and completes once after committing the file",
+                "Legacy DownloadSystem Abort and ClearDownLoad each notify cancellation once after cleanup",
+                "Legacy DownloadSystem failure preserves the original and cancelled retries never resend",
+                "Legacy PackageSystem startup callbacks still complete immediately",
+                "Legacy PackageSystem retries and syncs the manifest, file and version",
+                "Legacy PackageSystem preserves its progress and completion callbacks",
+                "Legacy PackageSystem cancels a partial transfer and preserves the installed cache",
+                "Legacy PackageSystem reports failure once and preserves staged and installed files",
+                "Hot update downloads the v1 manifest and Bundle over HTTP",
+                "Hot update activates v1 and reads its real Bundle",
+                "Hot update switches to v2 and keeps v1",
+                "Hot update rejects corrupt v3 and still reads v2",
+                "Hot update recovers the v1 Bundle after active v2 is lost",
+                "Budget cache protects active textures above budget",
+                "Budget scope retains A and destroys idle B",
+                "Budget LRU touch keeps newest idle A",
+                "Budget queue deduplicates and bounds admission",
+                "Budget queue rejects cancelled same-key callback",
+                "Budget queue reaches empty terminal state"
+              ],
+              "rawReportSha256": "fb2cb7584f31aedb6d6ef55a2d0dc73b3618016008304aab3134f23a54b8b954"
+            }
+          ],
+          "producedFiles": []
+        },
+        {
+          "name": "player-ugui",
+          "startedUtc": "2026-12-11T06:37:58.9707597+00:00",
+          "finishedUtc": "2026-12-11T06:38:04.0185065+00:00",
+          "exitCode": 0,
+          "mode": "player",
+          "graphicsEnabled": true,
+          "reports": [
+            {
+              "kind": "text",
+              "passedAssertions": 14,
+              "requiredEvidence": [
+                "UGUI scene binds the packaged runtime",
+                "Dialog Canvas stays above an overridden Page Canvas",
+                "Switching pages hides the previous page-owned window",
+                "Closing a modal restores the previous focus",
+                "Waiting appears and dismisses through the packaged overlay",
+                "Loading reports progress and dismisses",
+                "Return restores the legacy showcase lobby"
+              ],
+              "rawReportSha256": "49893a5caff12329f3a9d48e62b070d742c58cf69b0c9ac7f2e1d36472992375"
+            }
+          ],
+          "producedFiles": []
+        },
+        {
+          "name": "player-lifecycle",
+          "startedUtc": "2026-12-11T06:38:04.0236816+00:00",
+          "finishedUtc": "2026-12-11T06:38:08.9999894+00:00",
+          "exitCode": 0,
+          "mode": "player",
+          "graphicsEnabled": false,
+          "reports": [
+            {
+              "kind": "text",
+              "passedAssertions": 42,
+              "requiredEvidence": [
+                "Exit releases audio and removes temporary save files",
+                "Channel SDK signs out before the showcase exits",
+                "Reopened showcase starts with a fresh signed-out channel SDK",
+                "Reopened showcase logs in once with the saved channel UID",
+                "Exit destroys the owned GGUI instance and its root",
+                "Exit destroys the owned page and window",
+                "Exit preserves another owner's UI registration",
+                "Exit releases all exclusive showcase cache holds",
+                "Borrowed pool instances are destroyed with their owner",
+                "Exit removes owned event subscriptions",
+                "Late background/coroutine results cannot update destroyed owner",
+                "Exit closes the loopback listener",
+                "Showcase can reopen in the same Play Mode session",
+                "Second exit destroys the new GGUI instance and its page",
+                "Exit clears budget cache and destroys owned textures",
+                "Exit invalidates budget request leases",
+                "Reopened budget state starts empty"
+              ],
+              "rawReportSha256": "a662e4b1b7f2b480a415fa017259414557de724f117f4ffeb991abf6c51cfe83"
+            }
+          ],
+          "producedFiles": []
+        }
+      ]
+    },
+    "bundleChecks": {
+      "deliberatelyMissingFile": {
+        "error": "sample-bundles did not produce Assets/StreamingAssets/ShowcaseBundles/p0-negative-missing.bundle",
+        "reportSha256": "8b5e17c8f6ff3e479880b99c28edccd958a78009ef36091e74210d6ee18fca87",
+        "guard": "Passed"
+      },
+      "incrementalBuildAfterRollback": {
+        "error": "sample-bundles did not produce Assets/StreamingAssets/ShowcaseBundles/showcasegroups-dependency",
+        "reportSha256": "ad429ad47273392d3ffffdaa38beb47fa852189a025170fee9fce6c1b5633f72"
+      },
+      "cleanRebuildAfterRollback": {
+        "reportSha256": "71fe9cd6d3fff37ab79e8962802b186a1e12cd919f3fe0cb2f41fc8d625ea249",
+        "stage": {
+          "name": "sample-bundles",
+          "startedUtc": "2026-12-11T06:40:29.0290988+00:00",
+          "finishedUtc": "2026-12-11T06:41:03.7857518+00:00",
+          "exitCode": 0,
+          "mode": "method",
+          "graphicsEnabled": false,
+          "reports": [],
+          "producedFiles": [
+            {
+              "sha256": "1d8b62ffa0d8ff7ab779b99aadc3934adcd8152b4643f8fded351ba2d62ed9b1",
+              "file": "Assets/StreamingAssets/ShowcaseBundles/manifest.json"
+            },
+            {
+              "sha256": "9ac3c9cf77d33d3b4193e10251e32e9db3182a747d9d85af2229dd134c98398a",
+              "file": "Assets/StreamingAssets/ShowcaseBundles/showcasegroups-dependency"
+            },
+            {
+              "sha256": "d1bce425d55045d1f2eb159645e2a4c8db64a80deb0351f2aa2a4826c209ff16",
+              "file": "Assets/StreamingAssets/ShowcaseBundles/HotUpdate/v3/checksums.json"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "physicalInput": {
+    "status": "Pending",
+    "freshAutomatedGraphicsPlayerSha256": "47b23bfad0dbb1200a41daae299396c49924b87c0222e2e4258687a3505334a0",
+    "freshAutomatedGraphicsPlayerPackageLockSha256": "60ac7bbf43cb94cad7d2b261ee67a4ec8d11170e70026e47cc9a65841015b398",
+    "graphics": "Direct3D 11",
+    "automatedUguiReportSha256": "49893a5caff12329f3a9d48e62b070d742c58cf69b0c9ac7f2e1d36472992375",
+    "automatedUguiChecks": [
+      "PASS: UGUI scene binds the packaged runtime",
+      "PASS: Dialog Canvas stays above an overridden Page Canvas",
+      "PASS: Current page opens its local window",
+      "PASS: Modal dialog takes the existing EventSystem focus",
+      "PASS: Visible focus outline marks the selected dialog button without intercepting input",
+      "PASS: Tab moves the focus outline to the next modal button",
+      "PASS: Shift+Tab returns the focus outline to the original modal button",
+      "PASS: Closing a modal restores the previous focus",
+      "PASS: Closing a modal returns the focus outline to the invoking button",
+      "PASS: Switching pages hides the previous page-owned window",
+      "PASS: Back restores the previous page",
+      "PASS: Waiting appears and dismisses through the packaged overlay",
+      "PASS: Loading reports progress and dismisses",
+      "PASS: Return restores the legacy showcase lobby"
+    ],
+    "retainedManagedAssembliesSha256": {
+      "Assembly-CSharp.dll": "e0eda45bc347e3b8f5e77ed251037b71f144080692378edd9f66279ad47c8bc3",
+      "GGFramework.GGUI.Runtime.dll": "2e598af0a2921beac78960212dcd28b509b7fc398615aec4c4e7e60cd6455a80"
+    }
+  },
+  "coreUnity2021CleanEditMode": {
+    "total": 115,
+    "passed": 115,
+    "reportSha256": "ac8350f13af250efcb655479a2ae2eb5909fae1a355cbe3ee9eec3ebc7f38076",
+    "lock": {
+      "sha256": "e2cc8ada2108f93cc7ae886009e3245e7453033924e00d33c973aabcf3dc9cdc",
+      "contents": {
+        "dependencies": {
+          "com.gonglei.ggframework.core": {
+            "version": "file:../../../validated-archives/com.gonglei.ggframework.core-1.0.0.tgz",
+            "depth": 0,
+            "source": "local-tarball",
+            "dependencies": {}
+          },
+          "com.unity.ext.nunit": {
+            "version": "1.0.6",
+            "depth": 1,
+            "source": "registry",
+            "dependencies": {},
+            "url": "https://packages.unity.com"
+          },
+          "com.unity.test-framework": {
+            "version": "1.1.33",
+            "depth": 0,
+            "source": "registry",
+            "dependencies": {
+              "com.unity.ext.nunit": "1.0.6",
+              "com.unity.modules.imgui": "1.0.0",
+              "com.unity.modules.jsonserialize": "1.0.0"
+            },
+            "url": "https://packages.unity.com"
+          },
+          "com.unity.modules.assetbundle": {
+            "version": "1.0.0",
+            "depth": 1,
+            "source": "builtin",
+            "dependencies": {}
+          },
+          "com.unity.modules.audio": {
+            "version": "1.0.0",
+            "depth": 1,
+            "source": "builtin",
+            "dependencies": {}
+          },
+          "com.unity.modules.imageconversion": {
+            "version": "1.0.0",
+            "depth": 1,
+            "source": "builtin",
+            "dependencies": {}
+          },
+          "com.unity.modules.imgui": {
+            "version": "1.0.0",
+            "depth": 0,
+            "source": "builtin",
+            "dependencies": {}
+          },
+          "com.unity.modules.jsonserialize": {
+            "version": "1.0.0",
+            "depth": 0,
+            "source": "builtin",
+            "dependencies": {}
+          },
+          "com.unity.modules.physics": {
+            "version": "1.0.0",
+            "depth": 0,
+            "source": "builtin",
+            "dependencies": {}
+          },
+          "com.unity.modules.unitywebrequest": {
+            "version": "1.0.0",
+            "depth": 0,
+            "source": "builtin",
+            "dependencies": {}
+          },
+          "com.unity.modules.unitywebrequestassetbundle": {
+            "version": "1.0.0",
+            "depth": 1,
+            "source": "builtin",
+            "dependencies": {
+              "com.unity.modules.assetbundle": "1.0.0",
+              "com.unity.modules.unitywebrequest": "1.0.0"
+            }
+          },
+          "com.unity.modules.unitywebrequestaudio": {
+            "version": "1.0.0",
+            "depth": 1,
+            "source": "builtin",
+            "dependencies": {
+              "com.unity.modules.unitywebrequest": "1.0.0",
+              "com.unity.modules.audio": "1.0.0"
+            }
+          },
+          "com.unity.modules.unitywebrequesttexture": {
+            "version": "1.0.0",
+            "depth": 0,
+            "source": "builtin",
+            "dependencies": {
+              "com.unity.modules.unitywebrequest": "1.0.0",
+              "com.unity.modules.imageconversion": "1.0.0"
+            }
+          },
+          "com.unity.modules.unitywebrequestwww": {
+            "version": "1.0.0",
+            "depth": 0,
+            "source": "builtin",
+            "dependencies": {
+              "com.unity.modules.unitywebrequest": "1.0.0",
+              "com.unity.modules.unitywebrequestassetbundle": "1.0.0",
+              "com.unity.modules.unitywebrequestaudio": "1.0.0",
+              "com.unity.modules.audio": "1.0.0",
+              "com.unity.modules.assetbundle": "1.0.0",
+              "com.unity.modules.imageconversion": "1.0.0"
+            }
+          }
+        }
+      }
+    }
+  },
+  "release": {
+    "readiness": "R3 (3/5); awaiting R4 and R5",
+    "physicalInputStatus": "Pending",
+    "entry": "local tarballs; public distribution pending"
+  }
+}
