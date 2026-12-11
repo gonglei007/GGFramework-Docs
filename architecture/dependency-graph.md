@@ -87,13 +87,13 @@ Demo 适配器调用 `Resources.LoadAsync<GameObject>` 作为 Groups 的读取�
 
 | 仓库 | Unity 版本 | 默认分支 | Core 版本与声明 |
 |---|---|---|---|
-| GGFramework-Core | 包声明 2021.3+ | main | 稳定版 `v0.3.0`，Demo 使用预览版 `v0.4.0-preview.3`。[版本选择](https://github.com/gonglei007/GGFramework-Core#快速开始) |
-| GGFramework-GGResource | 6000.3.13f1 | main | `v0.1.1` · [manifest](https://github.com/gonglei007/GGFramework-GGResource/blob/main/GGResource/Packages/manifest.json) |
-| GGFramework-GGNetwork | 6000.3.13f1 | main | `v0.4.0-preview.3` · [manifest](https://github.com/gonglei007/GGFramework-GGNetwork/blob/main/GGNetwork/Packages/manifest.json) |
-| GGFramework-GGUI | 6000.3.13f1 | main | `v0.1.1` · [manifest](https://github.com/gonglei007/GGFramework-GGUI/blob/main/GGUI/Packages/manifest.json) |
-| GGFramework-GGUser | 6000.3.13f1 | main | `v0.2.0` · [manifest](https://github.com/gonglei007/GGFramework-GGUser/blob/main/GGUser/Packages/manifest.json) |
-| GGFramework-GGRendering | Effects 包声明 6000.3，验证使用 6000.3.13f1 | main | Effects `0.1.0-preview.1` 依赖 Core `0.4.0-preview.3` · [预览发布](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.1) · [包清单](https://github.com/gonglei007/GGFramework-GGRendering/blob/v0.1.0-preview.1/Effects/package.json) |
-| GGFramework-Demo | 6000.3.13f1 | main | `v0.4.0-preview.3`；Audio / Persistence 固定到 Core `10dcb4e` · [manifest](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/manifest.json) · [锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/packages-lock.json) |
+| GGFramework-Core | 回归宿主 6000.7.0f1；包声明 2021.3+ | main | 稳定版 `v0.3.0`，Demo 使用预览版 `v0.4.0-preview.3`。[版本选择](https://github.com/gonglei007/GGFramework-Core#快速开始) |
+| GGFramework-GGResource | 6000.7.0f1 | main | `v0.1.1` · [manifest](https://github.com/gonglei007/GGFramework-GGResource/blob/main/GGResource/Packages/manifest.json) |
+| GGFramework-GGNetwork | 6000.7.0f1 | main | `v0.4.0-preview.3` · [manifest](https://github.com/gonglei007/GGFramework-GGNetwork/blob/main/GGNetwork/Packages/manifest.json) |
+| GGFramework-GGUI | 6000.7.0f1 | main | `v0.1.1` · [manifest](https://github.com/gonglei007/GGFramework-GGUI/blob/main/GGUI/Packages/manifest.json) |
+| GGFramework-GGUser | 6000.7.0f1 | main | `v0.2.0` · [manifest](https://github.com/gonglei007/GGFramework-GGUser/blob/main/GGUser/Packages/manifest.json) |
+| GGFramework-GGRendering | Effects 包声明 6000.3，验证使用 6000.7.0f1 | main | Effects `0.1.0-preview.1` 依赖 Core `0.4.0-preview.3` · [预览发布](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.1) · [包清单](https://github.com/gonglei007/GGFramework-GGRendering/blob/v0.1.0-preview.1/Effects/package.json) |
+| GGFramework-Demo | 6000.7.0f1 | main | `v0.4.0-preview.3`；Audio / Persistence 固定到 Core `10dcb4e` · [manifest](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/manifest.json) · [锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/packages-lock.json) |
 
 消费方以各工程的 manifest 与锁文件为准。Phase 2 当时统一采用 `v0.1.1`，后续各工程独立升级。
 

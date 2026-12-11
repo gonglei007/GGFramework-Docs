@@ -46,7 +46,7 @@ Demo 也直接使用 Resource、Network、GGUI 和 GGUser 的独立包。各包�
 1. **副本漂移**：接线前 68 组同名文件中 41 组内容不一致；源头修复不传播（曾出现 GGResource 的 bug 在 GGUI 副本已修、源头未修的反向漂移）。**Phase 2 后 `Singleton`/`CoroutineUtil`/`TaskSystem` 已单一源化、漂移根除**；Phase 3 按当时的第三方依赖做了副本对齐，后续的日志移除与 GZip 收敛见[当前工具归属](vendoring-drift.md#2-拷贝范围)。
 2. **命名空间不统一**：GGResource 用 `Loxodon.Framework.Bundles`，GGNetwork 混入 `GGFramework.GGTask`，Demo 全在全局命名空间。
 3. **asmdef 分层不一致**：GGNetwork/GGUser 有完整分层，GGResource/GGUI 自有核心落在 `Assembly-CSharp` 无边界。
-4. ~~**Unity 版本三分裂**~~（已解决）：5 工程已统一到 6000.3.13f1，跨仓库可单一环境编译/测试。见 [依赖图与版本矩阵](dependency-graph.md)。
+4. ~~**Unity 版本三分裂**~~（已解决）：5 个完整工程现使用 6000.7.0f1，跨仓库可在同一环境编译和测试。见 [依赖图与版本矩阵](dependency-graph.md)。
 5. **CI**：早期接线前没有自动化。目前各 Unity 仓由独立契约定义回归，范围与运行条件见[测试与 CI 现状](dependency-graph.md#4-测试与-ci-现状)。
 6. **测试覆盖按模块维护**：六个运行时与演示仓库已有 Unity 回归契约。覆盖范围和运行入口见[测试与 CI 现状](dependency-graph.md#4-测试与-ci-现状)。
 

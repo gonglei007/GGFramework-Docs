@@ -143,10 +143,11 @@ Core 是 UPM 包，**仓库根即包根**（无需 `?path=`），包名 `com.gon
 
 | 仓库 | Unity 版本 | 默认分支 |
 |---|---|---|
-| Core | 2021.3+（包声明 `unity: 2021.3`） | main |
-| GGResource / GGNetwork / GGUI | 6000.3.13f1 | main |
-| GGUser | 6000.3.13f1 | main |
-| Demo | 6000.3.13f1 | main |
+| Core | 回归宿主 6000.7.0f1；包声明 2021.3+ | main |
+| GGResource / GGNetwork / GGUI | 6000.7.0f1 | main |
+| GGUser | 6000.7.0f1 | main |
+| GGRendering | Effects 回归宿主 6000.7.0f1；包声明 6000.3+ | main |
+| Demo | 6000.7.0f1 | main |
 
 ### 7.3 生成物治理
 

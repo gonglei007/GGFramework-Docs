@@ -89,7 +89,7 @@ graph TD
     Demo ==>|UPM git URL| Core
 ```
 
-> 验证前提（已满足）：5 个工程已统一到 Unity 6000.3.13f1，本机已对全部仓库真实编译/测试验证后推送。详见 [整体技术方案](technical-solution.md) §6.1。
+> Phase 2 的验证环境为 Unity 6000.3.13f1。当前工程和回归宿主的版本见[依赖图与版本矩阵](dependency-graph.md#3-unity-版本矩阵)。详见 [整体技术方案](technical-solution.md) §6.1。
 
 ---
 
