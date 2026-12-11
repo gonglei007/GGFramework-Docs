@@ -85,7 +85,7 @@
 - [ ] 权利人确认分发授权及随包许可证和适用声明。维护人签署首发 API、支持矩阵并确认旧依赖声明的衔接计划。
 - [ ] 用实体键鼠补验修复后的 GGUI。正式分发入口可用后回读最终包、标签及锁，复跑完整 Demo，再签署放行。
 
-[待分发包验收](first-wave-1.0.0-distribution-verification.md) · [归档 SHA-256、锁文件与实测证据](evidence/first-wave-1.0.0-qualification.json)
+[待分发包验收](first-wave-1.0.0-distribution-verification.md) · [归档 SHA-256、锁文件与实测证据](evidence/first-wave-1.0.0-qualification.json) · [首批放行任务与验收条件](project-milestone-backlog.md#首批三个包)
 
 ## 候选证据记录
 
