@@ -96,6 +96,8 @@
 
 [P0 复验和待确认事项](first-wave-p0-recheck.md) · [本轮机器证据](evidence/first-wave-p0-recheck.json)
 
+[R4 签核单](first-wave-r4-signoff.md)含逐包推荐方案、取舍、签署栏和 GGUI 实体键鼠待验步骤。
+
 ## 候选证据记录
 
 每包每轮填写一份。历史结果可以引用，标明原版本和适用范围。
