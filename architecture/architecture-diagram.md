@@ -7,7 +7,7 @@
 
 ## 1. 分层架构总览（目标态）
 
-依赖方向自上而下：**集成层 → 功能模块层 → 基础设施层**；第三方依赖被隔离在功能模块内部，不上抬到 Core。同层模块之间不直接依赖。
+依赖方向主要为 **集成层 → 功能模块层 → 基础设施层**。跨模块接线由宿主或专用适配包承担。图中的第三方依赖来自完整工程；独立包的依赖以版本矩阵和各包清单为准。
 
 ```mermaid
 graph TD
@@ -18,10 +18,11 @@ graph TD
 
     subgraph L3["功能模块层（可插拔）"]
         GGResource["GGResource<br/>资源 / AssetBundle"]
-        GGNetwork["GGNetwork<br/>HTTP / WS / Download"]
+        GGNetwork["GGNetwork<br/>HTTP / WS / Download / HttpDNS"]
         GGUI["GGUI<br/>UI 框架"]
         GGUser["GGUser<br/>用户系统"]
         Effects["GGRendering<br/>Effects 场景特效"]
+        Client["GGClient<br/>ClientStartup 启动编排"]
     end
 
     subgraph L2["基础设施层（单一源）"]
@@ -29,12 +30,10 @@ graph TD
     end
 
     subgraph L1["第三方依赖（隔离在模块内）"]
-        ILRuntime["ILRuntime"]
         SimpleJson["SimpleJson"]
-        NGUI["NGUI / Loxodon"]
-        CodeStage["CodeStage.FPSCounter"]
-        SharpZipLib["SharpZipLib"]
-        StateMachine["MonsterLove.StateMachine"]
+        NGUI["NGUI"]
+        Loxodon["Loxodon"]
+        BestHttp["BestHTTP · 可选"]
     end
 
     Demo --> GGResource
@@ -42,29 +41,30 @@ graph TD
     Demo --> GGUI
     Demo --> GGUser
     Demo -->|"命中特效"| Effects
+    Demo -->|"独立启动场景"| Client
     Game --> GGResource
     Game --> GGNetwork
     Game --> GGUI
     Game --> GGUser
     Game --> Effects
+    Game --> Client
 
     GGResource --> Core
     GGNetwork --> Core
     GGUI --> Core
     GGUser --> Core
     Effects -->|"对象池"| Core
+    Client -->|"代次令牌"| Core
 
-    GGNetwork --> ILRuntime
     GGNetwork --> SimpleJson
+    GGNetwork -.-> BestHttp
     GGUI --> NGUI
-    GGUI --> CodeStage
-    GGUI --> SharpZipLib
-    GGResource --> SharpZipLib
+    GGUI --> Loxodon
+    GGResource --> Loxodon
     GGUser --> SimpleJson
-    GGUser --> StateMachine
 ```
 
-> 说明：`GGResource --> Core` 等五条边**均已实现**（Phase 2 完成，经 UPM git URL 引用单一源 `#v0.1.1` 并删除本地副本），见 §2 与 [vendoring-drift](vendoring-drift.md)。
+> Demo 通过宿主适配器调用资源和网络组件，ClientStartup 依赖 Core 的代次令牌。现行版本与包级连线见[依赖图和版本矩阵](dependency-graph.md)。下方 §2 保留当时统一接入 Core `v0.1.1` 的五个消费方及验证结果。
 
 ---
 

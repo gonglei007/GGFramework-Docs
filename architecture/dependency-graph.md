@@ -95,14 +95,15 @@ Demo 适配器调用 `Resources.LoadAsync<GameObject>` 作为 Groups 的读取�
 
 ```mermaid
 flowchart LR
-    Host["Demo 独立启动场景"] -->|"提供启动阶段"| Startup["ClientStartup"]
+    Settings["Demo StartupSettings.json"] -->|"更新源、超时、重试、回退和大厅"| Host["Demo 独立启动场景"]
+    Host -->|"提供启动阶段"| Startup["ClientStartup"]
     Startup -->|"代次令牌"| Core["Core"]
-    Host -->|"回环下载"| Transport["GGNetwork Transport"]
-    Host -->|"校验、选版与加载"| Resource["GGResource Version Store / Native AssetBundles"]
+    Host -->|"下载清单与 Bundle"| Transport["GGNetwork Transport"]
+    Host -->|"校验、选版与加载"| Resource["GGResource Version Store / Native Bundle Loader"]
     Host -->|"启动成功后切场景"| Lobby["Demo 体验大厅"]
 ```
 
-ClientStartup 依赖 Core，负责阶段进度、取消和重试。Demo 为每次尝试提供回环服务与独立的临时版本目录，负责下载、激活版本和加载大厅。正常启动读取 v2，v3 校验失败时继续读取已安装的 v1。取消会立即使旧尝试失去归属，迟到结果无法推进重试。 [ClientStartup 发布](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.1) · [Demo 客户端启动体验](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md)
+ClientStartup 依赖 Core，负责编排阶段、报告进度、取消和隔离旧尝试。Demo 的启动场景读取 JSON 配置，通过适配器调用 GGNetwork 和 GGResource。每次尝试使用独立的临时版本目录。默认使用回环服务，正常启动读取 v2，启用回退时可在 v3 校验失败后读取本次已安装的 v1。[GGClient 启动流程](https://github.com/gonglei007/GGFramework-GGClient) · [ClientStartup 发布](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.1) · [Demo 配置说明](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md#配置启动体验)
 
 ## 3. Unity 版本矩阵
 

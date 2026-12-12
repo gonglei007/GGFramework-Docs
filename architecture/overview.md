@@ -4,7 +4,7 @@
 
 ## 1. 定位
 
-GGFramework 是面向 Unity 游戏客户端的一组**可插拔框架模块**：资源、网络、UI、用户系统各自独立成库，另有一个集成演示工程。目标是让项目按需引入其中若干模块。
+GGFramework 是面向 Unity 游戏客户端的一组**可插拔框架模块**，涵盖资源、网络、UI、用户系统、渲染特效和客户端启动。Demo 提供集成体验，项目可按需安装独立包。
 
 ## 2. 仓库拓扑（关键前提）
 
@@ -21,6 +21,8 @@ GGFramework 是面向 Unity 游戏客户端的一组**可插拔框架模块**：
 | **GGNetwork** | HTTP / WebSocket / Download / HTTPDNS / ServiceCenter | `GGFramework.GGNetwork`，但混入 `GGFramework.GGTask` | 完整工程引用 Core 和本地依赖，`Tests` 引用 `GGFramework.GGNetwork` |
 | **GGUI** | UI 框架 | 自有命名空间 | 自有核心落在 `Assembly-CSharp` |
 | **GGUser** | 用户系统、UID 持久化 | `GGFramework.GGUser` 系 | 完整分层 |
+| **GGRendering** | 特效播放、实例复用、摄像机与全屏动效 | `GGFramework.GGRendering.Effects` | 独立 Effects UPM 包 |
+| **GGClient** | 编排启动阶段、进度、失败、取消和重试 | `GGFramework.GGClient.Startup` | 独立 ClientStartup UPM 包，依赖 Core |
 | **Demo** | 集成演示 | **全局命名空间**（`TaskSystem` 经 `using GGFramework.GGTask` 引入 Core） | 扁平，无分层 |
 
 ## 4. 集成方式：接线前 vs 当前
@@ -39,7 +41,7 @@ GGFramework 是面向 Unity 游戏客户端的一组**可插拔框架模块**：
 
 以 `GGFramework-Core` 为单一源包，**5 个消费方（GGResource/GGUI/GGNetwork/GGUser/Demo）均已**经 UPM git URL 引用 Core，实际版本见[版本矩阵](dependency-graph.md#3-unity-版本矩阵)，并**删除本地 `Singleton`/`CoroutineUtil`/`TaskSystem` 副本**，基础三类漂移已根除。Core 也提供 `GZipText`，供完整 GGNetwork 和 Demo 的旧网络入口复用。GGNetwork 与 GGUI 的普通日志走 Unity，Demo 的旧日志与 ZIP 入口继续兼容原 Prefab 和 ToLua。[当前工具归属](vendoring-drift.md#2-拷贝范围)
 
-Demo 也直接使用 Resource、Network、GGUI 和 GGUser 的独立包。各包职责、固定提交和遗留兼容范围见 [Demo 独立包与兼容代码](dependency-graph.md#demo-独立包与兼容代码)。
+Demo 也直接使用 GGResource、GGNetwork、GGUI、GGUser、GGRendering 和 GGClient 的独立包。各包职责、固定提交和遗留兼容范围见 [Demo 独立包与兼容代码](dependency-graph.md#demo-独立包与兼容代码)。
 
 ## 5. 关键结构性问题（治理清单）
 

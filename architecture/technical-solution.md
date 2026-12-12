@@ -54,24 +54,26 @@ GGFramework 是面向 Unity 游戏客户端的一组**可插拔框架模块**：
 ├───────────────────────────────────────────────┤
 │  功能模块层       GGResource · GGNetwork ·        │  ← 各自独立、可插拔
 │                   GGUI · GGUser                   │
+│                   GGRendering · GGClient          │
 ├───────────────────────────────────────────────┤
 │  基础设施层       GGFramework-Core                │  ← 共享基础类单一源
 │                   Singleton / CoroutineUtil /     │
 │                   TaskSystem                       │
 ├───────────────────────────────────────────────┤
-│  第三方依赖       ILRuntime · NGUI · Loxodon ·     │  ← 隔离在模块内部
-│                   SharpZipLib · SimpleJson ·        │
-│                   CodeStage.AdvancedFPSCounter      │
+│  第三方依赖       NGUI · Loxodon · SimpleJson      │  ← 完整工程依赖示例
+│                   BestHTTP（可选）                 │
 └───────────────────────────────────────────────┘
 ```
 
-**依赖方向**：上层依赖下层，同层之间不直接依赖。功能模块统一经 UPM git URL 依赖 Core；第三方依赖被隔离在各自模块内，不上抬到 Core 主体（含第三方耦合的共享类**不纳入 Core**，改为副本对齐治理，见 §6 Phase 3 与 [ADR-0003](../adr/0003-phase3-改为副本对齐.md)）。
+**依赖方向**：上层组合下层能力。需要共享基础设施的包通过 UPM 引用 Core，跨模块调用经宿主或独立适配包接入。完整工程与独立包可有不同的第三方依赖，具体以[依赖图和版本矩阵](dependency-graph.md)为准。Phase 3 的历史副本治理见 [ADR-0003](../adr/0003-phase3-改为副本对齐.md)。
 
 ---
 
 ## 4. 模块技术方案
 
 各模块的职责和开发者入口见[仓库索引](../README.md#模块仓库索引)，程序集、宿主和第三方依赖以对应模块的接入文档为准。[版本矩阵与测试契约](dependency-graph.md#3-unity-版本矩阵)集中维护当前版本及验证入口。
+
+客户端启动由 GGClient 的 ClientStartup 编排。它依赖 Core 的代次令牌来隔离取消后到达的旧结果，宿主负责注入版本检查、网络、资源加载和大厅跳转等阶段。Demo 通过 JSON 配置更新和回退策略。[启动依赖图](dependency-graph.md#clientstartup-的依赖与启动流程)
 
 > 说明：GGUI 全仓 539 个 `.cs` 中，绝大多数属 `Assets/LocalPackages` 下的第三方包，项目自身可维护源码仅约 45 个（`Assets/Scripts` + `Demo/Scripts/Demo.cs`）。审查/改动应只针对自有源码，排除 LocalPackages、`.meta`、`Library/Temp/obj`。
 
@@ -137,7 +139,7 @@ Core 是 UPM 包，**仓库根即包根**（无需 `?path=`），包名 `com.gon
 
 - 工作区根 `d:\Works\GGFramework` **不是 Git 仓库**、无 `.gitmodules`；每个模块是**彼此独立的 Git 仓库**，须分别执行 Git 命令（推荐 `git -C <仓库绝对路径> <命令>`）。
 - 远程统一为 `git@github.com:gonglei007/GGFramework-<名称>.git`。
-- 七个仓库的默认分支均为 `main`。执行批量任务时仍以各仓的实际检出为准。
+- 各框架模块、Demo 和 Docs 的默认分支均为 `main`。执行批量任务时以各仓的实际检出为准。
 
 ### 7.2 版本矩阵（详见 [dependency-graph.md](dependency-graph.md) §3）
 
@@ -147,6 +149,7 @@ Core 是 UPM 包，**仓库根即包根**（无需 `?path=`），包名 `com.gon
 | GGResource / GGNetwork / GGUI | 6000.7.0f1 | main |
 | GGUser | 6000.7.0f1 | main |
 | GGRendering | Effects 回归宿主 6000.7.0f1；包声明 6000.3+ | main |
+| GGClient | ClientStartup 包声明 6000.7；空宿主验证使用 6000.7.0f1 | main |
 | Demo | 6000.7.0f1 | main |
 
 ### 7.3 生成物治理
