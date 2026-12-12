@@ -71,44 +71,7 @@ GGFramework 跨模块架构的统一维护入口，集中记录模块职责、�
 
 ## 模块关系
 
-各仓库独立维护。**实线表示 UPM 包依赖，虚线指向源码副本的来源仓库**。
-
-```mermaid
-flowchart TB
-    subgraph CoreRepo["GGFramework-Core 仓库"]
-        Core["Core 主包"]
-        Audio["Audio 可选 UPM 包"]
-        Persistence["Persistence 可选 UPM 包"]
-    end
-    subgraph Modules["独立模块仓库"]
-        Resource["GGResource"]
-        Network["GGNetwork"]
-        UI["GGUI"]
-        User["GGUser"]
-    end
-    subgraph RenderingRepo["GGFramework-GGRendering 仓库"]
-        Effects["Effects 预览 UPM 包"]
-    end
-    subgraph DemoRepo["GGFramework-Demo 仓库"]
-        Demo["开发者体验大厅"]
-        Copies["Demo 内的集成源码副本"]
-    end
-    Demo --> Core
-    Demo --> Audio
-    Demo --> Persistence
-    Demo -->|"Groups / Native AssetBundles / Version Store"| Resource
-    Demo -->|"Transport / HttpDNS / WebSocket"| Network
-    Demo -->|"UGUI"| UI
-    Demo -->|"Channel SDK / Game Server Auth + adapter"| User
-    Demo -->|"Effects v0.1.0-preview.2 · 命中特效"| Effects
-    Effects -->|"复用对象池"| Core
-    Modules -->|"各模块均引用"| Core
-    UI -.-> Resource
-    Copies -.-> Resource
-    Copies -.-> Network
-    Copies -.-> UI
-    Copies -.-> User
-```
+[查看基于 Demo 依赖锁的模块图](#了解架构)。
 
 Demo 大厅通过 UPM 使用 Core 与各模块的独立包。旧 `ggsource` 场景、ToLua 绑定和旧热更 Prefab 仍保留兼容代码，其中旧 HTTP 和文件下载已经共用 Transport。GGUI 完整工程也保留资源实现副本。当前消费版本、固定提交与兼容边界见 [依赖图与矩阵](architecture/dependency-graph.md#demo-独立包与兼容代码)。
 
@@ -117,9 +80,51 @@ Demo 的命中特效通过自身适配器使用 GGResource Groups 异步取得 P
 ## 快速开始
 
 - **体验功能**：单独克隆 [Demo](https://github.com/gonglei007/GGFramework-Demo)，用 Unity **6000.7.0f1** 打开 `unity_project`，运行 **GGFramework → Demo → Play Showcase**。UPM 会自动获取项目锁定的包。
-- **了解架构**：打开[交互式架构图（在线查看）](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html)，查看项目和模块依赖、公开接口与关键调用链。结合[整体技术方案](architecture/technical-solution.md)与[分层架构总览](architecture/architecture-diagram.md)，再按下面的模块表进入 API / 快速接入文档。
 - **选择模块**：在下表选择独立 UPM 包或完整工程入口。接入已有工程时，先按版本矩阵核对 manifest 中锁定的 Core 版本和模块依赖。
 - **参与维护**：本仓库维护横切方案、ADR 与路线；模块 API、工程运行方式及模块图表跟随对应模块仓库。
+
+### 了解架构
+
+下图以 Demo 的 UPM 锁为基线。**实线**从包指向它在 `package.json` 中声明的 GGFramework 依赖，**虚线**从 Demo 指向它直接安装的包。节点里的接口名标示主要消费入口。Unity 内置包和第三方依赖可在锁文件中查看。
+
+```mermaid
+flowchart LR
+    Demo["GGFramework-Demo<br/>场景、宿主适配与体验入口"]
+
+    Core["Core 主包<br/>GenerationScope · Pool"]
+    CoreOptional["Core 可选包<br/>Audio · Persistence"]
+    Resources["GGResource<br/>Groups · Native AssetBundles · Version Store<br/>ResourceGroups.Listen"]
+    UGUI["GGUI UGUI/TMP<br/>UIHost · UISystem"]
+    Effects["GGRendering Effects<br/>EffectPrefabLease"]
+
+    Transport["GGNetwork Transport<br/>RawHttpClient · FileDownloadClient"]
+    HttpDNS["GGNetwork HttpDNS<br/>HttpDnsResolver"]
+    WebSocket["GGNetwork WebSocket"]
+
+    Auth["GGUser Auth<br/>GameServerSession · IGameServerTransport"]
+    AuthAdapter["GGUser GGNetwork 认证适配<br/>GGNetworkGameServerTransport"]
+    Channels["GGUser Channels<br/>ChannelSdkSession"]
+
+    Demo -.-> Core
+    Demo -.-> CoreOptional
+    Demo -.-> Resources
+    Demo -.-> UGUI
+    Demo -.-> Effects
+    Demo -.-> Transport
+    Demo -.-> HttpDNS
+    Demo -.-> WebSocket
+    Demo -.-> Auth
+    Demo -.-> AuthAdapter
+    Demo -.-> Channels
+
+    Effects -->|"复用对象池"| Core
+    HttpDNS -->|"发送解析请求"| Transport
+    AuthAdapter -->|"实现认证传输接口"| Auth
+    AuthAdapter -->|"发送 HTTP 请求"| Transport
+    Channels -->|"复用会话状态机"| Core
+```
+
+[打开完整交互式架构图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html) · [Demo 依赖锁](https://github.com/gonglei007/GGFramework-Demo/blob/a19ed05805a3c226236558787420270efbf17654/unity_project/Packages/packages-lock.json) · [分层架构总览](architecture/architecture-diagram.md) · [整体技术方案](architecture/technical-solution.md)
 
 ## 模块仓库索引
 
