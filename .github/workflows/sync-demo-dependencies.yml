@@ -1,4 +1,5 @@
 name: Sync Demo dependencies and publish Pages
+run-name: ${{ inputs.demo_revision && format('Sync Demo dependencies after {0}', inputs.demo_revision) || 'Sync Demo dependencies and publish Pages' }}
 
 on:
   push:
@@ -6,6 +7,11 @@ on:
   schedule:
     - cron: '17,47 * * * *'
   workflow_dispatch:
+    inputs:
+      demo_revision:
+        description: Demo main push that requested the sync
+        type: string
+        required: false
 
 concurrency:
   group: demo-dependencies-pages

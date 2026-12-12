@@ -2,7 +2,11 @@
 
 [交互式项目与模块关系图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html)的「Demo 包依赖」、[README 模块图](../README.md#了解架构)和本文的 [Demo 版本矩阵](#demo-独立包与兼容代码)使用同一个 [Demo 锁快照](demo-dependencies.json)。三处显示同一个锁文件提交，实线表示 GGFramework 包依赖，虚线表示 Demo 直接安装。在线图下方还保留带采集提交的源码证据，可查看跨模块引用、接口和调用链。
 
-Docs 的 [同步工作流](../.github/workflows/sync-demo-dependencies.yml)约每 30 分钟检查 Demo 主分支的依赖锁，也可以从 Actions 手动运行。锁更新时，同一次运行生成 README、版本矩阵、交互图内嵌数据和 JSON，将更新提交到 Docs 主分支并部署 Pages。本地可从仓库根目录运行 `node tools/sync-demo-dependencies.mjs`，加 `--check` 可校验已提交文件。
+Demo 的 [锁变更通知](https://github.com/gonglei007/GGFramework-Demo/blob/main/.github/workflows/notify-docs-demo-lock.yml)比较每次主分支推送前后的 `packages-lock.json`。检测到变化就请求运行 Docs 的 [同步工作流](../.github/workflows/sync-demo-dependencies.yml)。Docs 读取 Demo 当时最新的锁快照，在一次运行中生成 README、版本矩阵、交互图内嵌数据和 JSON，将更新提交到主分支并部署 Pages。约每 30 分钟的定时检查继续兜底，Docs 也可手动触发。
+
+启用即时通知时，在 Demo 仓库的 Actions secrets 配置 `DOCS_WORKFLOW_DISPATCH_TOKEN`。使用仅授权 GGFramework-Docs 的 fine-grained PAT，授予 `Actions: Read and write`。未配置时，锁有变更的通知任务会提示缺少凭据。测试时可以手动运行 Demo 通知任务，用 `compare_to` 指定一条旧的 Demo 提交。 [Demo Actions secrets 设置](https://github.com/gonglei007/GGFramework-Demo/settings/secrets/actions) · [GitHub 的触发权限](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event)
+
+本地可从 Docs 仓库根目录运行 `node tools/sync-demo-dependencies.mjs`，加 `--check` 可校验已提交文件。
 
 ## 1. 接线前现状（源码拷贝 / vendoring，历史快照）
 
