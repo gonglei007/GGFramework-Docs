@@ -1,5 +1,7 @@
 # 模块依赖图与版本矩阵
 
+[框架依赖与部署边界](framework-inventory.md)记录各框架仓库自身的包、Unity 宿主及程序集引用。[运行时路径和证据](runtime-paths.md)记录声明清单之外的动态接线。本文保留宿主与消费版本矩阵。
+
 [交互式项目与模块关系图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html)的「Demo 包依赖」、[README 模块图](../README.md#了解架构)和本文的 [Demo 版本矩阵](#demo-独立包与兼容代码)使用同一个 [Demo 锁快照](demo-dependencies.json)。三处显示同一个锁文件提交，实线表示 GGFramework 包依赖，虚线表示 Demo 直接安装。在线图下方还保留带采集提交的源码证据，可查看跨模块引用、接口和调用链。
 
 Demo 的 [锁变更通知](https://github.com/gonglei007/GGFramework-Demo/blob/main/.github/workflows/notify-docs-demo-lock.yml)比较每次主分支推送前后的 `packages-lock.json`。检测到变化就请求运行 Docs 的 [同步工作流](../.github/workflows/sync-demo-dependencies.yml)。Docs 读取 Demo 当时最新的锁快照，在一次运行中生成 README、版本矩阵、交互图内嵌数据和 JSON，将更新提交到主分支并部署 Pages。约每 30 分钟的定时检查继续兜底，Docs 也可手动触发。

@@ -71,7 +71,7 @@ GGFramework 跨模块架构的统一维护入口，集中记录模块职责、�
 
 ## 模块关系
 
-[查看基于 Demo 依赖锁的模块图](#了解架构)。
+[查看以框架仓库为依据的架构图](#了解架构)。
 
 Demo 大厅通过 UPM 使用 Core 与各模块的独立包。旧 `ggsource` 场景、ToLua 绑定和旧热更 Prefab 仍保留兼容代码，其中旧 HTTP 和文件下载已经共用 Transport。GGUI 完整工程也保留资源实现副本。当前消费版本、固定提交与兼容边界见 [依赖图与矩阵](architecture/dependency-graph.md#demo-独立包与兼容代码)。
 
@@ -84,6 +84,78 @@ Demo 的命中特效通过自身适配器使用 GGResource Groups 异步取得 P
 - **参与维护**：本仓库维护横切方案、ADR 与路线；模块 API、工程运行方式及模块图表跟随对应模块仓库。
 
 ### 了解架构
+
+框架图以各仓库的包清单和 Unity 工程声明为依据，标出可独立接入的包与完整工程。**实线**表示框架包声明的依赖，**虚线**表示框架自带 Unity 工程声明的框架包。节点版本来自图中对应的源码包。外部依赖、程序集引用与运行时路径可从图下继续查看。
+
+<!-- framework-architecture:start -->
+```mermaid
+---
+config:
+  flowchart:
+    diagramPadding: 8
+---
+flowchart TB
+    subgraph Repo0["GGFramework-Core"]
+        F0["core.audio<br/>0.1.0-preview.2<br/>AudioChannels"]:::packageNode
+        F1["core.persistence<br/>0.1.0-preview.1<br/>CompareExchangeTextFile"]:::packageNode
+        F2["core<br/>0.4.0-preview.3<br/>GenerationScope"]:::packageNode
+    end
+    subgraph Repo1["GGFramework-GGResource"]
+        F3["ggresource.groups<br/>0.1.0-preview.1<br/>AcquireAsset"]:::packageNode
+        F4["ggresource.nativebundles<br/>0.1.0-preview.1<br/>NativeBundleLoader"]:::packageNode
+        F5["ggresource.versioning<br/>0.1.0-preview.1<br/>BundleVersionStore"]:::packageNode
+        F14["GGResource 完整工程"]:::hostNode
+    end
+    subgraph Repo2["GGFramework-GGNetwork"]
+        F6["ggnetwork.websocket<br/>0.1.0-preview.1<br/>WebSocketPomeloClient"]:::packageNode
+        F7["ggnetwork.transport<br/>0.1.0-preview.5<br/>RawHttpClient"]:::packageNode
+        F8["ggnetwork.httpdns<br/>0.1.0-preview.2<br/>HttpDnsResolver"]:::packageNode
+        F15["GGNetwork 完整工程"]:::hostNode
+    end
+    subgraph Repo3["GGFramework-GGUI"]
+        F9["ggui.ugui<br/>0.1.0-preview.4<br/>UIHost"]:::packageNode
+        F16["GGUI 完整工程"]:::hostNode
+    end
+    subgraph Repo4["GGFramework-GGUser"]
+        F10["gguser.auth.ggnetwork<br/>0.1.0-preview.1<br/>GGNetworkGameServerTransport"]:::packageNode
+        F11["gguser.auth<br/>0.1.0-preview.1<br/>GameServerSession"]:::packageNode
+        F12["gguser.channels<br/>0.1.0-preview.1<br/>ChannelSdkSession"]:::packageNode
+        F17["GGUser 完整工程"]:::hostNode
+    end
+    subgraph Repo5["GGFramework-GGRendering"]
+        F13["ggrendering.effects<br/>0.1.0-preview.2<br/>EffectPlayer"]:::packageNode
+        F18["GGRendering 回归宿主"]:::hostNode
+    end
+    F8 --> F7
+    F10 --> F11
+    F10 --> F7
+    F12 --> F2
+    F13 --> F2
+    F14 -.-> F2
+    F15 -.-> F2
+    F16 -.-> F2
+    F17 -.-> F2
+    F17 -.-> F7
+    F18 -.-> F2
+    F18 -.-> F13
+    classDef packageNode fill:#e5f5f0,stroke:#28746c,color:#172f38
+    classDef hostNode fill:#194a76,stroke:#102f4c,color:#fff
+    style Repo0 fill:#f3f6fb,stroke:#7b8da3,color:#273954
+    style Repo1 fill:#f3f6fb,stroke:#7b8da3,color:#273954
+    style Repo2 fill:#f3f6fb,stroke:#7b8da3,color:#273954
+    style Repo3 fill:#f3f6fb,stroke:#7b8da3,color:#273954
+    style Repo4 fill:#f3f6fb,stroke:#7b8da3,color:#273954
+    style Repo5 fill:#f3f6fb,stroke:#7b8da3,color:#273954
+    linkStyle default stroke:#647c93,stroke-width:1.35px
+```
+<!-- framework-architecture:end -->
+
+[在线框架依赖图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html#framework-graph-title) · [包与程序集清单](architecture/framework-inventory.md) · [运行时路径与证据](architecture/runtime-paths.md)
+
+#### Demo 接入示例
+
+<details>
+<summary>查看 Demo 实际安装的包</summary>
 
 下图按来源仓库分组。**深蓝色**是 Demo 宿主，**浅青色**是框架包。**实线**指向包依赖并标出声明版本，**虚线**指向 Demo 直接安装的包。节点显示实际解析版本、Git 锁定提交和关键接口。Unity 内置包和第三方依赖可在锁文件中查看。
 
@@ -161,6 +233,8 @@ flowchart TB
 <!-- demo-dependencies:end -->
 
 [打开完整交互式架构图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html) · [分层架构总览](architecture/architecture-diagram.md) · [整体技术方案](architecture/technical-solution.md)
+
+</details>
 
 ## 模块仓库索引
 

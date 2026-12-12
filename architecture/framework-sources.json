@@ -1,0 +1,55 @@
+[
+  {
+    "repo": "Core",
+    "sha": "ede03316a3316bc916570475d5e72da8ed61d74f"
+  },
+  {
+    "repo": "GGResource",
+    "sha": "13af6c8a0f67c6f8be468bc96eb3cb367cdf1443",
+    "host": "GGResource/Packages/manifest.json",
+    "asm": "GGResource/Assets/Scripts/GGResource/GGFramework.GGResource.asmdef"
+  },
+  {
+    "repo": "GGNetwork",
+    "sha": "3a52be41e602b9bebba48d378085d03e1f6cbc2f",
+    "host": "GGNetwork/Packages/manifest.json",
+    "asm": "GGNetwork/Assets/Scripts/GGNetwork/GGFramework.GGNetwork.asmdef",
+    "exports": [
+      {
+        "tag": "transport-v0.1.0-preview.5",
+        "sha": "c9883069717586a478aa5c21b57b15553da566f1",
+        "path": "Transport/package.json"
+      },
+      {
+        "tag": "httpdns-v0.1.0-preview.2",
+        "sha": "35d90b2221ff6f0fc2bf077672cc417347040cf1",
+        "path": "HttpDNS/package.json"
+      }
+    ]
+  },
+  {
+    "repo": "GGUI",
+    "sha": "144092e3893b85f1574a3b31d180743634275a5e",
+    "host": "GGUI/Packages/manifest.json",
+    "asm": "GGUI/Assets/Scripts/Dependency/Dependency.asmdef",
+    "exports": [
+      {
+        "tag": "ugui-v0.1.0-preview.4",
+        "sha": "e9fd344bde99ac684ffe63c7fc21e8a278a23066",
+        "path": "UGUI/package.json"
+      }
+    ]
+  },
+  {
+    "repo": "GGUser",
+    "sha": "15fc471383a466f65fbdf10eb0803bf45c429f2c",
+    "host": "GGUser/Packages/manifest.json",
+    "asm": "GGUser/Assets/Scripts/GGFramework.GGUser.asmdef"
+  },
+  {
+    "repo": "GGRendering",
+    "sha": "faebc309169786f7f6b4c4208c748cc8951ed60b",
+    "host": "ci/EffectsHost/Packages/manifest.json",
+    "testHost": true
+  }
+]
