@@ -117,7 +117,7 @@ Demo 的命中特效通过自身适配器使用 GGResource Groups 异步取得 P
 ## 快速开始
 
 - **体验功能**：单独克隆 [Demo](https://github.com/gonglei007/GGFramework-Demo)，用 Unity **6000.7.0f1** 打开 `unity_project`，运行 **GGFramework → Demo → Play Showcase**。UPM 会自动获取项目锁定的包。
-- **了解架构**：先读[整体技术方案](architecture/technical-solution.md)与[架构图](architecture/architecture-diagram.md)，再按下面的模块表进入 API / 快速接入文档。
+- **了解架构**：打开[交互式架构图（在线查看）](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html)，查看项目和模块依赖、公开接口与关键调用链。结合[整体技术方案](architecture/technical-solution.md)与[分层架构总览](architecture/architecture-diagram.md)，再按下面的模块表进入 API / 快速接入文档。
 - **选择模块**：在下表选择独立 UPM 包或完整工程入口。接入已有工程时，先按版本矩阵核对 manifest 中锁定的 Core 版本和模块依赖。
 - **参与维护**：本仓库维护横切方案、ADR 与路线；模块 API、工程运行方式及模块图表跟随对应模块仓库。
 
@@ -142,6 +142,7 @@ Demo 的命中特效通过自身适配器使用 GGResource Groups 异步取得 P
 
 - **架构**
   - [整体技术方案](architecture/technical-solution.md)：**统领性方案**——目标/原则、分层架构、各模块技术定位、集成机制、迁移路线、工程规范、测试/CI 与风险
+  - [交互式项目与模块关系图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html)可切换关系证据、公开接口和关键调用链。
   - [GGFramework 架构图](architecture/architecture-diagram.md)：分层架构总览、Phase 2 接线进度、Core 引用约束（mermaid 可视化）
   - [整体架构概览](architecture/overview.md)：模块职责、分层、集成方式与关键结构问题
   - [模块依赖图与版本矩阵](architecture/dependency-graph.md)：现状依赖图、目标依赖图、Unity 版本/分支/远程矩阵
