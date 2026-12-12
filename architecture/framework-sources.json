@@ -51,5 +51,9 @@
     "sha": "faebc309169786f7f6b4c4208c748cc8951ed60b",
     "host": "ci/EffectsHost/Packages/manifest.json",
     "testHost": true
+  },
+  {
+    "repo": "GGClient",
+    "sha": "0c1aa25f49c2c564261a43067ce1f122b0308dc1"
   }
 ]

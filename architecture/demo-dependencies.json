@@ -1,7 +1,7 @@
 {
-  "revision": "f26eb51395137b2dd983d402877f69140f7a3e18",
-  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/f26eb51395137b2dd983d402877f69140f7a3e18/unity_project/Packages/packages-lock.json",
-  "lockSha256": "f3b3518384ee8deb4ecfcde38ce84163eb65dab17620a8a9b6932b9818f8aae0",
+  "revision": "ce49fa0e273b03e7fd9c75960d5beba02859bc2c",
+  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/ce49fa0e273b03e7fd9c75960d5beba02859bc2c/unity_project/Packages/packages-lock.json",
+  "lockSha256": "eab3daf5ed710a95163aa9b1da3c4c1200c45293b9732b51f3d70eef3c619706",
   "packages": [
     {
       "id": "com.gonglei.ggframework.core",
@@ -38,6 +38,18 @@
       "packageVersion": "0.1.0-preview.1",
       "commitUrl": "https://github.com/gonglei007/GGFramework-Core/commit/10dcb4e05dfaed3fdb683028c5400360c44bd49d",
       "manifestUrl": "https://github.com/gonglei007/GGFramework-Core/blob/10dcb4e05dfaed3fdb683028c5400360c44bd49d/Optional~/Persistence/package.json"
+    },
+    {
+      "id": "com.gonglei.ggframework.ggclient.startup",
+      "label": "GGClient ClientStartup",
+      "api": "StartupFlow",
+      "version": "https://github.com/gonglei007/GGFramework-GGClient.git?path=/ClientStartup#v0.1.0-preview.1",
+      "pin": "v0.1.0-preview.1",
+      "revision": "5f4b79be08f7f03ee8257a73ca8c97f7c2a173fa",
+      "direct": true,
+      "packageVersion": "0.1.0-preview.1",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGClient/commit/5f4b79be08f7f03ee8257a73ca8c97f7c2a173fa",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGClient/blob/5f4b79be08f7f03ee8257a73ca8c97f7c2a173fa/ClientStartup/package.json"
     },
     {
       "id": "com.gonglei.ggframework.ggnetwork.httpdns",
@@ -187,6 +199,17 @@
       "from": "demo",
       "to": "com.gonglei.ggframework.core.persistence",
       "kind": "host"
+    },
+    {
+      "from": "demo",
+      "to": "com.gonglei.ggframework.ggclient.startup",
+      "kind": "host"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggclient.startup",
+      "to": "com.gonglei.ggframework.core",
+      "kind": "package",
+      "version": "0.4.0-preview.3"
     },
     {
       "from": "demo",

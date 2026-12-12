@@ -47,6 +47,8 @@
 
 ## 3. 能力映射盘点（现有框架覆盖度）
 
+> 2026-12-12 更新：启动编排已由 [GGClient ClientStartup](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.1) 提供，Demo 已验证进入大厅、更新失败回退和取消后的旧回调隔离。贴纸游戏的接线仍需在其宿主中验证。下表保留立项时的能力盘点。
+
 | 原型子系统 | 对应模块 | 覆盖度 | 说明 |
 |---|---|---|---|
 | HTTP / 长连接 / 下载 / HTTPDNS | **GGNetwork** | ✅ 覆盖 | UnityWebRequest + WebSocket/Pomelo + DownloadSystem + HTTPDNS，能力强 |

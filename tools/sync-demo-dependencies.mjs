@@ -14,6 +14,7 @@ const packageLabels = {
   'ggresource.versioning': ['GGResource Version Store', 'BundleVersionStore'],
   'ggui.ugui': ['GGUI UGUI/TMP', 'UIHost · UISystem'],
   'ggrendering.effects': ['GGRendering Effects', 'EffectPrefabLease'],
+  'ggclient.startup': ['GGClient ClientStartup', 'StartupFlow'],
   'ggnetwork.transport': ['GGNetwork Transport', 'RawHttpClient · FileDownloadClient'],
   'ggnetwork.httpdns': ['GGNetwork HttpDNS', 'HttpDnsResolver'],
   'ggnetwork.websocket': ['GGNetwork WebSocket', 'WebSocketPomeloClient'],

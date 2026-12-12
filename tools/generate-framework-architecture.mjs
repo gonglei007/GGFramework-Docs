@@ -26,6 +26,7 @@ const entryPoints = {
   'gguser.auth.ggnetwork': 'GGNetworkGameServerTransport',
   'gguser.channels': 'ChannelSdkSession',
   'ggrendering.effects': 'EffectPlayer',
+  'ggclient.startup': 'StartupFlow',
 };
 
 function remote(repo, sha, path) {

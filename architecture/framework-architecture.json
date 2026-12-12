@@ -23,6 +23,10 @@
     {
       "repo": "GGRendering",
       "sha": "faebc309169786f7f6b4c4208c748cc8951ed60b"
+    },
+    {
+      "repo": "GGClient",
+      "sha": "0c1aa25f49c2c564261a43067ce1f122b0308dc1"
     }
   ],
   "packages": [
@@ -371,6 +375,32 @@
       "api": {
         "name": "EffectPlayer",
         "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/faebc309169786f7f6b4c4208c748cc8951ed60b/Effects/Runtime/EffectPlayer.cs"
+      }
+    },
+    {
+      "id": "com.gonglei.ggframework.ggclient.startup",
+      "label": "GGClient ClientStartup",
+      "repo": "GGClient",
+      "revision": "0c1aa25f49c2c564261a43067ce1f122b0308dc1",
+      "tag": "",
+      "version": "0.1.0-preview.1",
+      "unity": "6000.7",
+      "dependencies": {
+        "com.gonglei.ggframework.core": "0.4.0-preview.3"
+      },
+      "manifest": "https://github.com/gonglei007/GGFramework-GGClient/blob/0c1aa25f49c2c564261a43067ce1f122b0308dc1/ClientStartup/package.json",
+      "assemblies": [
+        {
+          "name": "GGFramework.GGClient.Startup",
+          "references": [
+            "GGFramework.Core.Runtime"
+          ],
+          "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/0c1aa25f49c2c564261a43067ce1f122b0308dc1/ClientStartup/Runtime/GGFramework.GGClient.Startup.asmdef"
+        }
+      ],
+      "api": {
+        "name": "StartupFlow",
+        "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/0c1aa25f49c2c564261a43067ce1f122b0308dc1/ClientStartup/Runtime/StartupFlow.cs"
       }
     }
   ],
@@ -820,6 +850,20 @@
       "kind": "assembly",
       "declaration": "GGFramework.Core.Runtime",
       "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/faebc309169786f7f6b4c4208c748cc8951ed60b/Effects/Runtime/GGFramework.GGRendering.Effects.asmdef"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggclient.startup",
+      "to": "com.gonglei.ggframework.core",
+      "kind": "package",
+      "declaration": "0.4.0-preview.3",
+      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/0c1aa25f49c2c564261a43067ce1f122b0308dc1/ClientStartup/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggclient.startup",
+      "to": "com.gonglei.ggframework.core",
+      "kind": "assembly",
+      "declaration": "GGFramework.Core.Runtime",
+      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/0c1aa25f49c2c564261a43067ce1f122b0308dc1/ClientStartup/Runtime/GGFramework.GGClient.Startup.asmdef"
     },
     {
       "from": "host:GGResource",

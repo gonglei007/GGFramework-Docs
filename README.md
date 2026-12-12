@@ -6,7 +6,7 @@ GGFramework 跨模块架构的统一维护入口，集中记录模块职责、�
 
 ## 项目导航
 
-[Demo 体验](https://github.com/gonglei007/GGFramework-Demo) · **架构文档** · [Core](https://github.com/gonglei007/GGFramework-Core) · [GGResource](https://github.com/gonglei007/GGFramework-GGResource) · [GGNetwork](https://github.com/gonglei007/GGFramework-GGNetwork) · [GGUI](https://github.com/gonglei007/GGFramework-GGUI) · [GGUser](https://github.com/gonglei007/GGFramework-GGUser) · [GGRendering](https://github.com/gonglei007/GGFramework-GGRendering)
+[Demo 体验](https://github.com/gonglei007/GGFramework-Demo) · **架构文档** · [Core](https://github.com/gonglei007/GGFramework-Core) · [GGResource](https://github.com/gonglei007/GGFramework-GGResource) · [GGNetwork](https://github.com/gonglei007/GGFramework-GGNetwork) · [GGUI](https://github.com/gonglei007/GGFramework-GGUI) · [GGUser](https://github.com/gonglei007/GGFramework-GGUser) · [GGRendering](https://github.com/gonglei007/GGFramework-GGRendering) · [GGClient](https://github.com/gonglei007/GGFramework-GGClient)
 
 > **先体验整体框架**：[打开独立 Demo](https://github.com/gonglei007/GGFramework-Demo#快速开始)，体验资源、HTTP、UI、用户 SDK 与 Lua 的集成流程。[操作指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md) · [验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-verification.md)。
 
@@ -104,40 +104,44 @@ flowchart TB
         F3["ggresource.groups<br/>0.1.0-preview.1<br/>AcquireAsset"]:::packageNode
         F4["ggresource.nativebundles<br/>0.1.0-preview.1<br/>NativeBundleLoader"]:::packageNode
         F5["ggresource.versioning<br/>0.1.0-preview.1<br/>BundleVersionStore"]:::packageNode
-        F14["GGResource 完整工程"]:::hostNode
+        F15["GGResource 完整工程"]:::hostNode
     end
     subgraph Repo2["GGFramework-GGNetwork"]
         F6["ggnetwork.websocket<br/>0.1.0-preview.1<br/>WebSocketPomeloClient"]:::packageNode
         F7["ggnetwork.transport<br/>0.1.0-preview.5<br/>RawHttpClient"]:::packageNode
         F8["ggnetwork.httpdns<br/>0.1.0-preview.2<br/>HttpDnsResolver"]:::packageNode
-        F15["GGNetwork 完整工程"]:::hostNode
+        F16["GGNetwork 完整工程"]:::hostNode
     end
     subgraph Repo3["GGFramework-GGUI"]
         F9["ggui.ugui<br/>0.1.0-preview.4<br/>UIHost"]:::packageNode
-        F16["GGUI 完整工程"]:::hostNode
+        F17["GGUI 完整工程"]:::hostNode
     end
     subgraph Repo4["GGFramework-GGUser"]
         F10["gguser.auth.ggnetwork<br/>0.1.0-preview.1<br/>GGNetworkGameServerTransport"]:::packageNode
         F11["gguser.auth<br/>0.1.0-preview.1<br/>GameServerSession"]:::packageNode
         F12["gguser.channels<br/>0.1.0-preview.1<br/>ChannelSdkSession"]:::packageNode
-        F17["GGUser 完整工程"]:::hostNode
+        F18["GGUser 完整工程"]:::hostNode
     end
     subgraph Repo5["GGFramework-GGRendering"]
         F13["ggrendering.effects<br/>0.1.0-preview.2<br/>EffectPlayer"]:::packageNode
-        F18["GGRendering 回归宿主"]:::hostNode
+        F19["GGRendering 回归宿主"]:::hostNode
+    end
+    subgraph Repo6["GGFramework-GGClient"]
+        F14["ggclient.startup<br/>0.1.0-preview.1<br/>StartupFlow"]:::packageNode
     end
     F8 --> F7
     F10 --> F11
     F10 --> F7
     F12 --> F2
     F13 --> F2
-    F14 -.-> F2
+    F14 --> F2
     F15 -.-> F2
     F16 -.-> F2
     F17 -.-> F2
-    F17 -.-> F7
     F18 -.-> F2
-    F18 -.-> F13
+    F18 -.-> F7
+    F19 -.-> F2
+    F19 -.-> F13
     classDef packageNode fill:#e5f5f0,stroke:#28746c,color:#172f38
     classDef hostNode fill:#194a76,stroke:#102f4c,color:#fff
     style Repo0 fill:#f3f6fb,stroke:#7b8da3,color:#273954
@@ -146,6 +150,7 @@ flowchart TB
     style Repo3 fill:#f3f6fb,stroke:#7b8da3,color:#273954
     style Repo4 fill:#f3f6fb,stroke:#7b8da3,color:#273954
     style Repo5 fill:#f3f6fb,stroke:#7b8da3,color:#273954
+    style Repo6 fill:#f3f6fb,stroke:#7b8da3,color:#273954
     linkStyle default stroke:#647c93,stroke-width:1.35px
 ```
 <!-- framework-architecture:end -->
@@ -160,7 +165,7 @@ flowchart TB
 下图按来源仓库分组。**深蓝色**是 Demo 宿主，**浅青色**是框架包。**实线**指向包依赖并标出声明版本，**虚线**指向 Demo 直接安装的包。节点显示实际解析版本、Git 锁定提交和关键接口。Unity 内置包和第三方依赖可在锁文件中查看。
 
 <!-- demo-dependencies:start -->
-锁文件快照 [`f26eb51`](https://github.com/gonglei007/GGFramework-Demo/blob/f26eb51395137b2dd983d402877f69140f7a3e18/unity_project/Packages/packages-lock.json)
+锁文件快照 [`ce49fa0`](https://github.com/gonglei007/GGFramework-Demo/blob/ce49fa0e273b03e7fd9c75960d5beba02859bc2c/unity_project/Packages/packages-lock.json)
 
 ```mermaid
 ---
@@ -178,47 +183,52 @@ flowchart TB
         P1["Audio<br/>0.1.0-preview.2 · 10dcb4e<br/>AudioChannels"]:::frameworkPackage
         P2["Persistence<br/>0.1.0-preview.1 · 10dcb4e<br/>CompareExchangeTextFile"]:::frameworkPackage
     end
-    subgraph Repo1["GGFramework-GGNetwork"]
-        P3["HttpDNS<br/>0.1.0-preview.2 · 35d90b2<br/>HttpDnsResolver"]:::frameworkPackage
-        P4["Transport<br/>0.1.0-preview.5 · c988306<br/>RawHttpClient<br/>FileDownloadClient"]:::frameworkPackage
-        P5["WebSocket<br/>0.1.0-preview.1 · faaf563<br/>WebSocketPomeloClient"]:::frameworkPackage
+    subgraph Repo1["GGFramework-GGClient"]
+        P3["ClientStartup<br/>0.1.0-preview.1 · 5f4b79b<br/>StartupFlow"]:::frameworkPackage
     end
-    subgraph Repo2["GGFramework-GGRendering"]
-        P6["Effects<br/>0.1.0-preview.2 · 8cc91e5<br/>EffectPrefabLease"]:::frameworkPackage
+    subgraph Repo2["GGFramework-GGNetwork"]
+        P4["HttpDNS<br/>0.1.0-preview.2 · 35d90b2<br/>HttpDnsResolver"]:::frameworkPackage
+        P5["Transport<br/>0.1.0-preview.5 · c988306<br/>RawHttpClient<br/>FileDownloadClient"]:::frameworkPackage
+        P6["WebSocket<br/>0.1.0-preview.1 · faaf563<br/>WebSocketPomeloClient"]:::frameworkPackage
     end
-    subgraph Repo3["GGFramework-GGResource"]
-        P7["Groups<br/>0.1.0-preview.1 · 747d8a0<br/>ResourceGroups.Listen"]:::frameworkPackage
-        P8["Native AssetBundles<br/>0.1.0-preview.1 · 6668567<br/>NativeBundleLoader"]:::frameworkPackage
-        P9["Version Store<br/>0.1.0-preview.1 · fb82f48<br/>BundleVersionStore"]:::frameworkPackage
+    subgraph Repo3["GGFramework-GGRendering"]
+        P7["Effects<br/>0.1.0-preview.2 · 8cc91e5<br/>EffectPrefabLease"]:::frameworkPackage
     end
-    subgraph Repo4["GGFramework-GGUI"]
-        P10["UGUI/TMP<br/>0.1.0-preview.4 · e9fd344<br/>UIHost<br/>UISystem"]:::frameworkPackage
+    subgraph Repo4["GGFramework-GGResource"]
+        P8["Groups<br/>0.1.0-preview.1 · 747d8a0<br/>ResourceGroups.Listen"]:::frameworkPackage
+        P9["Native AssetBundles<br/>0.1.0-preview.1 · 6668567<br/>NativeBundleLoader"]:::frameworkPackage
+        P10["Version Store<br/>0.1.0-preview.1 · fb82f48<br/>BundleVersionStore"]:::frameworkPackage
     end
-    subgraph Repo5["GGFramework-GGUser"]
-        P11["Auth<br/>0.1.0-preview.1 · 26f93c5<br/>GameServerSession<br/>IGameServerTransport"]:::frameworkPackage
-        P12["GGNetwork 认证适配<br/>0.1.0-preview.1 · 26f93c5<br/>GGNetworkGameServerTransport"]:::frameworkPackage
-        P13["Channels<br/>0.1.0-preview.1 · f30d0c8<br/>ChannelSdkSession"]:::frameworkPackage
+    subgraph Repo5["GGFramework-GGUI"]
+        P11["UGUI/TMP<br/>0.1.0-preview.4 · e9fd344<br/>UIHost<br/>UISystem"]:::frameworkPackage
+    end
+    subgraph Repo6["GGFramework-GGUser"]
+        P12["Auth<br/>0.1.0-preview.1 · 26f93c5<br/>GameServerSession<br/>IGameServerTransport"]:::frameworkPackage
+        P13["GGNetwork 认证适配<br/>0.1.0-preview.1 · 26f93c5<br/>GGNetworkGameServerTransport"]:::frameworkPackage
+        P14["Channels<br/>0.1.0-preview.1 · f30d0c8<br/>ChannelSdkSession"]:::frameworkPackage
     end
 
     Demo -.-> P0
     Demo -.-> P1
     Demo -.-> P2
     Demo -.-> P3
-    P3 -->|"0.1.0-preview.5"| P4
+    P3 -->|"0.4.0-preview.3"| P0
     Demo -.-> P4
+    P4 -->|"0.1.0-preview.5"| P5
     Demo -.-> P5
     Demo -.-> P6
-    P6 -->|"0.4.0-preview.3"| P0
     Demo -.-> P7
+    P7 -->|"0.4.0-preview.3"| P0
     Demo -.-> P8
     Demo -.-> P9
     Demo -.-> P10
     Demo -.-> P11
     Demo -.-> P12
-    P12 -->|"0.1.0-preview.3"| P4
-    P12 -->|"0.1.0-preview.1"| P11
     Demo -.-> P13
-    P13 -->|"0.2.0"| P0
+    P13 -->|"0.1.0-preview.3"| P5
+    P13 -->|"0.1.0-preview.1"| P12
+    Demo -.-> P14
+    P14 -->|"0.2.0"| P0
 
     classDef demoHost fill:#194a76,stroke:#102f4c,stroke-width:2px,color:#fff
     classDef frameworkPackage fill:#e5f5f0,stroke:#28746c,color:#172f38
@@ -228,6 +238,7 @@ flowchart TB
     style Repo3 fill:#f3f6fb,stroke:#7b8da3,color:#273954
     style Repo4 fill:#f3f6fb,stroke:#7b8da3,color:#273954
     style Repo5 fill:#f3f6fb,stroke:#7b8da3,color:#273954
+    style Repo6 fill:#f3f6fb,stroke:#7b8da3,color:#273954
     linkStyle default stroke:#647c93,stroke-width:1.35px
 ```
 <!-- demo-dependencies:end -->
@@ -246,6 +257,7 @@ flowchart TB
 | GGUI | UGUI 分层、页面栈与窗口独立 UPM 包，另有 NGUI 完整工程 | [选择 UI 接入方式](https://github.com/gonglei007/GGFramework-GGUI#快速开始) |
 | GGUser | 渠道 SDK 生命周期、游戏服会话和 GGNetwork 认证适配独立 UPM 包，另有旧 SDK 与聚合平台完整工程 | [选择登录路径](https://github.com/gonglei007/GGFramework-GGUser#快速开始) · [游戏服会话](https://github.com/gonglei007/GGFramework-GGUser/blob/main/documents/game-server-session.md) |
 | GGRendering | 场景特效的独立 UPM 预览包，管理异步获取后的播放、实例复用和场景清理 | [Effects v0.1.0-preview.2](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.2) · [上一版 v0.1.0-preview.1](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.1) · [Demo 命中特效](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/effects-showcase.md) |
+| GGClient | 客户端启动阶段、进度、取消与重试，首个独立包为 ClientStartup | [安装与 API](https://github.com/gonglei007/GGFramework-GGClient/tree/v0.1.0-preview.1/ClientStartup) · [Demo 启动体验](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md) |
 | Demo | 独立 UPM 包集成、旧场景兼容与体验入口 | [体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md) |
 | Docs | 跨模块架构与 ADR | [技术方案](architecture/technical-solution.md) |
 
