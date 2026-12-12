@@ -26,13 +26,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Sync both views from the Demo dependency lock
+      - name: Sync architecture views and version matrix from the Demo lock
         id: sync
         env:
           PAGES_URL: https://gonglei007.github.io/GGFramework-Docs
         run: |
           node tools/sync-demo-dependencies.mjs
-          git add -- README.md architecture/ggframework-architecture.html architecture/demo-dependencies.json
+          git add -- README.md architecture/dependency-graph.md architecture/ggframework-architecture.html architecture/demo-dependencies.json
           publish=true
           if ! git diff --cached --quiet; then
             git diff --cached --check

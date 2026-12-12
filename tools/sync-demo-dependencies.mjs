@@ -23,9 +23,18 @@ const packageLabels = {
 };
 
 async function fetchText(url) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
-  if (!response.ok) throw new Error(`${response.status} ${url}`);
-  return response.text();
+  for (let attempt = 0; ; attempt++) {
+    let response;
+    try {
+      response = await fetch(url, { signal: AbortSignal.timeout(20_000) });
+      if (response.ok) return await response.text();
+    } catch (cause) {
+      if (attempt === 0) continue;
+      throw new Error(`Unable to read ${url}`, { cause });
+    }
+    if (attempt === 0 && response.status >= 500) continue;
+    throw new Error(`${response.status} ${url}`);
+  }
 }
 
 const args = process.argv.slice(2);
@@ -51,7 +60,42 @@ text = text.replaceAll('\r\n', '\n');
 const lock = JSON.parse(text).dependencies;
 const ids = Object.keys(lock).filter(id => id.startsWith(prefix)).sort();
 if (!ids.length) throw new Error('Demo lock has no GGFramework packages');
-const packages = ids.map(id => {
+const graphFile = '../architecture/demo-dependencies.json';
+const previous = JSON.parse(readFileSync(new URL(graphFile, import.meta.url), 'utf8'));
+const cachedPackages = new Map(previous.packages.map(pkg => [pkg.id, pkg]));
+const semver = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
+
+async function packageRelease(id, entry) {
+  if (entry.source === 'registry' && semver.test(entry.version)) {
+    return { packageVersion: entry.version, commitUrl: '', manifestUrl: '' };
+  }
+  if (entry.source !== 'git' || !/^[0-9a-f]{40}$/.test(entry.hash)) {
+    throw new Error(`No pinned package version source for ${id} (${entry.source})`);
+  }
+  const url = new URL(entry.version.replace(/^git\+/, ''));
+  const repo = url.pathname.match(/^\/([\w.-]+\/[\w.-]+)\.git$/)?.[1];
+  const folder = url.searchParams.get('path') || '/';
+  const parts = folder.split('/').filter(Boolean);
+  if (url.origin !== 'https://github.com' || !repo || !folder.startsWith('/') ||
+      parts.some(part => part === '.' || part === '..' || part.includes('\\'))) {
+    throw new Error(`Unsupported Git manifest path for ${id}`);
+  }
+  const path = [...parts, 'package.json'].map(encodeURIComponent).join('/');
+  const rawUrl = `https://raw.githubusercontent.com/${repo}/${entry.hash}/${path}`;
+  const manifestUrl = `https://github.com/${repo}/blob/${entry.hash}/${path}`;
+  const commitUrl = `https://github.com/${repo}/commit/${entry.hash}`;
+  const cached = cachedPackages.get(id);
+  if (!check && cached?.manifestUrl === manifestUrl && semver.test(cached.packageVersion)) {
+    return { packageVersion: cached.packageVersion, commitUrl, manifestUrl };
+  }
+  const manifest = JSON.parse(await fetchText(rawUrl));
+  if (manifest.name !== id || typeof manifest.version !== 'string' || !semver.test(manifest.version)) {
+    throw new Error(`Invalid pinned manifest for ${id}: ${manifestUrl}`);
+  }
+  return { packageVersion: manifest.version, commitUrl, manifestUrl };
+}
+
+const packages = await Promise.all(ids.map(async id => {
   const entry = lock[id];
   if (!/^[a-z0-9._-]+$/.test(id) || !Number.isInteger(entry.depth) || entry.depth < 0 ||
       typeof entry.version !== 'string' || typeof entry.dependencies !== 'object' ||
@@ -63,8 +107,8 @@ const packages = ids.map(id => {
   const version = entry.version;
   const pin = entry.source === 'git' ? version.split('#')[1] || entry.hash || '' : version;
   return { id, label, api, version, pin: /^[0-9a-f]{40}$/.test(pin) ? pin.slice(0, 7) : pin,
-    revision: entry.hash ?? '', direct: entry.depth === 0 };
-});
+    revision: entry.source === 'git' ? entry.hash : '', direct: entry.depth === 0, ...await packageRelease(id, entry) };
+}));
 const edges = [];
 for (const pkg of packages) {
   if (pkg.direct) edges.push({ from: host, to: pkg.id, kind: 'host' });
@@ -84,17 +128,32 @@ const json = JSON.stringify(graph, null, 2);
 const names = new Map([[host, 'Demo'], ...packages.map(({ id }, i) => [id, `P${i}`])]);
 const escapeLabel = value => value.replaceAll(/[\r\n]/g, ' ').replaceAll('&', '&amp;')
   .replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const code = value => `\`${value}\``;
+const lockLink = `锁文件快照 [${code(revision.slice(0, 7))}](${source})`;
+const displayRelease = ({ packageVersion, revision }) => [packageVersion, revision.slice(0, 7)].filter(Boolean).join(' · ');
 const mermaid = [
-  `锁文件快照 [\`${revision.slice(0, 7)}\`](${source})`,
+  lockLink,
   '',
   '\`\`\`mermaid',
   'flowchart LR',
   '    Demo["GGFramework-Demo"]',
-  ...packages.map(({ id, label, api, pin }) => `    ${names.get(id)}["${[label, pin, api].filter(Boolean).map(escapeLabel).join('<br/>')}"]`),
+  ...packages.map(pkg => `    ${names.get(pkg.id)}["${[pkg.label, displayRelease(pkg), pkg.api].filter(Boolean).map(escapeLabel).join('<br/>')}"]`),
   '',
   ...edges.map(({ from, to, kind, version }) =>
     `    ${names.get(from)} ${kind === 'host' ? '-.->' : `-->|"${escapeLabel(version)}"|`} ${names.get(to)}`),
   '\`\`\`',
+].join('\n');
+
+const matrix = [
+  lockLink,
+  '',
+  '| 包 | UPM 包 ID | 解析版本 | 锁定提交 | 安装方式 |',
+  '| --- | --- | --- | --- | --- |',
+  ...packages.map(pkg => {
+    const version = code(pkg.packageVersion);
+    const sha = pkg.revision ? code(pkg.revision.slice(0, 7)) : '—';
+    return `| ${pkg.label} | ${code(pkg.id)} | ${pkg.manifestUrl ? `[${version}](${pkg.manifestUrl})` : version} | ${pkg.commitUrl ? `[${sha}](${pkg.commitUrl})` : sha} | ${pkg.direct ? '直接安装' : '传递依赖'} |`;
+  }),
 ].join('\n');
 
 function replaceBlock(file, contents) {
@@ -108,7 +167,8 @@ const html = `<script id="demo-dependencies" type="application/json">\n${json.re
 const output = new Map([
   ['../README.md', replaceBlock('../README.md', mermaid)],
   ['../architecture/ggframework-architecture.html', replaceBlock('../architecture/ggframework-architecture.html', html)],
-  ['../architecture/demo-dependencies.json', json + '\n'],
+  ['../architecture/dependency-graph.md', replaceBlock('../architecture/dependency-graph.md', matrix)],
+  [graphFile, json + '\n'],
 ]);
 for (const [file, content] of output) {
   const target = new URL(file, import.meta.url);

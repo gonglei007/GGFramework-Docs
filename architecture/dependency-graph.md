@@ -1,8 +1,8 @@
 # 模块依赖图与版本矩阵
 
-[交互式项目与模块关系图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html)的「Demo 包依赖」和 [README 模块图](../README.md#了解架构)使用同一个 [Demo 锁快照](demo-dependencies.json)。两处显示同一个锁文件提交，实线表示 GGFramework 包依赖，虚线表示 Demo 直接安装。在线图下方还保留带采集提交的源码证据，可查看跨模块引用、接口和调用链。
+[交互式项目与模块关系图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html)的「Demo 包依赖」、[README 模块图](../README.md#了解架构)和本文的 [Demo 版本矩阵](#demo-独立包与兼容代码)使用同一个 [Demo 锁快照](demo-dependencies.json)。三处显示同一个锁文件提交，实线表示 GGFramework 包依赖，虚线表示 Demo 直接安装。在线图下方还保留带采集提交的源码证据，可查看跨模块引用、接口和调用链。
 
-Docs 的 [同步工作流](../.github/workflows/sync-demo-dependencies.yml)约每 30 分钟检查 Demo 主分支的依赖锁，也可以从 Actions 手动运行。锁更新时，同一次运行生成 README、交互图内嵌数据和 JSON，将更新提交到 Docs 主分支并部署 Pages。本地可从仓库根目录运行 `node tools/sync-demo-dependencies.mjs`，加 `--check` 可校验已提交文件。
+Docs 的 [同步工作流](../.github/workflows/sync-demo-dependencies.yml)约每 30 分钟检查 Demo 主分支的依赖锁，也可以从 Actions 手动运行。锁更新时，同一次运行生成 README、版本矩阵、交互图内嵌数据和 JSON，将更新提交到 Docs 主分支并部署 Pages。本地可从仓库根目录运行 `node tools/sync-demo-dependencies.mjs`，加 `--check` 可校验已提交文件。
 
 ## 1. 接线前现状（源码拷贝 / vendoring，历史快照）
 
@@ -89,13 +89,13 @@ Demo 适配器调用 `Resources.LoadAsync<GameObject>` 作为 Groups 的读取�
 
 | 仓库 | Unity 版本 | 默认分支 | Core 版本与声明 |
 |---|---|---|---|
-| GGFramework-Core | 回归宿主 6000.7.0f1；包声明 2021.3+ | main | 稳定版 `v0.3.0`，Demo 使用预览版 `v0.4.0-preview.3`。[版本选择](https://github.com/gonglei007/GGFramework-Core#快速开始) |
+| GGFramework-Core | 回归宿主 6000.7.0f1；包声明 2021.3+ | main | 稳定版 `v0.3.0`。[版本选择](https://github.com/gonglei007/GGFramework-Core#快速开始) |
 | GGFramework-GGResource | 6000.7.0f1 | main | `v0.1.1` · [manifest](https://github.com/gonglei007/GGFramework-GGResource/blob/main/GGResource/Packages/manifest.json) |
 | GGFramework-GGNetwork | 6000.7.0f1 | main | `v0.4.0-preview.3` · [manifest](https://github.com/gonglei007/GGFramework-GGNetwork/blob/main/GGNetwork/Packages/manifest.json) |
 | GGFramework-GGUI | 6000.7.0f1 | main | `v0.1.1` · [manifest](https://github.com/gonglei007/GGFramework-GGUI/blob/main/GGUI/Packages/manifest.json) |
 | GGFramework-GGUser | 6000.7.0f1 | main | `v0.2.0` · [manifest](https://github.com/gonglei007/GGFramework-GGUser/blob/main/GGUser/Packages/manifest.json) |
 | GGFramework-GGRendering | Effects 包声明 6000.3，空项目验证 6000.3.13f1 与 6000.7.0f1 | main | Effects 依赖 Core `0.4.0-preview.3` · [`v0.1.0-preview.2` 发布](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.2) · [`v0.1.0-preview.1` 发布](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.1) |
-| GGFramework-Demo | 6000.7.0f1 | main | `v0.4.0-preview.3`；Audio / Persistence 固定到 Core `10dcb4e` · [manifest](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/manifest.json) · [锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/packages-lock.json) |
+| GGFramework-Demo | 6000.7.0f1 | main | [查看 Demo 实际解析版本和锁定提交](#demo-独立包与兼容代码) |
 
 消费方以各工程的 manifest 与锁文件为准。Phase 2 当时统一采用 `v0.1.1`，后续各工程独立升级。
 
@@ -103,20 +103,36 @@ Demo 适配器调用 `Resources.LoadAsync<GameObject>` 作为 Groups 的读取�
 
 Demo 的 [manifest](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/manifest.json) 声明直接依赖，[锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Packages/packages-lock.json) 记录实际解析。各包的发布仓维护接口，Demo 维护场景、回环服务、适配脚本和体验步骤。
 
-| 来源仓 | Demo 直接包与固定版本 | Demo 中的使用入口 |
-| --- | --- | --- |
-| Core | 主包 `v0.4.0-preview.3`；Audio `0.1.0-preview.2`、Persistence `0.1.0-preview.1` 均固定 `10dcb4e` | 基础设施、代次令牌、资源预算、GZip 文本、音频与存档 |
-| GGResource | Groups `0.1.0-preview.1`（`747d8a0`）；Native AssetBundles `0.1.0-preview.1`（`6668567`）；Bundle Version Store `0.1.0-preview.1`（`fb82f48`） | 本地缓存、双组释放、热更校验与回退 |
-| GGNetwork | Transport `0.1.0-preview.5`（`c988306`）；[HttpDNS `0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGNetwork/tree/httpdns-v0.1.0-preview.2/HttpDNS)（[`35d90b2`](https://github.com/gonglei007/GGFramework-GGNetwork/commit/35d90b2221ff6f0fc2bf077672cc417347040cf1)）；WebSocket `0.1.0-preview.1`（`faaf563`） | 回环 HTTP、文件下载、域名解析与回退、Pomelo 长连接 |
-| GGUI | UGUI `0.1.0-preview.4`（`e9fd344`） | 大厅导航、窗口、独立 UGUI 场景 |
-| GGUser | Game Server Auth 与 GGNetwork 适配器 `0.1.0-preview.1`（`26f93c5`）；Channel SDK Lifecycle `0.1.0-preview.1`（`f30d0c8`） | Token 刷新与重登、模拟渠道和支付 |
-| GGRendering | Effects [`v0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.2)（锁文件解析到 [`8cc91e5`](https://github.com/gonglei007/GGFramework-GGRendering/commit/8cc91e54ada96d399c179eb4b08923d4f9b9c848)） | [命中特效](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/effects-showcase.md)，覆盖异步加载、2D 特效、摄像机与全屏动效、实例复用和场景卸载 |
+Git 包的解析版本取自锁定提交中的 `package.json`。版本链接指向该包清单，提交链接指向锁记录的 SHA。注册表包的解析版本取自锁文件。
+
+<!-- demo-dependencies:start -->
+锁文件快照 [`f26eb51`](https://github.com/gonglei007/GGFramework-Demo/blob/f26eb51395137b2dd983d402877f69140f7a3e18/unity_project/Packages/packages-lock.json)
+
+| 包 | UPM 包 ID | 解析版本 | 锁定提交 | 安装方式 |
+| --- | --- | --- | --- | --- |
+| Core 主包 | `com.gonglei.ggframework.core` | [`0.4.0-preview.3`](https://github.com/gonglei007/GGFramework-Core/blob/7bb636fafc54521676da4e7ac08a7d98e4ad9876/package.json) | [`7bb636f`](https://github.com/gonglei007/GGFramework-Core/commit/7bb636fafc54521676da4e7ac08a7d98e4ad9876) | 直接安装 |
+| Core Audio | `com.gonglei.ggframework.core.audio` | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-Core/blob/10dcb4e05dfaed3fdb683028c5400360c44bd49d/Optional~/Audio/package.json) | [`10dcb4e`](https://github.com/gonglei007/GGFramework-Core/commit/10dcb4e05dfaed3fdb683028c5400360c44bd49d) | 直接安装 |
+| Core Persistence | `com.gonglei.ggframework.core.persistence` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-Core/blob/10dcb4e05dfaed3fdb683028c5400360c44bd49d/Optional~/Persistence/package.json) | [`10dcb4e`](https://github.com/gonglei007/GGFramework-Core/commit/10dcb4e05dfaed3fdb683028c5400360c44bd49d) | 直接安装 |
+| GGNetwork HttpDNS | `com.gonglei.ggframework.ggnetwork.httpdns` | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGNetwork/blob/35d90b2221ff6f0fc2bf077672cc417347040cf1/HttpDNS/package.json) | [`35d90b2`](https://github.com/gonglei007/GGFramework-GGNetwork/commit/35d90b2221ff6f0fc2bf077672cc417347040cf1) | 直接安装 |
+| GGNetwork Transport | `com.gonglei.ggframework.ggnetwork.transport` | [`0.1.0-preview.5`](https://github.com/gonglei007/GGFramework-GGNetwork/blob/c9883069717586a478aa5c21b57b15553da566f1/Transport/package.json) | [`c988306`](https://github.com/gonglei007/GGFramework-GGNetwork/commit/c9883069717586a478aa5c21b57b15553da566f1) | 直接安装 |
+| GGNetwork WebSocket | `com.gonglei.ggframework.ggnetwork.websocket` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGNetwork/blob/faaf563ac508046e2b88c02e8c33be65392bfa4e/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket/package.json) | [`faaf563`](https://github.com/gonglei007/GGFramework-GGNetwork/commit/faaf563ac508046e2b88c02e8c33be65392bfa4e) | 直接安装 |
+| GGRendering Effects | `com.gonglei.ggframework.ggrendering.effects` | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGRendering/blob/8cc91e54ada96d399c179eb4b08923d4f9b9c848/Effects/package.json) | [`8cc91e5`](https://github.com/gonglei007/GGFramework-GGRendering/commit/8cc91e54ada96d399c179eb4b08923d4f9b9c848) | 直接安装 |
+| GGResource Groups | `com.gonglei.ggframework.ggresource.groups` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGResource/blob/747d8a0dc0897d4e116f434cf1a2a0c07aea7995/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/package.json) | [`747d8a0`](https://github.com/gonglei007/GGFramework-GGResource/commit/747d8a0dc0897d4e116f434cf1a2a0c07aea7995) | 直接安装 |
+| GGResource Native AssetBundles | `com.gonglei.ggframework.ggresource.nativebundles` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGResource/blob/666856737c5a4653ebd8dcea181aae4edcd69c79/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles/package.json) | [`6668567`](https://github.com/gonglei007/GGFramework-GGResource/commit/666856737c5a4653ebd8dcea181aae4edcd69c79) | 直接安装 |
+| GGResource Version Store | `com.gonglei.ggframework.ggresource.versioning` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGResource/blob/fb82f48dd87934ad800cc98716f3bf1b920df46a/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning/package.json) | [`fb82f48`](https://github.com/gonglei007/GGFramework-GGResource/commit/fb82f48dd87934ad800cc98716f3bf1b920df46a) | 直接安装 |
+| GGUI UGUI/TMP | `com.gonglei.ggframework.ggui.ugui` | [`0.1.0-preview.4`](https://github.com/gonglei007/GGFramework-GGUI/blob/e9fd344bde99ac684ffe63c7fc21e8a278a23066/UGUI/package.json) | [`e9fd344`](https://github.com/gonglei007/GGFramework-GGUI/commit/e9fd344bde99ac684ffe63c7fc21e8a278a23066) | 直接安装 |
+| GGUser Auth | `com.gonglei.ggframework.gguser.auth` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGUser/blob/26f93c5918e0f31f1af9fa39984c61cb039e7f1f/GGUser/Packages/com.gonglei.ggframework.gguser.auth/package.json) | [`26f93c5`](https://github.com/gonglei007/GGFramework-GGUser/commit/26f93c5918e0f31f1af9fa39984c61cb039e7f1f) | 直接安装 |
+| GGUser GGNetwork 认证适配 | `com.gonglei.ggframework.gguser.auth.ggnetwork` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGUser/blob/26f93c5918e0f31f1af9fa39984c61cb039e7f1f/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork/package.json) | [`26f93c5`](https://github.com/gonglei007/GGFramework-GGUser/commit/26f93c5918e0f31f1af9fa39984c61cb039e7f1f) | 直接安装 |
+| GGUser Channels | `com.gonglei.ggframework.gguser.channels` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGUser/blob/f30d0c8ce2b3c7e17995469e65a0a0c2ee6957b7/GGUser/Packages/com.gonglei.ggframework.gguser.channels/package.json) | [`f30d0c8`](https://github.com/gonglei007/GGFramework-GGUser/commit/f30d0c8ce2b3c7e17995469e65a0a0c2ee6957b7) | 直接安装 |
+<!-- demo-dependencies:end -->
+
+Demo 的包覆盖基础设施、音频与存档、资源分组与热更回退、回环 HTTP、文件下载、HttpDNS 与 Pomelo 长连接、UGUI 导航、Token 刷新与模拟支付，以及[命中特效](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/effects-showcase.md)。
 
 旧业务场景、部分旧热更 Prefab、Loxodon Simulation 与 ToLua 绑定继续使用兼容实现。旧 `HttpNetworkSystem`、`DownloadSystem` 和 `PackageSystem` 的资源下载已使用 Transport。旧 C# 与 ToLua 请求入口使用 Demo 自有请求句柄。完整 GGNetwork 工程中的 `HTTPDNSSystem` 与 Demo 中的独立包使用同一份解析器源码。具体体验与代码边界见 [Demo 体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md)。
 
 ### 宿主与兼容接口
 
-GGNetwork 完整工程与 Demo 固定同一 Core 标签。两者的旧网络文本解码共用 `GZipText`，Demo 继续维护全局 `ZipUtil` / `GameDebugger` 和 ZIP 归档适配。[工具归属](vendoring-drift.md#2-拷贝范围)
+GGNetwork 完整工程和 Demo 的旧网络文本解码共用 `GZipText`，Demo 继续维护全局 `ZipUtil` / `GameDebugger` 和 ZIP 归档适配。[工具归属](vendoring-drift.md#2-拷贝范围)
 
 - HTTP Transport 处理原始请求与文件下载。宿主决定业务错误提示以及是否重试。完整 GGNetwork 工程中的旧 HTTP 入口只有收到显式确认才重发。Demo 游戏服认证及其回环接口直接声明 Newtonsoft.Json。旧 C# 数据接口、Lua 包装和旧 Pomelo 重载仍使用 SimpleJson。
 - GGUI 负责导航与窗口生命周期。完整工程可通过 `UISystem.ConfigurePrefabSource` 接入宿主资源来源。宿主可以随 Prefab 交付释放句柄，窗口销毁时归还。原工程默认通过兼容适配器使用 Loxodon 资源副本。GGResource Groups 通过 `FindAsset` 提供借用查询，通过 `AcquireAsset` 提供持有句柄。

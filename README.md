@@ -85,7 +85,7 @@ Demo 的命中特效通过自身适配器使用 GGResource Groups 异步取得 P
 
 ### 了解架构
 
-下图以 Demo 的 UPM 锁为基线。**实线**标出 GGFramework 包依赖和声明版本，**虚线**标出 Demo 直接安装的包。节点标出实际锁定的标签、提交或版本，以及主要消费接口。Unity 内置包和第三方依赖可在锁文件中查看。
+下图以 Demo 的 UPM 锁为基线。**实线**标出 GGFramework 包依赖和声明版本，**虚线**标出 Demo 直接安装的包。节点标出包的实际解析版本、Git 包的锁定提交和主要消费接口。Unity 内置包和第三方依赖可在锁文件中查看。
 
 <!-- demo-dependencies:start -->
 锁文件快照 [`f26eb51`](https://github.com/gonglei007/GGFramework-Demo/blob/f26eb51395137b2dd983d402877f69140f7a3e18/unity_project/Packages/packages-lock.json)
@@ -93,20 +93,20 @@ Demo 的命中特效通过自身适配器使用 GGResource Groups 异步取得 P
 ```mermaid
 flowchart LR
     Demo["GGFramework-Demo"]
-    P0["Core 主包<br/>v0.4.0-preview.3<br/>GenerationScope · Pool"]
-    P1["Core Audio<br/>10dcb4e"]
-    P2["Core Persistence<br/>10dcb4e"]
-    P3["GGNetwork HttpDNS<br/>35d90b2<br/>HttpDnsResolver"]
-    P4["GGNetwork Transport<br/>c988306<br/>RawHttpClient · FileDownloadClient"]
-    P5["GGNetwork WebSocket<br/>faaf563"]
-    P6["GGRendering Effects<br/>v0.1.0-preview.2<br/>EffectPrefabLease"]
-    P7["GGResource Groups<br/>747d8a0<br/>ResourceGroups.Listen"]
-    P8["GGResource Native AssetBundles<br/>6668567"]
-    P9["GGResource Version Store<br/>fb82f48"]
-    P10["GGUI UGUI/TMP<br/>e9fd344<br/>UIHost · UISystem"]
-    P11["GGUser Auth<br/>26f93c5<br/>GameServerSession · IGameServerTransport"]
-    P12["GGUser GGNetwork 认证适配<br/>26f93c5<br/>GGNetworkGameServerTransport"]
-    P13["GGUser Channels<br/>f30d0c8<br/>ChannelSdkSession"]
+    P0["Core 主包<br/>0.4.0-preview.3 · 7bb636f<br/>GenerationScope · Pool"]
+    P1["Core Audio<br/>0.1.0-preview.2 · 10dcb4e"]
+    P2["Core Persistence<br/>0.1.0-preview.1 · 10dcb4e"]
+    P3["GGNetwork HttpDNS<br/>0.1.0-preview.2 · 35d90b2<br/>HttpDnsResolver"]
+    P4["GGNetwork Transport<br/>0.1.0-preview.5 · c988306<br/>RawHttpClient · FileDownloadClient"]
+    P5["GGNetwork WebSocket<br/>0.1.0-preview.1 · faaf563"]
+    P6["GGRendering Effects<br/>0.1.0-preview.2 · 8cc91e5<br/>EffectPrefabLease"]
+    P7["GGResource Groups<br/>0.1.0-preview.1 · 747d8a0<br/>ResourceGroups.Listen"]
+    P8["GGResource Native AssetBundles<br/>0.1.0-preview.1 · 6668567"]
+    P9["GGResource Version Store<br/>0.1.0-preview.1 · fb82f48"]
+    P10["GGUI UGUI/TMP<br/>0.1.0-preview.4 · e9fd344<br/>UIHost · UISystem"]
+    P11["GGUser Auth<br/>0.1.0-preview.1 · 26f93c5<br/>GameServerSession · IGameServerTransport"]
+    P12["GGUser GGNetwork 认证适配<br/>0.1.0-preview.1 · 26f93c5<br/>GGNetworkGameServerTransport"]
+    P13["GGUser Channels<br/>0.1.0-preview.1 · f30d0c8<br/>ChannelSdkSession"]
 
     Demo -.-> P0
     Demo -.-> P1
@@ -145,7 +145,7 @@ flowchart LR
 | Demo | 独立 UPM 包集成、旧场景兼容与体验入口 | [体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md) |
 | Docs | 跨模块架构与 ADR | [技术方案](architecture/technical-solution.md) |
 
-[版本矩阵](architecture/dependency-graph.md#3-unity-版本矩阵)集中记录默认分支、Unity 版本和各工程实际 Core 锁定。Demo 当前使用 Core `v0.4.0-preview.3`，并固定引用 Audio 和 Persistence 可选包。
+[版本矩阵](architecture/dependency-graph.md#3-unity-版本矩阵)集中记录默认分支、Unity 版本和各工程实际 Core 锁定。[Demo 实际包版本和锁定提交](architecture/dependency-graph.md#demo-独立包与兼容代码)随依赖锁同步更新。
 
 ## 文档导航
 

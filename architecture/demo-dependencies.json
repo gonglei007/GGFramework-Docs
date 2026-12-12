@@ -10,7 +10,10 @@
       "version": "https://github.com/gonglei007/GGFramework-Core.git#v0.4.0-preview.3",
       "pin": "v0.4.0-preview.3",
       "revision": "7bb636fafc54521676da4e7ac08a7d98e4ad9876",
-      "direct": true
+      "direct": true,
+      "packageVersion": "0.4.0-preview.3",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-Core/commit/7bb636fafc54521676da4e7ac08a7d98e4ad9876",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-Core/blob/7bb636fafc54521676da4e7ac08a7d98e4ad9876/package.json"
     },
     {
       "id": "com.gonglei.ggframework.core.audio",
@@ -19,7 +22,10 @@
       "version": "https://github.com/gonglei007/GGFramework-Core.git?path=/Optional~/Audio#10dcb4e05dfaed3fdb683028c5400360c44bd49d",
       "pin": "10dcb4e",
       "revision": "10dcb4e05dfaed3fdb683028c5400360c44bd49d",
-      "direct": true
+      "direct": true,
+      "packageVersion": "0.1.0-preview.2",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-Core/commit/10dcb4e05dfaed3fdb683028c5400360c44bd49d",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-Core/blob/10dcb4e05dfaed3fdb683028c5400360c44bd49d/Optional~/Audio/package.json"
     },
     {
       "id": "com.gonglei.ggframework.core.persistence",
@@ -28,7 +34,10 @@
       "version": "https://github.com/gonglei007/GGFramework-Core.git?path=/Optional~/Persistence#10dcb4e05dfaed3fdb683028c5400360c44bd49d",
       "pin": "10dcb4e",
       "revision": "10dcb4e05dfaed3fdb683028c5400360c44bd49d",
-      "direct": true
+      "direct": true,
+      "packageVersion": "0.1.0-preview.1",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-Core/commit/10dcb4e05dfaed3fdb683028c5400360c44bd49d",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-Core/blob/10dcb4e05dfaed3fdb683028c5400360c44bd49d/Optional~/Persistence/package.json"
     },
     {
       "id": "com.gonglei.ggframework.ggnetwork.httpdns",
@@ -37,7 +46,10 @@
       "version": "https://github.com/gonglei007/GGFramework-GGNetwork.git?path=/HttpDNS#35d90b2221ff6f0fc2bf077672cc417347040cf1",
       "pin": "35d90b2",
       "revision": "35d90b2221ff6f0fc2bf077672cc417347040cf1",
-      "direct": true
+      "direct": true,
+      "packageVersion": "0.1.0-preview.2",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGNetwork/commit/35d90b2221ff6f0fc2bf077672cc417347040cf1",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/35d90b2221ff6f0fc2bf077672cc417347040cf1/HttpDNS/package.json"
     },
     {
       "id": "com.gonglei.ggframework.ggnetwork.transport",
@@ -46,7 +58,10 @@
       "version": "https://github.com/gonglei007/GGFramework-GGNetwork.git?path=/Transport#c9883069717586a478aa5c21b57b15553da566f1",
       "pin": "c988306",
       "revision": "c9883069717586a478aa5c21b57b15553da566f1",
-      "direct": true
+      "direct": true,
+      "packageVersion": "0.1.0-preview.5",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGNetwork/commit/c9883069717586a478aa5c21b57b15553da566f1",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/c9883069717586a478aa5c21b57b15553da566f1/Transport/package.json"
     },
     {
       "id": "com.gonglei.ggframework.ggnetwork.websocket",
@@ -55,7 +70,10 @@
       "version": "https://github.com/gonglei007/GGFramework-GGNetwork.git?path=/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket#faaf563ac508046e2b88c02e8c33be65392bfa4e",
       "pin": "faaf563",
       "revision": "faaf563ac508046e2b88c02e8c33be65392bfa4e",
-      "direct": true
+      "direct": true,
+      "packageVersion": "0.1.0-preview.1",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGNetwork/commit/faaf563ac508046e2b88c02e8c33be65392bfa4e",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/faaf563ac508046e2b88c02e8c33be65392bfa4e/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket/package.json"
     },
     {
       "id": "com.gonglei.ggframework.ggrendering.effects",
@@ -64,7 +82,10 @@
       "version": "https://github.com/gonglei007/GGFramework-GGRendering.git?path=/Effects#v0.1.0-preview.2",
       "pin": "v0.1.0-preview.2",
       "revision": "8cc91e54ada96d399c179eb4b08923d4f9b9c848",
-      "direct": true
+      "direct": true,
+      "packageVersion": "0.1.0-preview.2",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGRendering/commit/8cc91e54ada96d399c179eb4b08923d4f9b9c848",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGRendering/blob/8cc91e54ada96d399c179eb4b08923d4f9b9c848/Effects/package.json"
     },
     {
       "id": "com.gonglei.ggframework.ggresource.groups",
@@ -73,7 +94,10 @@
       "version": "https://github.com/gonglei007/GGFramework-GGResource.git?path=/GGResource/Packages/com.gonglei.ggframework.ggresource.groups#747d8a0dc0897d4e116f434cf1a2a0c07aea7995",
       "pin": "747d8a0",
       "revision": "747d8a0dc0897d4e116f434cf1a2a0c07aea7995",
-      "direct": true
+      "direct": true,
+      "packageVersion": "0.1.0-preview.1",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGResource/commit/747d8a0dc0897d4e116f434cf1a2a0c07aea7995",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGResource/blob/747d8a0dc0897d4e116f434cf1a2a0c07aea7995/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/package.json"
     },
     {
       "id": "com.gonglei.ggframework.ggresource.nativebundles",
@@ -82,7 +106,10 @@
       "version": "https://github.com/gonglei007/GGFramework-GGResource.git?path=/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles#666856737c5a4653ebd8dcea181aae4edcd69c79",
       "pin": "6668567",
       "revision": "666856737c5a4653ebd8dcea181aae4edcd69c79",
-      "direct": true
+      "direct": true,
+      "packageVersion": "0.1.0-preview.1",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGResource/commit/666856737c5a4653ebd8dcea181aae4edcd69c79",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGResource/blob/666856737c5a4653ebd8dcea181aae4edcd69c79/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles/package.json"
     },
     {
       "id": "com.gonglei.ggframework.ggresource.versioning",
@@ -91,7 +118,10 @@
       "version": "https://github.com/gonglei007/GGFramework-GGResource.git?path=/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning#fb82f48dd87934ad800cc98716f3bf1b920df46a",
       "pin": "fb82f48",
       "revision": "fb82f48dd87934ad800cc98716f3bf1b920df46a",
-      "direct": true
+      "direct": true,
+      "packageVersion": "0.1.0-preview.1",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGResource/commit/fb82f48dd87934ad800cc98716f3bf1b920df46a",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGResource/blob/fb82f48dd87934ad800cc98716f3bf1b920df46a/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning/package.json"
     },
     {
       "id": "com.gonglei.ggframework.ggui.ugui",
@@ -100,7 +130,10 @@
       "version": "https://github.com/gonglei007/GGFramework-GGUI.git?path=/UGUI#e9fd344bde99ac684ffe63c7fc21e8a278a23066",
       "pin": "e9fd344",
       "revision": "e9fd344bde99ac684ffe63c7fc21e8a278a23066",
-      "direct": true
+      "direct": true,
+      "packageVersion": "0.1.0-preview.4",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGUI/commit/e9fd344bde99ac684ffe63c7fc21e8a278a23066",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGUI/blob/e9fd344bde99ac684ffe63c7fc21e8a278a23066/UGUI/package.json"
     },
     {
       "id": "com.gonglei.ggframework.gguser.auth",
@@ -109,7 +142,10 @@
       "version": "https://github.com/gonglei007/GGFramework-GGUser.git?path=/GGUser/Packages/com.gonglei.ggframework.gguser.auth#26f93c5918e0f31f1af9fa39984c61cb039e7f1f",
       "pin": "26f93c5",
       "revision": "26f93c5918e0f31f1af9fa39984c61cb039e7f1f",
-      "direct": true
+      "direct": true,
+      "packageVersion": "0.1.0-preview.1",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGUser/commit/26f93c5918e0f31f1af9fa39984c61cb039e7f1f",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGUser/blob/26f93c5918e0f31f1af9fa39984c61cb039e7f1f/GGUser/Packages/com.gonglei.ggframework.gguser.auth/package.json"
     },
     {
       "id": "com.gonglei.ggframework.gguser.auth.ggnetwork",
@@ -118,7 +154,10 @@
       "version": "https://github.com/gonglei007/GGFramework-GGUser.git?path=/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork#26f93c5918e0f31f1af9fa39984c61cb039e7f1f",
       "pin": "26f93c5",
       "revision": "26f93c5918e0f31f1af9fa39984c61cb039e7f1f",
-      "direct": true
+      "direct": true,
+      "packageVersion": "0.1.0-preview.1",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGUser/commit/26f93c5918e0f31f1af9fa39984c61cb039e7f1f",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGUser/blob/26f93c5918e0f31f1af9fa39984c61cb039e7f1f/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork/package.json"
     },
     {
       "id": "com.gonglei.ggframework.gguser.channels",
@@ -127,7 +166,10 @@
       "version": "https://github.com/gonglei007/GGFramework-GGUser.git?path=/GGUser/Packages/com.gonglei.ggframework.gguser.channels#f30d0c8ce2b3c7e17995469e65a0a0c2ee6957b7",
       "pin": "f30d0c8",
       "revision": "f30d0c8ce2b3c7e17995469e65a0a0c2ee6957b7",
-      "direct": true
+      "direct": true,
+      "packageVersion": "0.1.0-preview.1",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGUser/commit/f30d0c8ce2b3c7e17995469e65a0a0c2ee6957b7",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGUser/blob/f30d0c8ce2b3c7e17995469e65a0a0c2ee6957b7/GGUser/Packages/com.gonglei.ggframework.gguser.channels/package.json"
     }
   ],
   "edges": [
