@@ -1,6 +1,8 @@
 # 模块依赖图与版本矩阵
 
-[交互式项目与模块关系图](ggframework-architecture.html)可下载后在浏览器中离线打开。图中标注了验收快照的源码提交和包锁定版本，可按仓库、模块和关系筛选，并查看接口与调用证据。
+[交互式项目与模块关系图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html)的「Demo 包依赖」和 [README 模块图](../README.md#了解架构)使用同一个 [Demo 锁快照](demo-dependencies.json)。两处显示同一个锁文件提交，实线表示 GGFramework 包依赖，虚线表示 Demo 直接安装。在线图下方还保留带采集提交的源码证据，可查看跨模块引用、接口和调用链。
+
+Docs 的 [同步工作流](../.github/workflows/sync-demo-dependencies.yml)约每 30 分钟检查 Demo 主分支的依赖锁，也可以从 Actions 手动运行。锁更新时，同一次运行生成 README、交互图内嵌数据和 JSON，将更新提交到 Docs 主分支并部署 Pages。本地可从仓库根目录运行 `node tools/sync-demo-dependencies.mjs`，加 `--check` 可校验已提交文件。
 
 ## 1. 接线前现状（源码拷贝 / vendoring，历史快照）
 

@@ -85,46 +85,52 @@ Demo 的命中特效通过自身适配器使用 GGResource Groups 异步取得 P
 
 ### 了解架构
 
-下图以 Demo 的 UPM 锁为基线。**实线**从包指向它在 `package.json` 中声明的 GGFramework 依赖，**虚线**从 Demo 指向它直接安装的包。节点里的接口名标示主要消费入口。Unity 内置包和第三方依赖可在锁文件中查看。
+下图以 Demo 的 UPM 锁为基线。**实线**标出 GGFramework 包依赖和声明版本，**虚线**标出 Demo 直接安装的包。节点标出实际锁定的标签、提交或版本，以及主要消费接口。Unity 内置包和第三方依赖可在锁文件中查看。
+
+<!-- demo-dependencies:start -->
+锁文件快照 [`f26eb51`](https://github.com/gonglei007/GGFramework-Demo/blob/f26eb51395137b2dd983d402877f69140f7a3e18/unity_project/Packages/packages-lock.json)
 
 ```mermaid
 flowchart LR
-    Demo["GGFramework-Demo<br/>场景、宿主适配与体验入口"]
+    Demo["GGFramework-Demo"]
+    P0["Core 主包<br/>v0.4.0-preview.3<br/>GenerationScope · Pool"]
+    P1["Core Audio<br/>10dcb4e"]
+    P2["Core Persistence<br/>10dcb4e"]
+    P3["GGNetwork HttpDNS<br/>35d90b2<br/>HttpDnsResolver"]
+    P4["GGNetwork Transport<br/>c988306<br/>RawHttpClient · FileDownloadClient"]
+    P5["GGNetwork WebSocket<br/>faaf563"]
+    P6["GGRendering Effects<br/>v0.1.0-preview.2<br/>EffectPrefabLease"]
+    P7["GGResource Groups<br/>747d8a0<br/>ResourceGroups.Listen"]
+    P8["GGResource Native AssetBundles<br/>6668567"]
+    P9["GGResource Version Store<br/>fb82f48"]
+    P10["GGUI UGUI/TMP<br/>e9fd344<br/>UIHost · UISystem"]
+    P11["GGUser Auth<br/>26f93c5<br/>GameServerSession · IGameServerTransport"]
+    P12["GGUser GGNetwork 认证适配<br/>26f93c5<br/>GGNetworkGameServerTransport"]
+    P13["GGUser Channels<br/>f30d0c8<br/>ChannelSdkSession"]
 
-    Core["Core 主包<br/>GenerationScope · Pool"]
-    CoreOptional["Core 可选包<br/>Audio · Persistence"]
-    Resources["GGResource<br/>Groups · Native AssetBundles · Version Store<br/>ResourceGroups.Listen"]
-    UGUI["GGUI UGUI/TMP<br/>UIHost · UISystem"]
-    Effects["GGRendering Effects<br/>EffectPrefabLease"]
-
-    Transport["GGNetwork Transport<br/>RawHttpClient · FileDownloadClient"]
-    HttpDNS["GGNetwork HttpDNS<br/>HttpDnsResolver"]
-    WebSocket["GGNetwork WebSocket"]
-
-    Auth["GGUser Auth<br/>GameServerSession · IGameServerTransport"]
-    AuthAdapter["GGUser GGNetwork 认证适配<br/>GGNetworkGameServerTransport"]
-    Channels["GGUser Channels<br/>ChannelSdkSession"]
-
-    Demo -.-> Core
-    Demo -.-> CoreOptional
-    Demo -.-> Resources
-    Demo -.-> UGUI
-    Demo -.-> Effects
-    Demo -.-> Transport
-    Demo -.-> HttpDNS
-    Demo -.-> WebSocket
-    Demo -.-> Auth
-    Demo -.-> AuthAdapter
-    Demo -.-> Channels
-
-    Effects -->|"复用对象池"| Core
-    HttpDNS -->|"发送解析请求"| Transport
-    AuthAdapter -->|"实现认证传输接口"| Auth
-    AuthAdapter -->|"发送 HTTP 请求"| Transport
-    Channels -->|"复用会话状态机"| Core
+    Demo -.-> P0
+    Demo -.-> P1
+    Demo -.-> P2
+    Demo -.-> P3
+    P3 -->|"0.1.0-preview.5"| P4
+    Demo -.-> P4
+    Demo -.-> P5
+    Demo -.-> P6
+    P6 -->|"0.4.0-preview.3"| P0
+    Demo -.-> P7
+    Demo -.-> P8
+    Demo -.-> P9
+    Demo -.-> P10
+    Demo -.-> P11
+    Demo -.-> P12
+    P12 -->|"0.1.0-preview.3"| P4
+    P12 -->|"0.1.0-preview.1"| P11
+    Demo -.-> P13
+    P13 -->|"0.2.0"| P0
 ```
+<!-- demo-dependencies:end -->
 
-[打开完整交互式架构图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html) · [Demo 依赖锁](https://github.com/gonglei007/GGFramework-Demo/blob/a19ed05805a3c226236558787420270efbf17654/unity_project/Packages/packages-lock.json) · [分层架构总览](architecture/architecture-diagram.md) · [整体技术方案](architecture/technical-solution.md)
+[打开完整交互式架构图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html) · [分层架构总览](architecture/architecture-diagram.md) · [整体技术方案](architecture/technical-solution.md)
 
 ## 模块仓库索引
 

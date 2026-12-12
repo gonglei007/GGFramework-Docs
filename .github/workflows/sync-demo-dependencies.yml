@@ -1,0 +1,74 @@
+name: Sync Demo dependencies and publish Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: demo-dependencies-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      publish: ${{ steps.sync.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Sync both views from the Demo dependency lock
+        id: sync
+        env:
+          PAGES_URL: https://gonglei007.github.io/GGFramework-Docs
+        run: |
+          node tools/sync-demo-dependencies.mjs
+          git add -- README.md architecture/ggframework-architecture.html architecture/demo-dependencies.json
+          publish=true
+          if ! git diff --cached --quiet; then
+            git diff --cached --check
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'docs: sync Demo package dependencies'
+            git push origin HEAD:refs/heads/main
+          elif [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            publish=false
+            for file in architecture/ggframework-architecture.html architecture/demo-dependencies.json; do
+              if ! curl -fsSL --retry 2 --max-time 20 "$PAGES_URL/$file?sync=$GITHUB_RUN_ID" -o "$RUNNER_TEMP/pages-current" ||
+                 ! cmp -s "$file" "$RUNNER_TEMP/pages-current"; then
+                publish=true
+                break
+              fi
+            done
+          fi
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+      - uses: actions/jekyll-build-pages@v1
+        if: steps.sync.outputs.publish == 'true'
+        with:
+          source: ./
+          destination: ./_site
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.sync.outputs.publish == 'true'
+        with:
+          path: ./_site
+
+  deploy:
+    if: needs.build.outputs.publish == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
