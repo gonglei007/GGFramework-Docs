@@ -85,28 +85,48 @@ Demo 的命中特效通过自身适配器使用 GGResource Groups 异步取得 P
 
 ### 了解架构
 
-下图以 Demo 的 UPM 锁为基线。**实线**标出 GGFramework 包依赖和声明版本，**虚线**标出 Demo 直接安装的包。节点标出包的实际解析版本、Git 包的锁定提交和主要消费接口。Unity 内置包和第三方依赖可在锁文件中查看。
+下图按来源仓库分组。**深蓝色**是 Demo 宿主，**浅青色**是框架包。**实线**指向包依赖并标出声明版本，**虚线**指向 Demo 直接安装的包。节点显示实际解析版本、Git 锁定提交和关键接口。Unity 内置包和第三方依赖可在锁文件中查看。
 
 <!-- demo-dependencies:start -->
 锁文件快照 [`f26eb51`](https://github.com/gonglei007/GGFramework-Demo/blob/f26eb51395137b2dd983d402877f69140f7a3e18/unity_project/Packages/packages-lock.json)
 
 ```mermaid
-flowchart LR
-    Demo["GGFramework-Demo"]
-    P0["Core 主包<br/>0.4.0-preview.3 · 7bb636f<br/>GenerationScope · Pool"]
-    P1["Core Audio<br/>0.1.0-preview.2 · 10dcb4e"]
-    P2["Core Persistence<br/>0.1.0-preview.1 · 10dcb4e"]
-    P3["GGNetwork HttpDNS<br/>0.1.0-preview.2 · 35d90b2<br/>HttpDnsResolver"]
-    P4["GGNetwork Transport<br/>0.1.0-preview.5 · c988306<br/>RawHttpClient · FileDownloadClient"]
-    P5["GGNetwork WebSocket<br/>0.1.0-preview.1 · faaf563"]
-    P6["GGRendering Effects<br/>0.1.0-preview.2 · 8cc91e5<br/>EffectPrefabLease"]
-    P7["GGResource Groups<br/>0.1.0-preview.1 · 747d8a0<br/>ResourceGroups.Listen"]
-    P8["GGResource Native AssetBundles<br/>0.1.0-preview.1 · 6668567"]
-    P9["GGResource Version Store<br/>0.1.0-preview.1 · fb82f48"]
-    P10["GGUI UGUI/TMP<br/>0.1.0-preview.4 · e9fd344<br/>UIHost · UISystem"]
-    P11["GGUser Auth<br/>0.1.0-preview.1 · 26f93c5<br/>GameServerSession · IGameServerTransport"]
-    P12["GGUser GGNetwork 认证适配<br/>0.1.0-preview.1 · 26f93c5<br/>GGNetworkGameServerTransport"]
-    P13["GGUser Channels<br/>0.1.0-preview.1 · f30d0c8<br/>ChannelSdkSession"]
+---
+config:
+  flowchart:
+    nodeSpacing: 18
+    rankSpacing: 24
+    diagramPadding: 8
+    padding: 8
+---
+flowchart TB
+    Demo["GGFramework-Demo<br/>Unity 宿主"]:::demoHost
+    subgraph Repo0["GGFramework-Core"]
+        P0["主包<br/>0.4.0-preview.3 · 7bb636f<br/>GenerationScope<br/>Pool"]:::frameworkPackage
+        P1["Audio<br/>0.1.0-preview.2 · 10dcb4e<br/>AudioChannels"]:::frameworkPackage
+        P2["Persistence<br/>0.1.0-preview.1 · 10dcb4e<br/>CompareExchangeTextFile"]:::frameworkPackage
+    end
+    subgraph Repo1["GGFramework-GGNetwork"]
+        P3["HttpDNS<br/>0.1.0-preview.2 · 35d90b2<br/>HttpDnsResolver"]:::frameworkPackage
+        P4["Transport<br/>0.1.0-preview.5 · c988306<br/>RawHttpClient<br/>FileDownloadClient"]:::frameworkPackage
+        P5["WebSocket<br/>0.1.0-preview.1 · faaf563<br/>WebSocketPomeloClient"]:::frameworkPackage
+    end
+    subgraph Repo2["GGFramework-GGRendering"]
+        P6["Effects<br/>0.1.0-preview.2 · 8cc91e5<br/>EffectPrefabLease"]:::frameworkPackage
+    end
+    subgraph Repo3["GGFramework-GGResource"]
+        P7["Groups<br/>0.1.0-preview.1 · 747d8a0<br/>ResourceGroups.Listen"]:::frameworkPackage
+        P8["Native AssetBundles<br/>0.1.0-preview.1 · 6668567<br/>NativeBundleLoader"]:::frameworkPackage
+        P9["Version Store<br/>0.1.0-preview.1 · fb82f48<br/>BundleVersionStore"]:::frameworkPackage
+    end
+    subgraph Repo4["GGFramework-GGUI"]
+        P10["UGUI/TMP<br/>0.1.0-preview.4 · e9fd344<br/>UIHost<br/>UISystem"]:::frameworkPackage
+    end
+    subgraph Repo5["GGFramework-GGUser"]
+        P11["Auth<br/>0.1.0-preview.1 · 26f93c5<br/>GameServerSession<br/>IGameServerTransport"]:::frameworkPackage
+        P12["GGNetwork 认证适配<br/>0.1.0-preview.1 · 26f93c5<br/>GGNetworkGameServerTransport"]:::frameworkPackage
+        P13["Channels<br/>0.1.0-preview.1 · f30d0c8<br/>ChannelSdkSession"]:::frameworkPackage
+    end
 
     Demo -.-> P0
     Demo -.-> P1
@@ -127,6 +147,16 @@ flowchart LR
     P12 -->|"0.1.0-preview.1"| P11
     Demo -.-> P13
     P13 -->|"0.2.0"| P0
+
+    classDef demoHost fill:#194a76,stroke:#102f4c,stroke-width:2px,color:#fff
+    classDef frameworkPackage fill:#e5f5f0,stroke:#28746c,color:#172f38
+    style Repo0 fill:#f3f6fb,stroke:#7b8da3,color:#273954
+    style Repo1 fill:#f3f6fb,stroke:#7b8da3,color:#273954
+    style Repo2 fill:#f3f6fb,stroke:#7b8da3,color:#273954
+    style Repo3 fill:#f3f6fb,stroke:#7b8da3,color:#273954
+    style Repo4 fill:#f3f6fb,stroke:#7b8da3,color:#273954
+    style Repo5 fill:#f3f6fb,stroke:#7b8da3,color:#273954
+    linkStyle default stroke:#647c93,stroke-width:1.35px
 ```
 <!-- demo-dependencies:end -->
 

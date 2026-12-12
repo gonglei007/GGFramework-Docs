@@ -7,16 +7,16 @@ const prefix = 'com.gonglei.ggframework.';
 const host = 'demo';
 const packageLabels = {
   core: ['Core 主包', 'GenerationScope · Pool'],
-  'core.audio': ['Core Audio'],
-  'core.persistence': ['Core Persistence'],
+  'core.audio': ['Core Audio', 'AudioChannels'],
+  'core.persistence': ['Core Persistence', 'CompareExchangeTextFile'],
   'ggresource.groups': ['GGResource Groups', 'ResourceGroups.Listen'],
-  'ggresource.nativebundles': ['GGResource Native AssetBundles'],
-  'ggresource.versioning': ['GGResource Version Store'],
+  'ggresource.nativebundles': ['GGResource Native AssetBundles', 'NativeBundleLoader'],
+  'ggresource.versioning': ['GGResource Version Store', 'BundleVersionStore'],
   'ggui.ugui': ['GGUI UGUI/TMP', 'UIHost · UISystem'],
   'ggrendering.effects': ['GGRendering Effects', 'EffectPrefabLease'],
   'ggnetwork.transport': ['GGNetwork Transport', 'RawHttpClient · FileDownloadClient'],
   'ggnetwork.httpdns': ['GGNetwork HttpDNS', 'HttpDnsResolver'],
-  'ggnetwork.websocket': ['GGNetwork WebSocket'],
+  'ggnetwork.websocket': ['GGNetwork WebSocket', 'WebSocketPomeloClient'],
   'gguser.auth': ['GGUser Auth', 'GameServerSession · IGameServerTransport'],
   'gguser.auth.ggnetwork': ['GGUser GGNetwork 认证适配', 'GGNetworkGameServerTransport'],
   'gguser.channels': ['GGUser Channels', 'ChannelSdkSession'],
@@ -131,16 +131,45 @@ const escapeLabel = value => value.replaceAll(/[\r\n]/g, ' ').replaceAll('&', '&
 const code = value => `\`${value}\``;
 const lockLink = `锁文件快照 [${code(revision.slice(0, 7))}](${source})`;
 const displayRelease = ({ packageVersion, revision }) => [packageVersion, revision.slice(0, 7)].filter(Boolean).join(' · ');
+const repositories = new Map();
+for (const pkg of packages) {
+  const repo = pkg.commitUrl ? new URL(pkg.commitUrl).pathname.split('/')[2] : '注册表包';
+  if (!repositories.has(repo)) repositories.set(repo, []);
+  repositories.get(repo).push(pkg);
+}
+const groups = [...repositories].map(([repo, members], i) => {
+  const group = `Repo${i}`;
+  const moduleName = repo.replace(/^GGFramework-/, '');
+  const nodes = members.map(pkg => {
+    const name = pkg.label.startsWith(moduleName + ' ') ? pkg.label.slice(moduleName.length + 1) : pkg.label;
+    const lines = [name, displayRelease(pkg), ...pkg.api.split(' · ')].filter(Boolean).map(escapeLabel);
+    return `        ${names.get(pkg.id)}["${lines.join('<br/>')}"]:::frameworkPackage`;
+  });
+  return { group, lines: [`    subgraph ${group}["${escapeLabel(repo)}"]`, ...nodes, '    end'] };
+});
 const mermaid = [
   lockLink,
   '',
   '\`\`\`mermaid',
-  'flowchart LR',
-  '    Demo["GGFramework-Demo"]',
-  ...packages.map(pkg => `    ${names.get(pkg.id)}["${[pkg.label, displayRelease(pkg), pkg.api].filter(Boolean).map(escapeLabel).join('<br/>')}"]`),
+  '---',
+  'config:',
+  '  flowchart:',
+  '    nodeSpacing: 18',
+  '    rankSpacing: 24',
+  '    diagramPadding: 8',
+  '    padding: 8',
+  '---',
+  'flowchart TB',
+  '    Demo["GGFramework-Demo<br/>Unity 宿主"]:::demoHost',
+  ...groups.flatMap(group => group.lines),
   '',
   ...edges.map(({ from, to, kind, version }) =>
     `    ${names.get(from)} ${kind === 'host' ? '-.->' : `-->|"${escapeLabel(version)}"|`} ${names.get(to)}`),
+  '',
+  '    classDef demoHost fill:#194a76,stroke:#102f4c,stroke-width:2px,color:#fff',
+  '    classDef frameworkPackage fill:#e5f5f0,stroke:#28746c,color:#172f38',
+  ...groups.map(({ group }) => `    style ${group} fill:#f3f6fb,stroke:#7b8da3,color:#273954`),
+  '    linkStyle default stroke:#647c93,stroke-width:1.35px',
   '\`\`\`',
 ].join('\n');
 
