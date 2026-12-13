@@ -45,6 +45,6 @@ Docs 汇总正式标签、最低版本、支持矩阵、迁移指南和可访问
 
 ## 后续发布单元 · GGClient ClientStartup
 
-**2026-12-13 补录。** ClientStartup 以已发布的预览标签 `v0.1.0-preview.1` 为迁移和回退基线，当前计入 R1。包依赖 Core `0.4.0-preview.3`，声明 Unity 6000.7。宿主负责选择网络、更新、资源加载和场景切换策略。现有证据为 Unity 6000.7.0f1 的空宿主包测试和同版本包的 Demo 组合回归。
+**2026-12-13 补录。** ClientStartup 以已发布的预览标签 `v0.1.0-preview.1` 为迁移和回退基线，当前计入 R1。包依赖 Core `0.4.0-preview.3`，声明 Unity 6000.7。宿主负责选择网络、更新、资源加载和场景切换策略。公开预览版有 Unity 6000.7.0f1 空宿主包测试及 Demo 组合回归。开发快照 `0.1.0-preview.2` 另有本地独立克隆的启动资源交接验收。
 
-正式候选按独立包推进。先确认 `StartupFlow`、阶段及尝试上下文的稳定接口和主线程约束，再用同一候选完成干净安装、预览升级回退、独立宿主接入和 Windows Player 复验。真实产品宿主补验更新失败、回退政策、重试时的临时资源清理和场景归属。候选通过后归档构件、SHA-256、锁和测试报告，再办理授权、支持范围签署和正式入口回读。 [GGClient 验收项](release-acceptance-checklist.md#后续包-ggclient-clientstartup) · [预览包发布](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.1)
+正式候选按独立包推进。先确认 `StartupFlow`、阶段、尝试上下文及一次性交接的稳定接口、所有权和主线程约束，再用同一候选完成干净安装、预览升级回退、独立宿主接入和 Windows Player 复验。真实产品宿主补验更新失败、回退政策、重试时的临时资源清理和场景归属。候选通过后归档构件、SHA-256、锁和测试报告，再办理授权、支持范围签署和正式入口回读。 [GGClient 验收项](release-acceptance-checklist.md#后续包-ggclient-clientstartup) · [预览包发布](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.1)

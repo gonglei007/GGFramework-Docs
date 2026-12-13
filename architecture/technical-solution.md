@@ -73,7 +73,7 @@ GGFramework 是面向 Unity 游戏客户端的一组**可插拔框架模块**：
 
 各模块的职责和开发者入口见[仓库索引](../README.md#模块仓库索引)，程序集、宿主和第三方依赖以对应模块的接入文档为准。[版本矩阵与测试契约](dependency-graph.md#3-unity-版本矩阵)集中维护当前版本及验证入口。
 
-客户端启动由 GGClient 的 ClientStartup 编排。它依赖 Core 的代次令牌来隔离取消后到达的旧结果，宿主负责注入版本检查、网络、资源加载和大厅跳转等阶段。Demo 通过 JSON 配置更新和回退策略。[启动依赖图](dependency-graph.md#clientstartup-的依赖与启动流程)
+客户端启动由 GGClient 的 ClientStartup 编排。它依赖 Core 的代次令牌来隔离取消后到达的旧结果，宿主负责注入版本检查、网络、资源加载和大厅跳转等阶段。Demo 通过 JSON 配置更新和回退策略。ClientStartup `0.1.0-preview.2` 开发快照增加资源所有权登记和一次性交接。宿主在加载场景失败时释放已领取的资源，大厅加载成功后接管并在卸载时释放。 [启动依赖图](dependency-graph.md#clientstartup-的依赖与启动流程) · [资源交接和回归证据](runtime-paths.md#谁调用谁拥有在哪里结束)
 
 > 说明：GGUI 全仓 539 个 `.cs` 中，绝大多数属 `Assets/LocalPackages` 下的第三方包，项目自身可维护源码仅约 45 个（`Assets/Scripts` + `Demo/Scripts/Demo.cs`）。审查/改动应只针对自有源码，排除 LocalPackages、`.meta`、`Library/Temp/obj`。
 

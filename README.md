@@ -12,7 +12,7 @@ GGFramework 跨模块架构的统一维护入口，集中记录模块职责、�
 
 ## 项目完成度
 
-核对日期 **2026-12-11**，GGClient 于 **2026-12-13** 补录。功能完成度衡量功能交付与验证，正式发布准备度衡量本轮发布单元的放行进度。分数按已完成里程碑计算。
+核对日期 **2026-12-11**，GGClient 的启动交接证据于 **2026-12-13** 更新。功能完成度衡量功能交付与验证，正式发布准备度衡量本轮发布单元的放行进度。分数按已完成里程碑计算。
 
 | 项目 | 功能完成度 | 正式发布准备度 | 当前阶段 | 已交付与验证 | 剩余工作 |
 | --- | --- | --- | --- | --- | --- |
@@ -21,7 +21,7 @@ GGFramework 跨模块架构的统一维护入口，集中记录模块职责、�
 | **GGNetwork** | **80%** `████████░░` | **60%** `██████░░░░` | Transport `1.0.0` 待放行。HttpDNS、WebSocket 已进入预览 | Transport 已验证 HTTPS、取消、流式下载与文件保全，并进入首批组合回归。HttpDNS 和 WebSocket 可在 Demo 使用回环服务体验。 [Transport 验收](roadmap/transport-rc1-verification.md) · [网络模块说明](https://github.com/gonglei007/GGFramework-GGNetwork/blob/193ac951935fa242d5607bdf839bb070591cda60/README.md) | 关闭 Transport 授权及正式分发验收项。HttpDNS、WebSocket 分别补独立候选证据。BestHTTP 和 EagleEye 仍需对应插件及真实服务验证。 |
 | **GGUI** | **80%** `████████░░` | **60%** `██████░░░░` | UGUI/TMP `1.0.0` 待放行。完整工程单独验收 | 独立包通过 Prefab 升级回退、多宿主隔离和图形 Player 回归。完整工程 Flight Control 示例另有 Windows Player 画面。 [UGUI/TMP 验收](roadmap/ugui-rc1-verification.md) · [完整工程示例](https://github.com/gonglei007/GGFramework-GGUI/blob/4e6812b01cdd83713e6245999117d326ebe8f1a5/README.md) | 实体键鼠待验。确认授权及正式支持范围。完整工程的 NGUI、资源接入和新增 UI 示例按各自范围验收。 |
 | **GGUser** | **60%** `██████░░░░` | **20%** `██░░░░░░░░` | 会话与渠道包已进入预览 | 游戏服认证、GGNetwork 适配和渠道 SDK 生命周期已接入 Demo，覆盖回环认证、刷新、登出及模拟支付。 [会话与测试说明](https://github.com/gonglei007/GGFramework-GGUser/blob/1c9bab33014f5710e9afed24b3803157a7b6814c/documents/game-server-session.md) | 补真实渠道真机和支付沙箱验收，推进聚合平台适配器及生产网关。 |
-| **GGClient** | **80%** `████████░░` | **20%** `██░░░░░░░░` | ClientStartup `0.1.0-preview.1` | 启动阶段、进度、失败、取消与重试已有独立包测试，Demo 已验证正常启动、损坏更新回退和迟到结果隔离。 [预览验收与正式版缺口](roadmap/release-acceptance-checklist.md#后续包-ggclient-clientstartup) | 验证真实产品宿主接线，补同一正式候选的升级回退和放行证据。 |
+| **GGClient** | **80%** `████████░░` | **20%** `██░░░░░░░░` | ClientStartup 公开 `0.1.0-preview.1`，开发 `0.1.0-preview.2` | Demo 独立克隆已验证成功交接、大厅卸载释放、初始化失败清理、更新回退及迟到结果隔离。 [预览验收与正式版缺口](roadmap/release-acceptance-checklist.md#后续包-ggclient-clientstartup) | 验证真实产品宿主接线，补同一正式候选的升级回退和放行证据。 |
 | **Demo** | **100%** `██████████` | **60%** `██████░░░░` | 集成体验可用。首批组合已实测 | 单独克隆即可运行，覆盖新 UPM 集成和旧场景兼容。UGUI 焦点测试修正已合入 `main`。隔离检出使用三份 `1.0.0` 待分发包通过完整九阶段。 [体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/367e7544cbf82e1d897a0951f32b72a821f81ab6/documents/showcase-guide.md) · [组合报告](roadmap/first-wave-1.0.0-distribution-verification.md) | 待正式分发物可用后更新依赖锁，并用实际分发组合复跑。 |
 | **Docs** | **100%** `██████████` | **60%** `██████░░░░` | 文档入口已落地，持续维护 | 已纳入架构图、依赖版本矩阵、ADR、发布路线图及验收证据。 [依赖图与版本矩阵](architecture/dependency-graph.md) · [验收清单](roadmap/release-acceptance-checklist.md) | 随正式标签同步版本矩阵、依赖图及放行证据。 |
 
@@ -130,7 +130,7 @@ flowchart TB
         F19["GGRendering 回归宿主"]:::hostNode
     end
     subgraph Repo6["GGFramework-GGClient"]
-        F14["ggclient.startup<br/>0.1.0-preview.1<br/>StartupFlow"]:::packageNode
+        F14["ggclient.startup<br/>0.1.0-preview.2<br/>StartupFlow"]:::packageNode
     end
     F8 --> F7
     F10 --> F11
@@ -168,7 +168,7 @@ flowchart TB
 下图按来源仓库分组。**深蓝色**是 Demo 宿主，**浅青色**是框架包。**实线**指向包依赖并标出声明版本，**虚线**指向 Demo 直接安装的包。节点显示实际解析版本、Git 锁定提交和关键接口。Unity 内置包和第三方依赖可在锁文件中查看。
 
 <!-- demo-dependencies:start -->
-锁文件快照 [`ce49fa0`](https://github.com/gonglei007/GGFramework-Demo/blob/ce49fa0e273b03e7fd9c75960d5beba02859bc2c/unity_project/Packages/packages-lock.json)
+锁文件快照 [`f0976a2`](https://github.com/gonglei007/GGFramework-Demo/blob/f0976a2c0d220f5c6095c0fc60de59d6104e5840/unity_project/Packages/packages-lock.json)
 
 ```mermaid
 ---
@@ -187,7 +187,7 @@ flowchart TB
         P2["Persistence<br/>0.1.0-preview.1 · 10dcb4e<br/>CompareExchangeTextFile"]:::frameworkPackage
     end
     subgraph Repo1["GGFramework-GGClient"]
-        P3["ClientStartup<br/>0.1.0-preview.1 · 5f4b79b<br/>StartupFlow"]:::frameworkPackage
+        P3["ClientStartup<br/>0.1.0-preview.2 · 7c3f47e<br/>StartupFlow"]:::frameworkPackage
     end
     subgraph Repo2["GGFramework-GGNetwork"]
         P4["HttpDNS<br/>0.1.0-preview.2 · 35d90b2<br/>HttpDnsResolver"]:::frameworkPackage
@@ -260,7 +260,7 @@ flowchart TB
 | GGUI | UGUI 分层、页面栈与窗口独立 UPM 包，另有 NGUI 完整工程 | [选择 UI 接入方式](https://github.com/gonglei007/GGFramework-GGUI#快速开始) |
 | GGUser | 渠道 SDK 生命周期、游戏服会话和 GGNetwork 认证适配独立 UPM 包，另有旧 SDK 与聚合平台完整工程 | [选择登录路径](https://github.com/gonglei007/GGFramework-GGUser#快速开始) · [游戏服会话](https://github.com/gonglei007/GGFramework-GGUser/blob/main/documents/game-server-session.md) |
 | GGRendering | 场景特效的独立 UPM 预览包，管理异步获取后的播放、实例复用和场景清理 | [Effects v0.1.0-preview.2](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.2) · [上一版 v0.1.0-preview.1](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.1) · [Demo 命中特效](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/effects-showcase.md) |
-| GGClient | ClientStartup 编排启动阶段并隔离已取消尝试的迟到结果。Demo 用 JSON 配置更新和进入大厅的策略 | [启动依赖图](architecture/dependency-graph.md#clientstartup-的依赖与启动流程) · [安装与 API](https://github.com/gonglei007/GGFramework-GGClient/tree/v0.1.0-preview.1/ClientStartup) · [Demo 启动体验](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md) |
+| GGClient | ClientStartup 编排启动阶段并隔离已取消尝试的迟到结果。开发快照支持资源登记和一次性交接，Demo 用 JSON 配置更新和进入大厅的策略 | [启动依赖图](architecture/dependency-graph.md#clientstartup-的依赖与启动流程) · [安装与 API](https://github.com/gonglei007/GGFramework-GGClient/tree/v0.1.0-preview.1/ClientStartup) · [Demo 启动体验](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md) |
 | Demo | 独立 UPM 包集成、旧场景兼容与体验入口 | [体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md) |
 | Docs | 跨模块架构与 ADR | [技术方案](architecture/technical-solution.md) |
 
@@ -269,7 +269,7 @@ flowchart TB
 ## 文档导航
 
 - **可运行的集成体验**：[Demo 开发者体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md)。独立大厅覆盖资源分组与预算、HTTP / WebSocket / HttpDNS、UI 导航和代次令牌、SDK 与游戏服认证、Lua、音频和存档。
-  - [客户端启动体验](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md)演示正常启动、更新失败回退，以及取消后旧回调的隔离。
+  - [客户端启动体验](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md)演示启动数据交接、大厅卸载释放、更新失败回退和旧回调隔离。
 
 - **架构**
   - [整体技术方案](architecture/technical-solution.md)：**统领性方案**——目标/原则、分层架构、各模块技术定位、集成机制、迁移路线、工程规范、测试/CI 与风险

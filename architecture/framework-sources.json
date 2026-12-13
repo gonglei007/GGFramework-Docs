@@ -1,17 +1,17 @@
 [
   {
     "repo": "Core",
-    "sha": "ede03316a3316bc916570475d5e72da8ed61d74f"
+    "sha": "255b2c64a3d678739b6957f2fe43ab3dba87e7af"
   },
   {
     "repo": "GGResource",
-    "sha": "13af6c8a0f67c6f8be468bc96eb3cb367cdf1443",
+    "sha": "74838c77a118403220ffa125e627387ebe18deb3",
     "host": "GGResource/Packages/manifest.json",
     "asm": "GGResource/Assets/Scripts/GGResource/GGFramework.GGResource.asmdef"
   },
   {
     "repo": "GGNetwork",
-    "sha": "3a52be41e602b9bebba48d378085d03e1f6cbc2f",
+    "sha": "e67aff6fbb8210e334d6668004c9bd4305db85ce",
     "host": "GGNetwork/Packages/manifest.json",
     "asm": "GGNetwork/Assets/Scripts/GGNetwork/GGFramework.GGNetwork.asmdef",
     "exports": [
@@ -29,7 +29,7 @@
   },
   {
     "repo": "GGUI",
-    "sha": "144092e3893b85f1574a3b31d180743634275a5e",
+    "sha": "782b841a7422fd8fac23e12b1945ca87104d4f84",
     "host": "GGUI/Packages/manifest.json",
     "asm": "GGUI/Assets/Scripts/Dependency/Dependency.asmdef",
     "exports": [
@@ -42,18 +42,18 @@
   },
   {
     "repo": "GGUser",
-    "sha": "15fc471383a466f65fbdf10eb0803bf45c429f2c",
+    "sha": "778e62c1dda4ee1ab009d56b2bae59183d1503bd",
     "host": "GGUser/Packages/manifest.json",
     "asm": "GGUser/Assets/Scripts/GGFramework.GGUser.asmdef"
   },
   {
     "repo": "GGRendering",
-    "sha": "faebc309169786f7f6b4c4208c748cc8951ed60b",
+    "sha": "a52f17896dc6a0750c6c2d39d86d0100b2ce6b1c",
     "host": "ci/EffectsHost/Packages/manifest.json",
     "testHost": true
   },
   {
     "repo": "GGClient",
-    "sha": "0c1aa25f49c2c564261a43067ce1f122b0308dc1"
+    "sha": "7c3f47e9ca44938930c9030b869ed7c4409cc77c"
   }
 ]

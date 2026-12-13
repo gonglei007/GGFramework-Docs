@@ -55,7 +55,7 @@
 | 登录 / 支付 / SDK / 聚合平台 | **GGUser** | ✅ 大部分 | `ILoginChannel`/`IPayChannel` + `GGPlatform` + 掉单补单骨架已有 |
 | UI 页面/窗口/弹窗/加载 | **GGUI** | 🟡 部分 | 五层 UI 生命周期 + 接口层抽象；**UGUI 仍占位、缺路由/Toast/动效** |
 | 资源加载双路径 | **GGResource** | 🟡 部分 | Simulation/AB 双路径、优先级、缓存已有；**缺预算淘汰、请求取消/去重、引用计数** |
-| 启动依赖编排 | **GGClient ClientStartup** | 🟡 框架预览已验证，产品接线待验 | 使用 `StartupFlow` 编排启动阶段与取消重试。贴纸游戏的内容加载、进度展示、更新回退、临时资源清理和进入首屏由宿主适配。Demo 已验证启动、回退和迟到结果隔离。 [验收与待补证据](release-acceptance-checklist.md#后续包-ggclient-clientstartup) |
+| 启动依赖编排 | **GGClient ClientStartup** | 🟡 框架预览已验证，产品接线待验 | 使用 `StartupFlow` 编排启动阶段与取消重试。贴纸游戏的内容加载、进度展示、更新回退、临时资源清理和进入首屏由宿主适配。Demo 开发快照已验证启动、回退、迟到结果隔离、成功交接及大厅卸载释放。产品首屏的数据接收和释放仍待接线验收。 [验收与待补证据](release-acceptance-checklist.md#后续包-ggclient-clientstartup) |
 | 对象池 / 状态机 / 事件总线 | Core | ✅ 已落地(v0.2.0) | Core v0.2.0 增补 `Pool<T>`/`GameObjectPool`/`StateMachine<TState>`/`EventBus`（`GGFramework.Core` 命名空间，零依赖）；GGUser 可据此去掉第三方 MonsterLove |
 | **存档 / 持久化** | 服务端 | ⚪ 已决策不做客户端模块 | 数据改为服务端存储（2026-10-30 决策）；`GGSave` 本机存档暂不落地，客户端至多保留轻量 DTO/缓存并经 GGNetwork 走服务端 |
 | **音频** | (Demo `SoundSystem`) | 🟡 放缓 | 2026-10-30 决策降为 P2 / 待排期，非当前优先 |

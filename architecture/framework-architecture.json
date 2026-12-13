@@ -2,31 +2,31 @@
   "repositories": [
     {
       "repo": "Core",
-      "sha": "ede03316a3316bc916570475d5e72da8ed61d74f"
+      "sha": "255b2c64a3d678739b6957f2fe43ab3dba87e7af"
     },
     {
       "repo": "GGResource",
-      "sha": "13af6c8a0f67c6f8be468bc96eb3cb367cdf1443"
+      "sha": "74838c77a118403220ffa125e627387ebe18deb3"
     },
     {
       "repo": "GGNetwork",
-      "sha": "3a52be41e602b9bebba48d378085d03e1f6cbc2f"
+      "sha": "e67aff6fbb8210e334d6668004c9bd4305db85ce"
     },
     {
       "repo": "GGUI",
-      "sha": "144092e3893b85f1574a3b31d180743634275a5e"
+      "sha": "782b841a7422fd8fac23e12b1945ca87104d4f84"
     },
     {
       "repo": "GGUser",
-      "sha": "15fc471383a466f65fbdf10eb0803bf45c429f2c"
+      "sha": "778e62c1dda4ee1ab009d56b2bae59183d1503bd"
     },
     {
       "repo": "GGRendering",
-      "sha": "faebc309169786f7f6b4c4208c748cc8951ed60b"
+      "sha": "a52f17896dc6a0750c6c2d39d86d0100b2ce6b1c"
     },
     {
       "repo": "GGClient",
-      "sha": "0c1aa25f49c2c564261a43067ce1f122b0308dc1"
+      "sha": "7c3f47e9ca44938930c9030b869ed7c4409cc77c"
     }
   ],
   "packages": [
@@ -34,97 +34,97 @@
       "id": "com.gonglei.ggframework.core.audio",
       "label": "GGFramework Core Audio Channels",
       "repo": "Core",
-      "revision": "ede03316a3316bc916570475d5e72da8ed61d74f",
+      "revision": "255b2c64a3d678739b6957f2fe43ab3dba87e7af",
       "tag": "",
       "version": "0.1.0-preview.2",
       "unity": "2021.3",
       "dependencies": {
         "com.unity.modules.audio": "1.0.0"
       },
-      "manifest": "https://github.com/gonglei007/GGFramework-Core/blob/ede03316a3316bc916570475d5e72da8ed61d74f/Optional~/Audio/package.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-Core/blob/255b2c64a3d678739b6957f2fe43ab3dba87e7af/Optional~/Audio/package.json",
       "assemblies": [
         {
           "name": "GGFramework.Core.Audio.Runtime",
           "references": [],
-          "source": "https://github.com/gonglei007/GGFramework-Core/blob/ede03316a3316bc916570475d5e72da8ed61d74f/Optional~/Audio/Runtime/GGFramework.Core.Audio.Runtime.asmdef"
+          "source": "https://github.com/gonglei007/GGFramework-Core/blob/255b2c64a3d678739b6957f2fe43ab3dba87e7af/Optional~/Audio/Runtime/GGFramework.Core.Audio.Runtime.asmdef"
         }
       ],
       "api": {
         "name": "AudioChannels",
-        "source": "https://github.com/gonglei007/GGFramework-Core/blob/ede03316a3316bc916570475d5e72da8ed61d74f/Optional~/Audio/Runtime/AudioChannels.cs"
+        "source": "https://github.com/gonglei007/GGFramework-Core/blob/255b2c64a3d678739b6957f2fe43ab3dba87e7af/Optional~/Audio/Runtime/AudioChannels.cs"
       }
     },
     {
       "id": "com.gonglei.ggframework.core.persistence",
       "label": "GGFramework Core Persistence",
       "repo": "Core",
-      "revision": "ede03316a3316bc916570475d5e72da8ed61d74f",
+      "revision": "255b2c64a3d678739b6957f2fe43ab3dba87e7af",
       "tag": "",
       "version": "0.1.0-preview.1",
       "unity": "2021.3",
       "dependencies": {},
-      "manifest": "https://github.com/gonglei007/GGFramework-Core/blob/ede03316a3316bc916570475d5e72da8ed61d74f/Optional~/Persistence/package.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-Core/blob/255b2c64a3d678739b6957f2fe43ab3dba87e7af/Optional~/Persistence/package.json",
       "assemblies": [
         {
           "name": "GGFramework.Core.Persistence.Runtime",
           "references": [],
-          "source": "https://github.com/gonglei007/GGFramework-Core/blob/ede03316a3316bc916570475d5e72da8ed61d74f/Optional~/Persistence/Runtime/GGFramework.Core.Persistence.Runtime.asmdef"
+          "source": "https://github.com/gonglei007/GGFramework-Core/blob/255b2c64a3d678739b6957f2fe43ab3dba87e7af/Optional~/Persistence/Runtime/GGFramework.Core.Persistence.Runtime.asmdef"
         }
       ],
       "api": {
         "name": "CompareExchangeTextFile",
-        "source": "https://github.com/gonglei007/GGFramework-Core/blob/ede03316a3316bc916570475d5e72da8ed61d74f/Optional~/Persistence/Runtime/CompareExchangeTextFile.cs"
+        "source": "https://github.com/gonglei007/GGFramework-Core/blob/255b2c64a3d678739b6957f2fe43ab3dba87e7af/Optional~/Persistence/Runtime/CompareExchangeTextFile.cs"
       }
     },
     {
       "id": "com.gonglei.ggframework.core",
       "label": "GGFramework Core",
       "repo": "Core",
-      "revision": "ede03316a3316bc916570475d5e72da8ed61d74f",
+      "revision": "255b2c64a3d678739b6957f2fe43ab3dba87e7af",
       "tag": "",
       "version": "0.4.0-preview.3",
       "unity": "2021.3",
       "dependencies": {},
-      "manifest": "https://github.com/gonglei007/GGFramework-Core/blob/ede03316a3316bc916570475d5e72da8ed61d74f/package.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-Core/blob/255b2c64a3d678739b6957f2fe43ab3dba87e7af/package.json",
       "assemblies": [
         {
           "name": "GGFramework.Core.Runtime",
           "references": [],
-          "source": "https://github.com/gonglei007/GGFramework-Core/blob/ede03316a3316bc916570475d5e72da8ed61d74f/Runtime/GGFramework.Core.Runtime.asmdef"
+          "source": "https://github.com/gonglei007/GGFramework-Core/blob/255b2c64a3d678739b6957f2fe43ab3dba87e7af/Runtime/GGFramework.Core.Runtime.asmdef"
         }
       ],
       "api": {
         "name": "GenerationScope",
-        "source": "https://github.com/gonglei007/GGFramework-Core/blob/ede03316a3316bc916570475d5e72da8ed61d74f/Runtime/GenerationScope.cs"
+        "source": "https://github.com/gonglei007/GGFramework-Core/blob/255b2c64a3d678739b6957f2fe43ab3dba87e7af/Runtime/GenerationScope.cs"
       }
     },
     {
       "id": "com.gonglei.ggframework.ggresource.groups",
       "label": "GGResource Groups",
       "repo": "GGResource",
-      "revision": "13af6c8a0f67c6f8be468bc96eb3cb367cdf1443",
+      "revision": "74838c77a118403220ffa125e627387ebe18deb3",
       "tag": "",
       "version": "0.1.0-preview.1",
       "unity": "6000.3",
       "dependencies": {},
-      "manifest": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/package.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/package.json",
       "assemblies": [
         {
           "name": "GGFramework.GGResource.Groups",
           "references": [],
-          "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/Runtime/GGFramework.GGResource.Groups.asmdef"
+          "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/Runtime/GGFramework.GGResource.Groups.asmdef"
         }
       ],
       "api": {
         "name": "AcquireAsset",
-        "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/Runtime/ResourceGroups.cs"
+        "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/Runtime/ResourceGroups.cs"
       }
     },
     {
       "id": "com.gonglei.ggframework.ggresource.nativebundles",
       "label": "GGResource Native AssetBundles",
       "repo": "GGResource",
-      "revision": "13af6c8a0f67c6f8be468bc96eb3cb367cdf1443",
+      "revision": "74838c77a118403220ffa125e627387ebe18deb3",
       "tag": "",
       "version": "0.1.0-preview.1",
       "unity": "6000.3",
@@ -133,63 +133,63 @@
         "com.unity.modules.unitywebrequest": "1.0.0",
         "com.unity.modules.unitywebrequestassetbundle": "1.0.0"
       },
-      "manifest": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles/package.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles/package.json",
       "assemblies": [
         {
           "name": "GGFramework.GGResource.NativeBundles",
           "references": [],
-          "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles/Runtime/GGFramework.GGResource.NativeBundles.asmdef"
+          "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles/Runtime/GGFramework.GGResource.NativeBundles.asmdef"
         }
       ],
       "api": {
         "name": "NativeBundleLoader",
-        "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles/Runtime/NativeBundleLoader.cs"
+        "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles/Runtime/NativeBundleLoader.cs"
       }
     },
     {
       "id": "com.gonglei.ggframework.ggresource.versioning",
       "label": "GGResource Bundle Version Store",
       "repo": "GGResource",
-      "revision": "13af6c8a0f67c6f8be468bc96eb3cb367cdf1443",
+      "revision": "74838c77a118403220ffa125e627387ebe18deb3",
       "tag": "",
       "version": "0.1.0-preview.1",
       "unity": "6000.3",
       "dependencies": {
         "com.unity.modules.jsonserialize": "1.0.0"
       },
-      "manifest": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning/package.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning/package.json",
       "assemblies": [
         {
           "name": "GGFramework.GGResource.Versioning",
           "references": [],
-          "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning/Runtime/GGFramework.GGResource.Versioning.asmdef"
+          "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning/Runtime/GGFramework.GGResource.Versioning.asmdef"
         }
       ],
       "api": {
         "name": "BundleVersionStore",
-        "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning/Runtime/BundleVersionStore.cs"
+        "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning/Runtime/BundleVersionStore.cs"
       }
     },
     {
       "id": "com.gonglei.ggframework.ggnetwork.websocket",
       "label": "GGNetwork WebSocket for Pomelo",
       "repo": "GGNetwork",
-      "revision": "3a52be41e602b9bebba48d378085d03e1f6cbc2f",
+      "revision": "e67aff6fbb8210e334d6668004c9bd4305db85ce",
       "tag": "",
       "version": "0.1.0-preview.1",
       "unity": "6000.3",
       "dependencies": {},
-      "manifest": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket/package.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket/package.json",
       "assemblies": [
         {
           "name": "GGFramework.GGNetwork.WebSocket",
           "references": [],
-          "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket/Runtime/GGFramework.GGNetwork.WebSocket.asmdef"
+          "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket/Runtime/GGFramework.GGNetwork.WebSocket.asmdef"
         }
       ],
       "api": {
         "name": "WebSocketPomeloClient",
-        "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket/Runtime/WebSocketPomeloClient.cs"
+        "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket/Runtime/WebSocketPomeloClient.cs"
       }
     },
     {
@@ -275,7 +275,7 @@
       "id": "com.gonglei.ggframework.gguser.auth.ggnetwork",
       "label": "GGUser Auth for GGNetwork",
       "repo": "GGUser",
-      "revision": "15fc471383a466f65fbdf10eb0803bf45c429f2c",
+      "revision": "778e62c1dda4ee1ab009d56b2bae59183d1503bd",
       "tag": "",
       "version": "0.1.0-preview.1",
       "unity": "6000.3",
@@ -283,7 +283,7 @@
         "com.gonglei.ggframework.gguser.auth": "0.1.0-preview.1",
         "com.gonglei.ggframework.ggnetwork.transport": "0.1.0-preview.3"
       },
-      "manifest": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork/package.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork/package.json",
       "assemblies": [
         {
           "name": "GGFramework.GGUser.Auth.GGNetwork",
@@ -291,69 +291,69 @@
             "GGFramework.GGUser.Auth",
             "GGFramework.GGNetwork.Runtime"
           ],
-          "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork/Runtime/GGFramework.GGUser.Auth.GGNetwork.asmdef"
+          "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork/Runtime/GGFramework.GGUser.Auth.GGNetwork.asmdef"
         }
       ],
       "api": {
         "name": "GGNetworkGameServerTransport",
-        "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork/Runtime/GGNetworkGameServerTransport.cs"
+        "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork/Runtime/GGNetworkGameServerTransport.cs"
       }
     },
     {
       "id": "com.gonglei.ggframework.gguser.auth",
       "label": "GGUser Game Server Auth",
       "repo": "GGUser",
-      "revision": "15fc471383a466f65fbdf10eb0803bf45c429f2c",
+      "revision": "778e62c1dda4ee1ab009d56b2bae59183d1503bd",
       "tag": "",
       "version": "0.1.0-preview.1",
       "unity": "6000.3",
       "dependencies": {
         "com.unity.nuget.newtonsoft-json": "3.2.2"
       },
-      "manifest": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/com.gonglei.ggframework.gguser.auth/package.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/com.gonglei.ggframework.gguser.auth/package.json",
       "assemblies": [
         {
           "name": "GGFramework.GGUser.Auth",
           "references": [],
-          "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/com.gonglei.ggframework.gguser.auth/Runtime/GGFramework.GGUser.Auth.asmdef"
+          "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/com.gonglei.ggframework.gguser.auth/Runtime/GGFramework.GGUser.Auth.asmdef"
         }
       ],
       "api": {
         "name": "GameServerSession",
-        "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/com.gonglei.ggframework.gguser.auth/Runtime/GameServerSession.cs"
+        "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/com.gonglei.ggframework.gguser.auth/Runtime/GameServerSession.cs"
       }
     },
     {
       "id": "com.gonglei.ggframework.gguser.channels",
       "label": "GGUser Channel SDK Lifecycle",
       "repo": "GGUser",
-      "revision": "15fc471383a466f65fbdf10eb0803bf45c429f2c",
+      "revision": "778e62c1dda4ee1ab009d56b2bae59183d1503bd",
       "tag": "",
       "version": "0.1.0-preview.1",
       "unity": "6000.3",
       "dependencies": {
         "com.gonglei.ggframework.core": "0.2.0"
       },
-      "manifest": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/com.gonglei.ggframework.gguser.channels/package.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/com.gonglei.ggframework.gguser.channels/package.json",
       "assemblies": [
         {
           "name": "GGFramework.GGUser.Channels",
           "references": [
             "GGFramework.Core.Runtime"
           ],
-          "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/com.gonglei.ggframework.gguser.channels/Runtime/GGFramework.GGUser.Channels.asmdef"
+          "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/com.gonglei.ggframework.gguser.channels/Runtime/GGFramework.GGUser.Channels.asmdef"
         }
       ],
       "api": {
         "name": "ChannelSdkSession",
-        "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/com.gonglei.ggframework.gguser.channels/Runtime/ChannelSdkSession.cs"
+        "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/com.gonglei.ggframework.gguser.channels/Runtime/ChannelSdkSession.cs"
       }
     },
     {
       "id": "com.gonglei.ggframework.ggrendering.effects",
       "label": "GGRendering Effects",
       "repo": "GGRendering",
-      "revision": "faebc309169786f7f6b4c4208c748cc8951ed60b",
+      "revision": "a52f17896dc6a0750c6c2d39d86d0100b2ce6b1c",
       "tag": "",
       "version": "0.1.0-preview.2",
       "unity": "6000.3",
@@ -362,45 +362,45 @@
         "com.unity.modules.particlesystem": "1.0.0",
         "com.unity.modules.imgui": "1.0.0"
       },
-      "manifest": "https://github.com/gonglei007/GGFramework-GGRendering/blob/faebc309169786f7f6b4c4208c748cc8951ed60b/Effects/package.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-GGRendering/blob/a52f17896dc6a0750c6c2d39d86d0100b2ce6b1c/Effects/package.json",
       "assemblies": [
         {
           "name": "GGFramework.GGRendering.Effects",
           "references": [
             "GGFramework.Core.Runtime"
           ],
-          "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/faebc309169786f7f6b4c4208c748cc8951ed60b/Effects/Runtime/GGFramework.GGRendering.Effects.asmdef"
+          "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/a52f17896dc6a0750c6c2d39d86d0100b2ce6b1c/Effects/Runtime/GGFramework.GGRendering.Effects.asmdef"
         }
       ],
       "api": {
         "name": "EffectPlayer",
-        "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/faebc309169786f7f6b4c4208c748cc8951ed60b/Effects/Runtime/EffectPlayer.cs"
+        "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/a52f17896dc6a0750c6c2d39d86d0100b2ce6b1c/Effects/Runtime/EffectPlayer.cs"
       }
     },
     {
       "id": "com.gonglei.ggframework.ggclient.startup",
       "label": "GGClient ClientStartup",
       "repo": "GGClient",
-      "revision": "0c1aa25f49c2c564261a43067ce1f122b0308dc1",
+      "revision": "7c3f47e9ca44938930c9030b869ed7c4409cc77c",
       "tag": "",
-      "version": "0.1.0-preview.1",
+      "version": "0.1.0-preview.2",
       "unity": "6000.7",
       "dependencies": {
         "com.gonglei.ggframework.core": "0.4.0-preview.3"
       },
-      "manifest": "https://github.com/gonglei007/GGFramework-GGClient/blob/0c1aa25f49c2c564261a43067ce1f122b0308dc1/ClientStartup/package.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-GGClient/blob/7c3f47e9ca44938930c9030b869ed7c4409cc77c/ClientStartup/package.json",
       "assemblies": [
         {
           "name": "GGFramework.GGClient.Startup",
           "references": [
             "GGFramework.Core.Runtime"
           ],
-          "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/0c1aa25f49c2c564261a43067ce1f122b0308dc1/ClientStartup/Runtime/GGFramework.GGClient.Startup.asmdef"
+          "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/7c3f47e9ca44938930c9030b869ed7c4409cc77c/ClientStartup/Runtime/GGFramework.GGClient.Startup.asmdef"
         }
       ],
       "api": {
         "name": "StartupFlow",
-        "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/0c1aa25f49c2c564261a43067ce1f122b0308dc1/ClientStartup/Runtime/StartupFlow.cs"
+        "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/7c3f47e9ca44938930c9030b869ed7c4409cc77c/ClientStartup/Runtime/StartupFlow.cs"
       }
     }
   ],
@@ -410,7 +410,7 @@
       "label": "GGResource 完整工程",
       "repo": "GGResource",
       "testHost": false,
-      "manifest": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json",
       "dependencies": {
         "com.gonglei.ggframework.core": "https://github.com/gonglei007/GGFramework-Core.git#v0.1.1",
         "com.unity.ai.navigation": "2.0.12",
@@ -467,7 +467,7 @@
             "GGFramework.GGResource.Groups",
             "GGFramework.GGResource.Versioning"
           ],
-          "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Assets/Scripts/GGResource/GGFramework.GGResource.asmdef"
+          "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Assets/Scripts/GGResource/GGFramework.GGResource.asmdef"
         }
       ]
     },
@@ -476,7 +476,7 @@
       "label": "GGNetwork 完整工程",
       "repo": "GGNetwork",
       "testHost": false,
-      "manifest": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json",
       "dependencies": {
         "com.gonglei.ggframework.core": "https://github.com/gonglei007/GGFramework-Core.git#v0.4.0-preview.3",
         "com.unity.ai.navigation": "2.0.12",
@@ -535,7 +535,7 @@
             "GUID:6ba7e54402fd247638281fb939d182eb",
             "GUID:3ce0cf2654ad3464aa58eb2e27f77f0d"
           ],
-          "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Assets/Scripts/GGNetwork/GGFramework.GGNetwork.asmdef"
+          "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Assets/Scripts/GGNetwork/GGFramework.GGNetwork.asmdef"
         }
       ]
     },
@@ -544,7 +544,7 @@
       "label": "GGUI 完整工程",
       "repo": "GGUI",
       "testHost": false,
-      "manifest": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json",
       "dependencies": {
         "com.gonglei.ggframework.core": "https://github.com/gonglei007/GGFramework-Core.git#v0.1.1",
         "com.unity.ai.navigation": "2.0.12",
@@ -599,7 +599,7 @@
             "GGFramework.Core.Runtime",
             "GUID:6ba7e54402fd247638281fb939d182eb"
           ],
-          "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Assets/Scripts/Dependency/Dependency.asmdef"
+          "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Assets/Scripts/Dependency/Dependency.asmdef"
         }
       ]
     },
@@ -608,7 +608,7 @@
       "label": "GGUser 完整工程",
       "repo": "GGUser",
       "testHost": false,
-      "manifest": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json",
       "dependencies": {
         "com.gonglei.ggframework.core": "https://github.com/gonglei007/GGFramework-Core.git#v0.2.0",
         "com.gonglei.ggframework.ggnetwork.transport": "https://github.com/gonglei007/GGFramework-GGNetwork.git?path=/Transport#6cffb548ece7068e66fe8e3b187971e7eed7c65c",
@@ -662,7 +662,7 @@
             "SimpleJson",
             "UnityEngine.UI"
           ],
-          "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Assets/Scripts/GGFramework.GGUser.asmdef"
+          "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Assets/Scripts/GGFramework.GGUser.asmdef"
         }
       ]
     },
@@ -671,7 +671,7 @@
       "label": "GGRendering 回归宿主",
       "repo": "GGRendering",
       "testHost": true,
-      "manifest": "https://github.com/gonglei007/GGFramework-GGRendering/blob/faebc309169786f7f6b4c4208c748cc8951ed60b/ci/EffectsHost/Packages/manifest.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-GGRendering/blob/a52f17896dc6a0750c6c2d39d86d0100b2ce6b1c/ci/EffectsHost/Packages/manifest.json",
       "dependencies": {
         "com.gonglei.ggframework.core": "https://github.com/gonglei007/GGFramework-Core.git#v0.4.0-preview.3",
         "com.gonglei.ggframework.ggrendering.effects": "file:../../../Effects",
@@ -688,35 +688,35 @@
       "to": "com.unity.modules.audio",
       "kind": "package",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-Core/blob/ede03316a3316bc916570475d5e72da8ed61d74f/Optional~/Audio/package.json"
+      "source": "https://github.com/gonglei007/GGFramework-Core/blob/255b2c64a3d678739b6957f2fe43ab3dba87e7af/Optional~/Audio/package.json"
     },
     {
       "from": "com.gonglei.ggframework.ggresource.nativebundles",
       "to": "com.unity.modules.assetbundle",
       "kind": "package",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles/package.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles/package.json"
     },
     {
       "from": "com.gonglei.ggframework.ggresource.nativebundles",
       "to": "com.unity.modules.unitywebrequest",
       "kind": "package",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles/package.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles/package.json"
     },
     {
       "from": "com.gonglei.ggframework.ggresource.nativebundles",
       "to": "com.unity.modules.unitywebrequestassetbundle",
       "kind": "package",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles/package.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles/package.json"
     },
     {
       "from": "com.gonglei.ggframework.ggresource.versioning",
       "to": "com.unity.modules.jsonserialize",
       "kind": "package",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning/package.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning/package.json"
     },
     {
       "from": "com.gonglei.ggframework.ggnetwork.transport",
@@ -779,1477 +779,1477 @@
       "to": "com.gonglei.ggframework.gguser.auth",
       "kind": "package",
       "declaration": "0.1.0-preview.1",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork/package.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork/package.json"
     },
     {
       "from": "com.gonglei.ggframework.gguser.auth.ggnetwork",
       "to": "com.gonglei.ggframework.ggnetwork.transport",
       "kind": "package",
       "declaration": "0.1.0-preview.3",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork/package.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork/package.json"
     },
     {
       "from": "com.gonglei.ggframework.gguser.auth.ggnetwork",
       "to": "com.gonglei.ggframework.gguser.auth",
       "kind": "assembly",
       "declaration": "GGFramework.GGUser.Auth",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork/Runtime/GGFramework.GGUser.Auth.GGNetwork.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork/Runtime/GGFramework.GGUser.Auth.GGNetwork.asmdef"
     },
     {
       "from": "com.gonglei.ggframework.gguser.auth.ggnetwork",
       "to": "com.gonglei.ggframework.ggnetwork.transport",
       "kind": "assembly",
       "declaration": "GGFramework.GGNetwork.Runtime",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork/Runtime/GGFramework.GGUser.Auth.GGNetwork.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork/Runtime/GGFramework.GGUser.Auth.GGNetwork.asmdef"
     },
     {
       "from": "com.gonglei.ggframework.gguser.auth",
       "to": "com.unity.nuget.newtonsoft-json",
       "kind": "package",
       "declaration": "3.2.2",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/com.gonglei.ggframework.gguser.auth/package.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/com.gonglei.ggframework.gguser.auth/package.json"
     },
     {
       "from": "com.gonglei.ggframework.gguser.channels",
       "to": "com.gonglei.ggframework.core",
       "kind": "package",
       "declaration": "0.2.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/com.gonglei.ggframework.gguser.channels/package.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/com.gonglei.ggframework.gguser.channels/package.json"
     },
     {
       "from": "com.gonglei.ggframework.gguser.channels",
       "to": "com.gonglei.ggframework.core",
       "kind": "assembly",
       "declaration": "GGFramework.Core.Runtime",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/com.gonglei.ggframework.gguser.channels/Runtime/GGFramework.GGUser.Channels.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/com.gonglei.ggframework.gguser.channels/Runtime/GGFramework.GGUser.Channels.asmdef"
     },
     {
       "from": "com.gonglei.ggframework.ggrendering.effects",
       "to": "com.gonglei.ggframework.core",
       "kind": "package",
       "declaration": "0.4.0-preview.3",
-      "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/faebc309169786f7f6b4c4208c748cc8951ed60b/Effects/package.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/a52f17896dc6a0750c6c2d39d86d0100b2ce6b1c/Effects/package.json"
     },
     {
       "from": "com.gonglei.ggframework.ggrendering.effects",
       "to": "com.unity.modules.particlesystem",
       "kind": "package",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/faebc309169786f7f6b4c4208c748cc8951ed60b/Effects/package.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/a52f17896dc6a0750c6c2d39d86d0100b2ce6b1c/Effects/package.json"
     },
     {
       "from": "com.gonglei.ggframework.ggrendering.effects",
       "to": "com.unity.modules.imgui",
       "kind": "package",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/faebc309169786f7f6b4c4208c748cc8951ed60b/Effects/package.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/a52f17896dc6a0750c6c2d39d86d0100b2ce6b1c/Effects/package.json"
     },
     {
       "from": "com.gonglei.ggframework.ggrendering.effects",
       "to": "com.gonglei.ggframework.core",
       "kind": "assembly",
       "declaration": "GGFramework.Core.Runtime",
-      "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/faebc309169786f7f6b4c4208c748cc8951ed60b/Effects/Runtime/GGFramework.GGRendering.Effects.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/a52f17896dc6a0750c6c2d39d86d0100b2ce6b1c/Effects/Runtime/GGFramework.GGRendering.Effects.asmdef"
     },
     {
       "from": "com.gonglei.ggframework.ggclient.startup",
       "to": "com.gonglei.ggframework.core",
       "kind": "package",
       "declaration": "0.4.0-preview.3",
-      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/0c1aa25f49c2c564261a43067ce1f122b0308dc1/ClientStartup/package.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/7c3f47e9ca44938930c9030b869ed7c4409cc77c/ClientStartup/package.json"
     },
     {
       "from": "com.gonglei.ggframework.ggclient.startup",
       "to": "com.gonglei.ggframework.core",
       "kind": "assembly",
       "declaration": "GGFramework.Core.Runtime",
-      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/0c1aa25f49c2c564261a43067ce1f122b0308dc1/ClientStartup/Runtime/GGFramework.GGClient.Startup.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/7c3f47e9ca44938930c9030b869ed7c4409cc77c/ClientStartup/Runtime/GGFramework.GGClient.Startup.asmdef"
     },
     {
       "from": "host:GGResource",
       "to": "com.gonglei.ggframework.core",
       "kind": "host",
       "declaration": "https://github.com/gonglei007/GGFramework-Core.git#v0.1.1",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.ai.navigation",
       "kind": "host",
       "declaration": "2.0.12",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.collab-proxy",
       "kind": "host",
       "declaration": "2.15.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.feature.2d",
       "kind": "host",
       "declaration": "2.0.2",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.ide.rider",
       "kind": "host",
       "declaration": "3.0.39",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.ide.visualstudio",
       "kind": "host",
       "declaration": "2.0.26",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.ide.vscode",
       "kind": "host",
       "declaration": "1.2.5",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.multiplayer.center",
       "kind": "host",
       "declaration": "1.0.1",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.test-framework",
       "kind": "host",
       "declaration": "1.6.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.timeline",
       "kind": "host",
       "declaration": "1.8.12",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.ugui",
       "kind": "host",
       "declaration": "2.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.visualscripting",
       "kind": "host",
       "declaration": "1.9.13",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.accessibility",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.adaptiveperformance",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.ai",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.androidjni",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.animation",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.assetbundle",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.audio",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.cloth",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.director",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.imageconversion",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.imgui",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.jsonserialize",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.particlesystem",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.physics",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.physics2d",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.screencapture",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.terrain",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.terrainphysics",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.tilemap",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.ui",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.uielements",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.umbra",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.unityanalytics",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.unitywebrequest",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.unitywebrequestassetbundle",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.unitywebrequestaudio",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.unitywebrequesttexture",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.unitywebrequestwww",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.vectorgraphics",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.vehicles",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.video",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.wind",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "com.unity.modules.xr",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Packages/manifest.json"
     },
     {
       "from": "host:GGResource",
       "to": "LocalPackages",
       "kind": "assembly",
       "declaration": "LocalPackages",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Assets/Scripts/GGResource/GGFramework.GGResource.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Assets/Scripts/GGResource/GGFramework.GGResource.asmdef"
     },
     {
       "from": "host:GGResource",
       "to": "com.gonglei.ggframework.core",
       "kind": "assembly",
       "declaration": "GGFramework.Core.Runtime",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Assets/Scripts/GGResource/GGFramework.GGResource.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Assets/Scripts/GGResource/GGFramework.GGResource.asmdef"
     },
     {
       "from": "host:GGResource",
       "to": "com.gonglei.ggframework.ggresource.groups",
       "kind": "assembly",
       "declaration": "GGFramework.GGResource.Groups",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Assets/Scripts/GGResource/GGFramework.GGResource.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Assets/Scripts/GGResource/GGFramework.GGResource.asmdef"
     },
     {
       "from": "host:GGResource",
       "to": "com.gonglei.ggframework.ggresource.versioning",
       "kind": "assembly",
       "declaration": "GGFramework.GGResource.Versioning",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/13af6c8a0f67c6f8be468bc96eb3cb367cdf1443/GGResource/Assets/Scripts/GGResource/GGFramework.GGResource.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/74838c77a118403220ffa125e627387ebe18deb3/GGResource/Assets/Scripts/GGResource/GGFramework.GGResource.asmdef"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.gonglei.ggframework.core",
       "kind": "host",
       "declaration": "https://github.com/gonglei007/GGFramework-Core.git#v0.4.0-preview.3",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.ai.navigation",
       "kind": "host",
       "declaration": "2.0.12",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.cinemachine",
       "kind": "host",
       "declaration": "2.10.7",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.collab-proxy",
       "kind": "host",
       "declaration": "2.15.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.feature.2d",
       "kind": "host",
       "declaration": "2.0.2",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.ide.rider",
       "kind": "host",
       "declaration": "3.0.39",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.ide.visualstudio",
       "kind": "host",
       "declaration": "2.0.26",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.ide.vscode",
       "kind": "host",
       "declaration": "1.2.5",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.multiplayer.center",
       "kind": "host",
       "declaration": "1.0.1",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.probuilder",
       "kind": "host",
       "declaration": "6.1.4",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.test-framework",
       "kind": "host",
       "declaration": "1.6.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.timeline",
       "kind": "host",
       "declaration": "1.8.12",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.ugui",
       "kind": "host",
       "declaration": "2.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.visualscripting",
       "kind": "host",
       "declaration": "1.9.13",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.accessibility",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.adaptiveperformance",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.ai",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.androidjni",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.animation",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.assetbundle",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.audio",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.cloth",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.director",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.imageconversion",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.imgui",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.jsonserialize",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.particlesystem",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.physics",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.physics2d",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.screencapture",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.terrain",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.terrainphysics",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.tilemap",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.ui",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.uielements",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.umbra",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.unityanalytics",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.unitywebrequest",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.unitywebrequestassetbundle",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.unitywebrequestaudio",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.unitywebrequesttexture",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.unitywebrequestwww",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.vectorgraphics",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.vehicles",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.video",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.wind",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.unity.modules.xr",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Packages/manifest.json"
     },
     {
       "from": "host:GGNetwork",
       "to": "GUID:d6fb34bb51954417b620e3c97c9810f5",
       "kind": "assembly",
       "declaration": "GUID:d6fb34bb51954417b620e3c97c9810f5",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Assets/Scripts/GGNetwork/GGFramework.GGNetwork.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Assets/Scripts/GGNetwork/GGFramework.GGNetwork.asmdef"
     },
     {
       "from": "host:GGNetwork",
       "to": "com.gonglei.ggframework.core",
       "kind": "assembly",
       "declaration": "GGFramework.Core.Runtime",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Assets/Scripts/GGNetwork/GGFramework.GGNetwork.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Assets/Scripts/GGNetwork/GGFramework.GGNetwork.asmdef"
     },
     {
       "from": "host:GGNetwork",
       "to": "GUID:6ba7e54402fd247638281fb939d182eb",
       "kind": "assembly",
       "declaration": "GUID:6ba7e54402fd247638281fb939d182eb",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Assets/Scripts/GGNetwork/GGFramework.GGNetwork.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Assets/Scripts/GGNetwork/GGFramework.GGNetwork.asmdef"
     },
     {
       "from": "host:GGNetwork",
       "to": "GUID:3ce0cf2654ad3464aa58eb2e27f77f0d",
       "kind": "assembly",
       "declaration": "GUID:3ce0cf2654ad3464aa58eb2e27f77f0d",
-      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Assets/Scripts/GGNetwork/GGFramework.GGNetwork.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/GGNetwork/Assets/Scripts/GGNetwork/GGFramework.GGNetwork.asmdef"
     },
     {
       "from": "host:GGUI",
       "to": "com.gonglei.ggframework.core",
       "kind": "host",
       "declaration": "https://github.com/gonglei007/GGFramework-Core.git#v0.1.1",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.ai.navigation",
       "kind": "host",
       "declaration": "2.0.12",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.collab-proxy",
       "kind": "host",
       "declaration": "2.15.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.feature.2d",
       "kind": "host",
       "declaration": "2.0.2",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.ide.rider",
       "kind": "host",
       "declaration": "3.0.39",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.ide.visualstudio",
       "kind": "host",
       "declaration": "2.0.26",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.ide.vscode",
       "kind": "host",
       "declaration": "1.2.5",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.multiplayer.center",
       "kind": "host",
       "declaration": "1.0.1",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.test-framework",
       "kind": "host",
       "declaration": "1.6.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.timeline",
       "kind": "host",
       "declaration": "1.8.12",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.ugui",
       "kind": "host",
       "declaration": "2.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.visualscripting",
       "kind": "host",
       "declaration": "1.9.13",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.accessibility",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.adaptiveperformance",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.ai",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.androidjni",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.animation",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.assetbundle",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.audio",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.cloth",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.director",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.imageconversion",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.imgui",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.jsonserialize",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.particlesystem",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.physics",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.physics2d",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.screencapture",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.terrain",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.terrainphysics",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.tilemap",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.ui",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.uielements",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.umbra",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.unityanalytics",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.unitywebrequest",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.unitywebrequestassetbundle",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.unitywebrequestaudio",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.unitywebrequesttexture",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.unitywebrequestwww",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.vectorgraphics",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.vehicles",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.video",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.wind",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.unity.modules.xr",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Packages/manifest.json"
     },
     {
       "from": "host:GGUI",
       "to": "com.gonglei.ggframework.core",
       "kind": "assembly",
       "declaration": "GGFramework.Core.Runtime",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Assets/Scripts/Dependency/Dependency.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Assets/Scripts/Dependency/Dependency.asmdef"
     },
     {
       "from": "host:GGUI",
       "to": "GUID:6ba7e54402fd247638281fb939d182eb",
       "kind": "assembly",
       "declaration": "GUID:6ba7e54402fd247638281fb939d182eb",
-      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Assets/Scripts/Dependency/Dependency.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/GGUI/Assets/Scripts/Dependency/Dependency.asmdef"
     },
     {
       "from": "host:GGUser",
       "to": "com.gonglei.ggframework.core",
       "kind": "host",
       "declaration": "https://github.com/gonglei007/GGFramework-Core.git#v0.2.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.gonglei.ggframework.ggnetwork.transport",
       "kind": "host",
       "declaration": "https://github.com/gonglei007/GGFramework-GGNetwork.git?path=/Transport#6cffb548ece7068e66fe8e3b187971e7eed7c65c",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.feature.2d",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.ide.rider",
       "kind": "host",
       "declaration": "3.0.14",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.ide.visualstudio",
       "kind": "host",
       "declaration": "2.0.15",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.ide.vscode",
       "kind": "host",
       "declaration": "1.2.5",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.test-framework",
       "kind": "host",
       "declaration": "1.1.31",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.textmeshpro",
       "kind": "host",
       "declaration": "3.0.6",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.timeline",
       "kind": "host",
       "declaration": "1.6.4",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.ugui",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.visualscripting",
       "kind": "host",
       "declaration": "1.9.13",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.ai",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.androidjni",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.animation",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.assetbundle",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.audio",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.cloth",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.director",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.imageconversion",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.imgui",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.jsonserialize",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.particlesystem",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.physics",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.physics2d",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.screencapture",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.terrain",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.terrainphysics",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.tilemap",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.ui",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.uielements",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.umbra",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.unityanalytics",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.unitywebrequest",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.unitywebrequestassetbundle",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.unitywebrequestaudio",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.unitywebrequesttexture",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.unitywebrequestwww",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.vehicles",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.video",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.wind",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.unity.modules.xr",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Packages/manifest.json"
     },
     {
       "from": "host:GGUser",
       "to": "com.gonglei.ggframework.core",
       "kind": "assembly",
       "declaration": "GGFramework.Core.Runtime",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Assets/Scripts/GGFramework.GGUser.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Assets/Scripts/GGFramework.GGUser.asmdef"
     },
     {
       "from": "host:GGUser",
       "to": "com.gonglei.ggframework.gguser.auth",
       "kind": "assembly",
       "declaration": "GGFramework.GGUser.Auth",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Assets/Scripts/GGFramework.GGUser.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Assets/Scripts/GGFramework.GGUser.asmdef"
     },
     {
       "from": "host:GGUser",
       "to": "com.gonglei.ggframework.gguser.channels",
       "kind": "assembly",
       "declaration": "GGFramework.GGUser.Channels",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Assets/Scripts/GGFramework.GGUser.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Assets/Scripts/GGFramework.GGUser.asmdef"
     },
     {
       "from": "host:GGUser",
       "to": "SimpleJson",
       "kind": "assembly",
       "declaration": "SimpleJson",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Assets/Scripts/GGFramework.GGUser.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Assets/Scripts/GGFramework.GGUser.asmdef"
     },
     {
       "from": "host:GGUser",
       "to": "UnityEngine.UI",
       "kind": "assembly",
       "declaration": "UnityEngine.UI",
-      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/15fc471383a466f65fbdf10eb0803bf45c429f2c/GGUser/Assets/Scripts/GGFramework.GGUser.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/GGUser/Assets/Scripts/GGFramework.GGUser.asmdef"
     },
     {
       "from": "host:GGRendering",
       "to": "com.gonglei.ggframework.core",
       "kind": "host",
       "declaration": "https://github.com/gonglei007/GGFramework-Core.git#v0.4.0-preview.3",
-      "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/faebc309169786f7f6b4c4208c748cc8951ed60b/ci/EffectsHost/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/a52f17896dc6a0750c6c2d39d86d0100b2ce6b1c/ci/EffectsHost/Packages/manifest.json"
     },
     {
       "from": "host:GGRendering",
       "to": "com.gonglei.ggframework.ggrendering.effects",
       "kind": "host",
       "declaration": "file:../../../Effects",
-      "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/faebc309169786f7f6b4c4208c748cc8951ed60b/ci/EffectsHost/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/a52f17896dc6a0750c6c2d39d86d0100b2ce6b1c/ci/EffectsHost/Packages/manifest.json"
     },
     {
       "from": "host:GGRendering",
       "to": "com.unity.test-framework",
       "kind": "host",
       "declaration": "1.6.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/faebc309169786f7f6b4c4208c748cc8951ed60b/ci/EffectsHost/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/a52f17896dc6a0750c6c2d39d86d0100b2ce6b1c/ci/EffectsHost/Packages/manifest.json"
     },
     {
       "from": "host:GGRendering",
       "to": "com.unity.ugui",
       "kind": "host",
       "declaration": "2.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/faebc309169786f7f6b4c4208c748cc8951ed60b/ci/EffectsHost/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/a52f17896dc6a0750c6c2d39d86d0100b2ce6b1c/ci/EffectsHost/Packages/manifest.json"
     },
     {
       "from": "host:GGRendering",
       "to": "com.unity.modules.imageconversion",
       "kind": "host",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/faebc309169786f7f6b4c4208c748cc8951ed60b/ci/EffectsHost/Packages/manifest.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/a52f17896dc6a0750c6c2d39d86d0100b2ce6b1c/ci/EffectsHost/Packages/manifest.json"
     }
   ]
 }
