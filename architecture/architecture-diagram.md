@@ -41,7 +41,7 @@ graph TD
     Demo --> GGUI
     Demo --> GGUser
     Demo -->|"命中特效"| Effects
-    Demo -->|"独立启动场景"| Client
+    Demo -->|"默认首场景"| Client
     Game --> GGResource
     Game --> GGNetwork
     Game --> GGUI
@@ -64,7 +64,9 @@ graph TD
     GGUser --> SimpleJson
 ```
 
-> Demo 通过宿主适配器调用资源和网络组件，ClientStartup 依赖 Core 的代次令牌。开发快照管理启动资源，并将当前成功尝试的资源交给宿主。 [交接与释放边界](runtime-paths.md#谁调用谁拥有在哪里结束) 现行版本与包级连线见[依赖图和版本矩阵](dependency-graph.md)。下方 §2 保留当时统一接入 Core `v0.1.1` 的五个消费方及验证结果。
+> Demo 的默认首场景用 ClientStartup 编排离线和联机启动。联机按需注册 GGUser 认证阶段，成功后由同一大厅接管会话。独立功能大厅和 UGUI 仍可单独打开。[启动分支与入口图](dependency-graph.md#单机与联机接入) · [启动接线指南](technical-solution.md#客户端启动接线指南)
+
+> 现行版本与包级连线见[依赖图和版本矩阵](dependency-graph.md)。下方 §2 保留当时统一接入 Core `v0.1.1` 的五个消费方及验证结果。
 
 ---
 

@@ -255,6 +255,8 @@ flowchart TB
 
 [打开完整交互式架构图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html) · [分层架构总览](architecture/architecture-diagram.md) · [整体技术方案](architecture/technical-solution.md)
 
+Demo 默认从 ClientStartup 选择离线或联机。联机大厅接管 GGUser 会话，功能大厅和 UGUI 保留独立入口。[客户端启动接线指南](architecture/technical-solution.md#客户端启动接线指南) · [GitHub Actions 验收](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49128583320)
+
 </details>
 
 ## 模块仓库索引

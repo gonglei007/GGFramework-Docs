@@ -95,7 +95,7 @@ Demo 适配器调用 `Resources.LoadAsync<GameObject>` 作为 Groups 的读取�
 
 ```mermaid
 flowchart LR
-    Settings["Demo StartupSettings.json"] -->|"更新源、超时、重试、回退和大厅"| Host["Demo 独立启动场景"]
+    Settings["Demo StartupSettings.json"] -->|"更新源、超时、重试、回退和大厅"| Host["Demo 默认首场景<br/>ClientStartup.unity"]
     Host -->|"提供启动阶段"| Startup["ClientStartup"]
     Startup -->|"代次令牌"| Core["Core"]
     Host -->|"下载清单与 Bundle"| Transport["GGNetwork Transport"]
@@ -111,18 +111,24 @@ ClientStartup 依赖 Core，负责编排阶段、报告进度、取消和隔离�
 #### 单机与联机接入
 
 ```mermaid
-flowchart LR
-    Offline["单机宿主"] -->|"注册读档和初始化阶段"| Startup["ClientStartup"]
-    Startup -->|"唯一包依赖"| Core["Core"]
-    Online["联机宿主"] -->|"按需注册认证阶段"| Adapter["GGUser 可选启动适配包"]
-    Adapter -->|"包依赖"| Startup
-    Adapter -->|"包依赖"| Auth["GGUser Auth · GameServerSession"]
-    Online -->|"当前成功尝试的一次性交接"| Lobby["大厅接管会话并发起受保护请求"]
+flowchart TD
+    Entry["Play Showcase 或直接运行 Windows Player"] --> Scene["ClientStartup.unity"]
+    Scene --> Check["检查本地资源 · 更新并加载数据"]
+    Check -->|"离线"| Init["初始化大厅数据"]
+    Check -->|"联机"| Adapter["GGUser 可选启动适配<br/>创建并登录 GameServerSession"]
+    Adapter --> Init
+    Init -->|"当前尝试成功"| Take["宿主领取一次性交接"]
+    Take -->|"数据，联机另交接会话"| Lobby["同一体验大厅<br/>接管交接资源"]
+    Lobby -->|"成为活动场景"| Unload["卸载启动场景"]
+    Modules["Modules 菜单或显式 Player 参数"] -.->|"独立体验"| Direct["功能大厅 / UGUI Sample"]
+    Direct -.->|"UGUI 返回"| Scene
 ```
 
-单机宿主只安装 Core 和 ClientStartup。联机宿主提供渠道票据、认证传输和会话工厂，适配包为每次尝试调用工厂并登记会话。Demo 使用 GGNetwork 认证传输。只有当前尝试成功后才能领取会话交接，大厅用该会话读取受保护资料并在卸载时释放。认证失败、后续初始化失败或取消都会释放本次会话，迟到的登录结果无法恢复旧会话或推进重试。[适配包接入](https://github.com/gonglei007/GGFramework-GGUser/blob/a6ace652db0fbdc1a70ddab696833a858312f079/Startup/README.md) · [Demo 启动体验](https://github.com/gonglei007/GGFramework-Demo/blob/22abec20b6c907b5a8201bfc6c99c679badb748f/documents/client-startup-showcase.md)
+单机宿主只安装 Core 和 ClientStartup。联机宿主提供渠道票据、认证传输和会话工厂，适配包为每次尝试调用工厂并登记会话。Demo 使用 GGNetwork 认证传输。只有当前尝试成功后才能领取会话交接，大厅用该会话读取受保护资料并在卸载时释放。认证失败、后续初始化失败或取消都会释放本次会话，迟到的登录结果无法恢复旧会话或推进重试。[适配包接入](https://github.com/gonglei007/GGFramework-GGUser/blob/a6ace652db0fbdc1a70ddab696833a858312f079/Startup/README.md) · [Demo 启动体验](https://github.com/gonglei007/GGFramework-Demo/blob/ca561116681d09bef9e30c1779c9a6175a71148d/documents/client-startup-showcase.md)
 
-Demo `22abec2` 的远端 Unity `6000.7.0f1` 回归共 **11 个阶段**，Editor 和 Windows x64 Mono Player 的启动断言各 **20/20**，可选适配包测试 **5/5**。独立单机宿主只安装 Core 和 ClientStartup，也通过了 Editor 和 Windows Player 的启动验证。[远端回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49063576707) · [验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/d749f8f2318abdd67a739bab7c301369566cb028/documents/showcase-verification.md#gguser-可选启动适配验收)
+Demo `3bd235c` 将同一启动场景设为默认入口。远端 Unity `6000.7.0f1` 回归 **11/11 阶段通过**，Editor 和 Windows x64 Mono Player 启动断言各 **25/25**。两端验证默认入口、离线跳过认证、联机会话交接和退出释放。独立功能大厅冒烟在 Editor **119/119**、Player **118/118**，Player 独立 UGUI **14/14**。[启动接线指南](technical-solution.md#客户端启动接线指南) · [GitHub Actions](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49128583320) · [Demo 验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/ca561116681d09bef9e30c1779c9a6175a71148d/documents/showcase-verification.md#远端-unity-regression)
+
+此前 Demo `22abec2` 的远端回归通过 **11 个阶段**，两端启动断言各 **20/20**，可选适配包测试 **5/5**。独立单机宿主只安装 Core 和 ClientStartup，也通过了 Editor 和 Windows Player 的启动验证。[可选适配包验收](https://github.com/gonglei007/GGFramework-Demo/blob/d749f8f2318abdd67a739bab7c301369566cb028/documents/showcase-verification.md#gguser-可选启动适配验收)
 
 ## 本批源码与验收更新
 

@@ -73,7 +73,20 @@ GGFramework 是面向 Unity 游戏客户端的一组**可插拔框架模块**：
 
 各模块的职责和开发者入口见[仓库索引](../README.md#模块仓库索引)，程序集、宿主和第三方依赖以对应模块的接入文档为准。[版本矩阵与测试契约](dependency-graph.md#3-unity-版本矩阵)集中维护当前版本及验证入口。
 
-客户端启动由 GGClient 的 ClientStartup 编排。它依赖 Core 的代次令牌来隔离取消后到达的旧结果，宿主负责注入版本检查、网络、资源加载和大厅跳转等阶段。Demo 通过 JSON 配置更新和回退策略。ClientStartup `0.1.0-preview.2` 开发快照增加资源所有权登记和一次性交接。宿主在加载场景失败时释放已领取的资源，大厅加载成功后接管并在卸载时释放。 [启动依赖图](dependency-graph.md#clientstartup-的依赖与启动流程) · [资源交接和回归证据](runtime-paths.md#谁调用谁拥有在哪里结束)
+### 客户端启动接线指南
+
+Demo 的 **Play Showcase** 和 Windows Player 默认入口都打开 `ClientStartup.unity`。启动场景根据 `StartupSettings.json` 检查本地资源、更新并加载数据，再根据所选模式构建阶段。[Demo 启动配置与操作](https://github.com/gonglei007/GGFramework-Demo/blob/ca561116681d09bef9e30c1779c9a6175a71148d/documents/client-startup-showcase.md)
+
+| 路径 | 宿主接线 | 大厅收到的资源 |
+| --- | --- | --- |
+| 离线 | 单机宿主安装 Core 和 ClientStartup，注册读档、资源加载和初始化阶段。Demo 离线分支保留回环更新示例，跳过游戏服认证。 | 启动数据 |
+| 联机 | 在加载数据之后、初始化大厅之前注册 `GameServerStartup.CreateStage`。宿主提供渠道票据、会话工厂和认证传输。Demo 使用 GGNetwork 认证适配。 | 启动数据和已登录的 `GameServerSession` |
+
+阶段用 `TryOwn` 登记资源。当前尝试成功后，宿主用 `TryTakeHandoff` 领取一次性交接，加载大厅并转交数据与释放责任。场景加载失败由宿主释放交接，大厅接管后在卸载时释放。联机大厅复用会话读取受保护资料。取消或失败会释放本次尝试的资源，旧代次的异步结果无法推进重试。[启动依赖与分支图](dependency-graph.md#clientstartup-的依赖与启动流程)
+
+单独调试时，Editor 从 **GGFramework → Demo → Modules** 打开 **Play Feature Lobby** 或 **Play UGUI Sample**。Windows Player 对应 `--showcase-lobby` 和 `--ugui`。功能大厅保留各模块体验页，UGUI 的 **Back to startup** 返回默认启动场景。
+
+Demo `3bd235c` 的远端回归 **11/11 阶段通过**，Editor 和 Windows Player 启动断言各 **25/25**，独立大厅冒烟分别为 **119/119** 和 **118/118**，Player 独立 UGUI **14/14**。[GitHub Actions](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49128583320) · [验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/ca561116681d09bef9e30c1779c9a6175a71148d/documents/showcase-verification.md#远端-unity-regression)
 
 > 说明：GGUI 全仓 539 个 `.cs` 中，绝大多数属 `Assets/LocalPackages` 下的第三方包，项目自身可维护源码仅约 45 个（`Assets/Scripts` + `Demo/Scripts/Demo.cs`）。审查/改动应只针对自有源码，排除 LocalPackages、`.meta`、`Library/Temp/obj`。
 
