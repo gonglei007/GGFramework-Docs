@@ -25,6 +25,7 @@ const entryPoints = {
   'gguser.auth': 'GameServerSession',
   'gguser.auth.ggnetwork': 'GGNetworkGameServerTransport',
   'gguser.channels': 'ChannelSdkSession',
+  'gguser.startup': 'GameServerStartup',
   'ggrendering.effects': 'EffectPlayer',
   'ggclient.startup': 'StartupFlow',
 };

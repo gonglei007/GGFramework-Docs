@@ -1,7 +1,7 @@
 {
-  "revision": "f0976a2c0d220f5c6095c0fc60de59d6104e5840",
-  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/f0976a2c0d220f5c6095c0fc60de59d6104e5840/unity_project/Packages/packages-lock.json",
-  "lockSha256": "d2d6c67d96cc18f1e11cd8c9b90debf848c27c62cf90c36d348dd55edc34e28f",
+  "revision": "22abec20b6c907b5a8201bfc6c99c679badb748f",
+  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/22abec20b6c907b5a8201bfc6c99c679badb748f/unity_project/Packages/packages-lock.json",
+  "lockSha256": "82a6b2ec282f3c542b818b592ab26a8a9a00f52de5fcf3ce1d60add6a7761970",
   "packages": [
     {
       "id": "com.gonglei.ggframework.core",
@@ -182,6 +182,18 @@
       "packageVersion": "0.1.0-preview.1",
       "commitUrl": "https://github.com/gonglei007/GGFramework-GGUser/commit/f30d0c8ce2b3c7e17995469e65a0a0c2ee6957b7",
       "manifestUrl": "https://github.com/gonglei007/GGFramework-GGUser/blob/f30d0c8ce2b3c7e17995469e65a0a0c2ee6957b7/GGUser/Packages/com.gonglei.ggframework.gguser.channels/package.json"
+    },
+    {
+      "id": "com.gonglei.ggframework.gguser.startup",
+      "label": "GGUser 可选启动适配",
+      "api": "GameServerStartup",
+      "version": "https://github.com/gonglei007/GGFramework-GGUser.git?path=/Startup#a6ace652db0fbdc1a70ddab696833a858312f079",
+      "pin": "a6ace65",
+      "revision": "a6ace652db0fbdc1a70ddab696833a858312f079",
+      "direct": true,
+      "packageVersion": "0.1.0-preview.1",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGUser/commit/a6ace652db0fbdc1a70ddab696833a858312f079",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGUser/blob/a6ace652db0fbdc1a70ddab696833a858312f079/Startup/package.json"
     }
   ],
   "edges": [
@@ -295,6 +307,23 @@
       "to": "com.gonglei.ggframework.core",
       "kind": "package",
       "version": "0.2.0"
+    },
+    {
+      "from": "demo",
+      "to": "com.gonglei.ggframework.gguser.startup",
+      "kind": "host"
+    },
+    {
+      "from": "com.gonglei.ggframework.gguser.startup",
+      "to": "com.gonglei.ggframework.ggclient.startup",
+      "kind": "package",
+      "version": "0.1.0-preview.2"
+    },
+    {
+      "from": "com.gonglei.ggframework.gguser.startup",
+      "to": "com.gonglei.ggframework.gguser.auth",
+      "kind": "package",
+      "version": "0.1.0-preview.1"
     }
   ]
 }

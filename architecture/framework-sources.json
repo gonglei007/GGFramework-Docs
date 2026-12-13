@@ -42,7 +42,7 @@
   },
   {
     "repo": "GGUser",
-    "sha": "778e62c1dda4ee1ab009d56b2bae59183d1503bd",
+    "sha": "a6ace652db0fbdc1a70ddab696833a858312f079",
     "host": "GGUser/Packages/manifest.json",
     "asm": "GGUser/Assets/Scripts/GGFramework.GGUser.asmdef"
   },

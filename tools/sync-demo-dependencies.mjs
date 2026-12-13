@@ -21,6 +21,7 @@ const packageLabels = {
   'gguser.auth': ['GGUser Auth', 'GameServerSession · IGameServerTransport'],
   'gguser.auth.ggnetwork': ['GGUser GGNetwork 认证适配', 'GGNetworkGameServerTransport'],
   'gguser.channels': ['GGUser Channels', 'ChannelSdkSession'],
+  'gguser.startup': ['GGUser 可选启动适配', 'GameServerStartup'],
 };
 
 async function fetchText(url) {
