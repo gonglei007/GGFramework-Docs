@@ -171,7 +171,7 @@ flowchart TB
 下图按来源仓库分组。**深蓝色**是 Demo 宿主，**浅青色**是框架包。**实线**指向包依赖并标出声明版本，**虚线**指向 Demo 直接安装的包。节点显示实际解析版本、Git 锁定提交和关键接口。Unity 内置包和第三方依赖可在锁文件中查看。
 
 <!-- demo-dependencies:start -->
-锁文件快照 [`22abec2`](https://github.com/gonglei007/GGFramework-Demo/blob/22abec20b6c907b5a8201bfc6c99c679badb748f/unity_project/Packages/packages-lock.json)
+锁文件快照 [`ea3dd24`](https://github.com/gonglei007/GGFramework-Demo/blob/ea3dd24e48176af56894b0d680d54df40a64106f/unity_project/Packages/packages-lock.json)
 
 ```mermaid
 ---
@@ -198,7 +198,7 @@ flowchart TB
         P6["WebSocket<br/>0.1.0-preview.1 · faaf563<br/>WebSocketPomeloClient"]:::frameworkPackage
     end
     subgraph Repo3["GGFramework-GGRendering"]
-        P7["Effects<br/>0.1.0-preview.2 · 8cc91e5<br/>EffectPrefabLease"]:::frameworkPackage
+        P7["Effects<br/>0.1.0-preview.2 · 1d0365a<br/>EffectPrefabLease"]:::frameworkPackage
     end
     subgraph Repo4["GGFramework-GGResource"]
         P8["Groups<br/>0.1.0-preview.1 · 747d8a0<br/>ResourceGroups.Listen"]:::frameworkPackage

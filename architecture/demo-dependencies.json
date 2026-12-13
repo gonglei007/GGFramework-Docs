@@ -1,7 +1,7 @@
 {
-  "revision": "22abec20b6c907b5a8201bfc6c99c679badb748f",
-  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/22abec20b6c907b5a8201bfc6c99c679badb748f/unity_project/Packages/packages-lock.json",
-  "lockSha256": "82a6b2ec282f3c542b818b592ab26a8a9a00f52de5fcf3ce1d60add6a7761970",
+  "revision": "ea3dd24e48176af56894b0d680d54df40a64106f",
+  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/ea3dd24e48176af56894b0d680d54df40a64106f/unity_project/Packages/packages-lock.json",
+  "lockSha256": "30a81c6e77c42350f7b90c310c37711195259e0764f2e01a26629192e28bff94",
   "packages": [
     {
       "id": "com.gonglei.ggframework.core",
@@ -91,13 +91,13 @@
       "id": "com.gonglei.ggframework.ggrendering.effects",
       "label": "GGRendering Effects",
       "api": "EffectPrefabLease",
-      "version": "https://github.com/gonglei007/GGFramework-GGRendering.git?path=/Effects#v0.1.0-preview.2",
-      "pin": "v0.1.0-preview.2",
-      "revision": "8cc91e54ada96d399c179eb4b08923d4f9b9c848",
+      "version": "https://github.com/gonglei007/GGFramework-GGRendering.git?path=/Effects#1d0365a98800b71782f2237b720e64a0d61dd93b",
+      "pin": "1d0365a",
+      "revision": "1d0365a98800b71782f2237b720e64a0d61dd93b",
       "direct": true,
       "packageVersion": "0.1.0-preview.2",
-      "commitUrl": "https://github.com/gonglei007/GGFramework-GGRendering/commit/8cc91e54ada96d399c179eb4b08923d4f9b9c848",
-      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGRendering/blob/8cc91e54ada96d399c179eb4b08923d4f9b9c848/Effects/package.json"
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGRendering/commit/1d0365a98800b71782f2237b720e64a0d61dd93b",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGRendering/blob/1d0365a98800b71782f2237b720e64a0d61dd93b/Effects/package.json"
     },
     {
       "id": "com.gonglei.ggframework.ggresource.groups",
