@@ -168,7 +168,7 @@ Core 是 UPM 包，**仓库根即包根**（无需 `?path=`），包名 `com.gon
 
 ### 8.1 测试现状
 
-六个运行时与演示仓库都声明了 Unity 回归契约。各仓覆盖范围、契约和最近的 Demo 验收记录见[测试与 CI 现状](dependency-graph.md#4-测试与-ci-现状)。
+GGClient 的独立包测试覆盖流程执行、失败、重试、取消和释放。Demo 契约另有启动流程的 Editor 与 Windows Player 阶段。各模块的测试入口、契约和验收记录见[测试与 CI 现状](dependency-graph.md#4-测试与-ci-现状)。
 
 ### 8.2 UPM 包测试的 testables 约束
 

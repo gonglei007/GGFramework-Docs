@@ -42,3 +42,9 @@ Demo 将三包固定到准备发版的候选组合，复跑 Bundle、Editor、Pl
 Docs 汇总正式标签、最低版本、支持矩阵、迁移指南和可访问的验收证据。交互架构图更新为对应的发布快照。GGResource 的 Groups、Native AssetBundles、Version Store，以及 GGNetwork 的 WebSocket、HttpDNS 按同一清单分别进入候选。GGUser 的游戏服认证和渠道生命周期分批验收，原生登录与支付按明确支持的渠道积累真机与渠道沙箱证据。
 
 [依赖与版本矩阵](../architecture/dependency-graph.md) · [交互式架构图](../architecture/ggframework-architecture.html)
+
+## 后续发布单元 · GGClient ClientStartup
+
+**2026-12-13 补录。** ClientStartup 以已发布的预览标签 `v0.1.0-preview.1` 为迁移和回退基线，当前计入 R1。包依赖 Core `0.4.0-preview.3`，声明 Unity 6000.7。宿主负责选择网络、更新、资源加载和场景切换策略。现有证据为 Unity 6000.7.0f1 的空宿主包测试和同版本包的 Demo 组合回归。
+
+正式候选按独立包推进。先确认 `StartupFlow`、阶段及尝试上下文的稳定接口和主线程约束，再用同一候选完成干净安装、预览升级回退、独立宿主接入和 Windows Player 复验。真实产品宿主补验更新失败、回退政策、重试时的临时资源清理和场景归属。候选通过后归档构件、SHA-256、锁和测试报告，再办理授权、支持范围签署和正式入口回读。 [GGClient 验收项](release-acceptance-checklist.md#后续包-ggclient-clientstartup) · [预览包发布](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.1)

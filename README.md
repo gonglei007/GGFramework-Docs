@@ -12,7 +12,7 @@ GGFramework 跨模块架构的统一维护入口，集中记录模块职责、�
 
 ## 项目完成度
 
-核对日期 **2026-12-11**。功能完成度衡量功能交付与验证，正式发布准备度衡量本轮发布单元的放行进度。分数按已完成里程碑计算。
+核对日期 **2026-12-11**，GGClient 于 **2026-12-13** 补录。功能完成度衡量功能交付与验证，正式发布准备度衡量本轮发布单元的放行进度。分数按已完成里程碑计算。
 
 | 项目 | 功能完成度 | 正式发布准备度 | 当前阶段 | 已交付与验证 | 剩余工作 |
 | --- | --- | --- | --- | --- | --- |
@@ -21,6 +21,7 @@ GGFramework 跨模块架构的统一维护入口，集中记录模块职责、�
 | **GGNetwork** | **80%** `████████░░` | **60%** `██████░░░░` | Transport `1.0.0` 待放行。HttpDNS、WebSocket 已进入预览 | Transport 已验证 HTTPS、取消、流式下载与文件保全，并进入首批组合回归。HttpDNS 和 WebSocket 可在 Demo 使用回环服务体验。 [Transport 验收](roadmap/transport-rc1-verification.md) · [网络模块说明](https://github.com/gonglei007/GGFramework-GGNetwork/blob/193ac951935fa242d5607bdf839bb070591cda60/README.md) | 关闭 Transport 授权及正式分发验收项。HttpDNS、WebSocket 分别补独立候选证据。BestHTTP 和 EagleEye 仍需对应插件及真实服务验证。 |
 | **GGUI** | **80%** `████████░░` | **60%** `██████░░░░` | UGUI/TMP `1.0.0` 待放行。完整工程单独验收 | 独立包通过 Prefab 升级回退、多宿主隔离和图形 Player 回归。完整工程 Flight Control 示例另有 Windows Player 画面。 [UGUI/TMP 验收](roadmap/ugui-rc1-verification.md) · [完整工程示例](https://github.com/gonglei007/GGFramework-GGUI/blob/4e6812b01cdd83713e6245999117d326ebe8f1a5/README.md) | 实体键鼠待验。确认授权及正式支持范围。完整工程的 NGUI、资源接入和新增 UI 示例按各自范围验收。 |
 | **GGUser** | **60%** `██████░░░░` | **20%** `██░░░░░░░░` | 会话与渠道包已进入预览 | 游戏服认证、GGNetwork 适配和渠道 SDK 生命周期已接入 Demo，覆盖回环认证、刷新、登出及模拟支付。 [会话与测试说明](https://github.com/gonglei007/GGFramework-GGUser/blob/1c9bab33014f5710e9afed24b3803157a7b6814c/documents/game-server-session.md) | 补真实渠道真机和支付沙箱验收，推进聚合平台适配器及生产网关。 |
+| **GGClient** | **80%** `████████░░` | **20%** `██░░░░░░░░` | ClientStartup `0.1.0-preview.1` | 启动阶段、进度、失败、取消与重试已有独立包测试，Demo 已验证正常启动、损坏更新回退和迟到结果隔离。 [预览验收与正式版缺口](roadmap/release-acceptance-checklist.md#后续包-ggclient-clientstartup) | 验证真实产品宿主接线，补同一正式候选的升级回退和放行证据。 |
 | **Demo** | **100%** `██████████` | **60%** `██████░░░░` | 集成体验可用。首批组合已实测 | 单独克隆即可运行，覆盖新 UPM 集成和旧场景兼容。UGUI 焦点测试修正已合入 `main`。隔离检出使用三份 `1.0.0` 待分发包通过完整九阶段。 [体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/367e7544cbf82e1d897a0951f32b72a821f81ab6/documents/showcase-guide.md) · [组合报告](roadmap/first-wave-1.0.0-distribution-verification.md) | 待正式分发物可用后更新依赖锁，并用实际分发组合复跑。 |
 | **Docs** | **100%** `██████████` | **60%** `██████░░░░` | 文档入口已落地，持续维护 | 已纳入架构图、依赖版本矩阵、ADR、发布路线图及验收证据。 [依赖图与版本矩阵](architecture/dependency-graph.md) · [验收清单](roadmap/release-acceptance-checklist.md) | 随正式标签同步版本矩阵、依赖图及放行证据。 |
 
@@ -42,6 +43,7 @@ GGFramework 跨模块架构的统一维护入口，集中记录模块职责、�
 | GGNetwork（4/5） | 原始 HTTP 与 HTTPS 响应快照、流式下载、取消和文件保全、HttpDNS 回环解析与回退、WebSocket 回环通信与恢复 | BestHTTP 与真实 EagleEye 服务接入验收 |
 | GGUI（4/5） | UGUI/TMP 控件、Canvas 分层与页面栈、窗口租约与多宿主隔离、模态焦点自动回归和旧 UGUI Prefab 兼容 | 完整工程的 NGUI 与资源接入联合验收 |
 | GGUser（3/5） | 游戏服认证和令牌刷新、GGNetwork 认证适配、模拟渠道登录、支付与登出 | 原生渠道真机与支付沙箱、聚合平台生产网关及渠道适配 |
+| GGClient（4/5） | 有序执行与进度、失败报告与从头重试、取消及迟到结果隔离、Demo 回退及 Editor／Player 启动集成 | 真实产品宿主的启动阶段、清理及场景交接验收 |
 | Demo（5/5） | 独立克隆并启动体验大厅、安装并消费独立 UPM 包、旧场景、Prefab 与 ToLua 兼容、热更回退及异常路径示例、Windows Player 和退出生命周期回归 | 所列范围已交付 |
 | Docs（5/5） | 架构说明及交互图、依赖版本矩阵、ADR 索引与决策记录、发布路线图和验收清单、逐包与组合证据入口 | 所列范围已交付 |
 
@@ -62,6 +64,7 @@ GGFramework 跨模块架构的统一维护入口，集中记录模块职责、�
 | GGNetwork | 首批 Transport 1.0.0 | R1、R2、R3（3/5） | Transport 待授权、签署与正式分发回读。HttpDNS 和 WebSocket 各只满足 R1（1/5，20%）。 |
 | GGUI | 首批 UGUI/TMP 1.0.0 | R1、R2、R3（3/5） | 实体键鼠、分发授权和支持范围签署待确认，随后回读正式构件。 |
 | GGUser | 认证、GGNetwork 适配和渠道生命周期包 | R1（1/5） | 补独立候选与真机证据，形成并验证正式构件。 |
+| GGClient | ClientStartup 独立包 | R1（1/5） | 已有预览基线。补正式候选在独立宿主的安装、迁移回退、Player、构件和签署证据。 |
 | Demo | 首批三包集成基线 | R1、R2、R3（3/5） | 锁定获批的正式分发物后复跑、签署并同步公开入口。 |
 | Docs | 首批 1.0.0 文档快照 | R1、R2、R3（3/5） | 同步获批的 API 和支持口径，再用正式标签、锁文件与放行记录更新公开入口。 |
 
@@ -266,6 +269,7 @@ flowchart TB
 ## 文档导航
 
 - **可运行的集成体验**：[Demo 开发者体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md)。独立大厅覆盖资源分组与预算、HTTP / WebSocket / HttpDNS、UI 导航和代次令牌、SDK 与游戏服认证、Lua、音频和存档。
+  - [客户端启动体验](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md)演示正常启动、更新失败回退，以及取消后旧回调的隔离。
 
 - **架构**
   - [整体技术方案](architecture/technical-solution.md)：**统领性方案**——目标/原则、分层架构、各模块技术定位、集成机制、迁移路线、工程规范、测试/CI 与风险
@@ -280,7 +284,7 @@ flowchart TB
   - [ADR-0002 vendoring → UPM 迁移路线](adr/0002-vendoring-转-upm-迁移路线.md)
   - [ADR-0003 Phase 3 改为副本对齐](adr/0003-phase3-改为副本对齐.md)
 - **路线图 / 开发计划**
-  - [正式版发布路线图](roadmap/stable-release-roadmap.md)与[验收清单](roadmap/release-acceptance-checklist.md)。记录首批三个包的现有证据、缺口和放行条件。
+  - [正式版发布路线图](roadmap/stable-release-roadmap.md)与[验收清单](roadmap/release-acceptance-checklist.md)记录首批三个包的放行条件和后续包的验收进度。 [GGClient ClientStartup](roadmap/release-acceptance-checklist.md#后续包-ggclient-clientstartup)
   - [贴纸游戏 Unity 移植驱动的能力扩展计划](roadmap/sticker-game-unity-porting.md)：记录《贴纸小日子》移植时的能力盘点与阶段提案。后续交付的代次令牌、Audio 和 Persistence 见 [Core README](https://github.com/gonglei007/GGFramework-Core#快速开始)。
 
 ## 现状速览

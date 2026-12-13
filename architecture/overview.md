@@ -50,7 +50,7 @@ Demo 也直接使用 GGResource、GGNetwork、GGUI、GGUser、GGRendering 和 GG
 3. **asmdef 分层不一致**：GGNetwork/GGUser 有完整分层，GGResource/GGUI 自有核心落在 `Assembly-CSharp` 无边界。
 4. ~~**Unity 版本三分裂**~~（已解决）：5 个完整工程现使用 6000.7.0f1，跨仓库可在同一环境编译和测试。见 [依赖图与版本矩阵](dependency-graph.md)。
 5. **CI**：早期接线前没有自动化。目前各 Unity 仓由独立契约定义回归，范围与运行条件见[测试与 CI 现状](dependency-graph.md#4-测试与-ci-现状)。
-6. **测试覆盖按模块维护**：六个运行时与演示仓库已有 Unity 回归契约。覆盖范围和运行入口见[测试与 CI 现状](dependency-graph.md#4-测试与-ci-现状)。
+6. **测试覆盖按模块维护**。GGClient 在包内维护启动流程测试，Demo 契约提供启动阶段的 Editor 和 Windows Player 回归。各模块的覆盖范围与运行入口见[测试与 CI 现状](dependency-graph.md#4-测试与-ci-现状)。
 
 ## 6. 工程卫生约定
 

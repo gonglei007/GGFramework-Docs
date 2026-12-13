@@ -98,6 +98,17 @@
 
 [R4 签核单](first-wave-r4-signoff.md)含逐包推荐方案、取舍、签署栏和 GGUI 实体键鼠待验步骤。
 
+## 后续包 GGClient ClientStartup
+
+**2026-12-13 补录。** 以下已核验项适用于公开预览包 `0.1.0-preview.1`，锁定提交 `5f4b79b`。正式发布准备度计入 **R1（20%）**。
+
+- [x] 预览包、包清单和接入说明可访问。包声明 Unity 6000.7 及 Core `0.4.0-preview.3`，网络、资源和场景操作由宿主阶段接入。 [包清单](https://github.com/gonglei007/GGFramework-GGClient/blob/5f4b79be08f7f03ee8257a73ca8c97f7c2a173fa/ClientStartup/package.json)
+- [x] 仓库记录 Unity 6000.7.0f1 空宿主 5 项 Edit Mode 通过，覆盖阶段顺序、失败、重试、取消后迟到结果和释放中的请求失效。 [包级测试与验收记录](https://github.com/gonglei007/GGFramework-GGClient/blob/562f0ab3c6041cffcaa5a9ba42b815633ce45c9c/README.md#验收)
+- [x] Demo 固定上述预览包，在 `ce49fa0` 的远端回归中通过全部 11 个阶段，Editor 和 Windows x64 Player 的启动阶段各通过 7 项断言。覆盖正常启动、损坏更新回退及取消后旧结果隔离。 [锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/ce49fa0e273b03e7fd9c75960d5beba02859bc2c/unity_project/Packages/packages-lock.json) · [Demo 回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/48974536330)
+- [ ] R2 同一正式候选通过干净安装、从 `0.1.0-preview.1` 升级和回退、独立宿主接入、Windows Player 及真实产品宿主启动交接验收。
+- [ ] R3 核对待分发包、SHA-256、解析锁和自动回归。真实宿主记录取消、销毁和重试时的资源收尾，以及当前尝试才可触发场景切换。
+- [ ] R4、R5 确认维护人与授权，签署 API、Unity、平台和脚本后端支持范围。正式入口可用后回读最终构件及锁并复跑。
+
 ## 候选证据记录
 
 每包每轮填写一份。历史结果可以引用，标明原版本和适用范围。

@@ -41,3 +41,4 @@ sequenceDiagram
 | 序列化与动态绑定 | 现有 Prefab 和 MonoScript GUID 兼容由 GGUI 候选记录覆盖。项目自定义 Prefab、反射注册、Lua 桥接和第三方内部监听器取决于实际宿主。补证时记录资产或注册点、运行时实际类型、目标方法和释放方式。 [GGUI Prefab 验收](../roadmap/ugui-rc1-verification.md) |
 | 平台 SDK、支付和输入 | 记录宏、Unity InputModule、SDK 版本及设备，复验键鼠焦点归还，以及真机登录、登出、模拟或沙箱支付的成功、失败与取消。 |
 | 事件与后台操作 | 为长生命周期宿主记录订阅与注销、任务取消、迟到回调、线程切换及所有者销毁的顺序，结合目标端日志确认。 |
+| 产品启动 | 在真实宿主核对版本和资源阶段的取消、失败与回退，记录重试前的临时资源清理，以及当前尝试独占首屏或大厅切换的结果。 [ClientStartup 正式候选待验项](../roadmap/release-acceptance-checklist.md#后续包-ggclient-clientstartup) |
