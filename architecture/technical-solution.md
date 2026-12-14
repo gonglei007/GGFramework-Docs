@@ -88,6 +88,8 @@ Demo 的 **Play Showcase** 和 Windows Player 默认入口都打开 `ClientStart
 
 单独调试时，Editor 从 **GGFramework → Demo → Modules** 打开 **Play Feature Lobby** 或 **Play UGUI Sample**。Windows Player 对应 `--showcase-lobby` 和 `--ugui`。功能大厅保留各模块体验页，UGUI 的 **Back to startup** 返回默认启动场景。
 
+Demo `797f11c` 在 Unity `6000.7.0f1` 的远端回归 **11/11 阶段通过**，Editor 与 Windows x64 Mono Player 的启动和运行期断言各 **33/33**。两端均验证了初始化失败回滚、重启后隔离旧回调、挂起恢复、切场失败保留原场景、资料请求收到 HTTP 503 后复用交接会话重试一次成功，以及换账号时释放旧会话和场景并保留全局服务。[GitHub Actions](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49197932375) · [实际 Unity 作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49197932375/job/151349859489) · [Demo 验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/70129401183b77763ca95d87c97970f0cf294e4e/documents/showcase-verification.md#ggclient-运行期远端-unity-regression)
+
 Demo `3bd235c` 的远端回归 **11/11 阶段通过**，Editor 和 Windows Player 启动断言各 **25/25**，独立大厅冒烟分别为 **119/119** 和 **118/118**，Player 独立 UGUI **14/14**。[GitHub Actions](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49128583320) · [验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/ca561116681d09bef9e30c1779c9a6175a71148d/documents/showcase-verification.md#远端-unity-regression)
 
 > 说明：GGUI 全仓 539 个 `.cs` 中，绝大多数属 `Assets/LocalPackages` 下的第三方包，项目自身可维护源码仅约 45 个（`Assets/Scripts` + `Demo/Scripts/Demo.cs`）。审查/改动应只针对自有源码，排除 LocalPackages、`.meta`、`Library/Temp/obj`。
