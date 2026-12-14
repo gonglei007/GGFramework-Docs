@@ -1,0 +1,106 @@
+# GGFramework 功能迭代计划
+
+[当前任务与进度](project-milestone-backlog.md) · [依赖图与版本矩阵](../architecture/dependency-graph.md) · [正式版验收](release-acceptance-checklist.md)
+
+2026-12-14 建立。目标是让一个游戏从启动、加载、进入关卡，到断线恢复、切换账号和退出，全程都能复用框架。先解决资源归属，再依次交付配置、联机恢复、更新、调试和完整样例。
+
+## 迭代规则
+
+1. **开工**。从[当前任务](project-milestone-backlog.md)选取最靠前的未完成项，核对目标仓的 main、已发布包、Demo 锁文件和既有测试。把状态改为「进行中」，记录本轮要验证的用户行为。遇到阻塞时写明原因、可继续的独立任务和恢复条件。调整顺序时记录理由。
+2. **实现**。接口、测试和安装说明由所属仓维护。跨模块策略先放在 Demo 组合，通用能力再提炼为可选适配器。保持单机可用、模块可独立安装、旧场景与独立体验入口可用。涉及新仓库或强依赖变化时，先按 [ADR 模板](../adr/README.md)写清取舍。
+3. **接入**。涉及 UPM 发布时先验证包级测试、空项目安装和原地升级回退。发布后再让 Demo 固定到可公开解析的标签或提交，提交 Unity 生成的锁文件，并同步 Docs 版本矩阵。保留上一组可恢复的依赖及发布链接。
+4. **验收**。功能接入后，用独立克隆在当前 Unity 基线下跑 Editor 和 Windows Player，核对正常、失败、取消和清理路径。包级、集成、远端 CI、真机结果分开记录。没有执行的项目明确标为待验。纯文档改动检查链接、锚点和差异即可。
+5. **交接**。完成子任务后在本页勾选并附证据，在进度表更新下一项。整轮进入「待验收」后，逐条核对通过条件，齐备才改为「已完成」。历史记录追加保留。正式发布仍依[原有放行条件](stable-release-roadmap.md)执行。
+
+每项记录采用同一格式，测试明细留在对应仓库。每次在下表末尾追加一行。
+
+| 日期 | 任务编号 | 仓库与提交或标签 | 验收环境与结果链接 | 未覆盖项与回退方式 |
+| --- | --- | --- | --- | --- |
+| 2026-12-14 | 立项基线 | [Demo b3b91c9](https://github.com/gonglei007/GGFramework-Demo/commit/b3b91c9ea3863b1fd7286ac7bb6f7012560945e4) | [Unity 6000.7.0f1 回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49210889709) 11/11 阶段，启动与运行期 Editor、Windows Player 各 33/33 | 仅覆盖已有流程。I1 新用例待验，Groups 回退基线见下节。 |
+
+## I1 资源生命周期
+
+**目标**　页面返回、关卡切换和账号退出时自动归还各自的资源。其他持有者仍能使用共享对象。
+
+### 起点
+
+- [Groups 实现](https://github.com/gonglei007/GGFramework-GGResource/blob/main/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/Runtime/ResourceGroups.cs)自 [32e10dd](https://github.com/gonglei007/GGFramework-GGResource/commit/32e10dda034f54509f183889e49a5f01debedc9f) 提供 `FindAsset` 和 `AcquireAsset`。前者临时借用，后者返回 `IDisposable`。已有[替换资源与最后一次释放测试](https://github.com/gonglei007/GGFramework-GGResource/blob/main/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/Tests/Editor/ResourceGroupsTests.cs)。
+- [Demo 基线锁](https://github.com/gonglei007/GGFramework-Demo/blob/b3b91c9ea3863b1fd7286ac7bb6f7012560945e4/unity_project/Packages/packages-lock.json)的 Groups 仍为 [groups-v0.1.0-preview.1](https://github.com/gonglei007/GGFramework-GGResource/tree/groups-v0.1.0-preview.1) 对应的 `747d8a0`。用它复验兼容入口，并保留与该锁匹配的 Demo 源码。
+- [GGClient](https://github.com/gonglei007/GGFramework-GGClient) 已有会话、候选场景和退出清理能力。[Demo 运行期](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Assets/FrameworkShowcase/FrameworkShowcase.ClientRuntime.cs)负责把资源交给相应作用域。GGUI 页面由宿主绑定自己的释放动作。
+
+### 任务顺序
+
+- [ ] **I1-01 · GGResource 与 Demo**　审查缓存命中、加载中、替换、清组和退出时的回调顺序。列出各消费点的借用、持有、释放责任和缺失测试。区分资源加载请求与持有句柄，记录取消其中一个对其他请求的影响。
+- [ ] **I1-02 · GGResource**　按下表补齐缺失的包级用例和最小宿主，复验旧 `Listen`、`Retain`、`Release`。只修复可复现的缺陷，写清同步回调、空结果和清组语义。
+- [ ] **I1-03 · GGResource**　更新 Groups 包版本、安装与迁移说明、变更记录。用公开 Git 验证旧版 → 候选 → 旧版，保留锁和测试报告。发布新预览版后核对标签、包版本与实际解析提交一致。
+- [ ] **I1-04 · Demo**　固定发布版本并更新锁。检查[本地缓存与双组加载](https://github.com/gonglei007/GGFramework-Demo/tree/main/unity_project/Assets/FrameworkShowcase/ResourceGroups)和[特效加载](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Assets/FrameworkShowcase/Effects/FrameworkShowcase.Effects.cs)。即时读取用借用，跨帧使用由句柄持有。保留需要条目元数据的旧路径和兼容测试。
+- [ ] **I1-05 · Demo、GGClient、GGUI**　先用现有 API 将全局、账号、候选场景与[页面](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Assets/FrameworkShowcase/ShowcaseUguiNavigation.cs)的资源分别登记。让用户可以切页、切场、切换账号并观察持有数。只在出现通用接口缺口时修改基础包。
+- [ ] **I1-06 · Demo 与 Docs**　独立克隆跑完整回归，追加[体验验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-verification.md)。同步矩阵和依赖图，回填本轮证据，复用到[里程碑清单](project-milestone-backlog.md)，再进入 I2。
+
+### 通过条件
+
+| 层级 | 操作 | 可观察结果 |
+| --- | --- | --- |
+| 包 | 未命中、缓存命中、重复借用 | 借用不增加持有数。命中时即使同步回调，退出也能收回句柄。 |
+| 包 | 同一资源两次持有，重复释放其中一个，再替换同名资源 | 另一持有者仍能用原对象。旧对象在最后一份持有归还后恰好回收一次。 |
+| 包 | 加载失败、取消等待、清组后迟到或重复完成 | 无多余交付、无残留等待者，其他组的共享资源可用，下一次请求可成功。 |
+| 集成 | 进入页面后立即返回，再打开同一页 | 旧结果不能更新新页面。页面退出后持有数回到进入前，公共资源仍可用。 |
+| 集成 | 新关卡准备失败、取消，再成功切换 | 失败只释放候选资源，原场景可继续操作。成功后旧场景资源释放一次。 |
+| 集成 | 共享资源跨大厅与关卡，切换账号后退出 | 退出单组时另一组可用。旧账号资源清零，全局资源保持到客户端关闭。 |
+| 集成 | 单项清理抛错、重复退出 | 其他资源仍释放，错误可追踪。既有缓存、特效复用、启动及独立入口回归通过。 |
+
+回退时成组恢复 Demo 的消费代码、manifest 和锁，再核对实际解析结果。仅降级依赖会使新接口调用无法编译。
+
+## I2 配置驱动
+
+**目标**　修改配置即可改变商店商品，错误数据不会破坏已运行的商店。沿用 I1 的图标持有和页面释放规则。
+
+- [ ] **I2-01**　盘点 Demo 启动 JSON 和业务配置，确定 GGConfig 的包边界、格式与依赖。首批只做 JSON、强类型读取、按 ID 查询、重复 ID 和必填项及引用校验。
+- [ ] **I2-02**　实现候选配置全量校验、成功后一次替换和失败保留旧版本。Demo 商店展示名称、价格和异步图标。保留原启动配置的兼容读取。
+- [ ] **I2-03**　验证有效配置即时生效，错误引用、缺字段或重复 ID 时仍显示上一版，快速换表和关页后旧图标不能覆盖新商品。验证不安装资源适配器也能读取本地表。
+
+## I3 联机恢复
+
+**目标**　前台恢复和断线事件同时发生时，客户端只执行一次恢复。使用现有 [ClientRecovery](https://github.com/gonglei007/GGFramework-GGClient/tree/main/ClientRecovery)、GGUser 会话和 GGNetwork 长连接，恢复顺序由宿主指定。
+
+- [ ] **I3-01**　沿用现有 `OnApplicationPause`，合并同一会话的恢复请求。先确认会话有效，再按需重连、恢复订阅和补拉遗漏状态。离线分支无需安装 GGUser 或网络适配器。
+- [ ] **I3-02**　回环服务注入重复断线、并发 401、瞬时 503 和刷新拒绝。验证单次刷新、单次有效订阅、有限重试和返回登录。只重放明确允许的请求，登录、支付不自动重放。
+- [ ] **I3-03**　重连等待期间退出、登出或换账号，旧连接和迟到回调都不能恢复旧状态。分别记录桌面事件模拟与移动设备切后台、切网结果，真机未测时保留待验项。
+
+## I4 跨启动更新
+
+**目标**　将[启动演示](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md)中每次尝试的临时目录扩展为可选的持久化更新流程。复用 Version Store、FileDownloadClient 和 ClientStartup。
+
+- [ ] **I4-01**　GGResource 计算清单差异、所需空间和可清理版本，GGNetwork 负责传输、并发限制、进度和续传。宿主决定更新策略，隔离每次尝试的临时写入，保留上一可用版本。
+- [ ] **I4-02**　模拟部分下载后退出重开，校验远端文件身份再续传。远端变化或不支持续传时安全重下，已验证且未变化的文件不重复下载。
+- [ ] **I4-03**　验证空间不足、校验失败、激活中断都能重新启动，资源和 I2 配置保持同一可用版本。保留已有 v1 安装、v2 激活、v3 拒绝及 v2 缺失回退 v1 用例。
+
+## I5 运行时诊断
+
+**目标**　开发者能在一次运行中定位资源未释放、重试和 UI 状态问题。GGDebug 为候选模块，各包按需提供诊断快照。
+
+- [ ] **I5-01**　先展示客户端阶段、资源分组与持有者、请求重试和页面栈。再按需扩展日志、性能、音频、特效、配置与存档视图。诊断读取不得延长资源寿命。
+- [ ] **I5-02**　开发构建可注入超时、断线、Token 过期和加载失败。复现 I1、I3 的异常并核对计数恢复。验证关闭面板后订阅释放，日志不含凭据，正式构建不提供故障注入入口。
+
+## I6 完整游戏样例
+
+**目标**　在 Demo 保留各模块独立入口，新增一个最小 2D 闯关流程，验证 I1–I5 能在同一产品中配合工作。
+
+- [ ] **I6-01**　从默认启动进入大厅，配置选择关卡，加载资源并开局。用 GGUI 展示结算，GGRendering 与 Audio 提供命中反馈，Persistence 保存进度。
+- [ ] **I6-02**　离线完成一关、重开读取进度，联机中断后恢复并继续。覆盖失败重试、返回大厅和切换账号。多轮往返后资源及订阅回到基线，移除诊断模块仍可完成游戏。保留独立模块冒烟用例。
+
+## 候选清单
+
+候选项按场景选入后续迭代。进入开发前补充编号、责任仓和验收用例。新模块名称只表示提案，不表示已有仓库或可安装包。
+
+| 优先级 | 责任范围 | 下一步与验收重点 |
+| --- | --- | --- |
+| P1 | GGConfig 扩展 | 按策划需求引入 CSV、Excel 导入、代码生成、环境覆盖及多字段索引。导入错误定位到表和行。 |
+| P1 | Core、GGUI | 数据观察和绑定、虚拟列表、红点、Loading、Toast 和引导。页面退出解除订阅，复用行不残留旧数据。 |
+| P1 | GGLocalization 提案 | 文本、字体和图片随语言切换，缺键回退，旧语言资源可释放。 |
+| P1 | Core Audio | 分组音量、淡入淡出、音乐交叉切换和并发上限。暂停与场景退出后无残留声源。 |
+| P1 | GGRendering | 编排闪白、拖尾、震屏与音效反馈，取消时恢复原相机和材质状态。 |
+| P2 | Core Persistence | 多账号、多槽位、存档迁移。验证升级失败可恢复，账号之间互不可见。 |
+| P2 | GGUser | 游客绑定、渠道切换、真机登录与沙箱支付补单。重复通知只处理一次，明确渠道和设备范围。 |
+| P2 | 编辑器工具 | 从空项目选择离线或联机组合，生成可复验的配置和依赖，重复运行不覆盖用户配置。 |
+| P2 | Core、GGDebug | 比较多轮切场的内存、计时器、对象池与资源持有快照，定位未释放对象。 |

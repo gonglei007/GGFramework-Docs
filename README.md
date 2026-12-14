@@ -12,6 +12,8 @@ GGFramework 跨模块架构的统一维护入口，集中记录模块职责、�
 
 > **先体验整体框架**：[打开独立 Demo](https://github.com/gonglei007/GGFramework-Demo#快速开始)，体验资源、HTTP、UI、用户 SDK 与 Lua 的集成流程。[操作指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md) · [验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-verification.md)。
 
+**参与迭代**　从[当前任务与迭代顺序](roadmap/project-milestone-backlog.md)领取下一项工作，在[功能迭代计划](roadmap/feature-iterations.md)查看责任仓、实现边界和验收用例。正式版放行沿用[发布路线图](roadmap/stable-release-roadmap.md)。
+
 ## 项目完成度
 
 核对日期 **2026-12-11**，GGClient 的启动与运行期证据于 **2026-12-14** 更新。功能完成度衡量功能交付与验证，正式发布准备度衡量本轮发布单元的放行进度。分数按已完成里程碑计算。
@@ -310,6 +312,7 @@ Demo 默认从 ClientStartup 选择离线或联机。联机大厅接管 GGUser �
   - [ADR-0002 vendoring → UPM 迁移路线](adr/0002-vendoring-转-upm-迁移路线.md)
   - [ADR-0003 Phase 3 改为副本对齐](adr/0003-phase3-改为副本对齐.md)
 - **路线图 / 开发计划**
+  - [当前任务与里程碑](roadmap/project-milestone-backlog.md) · [功能迭代计划与验收标准](roadmap/feature-iterations.md)
   - [正式版发布路线图](roadmap/stable-release-roadmap.md)与[验收清单](roadmap/release-acceptance-checklist.md)记录首批三个包的放行条件和后续包的验收进度。 [GGClient ClientStartup](roadmap/release-acceptance-checklist.md#后续包-ggclient-clientstartup)
   - [贴纸游戏 Unity 移植驱动的能力扩展计划](roadmap/sticker-game-unity-porting.md)：记录《贴纸小日子》移植时的能力盘点与阶段提案。后续交付的代次令牌、Audio 和 Persistence 见 [Core README](https://github.com/gonglei007/GGFramework-Core#快速开始)。
 

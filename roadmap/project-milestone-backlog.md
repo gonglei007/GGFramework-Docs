@@ -1,5 +1,24 @@
 # 项目里程碑、优先任务和验收条件
 
+## 当前功能迭代
+
+**下一项工作为 I1-01**。在 GGResource 对照现有源码、测试和 Demo 锁文件，确认借用、持有与释放的边界。[查看首轮任务和验收用例](feature-iterations.md#i1-资源生命周期)。
+
+| 顺序 | 优先级 | 交付目标 | 主责 | 状态 |
+| --- | --- | --- | --- | --- |
+| [I1](feature-iterations.md#i1-资源生命周期) | P0 | 资源随页面、场景、账号退出而释放 | GGResource、Demo | 待开始 |
+| [I2](feature-iterations.md#i2-配置驱动) | P0 | 配置驱动商店，错误配置可回退 | GGConfig 提案、Demo | 待开始 |
+| [I3](feature-iterations.md#i3-联机恢复) | P0 | 前后台、认证与长连接协同恢复 | GGClient、GGUser、GGNetwork、Demo | 待开始 |
+| [I4](feature-iterations.md#i4-跨启动更新) | P0 | 资源差异更新、中断续传与跨启动回退 | GGResource、GGNetwork、Demo | 待开始 |
+| [I5](feature-iterations.md#i5-运行时诊断) | P1 | 运行时诊断与故障模拟 | GGDebug 提案、Demo | 待开始 |
+| [I6](feature-iterations.md#i6-完整游戏样例) | P1 | 一款可从启动玩到结算的 2D 游戏样例 | Demo | 待开始 |
+
+后续开发默认按表中顺序推进。每次完成一项，按[迭代规则](feature-iterations.md#迭代规则)更新下一项工作、状态和验收记录。新增需求先进入[候选清单](feature-iterations.md#候选清单)。[回到 Docs 首页](../README.md)
+
+## 正式版与既定里程碑
+
+以下优先级只用于原有里程碑验收和发布放行，可与功能迭代并行。两处涉及同一功能时复用验收记录。新增功能不改变原有完成度的分母。
+
 **核对日期 2026-12-11。** 按首页的两套完成度拆解剩余里程碑。每项完成度仍按五个等权里程碑计算，下面的子任务用于验收里程碑。功能验收与发布放行分别记录。 [首页计分依据](../README.md#项目完成度) · [正式版验收清单](release-acceptance-checklist.md)
 
 - **P0** 首批三个包和对应 Demo / Docs 的放行路径。
