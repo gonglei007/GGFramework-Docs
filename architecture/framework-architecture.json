@@ -26,7 +26,7 @@
     },
     {
       "repo": "GGClient",
-      "sha": "38de9aae6c758f72dc243c2dc6d501c01f3a95d4"
+      "sha": "655730ce3577d6776933671047d7cf565349e41f"
     }
   ],
   "packages": [
@@ -409,104 +409,104 @@
       "id": "com.gonglei.ggframework.ggclient.flow",
       "label": "GGClient ClientFlow",
       "repo": "GGClient",
-      "revision": "38de9aae6c758f72dc243c2dc6d501c01f3a95d4",
+      "revision": "655730ce3577d6776933671047d7cf565349e41f",
       "tag": "",
       "version": "0.1.0-preview.1",
       "unity": "6000.7",
       "dependencies": {
         "com.gonglei.ggframework.ggclient.runtime": "0.1.0-preview.1"
       },
-      "manifest": "https://github.com/gonglei007/GGFramework-GGClient/blob/38de9aae6c758f72dc243c2dc6d501c01f3a95d4/ClientFlow/package.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientFlow/package.json",
       "assemblies": [
         {
           "name": "GGFramework.GGClient.Flow",
           "references": [
             "GGFramework.GGClient.Runtime"
           ],
-          "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/38de9aae6c758f72dc243c2dc6d501c01f3a95d4/ClientFlow/Runtime/GGFramework.GGClient.Flow.asmdef"
+          "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientFlow/Runtime/GGFramework.GGClient.Flow.asmdef"
         }
       ],
       "api": {
         "name": "ClientFlow",
-        "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/38de9aae6c758f72dc243c2dc6d501c01f3a95d4/ClientFlow/Runtime/ClientFlow.cs"
+        "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientFlow/Runtime/ClientFlow.cs"
       }
     },
     {
       "id": "com.gonglei.ggframework.ggclient.recovery",
       "label": "GGClient ClientRecovery",
       "repo": "GGClient",
-      "revision": "38de9aae6c758f72dc243c2dc6d501c01f3a95d4",
+      "revision": "655730ce3577d6776933671047d7cf565349e41f",
       "tag": "",
       "version": "0.1.0-preview.1",
       "unity": "6000.7",
       "dependencies": {
         "com.gonglei.ggframework.ggclient.runtime": "0.1.0-preview.1"
       },
-      "manifest": "https://github.com/gonglei007/GGFramework-GGClient/blob/38de9aae6c758f72dc243c2dc6d501c01f3a95d4/ClientRecovery/package.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientRecovery/package.json",
       "assemblies": [
         {
           "name": "GGFramework.GGClient.Recovery",
           "references": [
             "GGFramework.GGClient.Runtime"
           ],
-          "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/38de9aae6c758f72dc243c2dc6d501c01f3a95d4/ClientRecovery/Runtime/GGFramework.GGClient.Recovery.asmdef"
+          "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientRecovery/Runtime/GGFramework.GGClient.Recovery.asmdef"
         }
       ],
       "api": {
         "name": "ClientRecovery",
-        "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/38de9aae6c758f72dc243c2dc6d501c01f3a95d4/ClientRecovery/Runtime/ClientRecovery.cs"
+        "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientRecovery/Runtime/ClientRecovery.cs"
       }
     },
     {
       "id": "com.gonglei.ggframework.ggclient.runtime",
       "label": "GGClient ClientRuntime",
       "repo": "GGClient",
-      "revision": "38de9aae6c758f72dc243c2dc6d501c01f3a95d4",
+      "revision": "655730ce3577d6776933671047d7cf565349e41f",
       "tag": "",
       "version": "0.1.0-preview.1",
       "unity": "6000.7",
       "dependencies": {
         "com.gonglei.ggframework.core": "0.4.0-preview.3"
       },
-      "manifest": "https://github.com/gonglei007/GGFramework-GGClient/blob/38de9aae6c758f72dc243c2dc6d501c01f3a95d4/ClientRuntime/package.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientRuntime/package.json",
       "assemblies": [
         {
           "name": "GGFramework.GGClient.Runtime",
           "references": [
             "GGFramework.Core.Runtime"
           ],
-          "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/38de9aae6c758f72dc243c2dc6d501c01f3a95d4/ClientRuntime/Runtime/GGFramework.GGClient.Runtime.asmdef"
+          "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientRuntime/Runtime/GGFramework.GGClient.Runtime.asmdef"
         }
       ],
       "api": {
         "name": "GameClient",
-        "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/38de9aae6c758f72dc243c2dc6d501c01f3a95d4/ClientRuntime/Runtime/GameClient.cs"
+        "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientRuntime/Runtime/GameClient.cs"
       }
     },
     {
       "id": "com.gonglei.ggframework.ggclient.startup",
       "label": "GGClient ClientStartup",
       "repo": "GGClient",
-      "revision": "38de9aae6c758f72dc243c2dc6d501c01f3a95d4",
+      "revision": "655730ce3577d6776933671047d7cf565349e41f",
       "tag": "",
       "version": "0.1.0-preview.2",
       "unity": "6000.7",
       "dependencies": {
         "com.gonglei.ggframework.core": "0.4.0-preview.3"
       },
-      "manifest": "https://github.com/gonglei007/GGFramework-GGClient/blob/38de9aae6c758f72dc243c2dc6d501c01f3a95d4/ClientStartup/package.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientStartup/package.json",
       "assemblies": [
         {
           "name": "GGFramework.GGClient.Startup",
           "references": [
             "GGFramework.Core.Runtime"
           ],
-          "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/38de9aae6c758f72dc243c2dc6d501c01f3a95d4/ClientStartup/Runtime/GGFramework.GGClient.Startup.asmdef"
+          "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientStartup/Runtime/GGFramework.GGClient.Startup.asmdef"
         }
       ],
       "api": {
         "name": "StartupFlow",
-        "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/38de9aae6c758f72dc243c2dc6d501c01f3a95d4/ClientStartup/Runtime/StartupFlow.cs"
+        "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientStartup/Runtime/StartupFlow.cs"
       }
     }
   ],
@@ -990,56 +990,56 @@
       "to": "com.gonglei.ggframework.ggclient.runtime",
       "kind": "package",
       "declaration": "0.1.0-preview.1",
-      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/38de9aae6c758f72dc243c2dc6d501c01f3a95d4/ClientFlow/package.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientFlow/package.json"
     },
     {
       "from": "com.gonglei.ggframework.ggclient.flow",
       "to": "com.gonglei.ggframework.ggclient.runtime",
       "kind": "assembly",
       "declaration": "GGFramework.GGClient.Runtime",
-      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/38de9aae6c758f72dc243c2dc6d501c01f3a95d4/ClientFlow/Runtime/GGFramework.GGClient.Flow.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientFlow/Runtime/GGFramework.GGClient.Flow.asmdef"
     },
     {
       "from": "com.gonglei.ggframework.ggclient.recovery",
       "to": "com.gonglei.ggframework.ggclient.runtime",
       "kind": "package",
       "declaration": "0.1.0-preview.1",
-      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/38de9aae6c758f72dc243c2dc6d501c01f3a95d4/ClientRecovery/package.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientRecovery/package.json"
     },
     {
       "from": "com.gonglei.ggframework.ggclient.recovery",
       "to": "com.gonglei.ggframework.ggclient.runtime",
       "kind": "assembly",
       "declaration": "GGFramework.GGClient.Runtime",
-      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/38de9aae6c758f72dc243c2dc6d501c01f3a95d4/ClientRecovery/Runtime/GGFramework.GGClient.Recovery.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientRecovery/Runtime/GGFramework.GGClient.Recovery.asmdef"
     },
     {
       "from": "com.gonglei.ggframework.ggclient.runtime",
       "to": "com.gonglei.ggframework.core",
       "kind": "package",
       "declaration": "0.4.0-preview.3",
-      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/38de9aae6c758f72dc243c2dc6d501c01f3a95d4/ClientRuntime/package.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientRuntime/package.json"
     },
     {
       "from": "com.gonglei.ggframework.ggclient.runtime",
       "to": "com.gonglei.ggframework.core",
       "kind": "assembly",
       "declaration": "GGFramework.Core.Runtime",
-      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/38de9aae6c758f72dc243c2dc6d501c01f3a95d4/ClientRuntime/Runtime/GGFramework.GGClient.Runtime.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientRuntime/Runtime/GGFramework.GGClient.Runtime.asmdef"
     },
     {
       "from": "com.gonglei.ggframework.ggclient.startup",
       "to": "com.gonglei.ggframework.core",
       "kind": "package",
       "declaration": "0.4.0-preview.3",
-      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/38de9aae6c758f72dc243c2dc6d501c01f3a95d4/ClientStartup/package.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientStartup/package.json"
     },
     {
       "from": "com.gonglei.ggframework.ggclient.startup",
       "to": "com.gonglei.ggframework.core",
       "kind": "assembly",
       "declaration": "GGFramework.Core.Runtime",
-      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/38de9aae6c758f72dc243c2dc6d501c01f3a95d4/ClientStartup/Runtime/GGFramework.GGClient.Startup.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientStartup/Runtime/GGFramework.GGClient.Startup.asmdef"
     },
     {
       "from": "host:GGResource",

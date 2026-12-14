@@ -186,7 +186,9 @@ const matrix = [
   ...packages.map(pkg => {
     const version = code(pkg.packageVersion);
     const sha = pkg.revision ? code(pkg.revision.slice(0, 7)) : '—';
-    return `| ${pkg.label} | ${code(pkg.id)} | ${pkg.manifestUrl ? `[${version}](${pkg.manifestUrl})` : version} | ${pkg.commitUrl ? `[${sha}](${pkg.commitUrl})` : sha} | ${pkg.direct ? '直接安装' : '传递依赖'} |`;
+    const install = pkg.direct ? '直接安装' : '传递依赖';
+    const tag = pkg.revision && /^(?:[a-z0-9-]+-)?v\d+\.\d+\.\d+(?:-[\w.-]+)?$/.test(pkg.pin) ? ' · ' + code(pkg.pin) : '';
+    return `| ${pkg.label} | ${code(pkg.id)} | ${pkg.manifestUrl ? `[${version}](${pkg.manifestUrl})` : version} | ${pkg.commitUrl ? `[${sha}](${pkg.commitUrl})` : sha} | ${install}${tag} |`;
   }),
 ].join('\n');
 

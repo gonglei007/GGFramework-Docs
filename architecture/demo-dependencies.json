@@ -1,7 +1,7 @@
 {
-  "revision": "797f11c991f63fe143a973470298fa2375922ba7",
-  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/797f11c991f63fe143a973470298fa2375922ba7/unity_project/Packages/packages-lock.json",
-  "lockSha256": "9963afc0bd1da2b0361319c7f47772b6f1618f65ebe269c6390b9985898463ca",
+  "revision": "b3b91c9ea3863b1fd7286ac7bb6f7012560945e4",
+  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/b3b91c9ea3863b1fd7286ac7bb6f7012560945e4/unity_project/Packages/packages-lock.json",
+  "lockSha256": "48539611118a4f0d45456ba9bac83d472137297f71e498dcab4e2fdce5aa10a9",
   "packages": [
     {
       "id": "com.gonglei.ggframework.core",
@@ -43,37 +43,37 @@
       "id": "com.gonglei.ggframework.ggclient.flow",
       "label": "GGClient ClientFlow",
       "api": "ClientFlow",
-      "version": "https://github.com/gonglei007/GGFramework-GGClient.git?path=/ClientFlow#38de9aae6c758f72dc243c2dc6d501c01f3a95d4",
-      "pin": "38de9aa",
-      "revision": "38de9aae6c758f72dc243c2dc6d501c01f3a95d4",
+      "version": "https://github.com/gonglei007/GGFramework-GGClient.git?path=/ClientFlow#flow-v0.1.0-preview.1",
+      "pin": "flow-v0.1.0-preview.1",
+      "revision": "655730ce3577d6776933671047d7cf565349e41f",
       "direct": true,
       "packageVersion": "0.1.0-preview.1",
-      "commitUrl": "https://github.com/gonglei007/GGFramework-GGClient/commit/38de9aae6c758f72dc243c2dc6d501c01f3a95d4",
-      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGClient/blob/38de9aae6c758f72dc243c2dc6d501c01f3a95d4/ClientFlow/package.json"
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGClient/commit/655730ce3577d6776933671047d7cf565349e41f",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientFlow/package.json"
     },
     {
       "id": "com.gonglei.ggframework.ggclient.recovery",
       "label": "GGClient ClientRecovery",
       "api": "ClientRecovery · RetryPolicy",
-      "version": "https://github.com/gonglei007/GGFramework-GGClient.git?path=/ClientRecovery#38de9aae6c758f72dc243c2dc6d501c01f3a95d4",
-      "pin": "38de9aa",
-      "revision": "38de9aae6c758f72dc243c2dc6d501c01f3a95d4",
+      "version": "https://github.com/gonglei007/GGFramework-GGClient.git?path=/ClientRecovery#recovery-v0.1.0-preview.1",
+      "pin": "recovery-v0.1.0-preview.1",
+      "revision": "655730ce3577d6776933671047d7cf565349e41f",
       "direct": true,
       "packageVersion": "0.1.0-preview.1",
-      "commitUrl": "https://github.com/gonglei007/GGFramework-GGClient/commit/38de9aae6c758f72dc243c2dc6d501c01f3a95d4",
-      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGClient/blob/38de9aae6c758f72dc243c2dc6d501c01f3a95d4/ClientRecovery/package.json"
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGClient/commit/655730ce3577d6776933671047d7cf565349e41f",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientRecovery/package.json"
     },
     {
       "id": "com.gonglei.ggframework.ggclient.runtime",
       "label": "GGClient ClientRuntime",
       "api": "GameClient · ClientScope",
-      "version": "https://github.com/gonglei007/GGFramework-GGClient.git?path=/ClientRuntime#38de9aae6c758f72dc243c2dc6d501c01f3a95d4",
-      "pin": "38de9aa",
-      "revision": "38de9aae6c758f72dc243c2dc6d501c01f3a95d4",
+      "version": "https://github.com/gonglei007/GGFramework-GGClient.git?path=/ClientRuntime#runtime-v0.1.0-preview.1",
+      "pin": "runtime-v0.1.0-preview.1",
+      "revision": "655730ce3577d6776933671047d7cf565349e41f",
       "direct": true,
       "packageVersion": "0.1.0-preview.1",
-      "commitUrl": "https://github.com/gonglei007/GGFramework-GGClient/commit/38de9aae6c758f72dc243c2dc6d501c01f3a95d4",
-      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGClient/blob/38de9aae6c758f72dc243c2dc6d501c01f3a95d4/ClientRuntime/package.json"
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGClient/commit/655730ce3577d6776933671047d7cf565349e41f",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientRuntime/package.json"
     },
     {
       "id": "com.gonglei.ggframework.ggclient.startup",
