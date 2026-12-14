@@ -1,32 +1,54 @@
-# GGFramework 架构文档（伞形仓库）
+# GGFramework
+
+<a id="ggframework-架构文档伞形仓库"></a>
 
 [![GGFramework · Unity 模块化游戏框架](images/ggframework-cover.webp)](#快速开始)
 
-GGFramework 跨模块架构的统一维护入口，集中记录模块职责、依赖关系、架构决策（ADR）、版本矩阵和演进路线。各模块自身的 API 与接入说明保留在对应仓库。
+**面向 Unity 的模块化游戏客户端开发框架**
+
+按项目需要组合客户端流程、资源管理、网络通信、UI、用户系统与渲染特效。可以先运行集成 Demo，再为自己的游戏选择独立 UPM 包。
 
 [![Unity 6000.7.0f1](https://img.shields.io/badge/Unity-6000.7.0f1-222222?logo=unity)](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/ProjectSettings/ProjectVersion.txt) [![Core stable v0.3.0](https://img.shields.io/badge/Core_stable-v0.3.0-2563eb)](https://github.com/gonglei007/GGFramework-Core/tree/v0.3.0) [![Branch main](https://img.shields.io/badge/Branch-main-64748b)](https://github.com/gonglei007/GGFramework-Docs/tree/main)
 
 ## 项目导航
 
-[Demo 体验](https://github.com/gonglei007/GGFramework-Demo) · **架构文档** · [Core](https://github.com/gonglei007/GGFramework-Core) · [GGResource](https://github.com/gonglei007/GGFramework-GGResource) · [GGNetwork](https://github.com/gonglei007/GGFramework-GGNetwork) · [GGUI](https://github.com/gonglei007/GGFramework-GGUI) · [GGUser](https://github.com/gonglei007/GGFramework-GGUser) · [GGRendering](https://github.com/gonglei007/GGFramework-GGRendering) · [GGClient](https://github.com/gonglei007/GGFramework-GGClient)
+**本页**　[快速开始](#快速开始) · [模块仓库索引](#模块仓库索引) · [模块关系](#模块关系) · [文档导航](#文档导航) · [迭代计划与路线图](#迭代计划与路线图) · [项目完成度](#项目完成度)
 
-> **先体验整体框架**：[打开独立 Demo](https://github.com/gonglei007/GGFramework-Demo#快速开始)，体验资源、HTTP、UI、用户 SDK 与 Lua 的集成流程。[操作指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md) · [验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-verification.md)。
-
-**参与迭代**　从[当前任务与迭代顺序](roadmap/project-milestone-backlog.md)领取下一项工作，在[功能迭代计划](roadmap/feature-iterations.md)查看责任仓、实现边界和验收用例。正式版放行沿用[发布路线图](roadmap/stable-release-roadmap.md)。
-
-## 模块关系
-
-[查看以框架仓库为依据的架构图](#了解架构)。
-
-Demo 大厅通过 UPM 使用 Core 与各模块的独立包。旧 `ggsource` 场景、ToLua 绑定和旧热更 Prefab 仍保留兼容代码，其中旧 HTTP 和文件下载已经共用 Transport。GGUI 完整工程也保留资源实现副本。当前消费版本、固定提交与兼容边界见 [依赖图与矩阵](architecture/dependency-graph.md#demo-独立包与兼容代码)。
-
-Demo 的命中特效通过自身适配器使用 GGResource Groups 异步取得 Prefab 租约，再交给 Effects 管理播放、回收与场景清理。 [Effects 依赖关系](architecture/dependency-graph.md#effects-的包依赖与命中特效)
+**仓库**　[Demo 体验](https://github.com/gonglei007/GGFramework-Demo) · **架构文档** · [Core](https://github.com/gonglei007/GGFramework-Core) · [GGResource](https://github.com/gonglei007/GGFramework-GGResource) · [GGNetwork](https://github.com/gonglei007/GGFramework-GGNetwork) · [GGUI](https://github.com/gonglei007/GGFramework-GGUI) · [GGUser](https://github.com/gonglei007/GGFramework-GGUser) · [GGRendering](https://github.com/gonglei007/GGFramework-GGRendering) · [GGClient](https://github.com/gonglei007/GGFramework-GGClient)
 
 ## 快速开始
 
-- **体验功能**：单独克隆 [Demo](https://github.com/gonglei007/GGFramework-Demo)，用 Unity **6000.7.0f1** 打开 `unity_project`，运行 **GGFramework → Demo → Play Showcase**。UPM 会自动获取项目锁定的包。
-- **选择模块**：在下表选择独立 UPM 包或完整工程入口。接入已有工程时，先按版本矩阵核对 manifest 中锁定的 Core 版本和模块依赖。
-- **参与维护**：本仓库维护横切方案、ADR 与路线；模块 API、工程运行方式及模块图表跟随对应模块仓库。
+准备好 Git 和 **Unity 6000.7.0f1**。只需克隆 [Demo](https://github.com/gonglei007/GGFramework-Demo#快速开始)，无需检出其他模块仓库。
+
+```bash
+git clone https://github.com/gonglei007/GGFramework-Demo.git
+```
+
+1. 在 Unity Hub 中打开 `GGFramework-Demo/unity_project`，等待 Unity Package Manager（UPM）安装锁定的依赖。
+2. 选择 **GGFramework → Demo → Play Showcase**。首次运行会生成示例 AssetBundle。
+3. 选择离线或联机进入大厅，从侧栏打开功能页，按右侧指引操作，在“操作记录”中查看回调结果。
+
+[Demo 操作指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md) · [验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-verification.md)
+
+**接入已有项目**　从[模块仓库索引](#模块仓库索引)选择独立包或完整工程，先对照[版本矩阵](architecture/dependency-graph.md#3-unity-版本矩阵)核对 Core 版本和模块依赖，再按各仓库的说明安装。
+
+## 模块仓库索引
+
+| 仓库 | 职责与集成方式 | 开发者入口 |
+| --- | --- | --- |
+| Core | 共享基础设施，独立 UPM 包 | [选择版本与快速开始](https://github.com/gonglei007/GGFramework-Core#快速开始) |
+| GGResource | 资源分组、AssetBundle 加载和版本库独立 UPM 包，另有 Loxodon 完整工程 | [选择资源接入方式](https://github.com/gonglei007/GGFramework-GGResource#快速开始) |
+| GGNetwork | HTTP、WebSocket、HttpDNS、下载，提供独立 UPM 包和完整工程入口 | [接入方式](https://github.com/gonglei007/GGFramework-GGNetwork/blob/main/documents/quickstart.md) · [HttpDNS 依赖关系](architecture/dependency-graph.md#httpdns-的包依赖与兼容入口) |
+| GGUI | UGUI 分层、页面栈与窗口独立 UPM 包，另有 NGUI 完整工程 | [选择 UI 接入方式](https://github.com/gonglei007/GGFramework-GGUI#快速开始) |
+| GGUser | 提供渠道 SDK、游戏服会话和 GGNetwork 认证适配。联机宿主可挂载独立启动适配包，把已登录会话交给大厅 | [可选启动适配包](https://github.com/gonglei007/GGFramework-GGUser/blob/a6ace652db0fbdc1a70ddab696833a858312f079/Startup/README.md) · [游戏服会话](https://github.com/gonglei007/GGFramework-GGUser/blob/main/documents/game-server-session.md) |
+| GGRendering | 场景特效的独立 UPM 预览包，管理异步获取后的播放、实例复用和场景清理 | [Effects v0.1.0-preview.2](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.2) · [上一版 v0.1.0-preview.1](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.1) · [Demo 命中特效](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/effects-showcase.md) |
+| GGClient | ClientStartup 编排启动并交接资源。ClientRuntime 管理模块与会话，可选 ClientFlow 和 ClientRecovery 处理切场与恢复 | [启动依赖图](architecture/dependency-graph.md#clientstartup-的依赖与启动流程) · [启动预览版](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.2) · [运行期接入](https://github.com/gonglei007/GGFramework-GGClient/blob/runtime-v0.1.0-preview.1/Validation/README.md) · [Demo 启动体验](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md) |
+| Demo | 独立 UPM 包集成、旧场景兼容与体验入口 | [体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md) |
+| Docs | 跨模块架构与 ADR | [技术方案](architecture/technical-solution.md) |
+
+## 模块关系
+
+[整体架构图](#了解架构) · [模块如何协作](#模块如何协作) · [Demo 接入示例](#demo-接入示例) · [版本矩阵](#版本矩阵) · [兼容性与历史演进](#现状速览)
 
 ### 了解架构
 
@@ -111,7 +133,12 @@ flowchart TB
 
 [在线框架依赖图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html#framework-graph-title) · [包与程序集清单](architecture/framework-inventory.md) · [运行时路径与证据](architecture/runtime-paths.md)
 
-#### Demo 接入示例
+### 模块如何协作
+
+- **启动与会话**　离线启动只需 Core 和 GGClient 的 ClientStartup。联机时可挂载 GGUser 启动适配包，登录成功后把会话交给大厅。GGUser 的网络适配器通过 GGNetwork Transport 发送请求。[客户端启动接线指南](architecture/technical-solution.md#客户端启动接线指南)
+- **资源与特效**　Demo 通过 GGResource Groups 异步获取命中特效的 Prefab 租约，交给 GGRendering Effects 播放和复用，退出场景时清理。[Effects 依赖关系](architecture/dependency-graph.md#effects-的包依赖与命中特效)
+
+### Demo 接入示例
 
 <details>
 <summary>查看 Demo 实际安装的包</summary>
@@ -216,50 +243,61 @@ Demo 默认从 ClientStartup 选择离线或联机。联机大厅接管 GGUser �
 
 </details>
 
-## 模块仓库索引
-
-| 仓库 | 职责与集成方式 | 开发者入口 |
-| --- | --- | --- |
-| Core | 共享基础设施，独立 UPM 包 | [选择版本与快速开始](https://github.com/gonglei007/GGFramework-Core#快速开始) |
-| GGResource | 资源分组、AssetBundle 加载和版本库独立 UPM 包，另有 Loxodon 完整工程 | [选择资源接入方式](https://github.com/gonglei007/GGFramework-GGResource#快速开始) |
-| GGNetwork | HTTP、WebSocket、HttpDNS、下载，提供独立 UPM 包和完整工程入口 | [接入方式](https://github.com/gonglei007/GGFramework-GGNetwork/blob/main/documents/quickstart.md) · [HttpDNS 依赖关系](architecture/dependency-graph.md#httpdns-的包依赖与兼容入口) |
-| GGUI | UGUI 分层、页面栈与窗口独立 UPM 包，另有 NGUI 完整工程 | [选择 UI 接入方式](https://github.com/gonglei007/GGFramework-GGUI#快速开始) |
-| GGUser | 提供渠道 SDK、游戏服会话和 GGNetwork 认证适配。联机宿主可挂载独立启动适配包，把已登录会话交给大厅 | [可选启动适配包](https://github.com/gonglei007/GGFramework-GGUser/blob/a6ace652db0fbdc1a70ddab696833a858312f079/Startup/README.md) · [游戏服会话](https://github.com/gonglei007/GGFramework-GGUser/blob/main/documents/game-server-session.md) |
-| GGRendering | 场景特效的独立 UPM 预览包，管理异步获取后的播放、实例复用和场景清理 | [Effects v0.1.0-preview.2](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.2) · [上一版 v0.1.0-preview.1](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.1) · [Demo 命中特效](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/effects-showcase.md) |
-| GGClient | ClientStartup 编排启动并交接资源。ClientRuntime 管理模块与会话，可选 ClientFlow 和 ClientRecovery 处理切场与恢复 | [启动依赖图](architecture/dependency-graph.md#clientstartup-的依赖与启动流程) · [启动预览版](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.2) · [运行期接入](https://github.com/gonglei007/GGFramework-GGClient/blob/runtime-v0.1.0-preview.1/Validation/README.md) · [Demo 启动体验](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md) |
-| Demo | 独立 UPM 包集成、旧场景兼容与体验入口 | [体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md) |
-| Docs | 跨模块架构与 ADR | [技术方案](architecture/technical-solution.md) |
+### 版本矩阵
 
 [版本矩阵](architecture/dependency-graph.md#3-unity-版本矩阵)集中记录默认分支、Unity 版本和各工程实际 Core 锁定。[Demo 实际包版本和锁定提交](architecture/dependency-graph.md#demo-独立包与兼容代码)随依赖锁同步更新。
 
+<a id="现状速览"></a>
+
+<details>
+<summary>兼容性与历史演进</summary>
+
+- Demo 大厅通过 UPM 使用 Core 与各模块的独立包。旧 `ggsource` 场景、ToLua 绑定和旧热更 Prefab 仍保留兼容代码。旧 HTTP 和文件下载已共用 Transport，GGUI 完整工程仍保留资源实现副本。[依赖图与兼容边界](architecture/dependency-graph.md#demo-独立包与兼容代码)
+- GGNetwork 与 GGUI 已移除 `Dependency/Utils`。Core 提供 GZip 文本，Demo 保留旧 Prefab 和 ToLua 兼容入口。[工具归属与兼容边界](architecture/vendoring-drift.md#2-拷贝范围)
+- Demo 通过固定标签或提交接入独立包，并在锁文件中记录实际解析版本。旧场景兼容源码及带第三方耦合的适配器按 [ADR-0003](adr/0003-phase3-改为副本对齐.md) 维护。
+- 迁移前的文件漂移和统一锁定 `v0.1.1` 的背景见[历史依赖图](architecture/dependency-graph.md#1-接线前现状源码拷贝--vendoring历史快照)与[阶段记录](architecture/technical-solution.md#6-迁移路线phase-04)。
+
+</details>
+
 ## 文档导航
 
-- **可运行的集成体验**：[Demo 开发者体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md)。独立大厅覆盖资源分组与预算、HTTP / WebSocket / HttpDNS、UI 导航和代次令牌、SDK 与游戏服认证、Lua、音频和存档。
-  - [客户端启动体验](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md)演示启动数据交接、大厅卸载释放、更新失败回退和旧回调隔离。
+### 开发指南
 
-- **架构**
-  - [整体技术方案](architecture/technical-solution.md)：**统领性方案**——目标/原则、分层架构、各模块技术定位、集成机制、迁移路线、工程规范、测试/CI 与风险
-  - [交互式项目与模块关系图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html)可切换关系证据、公开接口和关键调用链。
-  - [GGFramework 架构图](architecture/architecture-diagram.md)：分层架构总览、Phase 2 接线进度、Core 引用约束（mermaid 可视化）
-  - [整体架构概览](architecture/overview.md)：模块职责、分层、集成方式与关键结构问题
-  - [模块依赖图与版本矩阵](architecture/dependency-graph.md)：现状依赖图、目标依赖图、Unity 版本/分支/远程矩阵
-  - [源码拷贝集成与副本漂移](architecture/vendoring-drift.md)：vendoring 现状、漂移清单、危害与治理
-- **架构决策记录（ADR）**
-  - [ADR 索引与模板](adr/README.md)
-  - [ADR-0001 Core 抽为独立仓库](adr/0001-core-独立仓库.md)
-  - [ADR-0002 vendoring → UPM 迁移路线](adr/0002-vendoring-转-upm-迁移路线.md)
-  - [ADR-0003 Phase 3 改为副本对齐](adr/0003-phase3-改为副本对齐.md)
-- **路线图 / 开发计划**
-  - [当前任务与里程碑](roadmap/project-milestone-backlog.md) · [功能迭代计划与验收标准](roadmap/feature-iterations.md)
-  - [正式版发布路线图](roadmap/stable-release-roadmap.md)与[验收清单](roadmap/release-acceptance-checklist.md)记录首批三个包的放行条件和后续包的验收进度。 [GGClient ClientStartup](roadmap/release-acceptance-checklist.md#后续包-ggclient-clientstartup)
-  - [贴纸游戏 Unity 移植驱动的能力扩展计划](roadmap/sticker-game-unity-porting.md)：记录《贴纸小日子》移植时的能力盘点与阶段提案。后续交付的代次令牌、Audio 和 Persistence 见 [Core README](https://github.com/gonglei007/GGFramework-Core#快速开始)。
+- [Demo 开发者体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md)涵盖资源分组与预算、HTTP、WebSocket、HttpDNS、UI 导航、代次令牌、SDK、游戏服认证、Lua、音频和存档。
+- [客户端启动体验](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md)展示启动资源交接、初始化失败清理、更新回退和旧回调隔离。
+- 各模块的 API、安装步骤与独立示例见[模块仓库索引](#模块仓库索引)。
 
-## 现状速览
+### 架构设计
 
-- 基础类由 Core UPM 包共享，Demo 与独立模块按[版本矩阵](architecture/dependency-graph.md#3-unity-版本矩阵)固定依赖。
-- GGNetwork 与 GGUI 已移除 `Dependency/Utils`。Core 提供 GZip 文本，Demo 保留旧 Prefab 和 ToLua 兼容入口。[工具归属与兼容边界](architecture/vendoring-drift.md#2-拷贝范围)
-- 独立包的更新通过调整 Demo 的固定提交接入。旧场景兼容源码及带第三方耦合的适配器按 [ADR-0003](adr/0003-phase3-改为副本对齐.md) 维护。
-- 迁移前的文件漂移和统一锁定 `v0.1.1` 的背景见[历史依赖图](architecture/dependency-graph.md#1-接线前现状源码拷贝--vendoring历史快照)与[阶段记录](architecture/technical-solution.md#6-迁移路线phase-04)。
+| 想了解什么 | 推荐文档 |
+| --- | --- |
+| 模块分层、职责和接入方式 | [整体架构概览](architecture/overview.md) · [分层架构图](architecture/architecture-diagram.md) |
+| 包依赖、版本选择和运行时调用链 | [交互式项目与模块关系图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html) · [模块依赖图与版本矩阵](architecture/dependency-graph.md) |
+| 工程规范、迁移步骤和测试策略 | [整体技术方案](architecture/technical-solution.md) · [源码拷贝集成与副本漂移](architecture/vendoring-drift.md) |
+
+### 架构决策记录（ADR）
+
+跨模块决策统一记录在 [ADR 索引与模板](adr/README.md)中。
+
+- [ADR-0001 Core 抽为独立仓库](adr/0001-core-独立仓库.md)
+- [ADR-0002 从源码副本迁移到 UPM](adr/0002-vendoring-转-upm-迁移路线.md)
+- [ADR-0003 Phase 3 调整为副本对齐](adr/0003-phase3-改为副本对齐.md)
+
+## 迭代计划与路线图
+
+从[当前任务与里程碑](roadmap/project-milestone-backlog.md)查看进度和下一项工作。各轮的责任仓库、任务清单与验收标准由[功能迭代计划](roadmap/feature-iterations.md)统一维护。
+
+| 迭代 | 开发目标 | 预期体验 |
+| --- | --- | --- |
+| [I1](roadmap/feature-iterations.md#i1-资源生命周期) | 资源生命周期自动管理 | 关闭页面、切场或切换账号时释放各自的资源，共享资源继续可用。 |
+| [I2](roadmap/feature-iterations.md#i2-配置驱动) | 游戏配置驱动 | 修改配置即可更新商店，配置出错时保留上一版。 |
+| [I3](roadmap/feature-iterations.md#i3-联机恢复) | 联机恢复 | 回到前台时恢复会话与长连接，避免重复订阅。 |
+| [I4](roadmap/feature-iterations.md#i4-跨启动更新) | 跨启动资源更新 | 中断后重开可续传，校验失败可回退。 |
+| [I5](roadmap/feature-iterations.md#i5-运行时诊断) | 运行时调试 | 在开发构建中查看资源持有、网络重试与页面栈，模拟故障。 |
+| [I6](roadmap/feature-iterations.md#i6-完整游戏样例) | 完整 2D 游戏样例 | 从启动进入关卡，完成结算并在重开后读取进度。 |
+
+- **正式版发布**　[发布路线图](roadmap/stable-release-roadmap.md)与[验收清单](roadmap/release-acceptance-checklist.md)记录首批三个包的放行条件和后续包的验收进度。[GGClient ClientStartup 验收](roadmap/release-acceptance-checklist.md#后续包-ggclient-clientstartup)
+- **历史提案**　[贴纸游戏 Unity 移植驱动的能力扩展计划](roadmap/sticker-game-unity-porting.md)记录《贴纸小日子》移植时的需求。后续交付的代次令牌、Audio 和 Persistence 见 [Core README](https://github.com/gonglei007/GGFramework-Core#快速开始)。
 
 ## 项目完成度
 
