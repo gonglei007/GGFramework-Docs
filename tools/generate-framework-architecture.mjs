@@ -28,6 +28,9 @@ const entryPoints = {
   'gguser.startup': 'GameServerStartup',
   'ggrendering.effects': 'EffectPlayer',
   'ggclient.startup': 'StartupFlow',
+  'ggclient.runtime': 'GameClient',
+  'ggclient.flow': 'ClientFlow',
+  'ggclient.recovery': 'ClientRecovery',
 };
 
 function remote(repo, sha, path) {

@@ -22,7 +22,7 @@ graph TD
         GGUI["GGUI<br/>UI 框架"]
         GGUser["GGUser<br/>用户系统"]
         Effects["GGRendering<br/>Effects 场景特效"]
-        Client["GGClient<br/>ClientStartup 启动编排"]
+        Client["GGClient<br/>启动与运行期<br/>流程切换和恢复"]
     end
 
     subgraph L2["基础设施层（单一源）"]

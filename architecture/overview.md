@@ -22,7 +22,7 @@ GGFramework 是面向 Unity 游戏客户端的一组**可插拔框架模块**，
 | **GGUI** | UI 框架 | 自有命名空间 | 自有核心落在 `Assembly-CSharp` |
 | **GGUser** | 用户系统、UID 持久化 | `GGFramework.GGUser` 系 | 完整分层 |
 | **GGRendering** | 特效播放、实例复用、摄像机与全屏动效 | `GGFramework.GGRendering.Effects` | 独立 Effects UPM 包 |
-| **GGClient** | 编排启动阶段、进度、失败、取消和重试 | `GGFramework.GGClient.Startup` | 独立 ClientStartup UPM 包，依赖 Core |
+| **GGClient** | 编排启动与交接，管理运行期模块、会话、流程切换和恢复 | `GGFramework.GGClient.Startup`、`.Runtime`、`.Flow`、`.Recovery` | Startup 与 Runtime 各自依赖 Core，Flow 与 Recovery 依赖 Runtime |
 | **Demo** | 集成演示 | **全局命名空间**（`TaskSystem` 经 `using GGFramework.GGTask` 引入 Core） | 扁平，无分层 |
 
 ## 4. 集成方式：接线前 vs 当前

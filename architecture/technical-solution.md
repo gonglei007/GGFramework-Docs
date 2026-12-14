@@ -84,6 +84,8 @@ Demo 的 **Play Showcase** 和 Windows Player 默认入口都打开 `ClientStart
 
 阶段用 `TryOwn` 登记资源。当前尝试成功后，宿主用 `TryTakeHandoff` 领取一次性交接，加载大厅并转交数据与释放责任。场景加载失败由宿主释放交接，大厅接管后在卸载时释放。联机大厅复用会话读取受保护资料。取消或失败会释放本次尝试的资源，旧代次的异步结果无法推进重试。[启动依赖与分支图](dependency-graph.md#clientstartup-的依赖与启动流程)
 
+大厅在 ClientRuntime 中依次注册资源、界面与网络模块。交接对象登记在 `GameClient.Session`。换账号先尝试登出，再释放旧会话与场景。重启和退出还会逆序清理客户端模块。ClientFlow 在新场景准备成功前保留旧场景。ClientRecovery 合并同类恢复请求，资料读取遇到 503 可有限重试，认证失效时由 GGUser 和宿主处理重新登录。[运行期接入](https://github.com/gonglei007/GGFramework-GGClient/blob/38de9aae6c758f72dc243c2dc6d501c01f3a95d4/ClientRuntime/README.md) · [Demo 操作步骤](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md#运行切场与恢复)
+
 单独调试时，Editor 从 **GGFramework → Demo → Modules** 打开 **Play Feature Lobby** 或 **Play UGUI Sample**。Windows Player 对应 `--showcase-lobby` 和 `--ugui`。功能大厅保留各模块体验页，UGUI 的 **Back to startup** 返回默认启动场景。
 
 Demo `3bd235c` 的远端回归 **11/11 阶段通过**，Editor 和 Windows Player 启动断言各 **25/25**，独立大厅冒烟分别为 **119/119** 和 **118/118**，Player 独立 UGUI **14/14**。[GitHub Actions](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49128583320) · [验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/ca561116681d09bef9e30c1779c9a6175a71148d/documents/showcase-verification.md#远端-unity-regression)
@@ -162,7 +164,7 @@ Core 是 UPM 包，**仓库根即包根**（无需 `?path=`），包名 `com.gon
 | GGResource / GGNetwork / GGUI | 6000.7.0f1 | main |
 | GGUser | 6000.7.0f1 | main |
 | GGRendering | Effects 回归宿主 6000.7.0f1；包声明 6000.3+ | main |
-| GGClient | ClientStartup 包声明 6000.7；空宿主验证使用 6000.7.0f1 | main |
+| GGClient | 四个独立包均声明 6000.7，空宿主验证使用 6000.7.0f1 | main |
 | Demo | 6000.7.0f1 | main |
 
 ### 7.3 生成物治理
