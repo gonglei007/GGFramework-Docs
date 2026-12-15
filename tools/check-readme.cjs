@@ -21,13 +21,28 @@ async function audit(page, url) {
   const core = packages.find(pkg => pkg.id === 'com.gonglei.ggframework.core');
   assert.equal(await link('Core v' + core.packageVersion).getAttribute('href'), core.manifestUrl || source);
   const body = await article.innerText();
-  for (const step of ['Play Showcase', '1 → 2 → 1 → 0', 'e2a7586', '6000.3.13f1']) {
+  for (const step of ['Play Showcase', 'Start offline · activate v2', '加载 / 获取引用', '释放一个引用', '1 → 2 → 1 → 0', 'e2a7586', '6000.3.13f1']) {
     assert.ok(body.includes(step), 'Missing ' + step);
   }
   for (const name of ['GGFramework · Unity 模块化游戏框架', 'Windows Player 开发者体验大厅']) {
     const img = article.getByRole('img', { name, exact: true });
     await img.scrollIntoViewIfNeeded();
     await page.waitForFunction(el => el.complete && el.naturalWidth > 0, await img.elementHandle());
+  }
+  const demo = 'https://github.com/gonglei007/GGFramework-Demo';
+  const lobby = article.getByRole('img', { name: 'Windows Player 开发者体验大厅', exact: true });
+  const photo = await lobby.evaluate(img => ({
+    src: img.dataset.canonicalSrc || img.src,
+    href: decodeURIComponent(img.closest('a').href),
+    width: img.naturalWidth,
+    height: img.naturalHeight,
+  }));
+  assert.match(photo.src, /^https:\/\/raw\.githubusercontent\.com\/gonglei007\/GGFramework-Demo\/[0-9a-f]{40}\/documents\/images\/demo-6000\.7\/lobby\.png$/);
+  assert.ok(photo.width >= 1200 && photo.height >= 720);
+  assert.equal(photo.href, demo + '#快速开始');
+  for (const [label, anchor] of [['Demo 工程', 'readme'], ['按模块查看操作', '体验模块'],
+    ['Unity 6000.7.0f1 · Windows Player 实拍', '功能截图']]) {
+    assert.equal(decodeURIComponent(await link(label).getAttribute('href')), demo + '#' + anchor);
   }
   for (const name of modules) {
     const target = new URL(await link(name).getAttribute('href'), repo);
@@ -40,6 +55,10 @@ async function audit(page, url) {
   for (const [width, height] of [[1440, 900], [390, 844], [320, 740]]) {
     await page.setViewportSize({ width, height });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert.ok(await lobby.evaluate(img => {
+      const r = img.getBoundingClientRect();
+      return r.width > 0 && r.left >= 0 && r.right <= innerWidth;
+    }));
     for (const [name, section] of links) {
       await link(name).click();
       await page.waitForFunction(el => {
@@ -56,6 +75,12 @@ async function audit(page, url) {
       assert.ok(accessible, name + ' at ' + width + 'px');
     }
     console.log(url, width, 'OK');
+  }
+  // Check cross-repository navigation on the deployed homepage.
+  if (url.endsWith('#readme')) {
+    await link('按模块查看操作').click();
+    await heading('体验模块').waitFor();
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
   }
   await link('六篇实践导读').click();
   await heading('从知识点到 Unity 工程：GGFramework 实践导读').waitFor();
