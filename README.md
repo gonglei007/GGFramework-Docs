@@ -18,10 +18,12 @@
 
 ## 运行效果
 
-[![Windows Player 开发者体验大厅](https://raw.githubusercontent.com/gonglei007/GGFramework-Demo/b3b91c9ea3863b1fd7286ac7bb6f7012560945e4/documents/images/showcase-current.jpg)](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md)
+[![Windows Player 开发者体验大厅](https://raw.githubusercontent.com/gonglei007/GGFramework-Demo/1a2fbae604248d26aad50dd7479a6a94e6733a97/documents/images/demo-6000.7/lobby.png)](https://github.com/gonglei007/GGFramework-Demo#快速开始)
 
-- **资源**　重复加载和释放同一资源，观察引用计数与缓存变化。
-- **HTTP**　模拟服务返回 503，比较取消、重试和重新发送正常请求的结果。
+[Unity 6000.7.0f1 · Windows Player 实拍](https://github.com/gonglei007/GGFramework-Demo#功能截图) · [按模块查看操作](https://github.com/gonglei007/GGFramework-Demo#体验模块)
+
+- **资源管理**　重复加载和释放同一资源，观察引用计数与缓存变化。
+- **HTTP 网络**　模拟服务返回 503，比较取消、重试和重新发送正常请求的结果。
 - **[客户端流程](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md#运行切场与恢复)**　挂起再恢复，观察切场失败后如何回退。
 
 ## 快速开始
@@ -43,12 +45,12 @@ git clone https://github.com/gonglei007/GGFramework-Demo.git
 ```
 
 1. 在 Unity Hub 中打开 `GGFramework-Demo/unity_project`，等待 UPM 安装锁定的依赖。
-2. 选择 **GGFramework → Demo → Play Showcase**。首次运行会生成示例 AssetBundle。
-3. 在启动场景选择**离线**，进入大厅。完成包解析后，离线体验无需公网业务服务。
+2. 选择 **GGFramework → Demo → Play Showcase**。缺少示例清单时，菜单会自动构建示例 Bundle。
+3. 点击 **Start offline · activate v2**，从本机回环服务获取更新，跳过游戏服认证进入大厅。
 
 ### 第一次验证
 
-在侧栏打开**资源**页，连续加载同一资源两次，再释放两次。查看「操作记录」，引用计数应依次为 **1 → 2 → 1 → 0**，最后移除缓存。「资源预算 / 队列」是另一个示例。
+在侧栏打开 **资源管理**，点「加载 / 获取引用」，等加载完成后再点一次。接着点两次「释放一个引用」。查看「操作记录」，引用计数应依次为 **1 → 2 → 1 → 0**，最后移除缓存。「资源预算 / 队列」是另一个示例。
 
 [Demo 操作指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md#操作与预期结果) · [验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-verification.md)
 
