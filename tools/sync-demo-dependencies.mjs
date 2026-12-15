@@ -192,16 +192,26 @@ const matrix = [
   }),
 ].join('\n');
 
-function replaceBlock(file, contents) {
-  const existing = readFileSync(new URL(file, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
-  const pattern = /<!-- demo-dependencies:start -->\n[\s\S]*?\n<!-- demo-dependencies:end -->/g;
-  if ([...existing.matchAll(pattern)].length !== 1) throw new Error(`Expected one generated block in ${file}`);
-  return existing.replace(pattern, () => `<!-- demo-dependencies:start -->\n${contents}\n<!-- demo-dependencies:end -->`);
+function replaceBlock(file, contents, block = 'demo-dependencies', input) {
+  const existing = input ?? readFileSync(new URL(file, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+  const start = `<!-- ${block}:start -->`;
+  const end = `<!-- ${block}:end -->`;
+  const from = existing.indexOf(start);
+  const to = existing.indexOf(end);
+  if (from < 0 || to < from || from !== existing.lastIndexOf(start) || to !== existing.lastIndexOf(end)) {
+    throw new Error(`Expected one ${block} block in ${file}`);
+  }
+  return existing.slice(0, from) + [start, contents, end].join('\n') + existing.slice(to + end.length);
 }
+
+const core = packages.find(pkg => pkg.id === prefix + 'core');
+if (!core) throw new Error('Demo lock has no Core package');
+const coreSummary = `Demo 锁定 [Core v${core.packageVersion}](${core.manifestUrl || source})，由 UPM 自动安装。`;
+const readme = replaceBlock('../README.md', mermaid);
 
 const html = `<script id="demo-dependencies" type="application/json">\n${json.replaceAll('<', '\\u003c')}\n</script>`;
 const output = new Map([
-  ['../README.md', replaceBlock('../README.md', mermaid)],
+  ['../README.md', replaceBlock('../README.md', coreSummary, 'demo-core', readme)],
   ['../architecture/ggframework-architecture.html', replaceBlock('../architecture/ggframework-architecture.html', html)],
   ['../architecture/dependency-graph.md', replaceBlock('../architecture/dependency-graph.md', matrix)],
   [graphFile, json + '\n'],
