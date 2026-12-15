@@ -2,15 +2,15 @@
 
 <a id="ggframework-架构文档伞形仓库"></a>
 
-**面向 Unity 游戏的模块化客户端框架**
+**Unity 模块化游戏客户端框架**
 
-可以只接入一个 Unity 包（UPM），也可以在集成 Demo 里观察多个模块如何协作。比如，切换场景时由谁释放资源？网络请求失败后如何恢复？
+按需接入独立 UPM 包，或在集成 Demo 中观察资源释放、网络重试和切场恢复。
 
-这里是架构与接入文档中心。要运行示例，请克隆 [Demo 工程](https://github.com/gonglei007/GGFramework-Demo#readme)。各模块源码见下方索引。
+本仓库提供架构与接入文档。运行示例请克隆 [Demo 工程](https://github.com/gonglei007/GGFramework-Demo#readme)。
 
 <a id="项目导航"></a>
 
-**[运行 Demo](#快速开始) · [选择模块](#模块仓库索引)**　[架构](#模块关系) · [实践](#工程实践)
+**[运行 Demo](#快速开始)** · [选择模块](#模块仓库索引) · [架构](#模块关系) · [实践](#工程实践)
 
 <p align="center">
   <a href="#快速开始"><img src="images/ggframework-cover.webp" width="560" alt="GGFramework · Unity 模块化游戏框架"></a>
