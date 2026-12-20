@@ -169,7 +169,7 @@ Core 是 UPM 包，**仓库根即包根**（无需 `?path=`），包名 `com.gon
 | GGUser | 6000.7.0f1 | main |
 | GGRendering | Effects 回归宿主 6000.7.0f1；包声明 6000.3+ | main |
 | GGAudio | 独立 UPM 包声明 2021.3+，空宿主 Play Mode 使用 6000.7.0f1 | main |
-| GGData | Persistence、SecureStorage 声明 2021.3+，Validation 双包回归使用 6000.7.0f1 | main |
+| GGData | Config、Persistence、SecureStorage 声明 2021.3+，Validation 三包回归使用 6000.7.0f1 | main |
 | GGClient | 四个独立包均声明 6000.7，空宿主验证使用 6000.7.0f1 | main |
 | Demo | 6000.7.0f1 | main |
 

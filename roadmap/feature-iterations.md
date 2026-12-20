@@ -19,6 +19,7 @@
 | 2026-12-14 | 立项基线 | [Demo b3b91c9](https://github.com/gonglei007/GGFramework-Demo/commit/b3b91c9ea3863b1fd7286ac7bb6f7012560945e4) | [Unity 6000.7.0f1 回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49210889709) 11/11 阶段，启动与运行期 Editor、Windows Player 各 33/33 | 仅覆盖已有流程。I1 新用例待验，Groups 回退基线见下节。 |
 | 2026-12-20 | GGAudio 独立发布 | [GGAudio v0.1.0-preview.2](https://github.com/gonglei007/GGFramework-GGAudio/releases/tag/v0.1.0-preview.2) · [ADR-0004](../adr/0004-ggaudio-独立仓库.md) | Unity 6000.7.0f1，[独立包 Play Mode 15/15](https://github.com/gonglei007/GGFramework-GGAudio/actions/runs/50596344044)，[Demo Editor 与 Windows Player](https://github.com/gonglei007/GGFramework-Demo/blob/d7df814badcafa1297f0e7b5679bde265845ff37/documents/showcase-verification.md#ggaudio-独立包回归) | 未复验移动端。恢复迁移前的 Demo 清单和锁文件。 |
 | 2026-12-20 | GGData 双包迁移 | [Persistence 预览版](https://github.com/gonglei007/GGFramework-GGData/releases/tag/persistence-v0.1.0-preview.2) · [ADR-0005](../adr/0005-ggdata-双包与发布边界.md) | Unity 6000.7.0f1，[Edit Mode 22/22 与 Windows Player 4/4](https://github.com/gonglei007/GGFramework-GGData/actions/runs/50602025785)、[Demo 11/11](https://github.com/gonglei007/GGFramework-Demo/blob/aaf2e45b09cf3832322e4a8f4f13c50d6a9b0fd3/documents/showcase-verification.md#ggdata-persistence-独立包回归) | SecureStorage 尚未完成移动端真机验证。按[迁移说明](https://github.com/gonglei007/GGFramework-GGData#安装与迁移)回退。 |
+| 2026-12-20 | I2-01～03 配置商店 | [Config 独立标签](https://github.com/gonglei007/GGFramework-GGData/releases/tag/config-v0.1.0-preview.1) · [Demo](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/documents/config-shop.md) | Unity 6000.7.0f1，[GGData 三包 40/40 与 Player 5/5](https://github.com/gonglei007/GGFramework-GGData/actions/runs/50606229717) · [Demo 独立克隆 11/11](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/documents/showcase-verification.md#ggdata-config-配置商店) | 未验移动端。还原 Demo `aaf2e45` 的消费代码、资源、清单与锁。 |
 
 ## I1 资源生命周期
 
@@ -55,11 +56,15 @@
 
 ## I2 配置驱动
 
+**已完成**　按本轮指定优先交付独立 Config。I1 尚未整体完成，商店使用现有 Groups `Listen(retain: true)` 管理图标，后续仍从 I1-01 继续。Config 只依赖 Unity Newtonsoft JSON，不介入加载或存档。保留启动 JSON、特效配方与资源缓存示例原有格式。
+
+[Config 使用说明](https://github.com/gonglei007/GGFramework-GGData/blob/594e914e028749bb8a80cf11234a88ebeee1644b/Config/README.md) · [商店与错误表](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/documents/config-shop.md) · [安装、回退与双端验收](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/documents/showcase-verification.md#ggdata-config-配置商店)
+
 **目标**　修改配置即可改变商店商品，错误数据不会破坏已运行的商店。沿用 I1 的图标持有和页面释放规则。
 
-- [ ] **I2-01**　盘点 Demo 启动 JSON 和业务配置，在 GGData 仓库确定 Config 独立包的边界、格式与依赖。首批只做 JSON、强类型读取、按 ID 查询、重复 ID 和必填项及引用校验。
-- [ ] **I2-02**　实现候选配置全量校验、成功后一次替换和失败保留旧版本。Demo 商店展示名称、价格和异步图标。保留原启动配置的兼容读取。
-- [ ] **I2-03**　验证有效配置即时生效，错误引用、缺字段或重复 ID 时仍显示上一版，快速换表和关页后旧图标不能覆盖新商品。验证不安装资源适配器也能读取本地表。
+- [x] **I2-01**　盘点 Demo 启动 JSON 和业务配置，在 GGData 仓库确定 Config 独立包的边界、格式与依赖。首批只做 JSON、强类型读取、按 ID 查询、重复 ID 和必填项及引用校验。
+- [x] **I2-02**　实现候选配置全量校验、成功后一次替换和失败保留旧版本。Demo 商店展示名称、价格和异步图标。保留原启动配置的兼容读取。
+- [x] **I2-03**　验证有效配置即时生效，错误引用、缺字段或重复 ID 时仍显示上一版，快速换表和关页后旧图标不能覆盖新商品。验证不安装资源适配器也能读取本地表。
 
 ## I3 联机恢复
 

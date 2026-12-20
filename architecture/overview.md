@@ -23,7 +23,7 @@ GGFramework 是面向 Unity 游戏客户端的一组**可插拔框架模块**，
 | **GGUser** | 用户系统、UID 持久化 | `GGFramework.GGUser` 系 | 完整分层 |
 | **GGRendering** | 特效播放、实例复用、摄像机与全屏动效 | `GGFramework.GGRendering.Effects` | 独立 Effects UPM 包 |
 | **[GGAudio](https://github.com/gonglei007/GGFramework-GGAudio)** | 音效声部、音乐、临时片段与 WAV | `GGFramework.Core.Audio` | `GGFramework.Core.Audio.Runtime`，仅依赖 Unity Audio |
-| **[GGData](https://github.com/gonglei007/GGFramework-GGData)** | 存档与可选安全存储 | `GGFramework.Core.Persistence`、`GGFramework.Core.SecureStorage` | Persistence 可单装，SecureStorage 依赖前者和 Android JNI |
+| **[GGData](https://github.com/gonglei007/GGFramework-GGData)** | 配置表、存档与可选安全存储 | `GGFramework.GGData.Config`、`GGFramework.Core.Persistence`、`GGFramework.Core.SecureStorage` | Config 仅需 Newtonsoft JSON。Persistence 可单装，SecureStorage 依赖 Persistence 和 Android JNI |
 | **GGClient** | 编排启动与交接，管理运行期模块、会话、流程切换和恢复 | `GGFramework.GGClient.Startup`、`.Runtime`、`.Flow`、`.Recovery` | Startup 与 Runtime 各自依赖 Core，Flow 与 Recovery 依赖 Runtime |
 | **Demo** | 集成演示 | **全局命名空间**（`TaskSystem` 经 `using GGFramework.GGTask` 引入 Core） | 扁平，无分层 |
 
@@ -43,7 +43,7 @@ GGFramework 是面向 Unity 游戏客户端的一组**可插拔框架模块**，
 
 以 `GGFramework-Core` 为单一源包，**5 个消费方（GGResource/GGUI/GGNetwork/GGUser/Demo）均已**经 UPM git URL 引用 Core，实际版本见[版本矩阵](dependency-graph.md#3-unity-版本矩阵)，并**删除本地 `Singleton`/`CoroutineUtil`/`TaskSystem` 副本**，基础三类漂移已根除。Core 也提供 `GZipText`，供完整 GGNetwork 和 Demo 的旧网络入口复用。GGNetwork 与 GGUI 的普通日志走 Unity，Demo 的旧日志与 ZIP 入口继续兼容原 Prefab 和 ToLua。[当前工具归属](vendoring-drift.md#2-拷贝范围)
 
-Demo 也直接使用 GGResource、GGNetwork、GGUI、GGUser、GGRendering、GGAudio、GGData Persistence 和 GGClient 的独立包。各包职责、固定提交和遗留兼容范围见 [Demo 独立包与兼容代码](dependency-graph.md#demo-独立包与兼容代码)。
+Demo 也直接使用 GGResource、GGNetwork、GGUI、GGUser、GGRendering、GGAudio、GGData Config、GGData Persistence 和 GGClient 的独立包。各包职责、固定提交和遗留兼容范围见 [Demo 独立包与兼容代码](dependency-graph.md#demo-独立包与兼容代码)。
 
 ## 5. 关键结构性问题（治理清单）
 

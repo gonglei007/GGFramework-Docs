@@ -2,7 +2,7 @@
 
 [返回框架首页](../README.md) · [Demo 依赖图与版本矩阵](../architecture/dependency-graph.md#demo-独立包与兼容代码) · [功能与发布里程碑](project-status.md)
 
-2026-12-20 核对。GGFramework 整体处于**公开预览**阶段。9 个模块仓库共维护 22 个独立包或导出方案，18 个有公开版本标签，1 个通过固定提交提供预览，另有 3 个处于实验阶段。Demo 与 Docs 分别作为集成体验和文档入口持续更新。
+2026-12-20 核对。GGFramework 整体处于**公开预览**阶段。9 个模块仓库共维护 23 个独立包或导出方案，19 个有公开版本标签，1 个通过固定提交提供预览，另有 3 个处于实验阶段。Demo 与 Docs 分别作为集成体验和文档入口持续更新。
 
 [Core](#core) · [GGData](#ggdata) · [GGClient](#ggclient) · [GGResource](#ggresource) · [GGNetwork](#ggnetwork) · [GGUI](#ggui) · [GGUser](#gguser) · [GGRendering](#ggrendering) · [GGAudio](#ggaudio) · [首批候选](#首批候选)
 
@@ -10,7 +10,7 @@
 
 - **稳定版**适合按该版本的 API 与支持范围接入。**公开预览**和**源码预览**可供试用，升级前请核对变更和回退路径。**实验性**包尚未独立发布。
 - **公开标签**链接到对应标签下的包清单。无标签时可查看源码清单，但清单中的版本号本身不表示已发布。表内包名下方是包 ID 去掉 `com.gonglei.ggframework.` 后的部分。
-- **Demo** 列显示实际安装的版本与提交。相同版本号可能对应不同代码。复现实例时使用 [Demo 锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/aaf2e45b09cf3832322e4a8f4f13c50d6a9b0fd3/unity_project/Packages/packages-lock.json)，不要直接以最新标签替换。
+- **Demo** 列显示实际安装的版本与提交。相同版本号可能对应不同代码。复现实例时使用 [Demo 锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/unity_project/Packages/packages-lock.json)，不要直接以最新标签替换。
 
 ## Core
 
@@ -25,9 +25,12 @@
 | 独立包 | 成熟度 | 公开标签 | 源码清单 | Demo 版本与提交 |
 | --- | --- | --- | --- | --- |
 | Persistence<br>`core.persistence` | 公开预览 | [`persistence-v0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGData/blob/persistence-v0.1.0-preview.2/Persistence/package.json) | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGData/blob/612b956ad348851c8afccf3b1899fc3fa4f208ae/Persistence/package.json) | `0.1.0-preview.2` · [`612b956`](https://github.com/gonglei007/GGFramework-GGData/commit/612b956ad348851c8afccf3b1899fc3fa4f208ae) |
+| Config<br>`ggdata.config` | 公开预览 | [`config-v0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGData/blob/config-v0.1.0-preview.1/Config/package.json) | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGData/blob/594e914e028749bb8a80cf11234a88ebeee1644b/Config/package.json) | `0.1.0-preview.1` · [`594e914`](https://github.com/gonglei007/GGFramework-GGData/commit/594e914e028749bb8a80cf11234a88ebeee1644b) |
 | SecureStorage<br>`core.securestorage` | 实验性 | 无 | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGData/blob/612b956ad348851c8afccf3b1899fc3fa4f208ae/SecureStorage/package.json) | 未接入 |
 
-[独立预览版](https://github.com/gonglei007/GGFramework-GGData/releases/tag/persistence-v0.1.0-preview.2)仅发布 Persistence。与 [Demo 旧基线](https://github.com/gonglei007/GGFramework-Core/tree/10dcb4e05dfaed3fdb683028c5400360c44bd49d/Optional~/Persistence) 相比，增加账号目录、旧档认领和待处理操作。SecureStorage 依赖 Persistence 0.1.0-preview.2 与 Android JNI，已修复中断恢复，Android、iOS 真机仍待验证。[双包回归](https://github.com/gonglei007/GGFramework-GGData/actions/runs/50602025785) · [Demo 验收](https://github.com/gonglei007/GGFramework-Demo/blob/aaf2e45b09cf3832322e4a8f4f13c50d6a9b0fd3/documents/showcase-verification.md#ggdata-persistence-独立包回归) · [升级与回退](https://github.com/gonglei007/GGFramework-GGData#安装与迁移)
+[Config 预览版](https://github.com/gonglei007/GGFramework-GGData/releases/tag/config-v0.1.0-preview.1)仅依赖 Unity Newtonsoft JSON 3.2.2，已通过[独立安装与双端商店验收](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/documents/showcase-verification.md#ggdata-config-配置商店)。
+
+[Persistence 预览版](https://github.com/gonglei007/GGFramework-GGData/releases/tag/persistence-v0.1.0-preview.2)保留原包 ID。与 [Demo 旧基线](https://github.com/gonglei007/GGFramework-Core/tree/10dcb4e05dfaed3fdb683028c5400360c44bd49d/Optional~/Persistence) 相比，增加账号目录、旧档认领和待处理操作。SecureStorage 依赖 Persistence 0.1.0-preview.2 与 Android JNI，已修复中断恢复，Android、iOS 真机仍待验证。[双包回归](https://github.com/gonglei007/GGFramework-GGData/actions/runs/50602025785) · [Demo 验收](https://github.com/gonglei007/GGFramework-Demo/blob/aaf2e45b09cf3832322e4a8f4f13c50d6a9b0fd3/documents/showcase-verification.md#ggdata-persistence-独立包回归) · [升级与回退](https://github.com/gonglei007/GGFramework-GGData#安装与迁移)
 
 ## GGClient
 

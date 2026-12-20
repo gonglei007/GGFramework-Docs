@@ -16,6 +16,7 @@ const entryPoints = {
   'core.audio': 'AudioChannels',
   'core.persistence': 'CompareExchangeTextFile',
   'core.securestorage': 'SecureDirectory',
+  'ggdata.config': 'ConfigTable',
   'ggresource.groups': 'AcquireAsset',
   'ggresource.nativebundles': 'NativeBundleLoader',
   'ggresource.versioning': 'BundleVersionStore',

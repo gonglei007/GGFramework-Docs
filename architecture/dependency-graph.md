@@ -47,6 +47,8 @@ graph TD
     Demo -->|固定 UPM Git 标签| Audio[GGAudio v0.1.0-preview.2]
     Audio --> UnityAudio[com.unity.modules.audio]
     Demo -->|固定 Git 标签| Storage[GGData Persistence 0.1.0-preview.2]
+    Demo -->|配置商店| DataConfig[GGData Config 0.1.0-preview.1]
+    DataConfig --> JsonNet[com.unity.nuget.newtonsoft-json 3.2.2]
     Secure[GGData SecureStorage 实验性] --> Storage
     Secure --> JNI[com.unity.modules.androidjni]
     Effects -->|Core 对象池| Core
@@ -174,7 +176,7 @@ Demo `3bd235c` 将同一启动场景设为默认入口。远端 Unity `6000.7.0f
 | GGFramework-GGUser | 完整工程 6000.7.0f1，启动适配包声明 6000.7 | main | 完整工程使用 Core `v0.2.0`。可选启动适配包 `0.1.0-preview.1` 依赖 ClientStartup `0.1.0-preview.2` 和 GGUser Auth `0.1.0-preview.1`。 [完整工程 manifest](https://github.com/gonglei007/GGFramework-GGUser/blob/main/GGUser/Packages/manifest.json) · [适配包清单](https://github.com/gonglei007/GGFramework-GGUser/blob/a6ace652db0fbdc1a70ddab696833a858312f079/Startup/package.json) |
 | GGFramework-GGRendering | Effects 包声明 6000.3，空项目验证 6000.3.13f1 与 6000.7.0f1 | main | Effects 依赖 Core `0.4.0-preview.3` · [`v0.1.0-preview.2` 发布](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.2) · [`v0.1.0-preview.1` 发布](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.1) |
 | GGFramework-GGAudio | 包声明 2021.3+，独立宿主验证 6000.7.0f1 | main | [`v0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGAudio/releases/tag/v0.1.0-preview.2) 仅依赖 Unity Audio 模块，保留原包 ID 和程序集 |
-| GGFramework-GGData | 两包声明 2021.3+，Windows 回归 6000.7.0f1 | main | [`persistence-v0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGData/releases/tag/persistence-v0.1.0-preview.2)，SecureStorage 仅提供实验性源码 |
+| GGFramework-GGData | 三包声明 2021.3+，Windows 回归 6000.7.0f1 | main | [`config-v0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGData/releases/tag/config-v0.1.0-preview.1)、[`persistence-v0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGData/releases/tag/persistence-v0.1.0-preview.2)，SecureStorage 仅提供实验性源码 |
 | GGFramework-GGClient | 四个包声明 6000.7，验证使用 6000.7.0f1 | main | [ClientStartup preview.2](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.2) 和 [ClientRuntime](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/runtime-v0.1.0-preview.1) 依赖 Core `0.4.0-preview.3`，[ClientFlow](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/flow-v0.1.0-preview.1) 和 [ClientRecovery](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/recovery-v0.1.0-preview.1) 依赖 Runtime。三个运行期包均为 `0.1.0-preview.1` · [ClientStartup preview.1](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.1) |
 | GGFramework-Demo | 6000.7.0f1 | main | [查看 Demo 实际解析版本和锁定提交](#demo-独立包与兼容代码) |
 
@@ -187,7 +189,7 @@ Demo 的 [manifest](https://github.com/gonglei007/GGFramework-Demo/blob/main/uni
 Git 包的解析版本取自锁定提交中的 `package.json`。版本链接指向该包清单，提交链接指向锁记录的 SHA。按版本标签安装的包会在“安装方式”列同时显示标签，便于区分版本号相同的开发提交和发布版本。注册表包的解析版本取自锁文件。
 
 <!-- demo-dependencies:start -->
-锁文件快照 [`aaf2e45`](https://github.com/gonglei007/GGFramework-Demo/blob/aaf2e45b09cf3832322e4a8f4f13c50d6a9b0fd3/unity_project/Packages/packages-lock.json)
+锁文件快照 [`1e2bd5d`](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/unity_project/Packages/packages-lock.json)
 
 | 包 | UPM 包 ID | 解析版本 | 锁定提交 | 安装方式 |
 | --- | --- | --- | --- | --- |
@@ -198,6 +200,7 @@ Git 包的解析版本取自锁定提交中的 `package.json`。版本链接指�
 | GGClient ClientRecovery | `com.gonglei.ggframework.ggclient.recovery` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientRecovery/package.json) | [`655730c`](https://github.com/gonglei007/GGFramework-GGClient/commit/655730ce3577d6776933671047d7cf565349e41f) | 直接安装 · `recovery-v0.1.0-preview.1` |
 | GGClient ClientRuntime | `com.gonglei.ggframework.ggclient.runtime` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientRuntime/package.json) | [`655730c`](https://github.com/gonglei007/GGFramework-GGClient/commit/655730ce3577d6776933671047d7cf565349e41f) | 直接安装 · `runtime-v0.1.0-preview.1` |
 | GGClient ClientStartup | `com.gonglei.ggframework.ggclient.startup` | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGClient/blob/7c3f47e9ca44938930c9030b869ed7c4409cc77c/ClientStartup/package.json) | [`7c3f47e`](https://github.com/gonglei007/GGFramework-GGClient/commit/7c3f47e9ca44938930c9030b869ed7c4409cc77c) | 直接安装 |
+| GGData Config | `com.gonglei.ggframework.ggdata.config` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGData/blob/594e914e028749bb8a80cf11234a88ebeee1644b/Config/package.json) | [`594e914`](https://github.com/gonglei007/GGFramework-GGData/commit/594e914e028749bb8a80cf11234a88ebeee1644b) | 直接安装 · `config-v0.1.0-preview.1` |
 | GGNetwork HttpDNS | `com.gonglei.ggframework.ggnetwork.httpdns` | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGNetwork/blob/35d90b2221ff6f0fc2bf077672cc417347040cf1/HttpDNS/package.json) | [`35d90b2`](https://github.com/gonglei007/GGFramework-GGNetwork/commit/35d90b2221ff6f0fc2bf077672cc417347040cf1) | 直接安装 |
 | GGNetwork Transport | `com.gonglei.ggframework.ggnetwork.transport` | [`0.1.0-preview.5`](https://github.com/gonglei007/GGFramework-GGNetwork/blob/c9883069717586a478aa5c21b57b15553da566f1/Transport/package.json) | [`c988306`](https://github.com/gonglei007/GGFramework-GGNetwork/commit/c9883069717586a478aa5c21b57b15553da566f1) | 直接安装 |
 | GGNetwork WebSocket | `com.gonglei.ggframework.ggnetwork.websocket` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGNetwork/blob/faaf563ac508046e2b88c02e8c33be65392bfa4e/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket/package.json) | [`faaf563`](https://github.com/gonglei007/GGFramework-GGNetwork/commit/faaf563ac508046e2b88c02e8c33be65392bfa4e) | 直接安装 |
@@ -212,7 +215,7 @@ Git 包的解析版本取自锁定提交中的 `package.json`。版本链接指�
 | GGUser 可选启动适配 | `com.gonglei.ggframework.gguser.startup` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGUser/blob/a6ace652db0fbdc1a70ddab696833a858312f079/Startup/package.json) | [`a6ace65`](https://github.com/gonglei007/GGFramework-GGUser/commit/a6ace652db0fbdc1a70ddab696833a858312f079) | 直接安装 |
 <!-- demo-dependencies:end -->
 
-Demo 的包覆盖基础设施、音频与存档、资源分组与热更回退、回环 HTTP、文件下载、HttpDNS 与 Pomelo 长连接、UGUI 导航、Token 刷新与模拟支付，以及[命中特效](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/effects-showcase.md)。
+Demo 的包覆盖基础设施、配置商店、音频与存档、资源分组与热更回退、回环 HTTP、文件下载、HttpDNS 与 Pomelo 长连接、UGUI 导航、Token 刷新与模拟支付，以及[命中特效](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/effects-showcase.md)。
 
 旧业务场景、部分旧热更 Prefab、Loxodon Simulation 与 ToLua 绑定继续使用兼容实现。旧 `HttpNetworkSystem`、`DownloadSystem` 和 `PackageSystem` 的资源下载已使用 Transport。旧 C# 与 ToLua 请求入口使用 Demo 自有请求句柄。完整 GGNetwork 工程中的 `HTTPDNSSystem` 与 Demo 中的独立包使用同一份解析器源码。具体体验与代码边界见 [Demo 体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md)。
 
@@ -225,6 +228,7 @@ GGNetwork 完整工程和 Demo 的旧网络文本解码共用 `GZipText`，Demo 
 - Core 的预算缓存和请求队列提供权重、去重和并发机制。GGResource 负责资源组作用域、加载后端及 Unity 对象所有权。预算缓存的范围保护与资源组按消费者持有各有独立语义。
 - GGAudio 由 Demo 直接安装。原 Core `Optional~/Audio` 已迁出。包 ID 中的 `core.audio` 和命名空间保留以兼容已有工程，包本身不依赖 Core 主包。[迁移指南](https://github.com/gonglei007/GGFramework-GGAudio#安装与迁移)
 - GGData 提供 [Persistence](https://github.com/gonglei007/GGFramework-GGData#安装与迁移)。Demo 不安装实验性 SecureStorage，后者要求 Persistence 0.1.0-preview.2 和 Android JNI。保留原包 ID，均无需 Core 主包。
+- [GGData Config](https://github.com/gonglei007/GGFramework-GGData/blob/594e914e028749bb8a80cf11234a88ebeee1644b/Config/README.md) 只依赖 Unity Newtonsoft JSON 3.2.2。Demo 的[商店](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/documents/config-shop.md)使用 Core 代次令牌和 Groups 的保留句柄清理图标。单装 Config 无需资源适配器。
 - GGUser 完整工程将原生初始化、登录和登出的完成结果交给实例化渠道会话，由兼容层映射到既有事件。原生支付的旧订单参数继续通过兼容入口。渠道身份与游戏服认证分别由渠道会话和 `GameServerSession` 管理。
 
 上述源码接口随对应包版本发布。上表记录 Demo 的固定包版本；本地源码调整不会改变这些解析结果。
@@ -240,7 +244,8 @@ GGNetwork 完整工程和 Demo 的旧网络文本解码共用 `GZipText`，Demo 
 | GGResource | Edit Mode 和资源释放 Play Mode | [契约](https://github.com/gonglei007/GGFramework-GGResource/blob/main/ci/unity-regression.json) |
 | GGRendering | Effects 包 Edit Mode 和 Windows D3D11 Player 图形断言 | [契约](https://github.com/gonglei007/GGFramework-GGRendering/blob/main/ci/unity-regression.json) |
 | GGAudio | 独立空宿主 Play Mode 15/15，Demo 验证音效复用和音乐暂停续播 | [契约](https://github.com/gonglei007/GGFramework-GGAudio/blob/main/ci/unity-regression.json) · [GitHub Actions](https://github.com/gonglei007/GGFramework-GGAudio/actions/runs/50596344044) · [Demo 验收](https://github.com/gonglei007/GGFramework-Demo/blob/d7df814badcafa1297f0e7b5679bde265845ff37/documents/showcase-verification.md#ggaudio-独立包回归) |
-| GGData | 双包 Edit Mode 22/22、Windows Player 4/4，含保留备份和临时文件的中断恢复 | [契约](https://github.com/gonglei007/GGFramework-GGData/blob/612b956ad348851c8afccf3b1899fc3fa4f208ae/ci/unity-regression.json) · [GitHub Actions](https://github.com/gonglei007/GGFramework-GGData/actions/runs/50602025785) · [Demo 验收](https://github.com/gonglei007/GGFramework-Demo/blob/aaf2e45b09cf3832322e4a8f4f13c50d6a9b0fd3/documents/showcase-verification.md#ggdata-persistence-独立包回归) |
+| GGData 存储基线 | 双包 Edit Mode 22/22、Windows Player 4/4，含保留备份和临时文件的中断恢复 | [契约](https://github.com/gonglei007/GGFramework-GGData/blob/612b956ad348851c8afccf3b1899fc3fa4f208ae/ci/unity-regression.json) · [GitHub Actions](https://github.com/gonglei007/GGFramework-GGData/actions/runs/50602025785) · [Demo 验收](https://github.com/gonglei007/GGFramework-Demo/blob/aaf2e45b09cf3832322e4a8f4f13c50d6a9b0fd3/documents/showcase-verification.md#ggdata-persistence-独立包回归) |
+| GGData Config | 单装 18/18，三包 Edit Mode 40/40、Windows Player 5/5。Demo 两端验证正常更新、三种拒绝和旧图标回调隔离 | [Config 回归](https://github.com/gonglei007/GGFramework-GGData/actions/runs/50606229717) · [Demo 验收](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/documents/showcase-verification.md#ggdata-config-配置商店) |
 | GGClient 运行期标签 | Demo `b3b91c9` 通过 11/11 阶段，Editor 与 Windows Player 启动和运行期各 33/33 | [回归契约](https://github.com/gonglei007/GGFramework-Demo/blob/b3b91c9ea3863b1fd7286ac7bb6f7012560945e4/ci/unity-regression.json) · [GitHub Actions](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49210889709) |
 | GGClient 运行期 | Demo `797f11c` 的 Editor 与 Windows Player 启动和运行期各 33/33，覆盖回滚、切场、503 重试和账号清理 | [回归契约](https://github.com/gonglei007/GGFramework-Demo/blob/797f11c991f63fe143a973470298fa2375922ba7/ci/unity-regression.json) · [GitHub Actions](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49197932375) |
 | GGClient 启动初版 | Unity 6000.7.0f1 空宿主的 5 项包级 Edit Mode，覆盖顺序、失败、重试、取消与释放。Demo 的 `editor-startup` 和 `player-startup` 各 7 项断言 | [包级测试](https://github.com/gonglei007/GGFramework-GGClient/blob/5f4b79be08f7f03ee8257a73ca8c97f7c2a173fa/ClientStartup/Tests/Editor/StartupFlowTests.cs) · [Demo 契约](https://github.com/gonglei007/GGFramework-Demo/blob/ce49fa0e273b03e7fd9c75960d5beba02859bc2c/ci/unity-regression.json) · [已通过的运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/48974536330) |

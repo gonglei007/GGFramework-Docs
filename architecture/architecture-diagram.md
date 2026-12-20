@@ -24,6 +24,7 @@ graph TD
         Effects["GGRendering<br/>Effects 场景特效"]
         Audio["GGAudio<br/>音效与音乐"]
         Storage["GGData · Persistence<br/>冲突与备份"]
+        DataConfig["GGData · Config<br/>JSON 配置与校验"]
         Secure["GGData · SecureStorage<br/>实验性"]
         Client["GGClient<br/>启动与运行期<br/>流程切换和恢复"]
     end
@@ -46,6 +47,8 @@ graph TD
     Demo -->|"命中特效"| Effects
     Demo -->|"音频 / 存档页"| Audio
     Demo -->|"存档冲突"| Storage
+    Demo -->|"配置商店"| DataConfig
+    DataConfig --> JsonNet["Unity Newtonsoft JSON"]
     Secure -->|"ITextStore"| Storage
     Secure --> JNI["Android JNI"]
     Audio --> UnityAudio["Unity Audio 模块"]
@@ -57,6 +60,7 @@ graph TD
     Game --> Effects
     Game --> Audio
     Game --> Storage
+    Game --> DataConfig
     Game -.按需安装.-> Secure
     Game --> Client
 
