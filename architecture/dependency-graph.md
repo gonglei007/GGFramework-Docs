@@ -229,11 +229,12 @@ GGNetwork 完整工程和 Demo 的旧网络文本解码共用 `GZipText`，Demo 
 | GGUser | 模拟渠道及用户流程的 Edit Mode、Play Mode | [契约](https://github.com/gonglei007/GGFramework-GGUser/blob/main/ci/unity-regression.json) |
 | GGUI | 模块 Edit Mode | [契约](https://github.com/gonglei007/GGFramework-GGUI/blob/main/ci/unity-regression.json) |
 | GGResource | Edit Mode 和资源释放 Play Mode | [契约](https://github.com/gonglei007/GGFramework-GGResource/blob/main/ci/unity-regression.json) |
+| GGRendering | Effects 包 Edit Mode 和 Windows D3D11 Player 图形断言 | [契约](https://github.com/gonglei007/GGFramework-GGRendering/blob/main/ci/unity-regression.json) |
 | GGClient 运行期标签 | Demo `b3b91c9` 通过 11/11 阶段，Editor 与 Windows Player 启动和运行期各 33/33 | [回归契约](https://github.com/gonglei007/GGFramework-Demo/blob/b3b91c9ea3863b1fd7286ac7bb6f7012560945e4/ci/unity-regression.json) · [GitHub Actions](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49210889709) |
 | GGClient 运行期 | Demo `797f11c` 的 Editor 与 Windows Player 启动和运行期各 33/33，覆盖回滚、切场、503 重试和账号清理 | [回归契约](https://github.com/gonglei007/GGFramework-Demo/blob/797f11c991f63fe143a973470298fa2375922ba7/ci/unity-regression.json) · [GitHub Actions](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49197932375) |
 | GGClient 启动初版 | Unity 6000.7.0f1 空宿主的 5 项包级 Edit Mode，覆盖顺序、失败、重试、取消与释放。Demo 的 `editor-startup` 和 `player-startup` 各 7 项断言 | [包级测试](https://github.com/gonglei007/GGFramework-GGClient/blob/5f4b79be08f7f03ee8257a73ca8c97f7c2a173fa/ClientStartup/Tests/Editor/StartupFlowTests.cs) · [Demo 契约](https://github.com/gonglei007/GGFramework-Demo/blob/ce49fa0e273b03e7fd9c75960d5beba02859bc2c/ci/unity-regression.json) · [已通过的运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/48974536330) |
 | Demo | 固定包测试、Bundle、Editor 与 Windows Player 冒烟和生命周期 | [契约](https://github.com/gonglei007/GGFramework-Demo/blob/main/ci/unity-regression.json) · [验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-verification.md) |
 
-GitHub 托管 runner 执行静态契约检查，实际 Unity 回归由一次性 Windows runner 执行。运行条件及报告入口见[共享 CI 说明](https://github.com/gonglei007/GGFramework-Demo/tree/main/tools/ci)。
+GitHub 托管 runner 先检查契约。实际 Unity 作业由[一次性 Windows runner](https://github.com/gonglei007/GGFramework-Demo/blob/main/tools/ci/README.md#ci-触发与-runner-启动)执行，默认在 SSD 上创建独立工作目录并复用 UPM 缓存。各模块固定的执行器版本及报告核对方法见 [CI 策略](technical-solution.md#83-ci-策略phase-4)。
 
 > Core 包内 `Tests/` 属 UPM 包测试，消费工程须在 `manifest.json` 的 `testables` 中声明本包才会编译/运行。

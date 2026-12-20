@@ -201,8 +201,19 @@ Core 包内 `Tests/` 属 UPM 包测试，**消费工程须在 `manifest.json` �
 
 ### 8.3 CI 策略（Phase 4）
 
-- 各仓工作流先校验契约，实际 Unity 测试由一次性 Windows runner 执行。非 Demo 仓库按固定提交复用 Demo 执行器。
-- 运行前使用契约指定的 Unity 版本。运行命令、runner 和报告格式见[共享 CI 说明](https://github.com/gonglei007/GGFramework-Demo/tree/main/tools/ci)。
+在已激活对应 Unity 版本的 Windows 工作机上，从已审查的 Demo 仓库根目录运行[共享启动器](https://github.com/gonglei007/GGFramework-Demo/blob/main/tools/ci/Start-OneShotRunner.ps1)。按[一次性 Windows runner 使用说明](https://github.com/gonglei007/GGFramework-Demo/blob/main/tools/ci/README.md#ci-触发与-runner-启动)先用 `./tools/ci/Start-OneShotRunner.ps1 -ShowPaths` 查看目录。启动时传入目标仓库名与该仓库的完整提交 SHA，每次重跑都需新的 runner。
+
+启动器默认在 SSD 上为每次运行隔离工作目录和临时文件，同一根目录复用 UPM 缓存。用 `-RunnerRoot` 自选根目录，或用 `-UpmCacheRoot` 单独指定缓存。无法确认默认位置为 SSD 时，显式指定可信的本地根目录。
+
+作业启动后，工作流按下表加载测试脚本。更新工作机上的启动器不会更改这些固定引用。
+
+| 目标仓库 | Unity 作业使用的执行器 |
+| --- | --- |
+| Core、GGResource、GGNetwork、GGUI、GGUser | [Demo `285e4c5`](https://github.com/gonglei007/GGFramework-Demo/tree/285e4c50eb0d8df8690527396999ea7cc7ee8d45/tools/ci) |
+| GGRendering | [Demo `654ddfa`](https://github.com/gonglei007/GGFramework-Demo/tree/654ddfaef078c62dec98c21e9ee4e497e08e1ef9/tools/ci) |
+| Demo | [随 Demo 提交检出的脚本](https://github.com/gonglei007/GGFramework-Demo/tree/main/tools/ci) |
+
+在 GitHub Actions 中核对目标 SHA 的实际 Unity 作业和上传的 `results.json`。契约检查单独通过时，Unity 仍可能在排队。使用默认 SSD 目录的 [Demo `4fcb686` 回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50591817308)通过了全部 11 个阶段。
 
 ---
 

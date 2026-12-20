@@ -344,6 +344,7 @@ Demo 默认从 ClientStartup 选择离线或联机。联机大厅接管 GGUser �
 | 模块分层、职责和接入方式 | [整体架构概览](architecture/overview.md) · [分层架构图](architecture/architecture-diagram.md) |
 | 包依赖、版本选择和运行时调用链 | [交互式项目与模块关系图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html) · [模块依赖图与版本矩阵](architecture/dependency-graph.md) |
 | 工程规范、迁移步骤和测试策略 | [整体技术方案](architecture/technical-solution.md) · [源码拷贝集成与副本漂移](architecture/vendoring-drift.md) |
+| 启动 Unity 回归、选择 SSD 目录和核对报告 | [一次性 Windows runner](https://github.com/gonglei007/GGFramework-Demo/blob/main/tools/ci/README.md#ci-触发与-runner-启动) · [各仓 CI 执行器版本](architecture/technical-solution.md#83-ci-策略phase-4) |
 
 ### 架构决策记录（ADR）
 

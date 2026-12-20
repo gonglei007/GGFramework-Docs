@@ -126,4 +126,4 @@
 | 已知限制、不适用项与影响 | 待填 |
 | 维护人、验收人和放行日期 | 待填 |
 
-[架构与依赖版本](../architecture/dependency-graph.md) · [共享 Unity 回归规范](https://github.com/gonglei007/GGFramework-Demo/blob/0571bf087583681a9749ebbf477a02a3c680ab11/tools/ci/README.md)
+[架构与依赖版本](../architecture/dependency-graph.md) · [共享 Unity 回归规范](https://github.com/gonglei007/GGFramework-Demo/blob/main/tools/ci/README.md) · [一次性 Windows runner](https://github.com/gonglei007/GGFramework-Demo/blob/main/tools/ci/README.md#ci-触发与-runner-启动)
