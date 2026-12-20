@@ -10,6 +10,7 @@
 | [0002](0002-vendoring-转-upm-迁移路线.md) | vendoring → UPM 单一源迁移路线 | 已接受（进行中） |
 | [0003](0003-phase3-改为副本对齐.md) | Phase 3 改为副本对齐而非 Core.Optional 纳入 | 已接受 |
 | [0004](0004-ggaudio-独立仓库.md) | GGAudio 独立发布与兼容迁移 | 已接受 |
+| [0005](0005-ggdata-双包与发布边界.md) | GGData 双包与发布边界 | 已接受 |
 
 ## 命名约定
 

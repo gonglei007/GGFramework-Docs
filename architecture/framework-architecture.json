@@ -2,7 +2,7 @@
   "repositories": [
     {
       "repo": "Core",
-      "sha": "3197cca882e5b6d23e3d75f1b9cdc185174902cc"
+      "sha": "d955b316d454ae8f9d697f937e07246dd2b1b792"
     },
     {
       "repo": "GGResource",
@@ -31,74 +31,33 @@
     {
       "repo": "GGAudio",
       "sha": "b9d35f696c182fa3a6f1f41c163b35527d47e766"
+    },
+    {
+      "repo": "GGData",
+      "sha": "612b956ad348851c8afccf3b1899fc3fa4f208ae"
     }
   ],
   "packages": [
     {
-      "id": "com.gonglei.ggframework.core.persistence",
-      "label": "GGFramework Core Persistence",
-      "repo": "Core",
-      "revision": "3197cca882e5b6d23e3d75f1b9cdc185174902cc",
-      "tag": "",
-      "version": "0.1.0-preview.2",
-      "unity": "2021.3",
-      "dependencies": {},
-      "manifest": "https://github.com/gonglei007/GGFramework-Core/blob/3197cca882e5b6d23e3d75f1b9cdc185174902cc/Optional~/Persistence/package.json",
-      "assemblies": [
-        {
-          "name": "GGFramework.Core.Persistence.Runtime",
-          "references": [],
-          "source": "https://github.com/gonglei007/GGFramework-Core/blob/3197cca882e5b6d23e3d75f1b9cdc185174902cc/Optional~/Persistence/Runtime/GGFramework.Core.Persistence.Runtime.asmdef"
-        }
-      ],
-      "api": {
-        "name": "CompareExchangeTextFile",
-        "source": "https://github.com/gonglei007/GGFramework-Core/blob/3197cca882e5b6d23e3d75f1b9cdc185174902cc/Optional~/Persistence/Runtime/CompareExchangeTextFile.cs"
-      }
-    },
-    {
-      "id": "com.gonglei.ggframework.core.securestorage",
-      "label": "GGFramework Core Secure Storage",
-      "repo": "Core",
-      "revision": "3197cca882e5b6d23e3d75f1b9cdc185174902cc",
-      "tag": "",
-      "version": "0.1.0-preview.1",
-      "unity": "2021.3",
-      "dependencies": {
-        "com.unity.modules.androidjni": "1.0.0",
-        "com.gonglei.ggframework.core.persistence": "0.1.0-preview.2"
-      },
-      "manifest": "https://github.com/gonglei007/GGFramework-Core/blob/3197cca882e5b6d23e3d75f1b9cdc185174902cc/Optional~/SecureStorage/package.json",
-      "assemblies": [
-        {
-          "name": "GGFramework.Core.SecureStorage.Runtime",
-          "references": [
-            "GGFramework.Core.Persistence.Runtime"
-          ],
-          "source": "https://github.com/gonglei007/GGFramework-Core/blob/3197cca882e5b6d23e3d75f1b9cdc185174902cc/Optional~/SecureStorage/Runtime/GGFramework.Core.SecureStorage.Runtime.asmdef"
-        }
-      ]
-    },
-    {
       "id": "com.gonglei.ggframework.core",
       "label": "GGFramework Core",
       "repo": "Core",
-      "revision": "3197cca882e5b6d23e3d75f1b9cdc185174902cc",
+      "revision": "d955b316d454ae8f9d697f937e07246dd2b1b792",
       "tag": "",
       "version": "0.4.0-preview.3",
       "unity": "2021.3",
       "dependencies": {},
-      "manifest": "https://github.com/gonglei007/GGFramework-Core/blob/3197cca882e5b6d23e3d75f1b9cdc185174902cc/package.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-Core/blob/d955b316d454ae8f9d697f937e07246dd2b1b792/package.json",
       "assemblies": [
         {
           "name": "GGFramework.Core.Runtime",
           "references": [],
-          "source": "https://github.com/gonglei007/GGFramework-Core/blob/3197cca882e5b6d23e3d75f1b9cdc185174902cc/Runtime/GGFramework.Core.Runtime.asmdef"
+          "source": "https://github.com/gonglei007/GGFramework-Core/blob/d955b316d454ae8f9d697f937e07246dd2b1b792/Runtime/GGFramework.Core.Runtime.asmdef"
         }
       ],
       "api": {
         "name": "GenerationScope",
-        "source": "https://github.com/gonglei007/GGFramework-Core/blob/3197cca882e5b6d23e3d75f1b9cdc185174902cc/Runtime/GenerationScope.cs"
+        "source": "https://github.com/gonglei007/GGFramework-Core/blob/d955b316d454ae8f9d697f937e07246dd2b1b792/Runtime/GenerationScope.cs"
       }
     },
     {
@@ -535,6 +494,55 @@
         "name": "AudioChannels",
         "source": "https://github.com/gonglei007/GGFramework-GGAudio/blob/b9d35f696c182fa3a6f1f41c163b35527d47e766/Runtime/AudioChannels.cs"
       }
+    },
+    {
+      "id": "com.gonglei.ggframework.core.persistence",
+      "label": "GGFramework Core Persistence",
+      "repo": "GGData",
+      "revision": "612b956ad348851c8afccf3b1899fc3fa4f208ae",
+      "tag": "",
+      "version": "0.1.0-preview.2",
+      "unity": "2021.3",
+      "dependencies": {},
+      "manifest": "https://github.com/gonglei007/GGFramework-GGData/blob/612b956ad348851c8afccf3b1899fc3fa4f208ae/Persistence/package.json",
+      "assemblies": [
+        {
+          "name": "GGFramework.Core.Persistence.Runtime",
+          "references": [],
+          "source": "https://github.com/gonglei007/GGFramework-GGData/blob/612b956ad348851c8afccf3b1899fc3fa4f208ae/Persistence/Runtime/GGFramework.Core.Persistence.Runtime.asmdef"
+        }
+      ],
+      "api": {
+        "name": "CompareExchangeTextFile",
+        "source": "https://github.com/gonglei007/GGFramework-GGData/blob/612b956ad348851c8afccf3b1899fc3fa4f208ae/Persistence/Runtime/CompareExchangeTextFile.cs"
+      }
+    },
+    {
+      "id": "com.gonglei.ggframework.core.securestorage",
+      "label": "GGFramework Core Secure Storage",
+      "repo": "GGData",
+      "revision": "612b956ad348851c8afccf3b1899fc3fa4f208ae",
+      "tag": "",
+      "version": "0.1.0-preview.1",
+      "unity": "2021.3",
+      "dependencies": {
+        "com.unity.modules.androidjni": "1.0.0",
+        "com.gonglei.ggframework.core.persistence": "0.1.0-preview.2"
+      },
+      "manifest": "https://github.com/gonglei007/GGFramework-GGData/blob/612b956ad348851c8afccf3b1899fc3fa4f208ae/SecureStorage/package.json",
+      "assemblies": [
+        {
+          "name": "GGFramework.Core.SecureStorage.Runtime",
+          "references": [
+            "GGFramework.Core.Persistence.Runtime"
+          ],
+          "source": "https://github.com/gonglei007/GGFramework-GGData/blob/612b956ad348851c8afccf3b1899fc3fa4f208ae/SecureStorage/Runtime/GGFramework.Core.SecureStorage.Runtime.asmdef"
+        }
+      ],
+      "api": {
+        "name": "SecureDirectory",
+        "source": "https://github.com/gonglei007/GGFramework-GGData/blob/612b956ad348851c8afccf3b1899fc3fa4f208ae/SecureStorage/Runtime/SecureDirectory.cs"
+      }
     }
   ],
   "hosts": [
@@ -813,30 +821,23 @@
         "com.unity.modules.imageconversion": "1.0.0"
       },
       "assemblies": []
+    },
+    {
+      "id": "host:GGData",
+      "label": "GGData 回归宿主",
+      "repo": "GGData",
+      "testHost": true,
+      "manifest": "https://github.com/gonglei007/GGFramework-GGData/blob/612b956ad348851c8afccf3b1899fc3fa4f208ae/Validation/Packages/manifest.json",
+      "dependencies": {
+        "com.gonglei.ggframework.core.persistence": "file:../../Persistence",
+        "com.gonglei.ggframework.core.securestorage": "file:../../SecureStorage",
+        "com.unity.test-framework": "1.6.0",
+        "com.unity.modules.androidjni": "1.0.0"
+      },
+      "assemblies": []
     }
   ],
   "relations": [
-    {
-      "from": "com.gonglei.ggframework.core.securestorage",
-      "to": "com.unity.modules.androidjni",
-      "kind": "package",
-      "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-Core/blob/3197cca882e5b6d23e3d75f1b9cdc185174902cc/Optional~/SecureStorage/package.json"
-    },
-    {
-      "from": "com.gonglei.ggframework.core.securestorage",
-      "to": "com.gonglei.ggframework.core.persistence",
-      "kind": "package",
-      "declaration": "0.1.0-preview.2",
-      "source": "https://github.com/gonglei007/GGFramework-Core/blob/3197cca882e5b6d23e3d75f1b9cdc185174902cc/Optional~/SecureStorage/package.json"
-    },
-    {
-      "from": "com.gonglei.ggframework.core.securestorage",
-      "to": "com.gonglei.ggframework.core.persistence",
-      "kind": "assembly",
-      "declaration": "GGFramework.Core.Persistence.Runtime",
-      "source": "https://github.com/gonglei007/GGFramework-Core/blob/3197cca882e5b6d23e3d75f1b9cdc185174902cc/Optional~/SecureStorage/Runtime/GGFramework.Core.SecureStorage.Runtime.asmdef"
-    },
     {
       "from": "com.gonglei.ggframework.ggresource.nativebundles",
       "to": "com.unity.modules.assetbundle",
@@ -1088,6 +1089,27 @@
       "kind": "package",
       "declaration": "1.0.0",
       "source": "https://github.com/gonglei007/GGFramework-GGAudio/blob/b9d35f696c182fa3a6f1f41c163b35527d47e766/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.core.securestorage",
+      "to": "com.unity.modules.androidjni",
+      "kind": "package",
+      "declaration": "1.0.0",
+      "source": "https://github.com/gonglei007/GGFramework-GGData/blob/612b956ad348851c8afccf3b1899fc3fa4f208ae/SecureStorage/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.core.securestorage",
+      "to": "com.gonglei.ggframework.core.persistence",
+      "kind": "package",
+      "declaration": "0.1.0-preview.2",
+      "source": "https://github.com/gonglei007/GGFramework-GGData/blob/612b956ad348851c8afccf3b1899fc3fa4f208ae/SecureStorage/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.core.securestorage",
+      "to": "com.gonglei.ggframework.core.persistence",
+      "kind": "assembly",
+      "declaration": "GGFramework.Core.Persistence.Runtime",
+      "source": "https://github.com/gonglei007/GGFramework-GGData/blob/612b956ad348851c8afccf3b1899fc3fa4f208ae/SecureStorage/Runtime/GGFramework.Core.SecureStorage.Runtime.asmdef"
     },
     {
       "from": "host:GGResource",
@@ -2474,6 +2496,34 @@
       "kind": "host",
       "declaration": "1.0.0",
       "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/a52f17896dc6a0750c6c2d39d86d0100b2ce6b1c/ci/EffectsHost/Packages/manifest.json"
+    },
+    {
+      "from": "host:GGData",
+      "to": "com.gonglei.ggframework.core.persistence",
+      "kind": "host",
+      "declaration": "file:../../Persistence",
+      "source": "https://github.com/gonglei007/GGFramework-GGData/blob/612b956ad348851c8afccf3b1899fc3fa4f208ae/Validation/Packages/manifest.json"
+    },
+    {
+      "from": "host:GGData",
+      "to": "com.gonglei.ggframework.core.securestorage",
+      "kind": "host",
+      "declaration": "file:../../SecureStorage",
+      "source": "https://github.com/gonglei007/GGFramework-GGData/blob/612b956ad348851c8afccf3b1899fc3fa4f208ae/Validation/Packages/manifest.json"
+    },
+    {
+      "from": "host:GGData",
+      "to": "com.unity.test-framework",
+      "kind": "host",
+      "declaration": "1.6.0",
+      "source": "https://github.com/gonglei007/GGFramework-GGData/blob/612b956ad348851c8afccf3b1899fc3fa4f208ae/Validation/Packages/manifest.json"
+    },
+    {
+      "from": "host:GGData",
+      "to": "com.unity.modules.androidjni",
+      "kind": "host",
+      "declaration": "1.0.0",
+      "source": "https://github.com/gonglei007/GGFramework-GGData/blob/612b956ad348851c8afccf3b1899fc3fa4f208ae/Validation/Packages/manifest.json"
     }
   ]
 }

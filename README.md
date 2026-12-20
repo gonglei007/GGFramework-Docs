@@ -84,6 +84,7 @@ git clone https://github.com/gonglei007/GGFramework-Demo.git
 - [GGUser](https://github.com/gonglei007/GGFramework-GGUser#快速开始)　渠道 SDK、登录与游戏服会话。
 - [GGRendering](https://github.com/gonglei007/GGFramework-GGRendering#readme)　场景特效播放、实例复用和退出清理。
 - [GGAudio](https://github.com/gonglei007/GGFramework-GGAudio#快速开始)　音效声部复用、音乐暂停续播和 PCM16 WAV 编解码。
+- [GGData](https://github.com/gonglei007/GGFramework-GGData#快速开始)　文本存档、冲突检测、备份与可选安全存储。
 
 **编排客户端流程**
 
@@ -97,6 +98,7 @@ git clone https://github.com/gonglei007/GGFramework-Demo.git
 - GGUser　[可选启动适配包](https://github.com/gonglei007/GGFramework-GGUser/blob/a6ace652db0fbdc1a70ddab696833a858312f079/Startup/README.md) · [游戏服会话](https://github.com/gonglei007/GGFramework-GGUser/blob/main/documents/game-server-session.md)
 - GGRendering　[Effects 预览版](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.2) · [上一个预览版](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.1) · [Demo 命中特效](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/effects-showcase.md)
 - GGAudio　[独立预览版](https://github.com/gonglei007/GGFramework-GGAudio/releases/tag/v0.1.0-preview.2) · [从 Core 迁移](https://github.com/gonglei007/GGFramework-GGAudio#安装与迁移) · [声音体验](https://github.com/gonglei007/GGFramework-Demo/blob/d7df814badcafa1297f0e7b5679bde265845ff37/documents/optional-core-showcase.md#audio)
+- GGData　[Persistence 预览版](https://github.com/gonglei007/GGFramework-GGData/releases/tag/persistence-v0.1.0-preview.2) · [安装与回退](https://github.com/gonglei007/GGFramework-GGData#安装与迁移) · [存档体验](https://github.com/gonglei007/GGFramework-Demo/blob/aaf2e45b09cf3832322e4a8f4f13c50d6a9b0fd3/documents/optional-core-showcase.md#persistence)
 - GGClient　[启动依赖图](architecture/dependency-graph.md#clientstartup-的依赖与启动流程) · [启动预览版](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.2) · [运行期接入](https://github.com/gonglei007/GGFramework-GGClient/blob/runtime-v0.1.0-preview.1/Validation/README.md) · [Demo 启动体验](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md)
 
 </details>
@@ -133,65 +135,70 @@ config:
 ---
 flowchart TB
     subgraph Repo0["GGFramework-Core"]
-        F0["core.persistence<br/>0.1.0-preview.2<br/>CompareExchangeTextFile"]:::packageNode
-        F1["core.securestorage<br/>0.1.0-preview.1"]:::packageNode
-        F2["core<br/>0.4.0-preview.3<br/>GenerationScope"]:::packageNode
+        F0["core<br/>0.4.0-preview.3<br/>GenerationScope"]:::packageNode
     end
     subgraph Repo1["GGFramework-GGResource"]
-        F3["ggresource.groups<br/>0.1.0-preview.1<br/>AcquireAsset"]:::packageNode
-        F4["ggresource.nativebundles<br/>0.1.0-preview.1<br/>NativeBundleLoader"]:::packageNode
-        F5["ggresource.versioning<br/>0.1.0-preview.1<br/>BundleVersionStore"]:::packageNode
+        F1["ggresource.groups<br/>0.1.0-preview.1<br/>AcquireAsset"]:::packageNode
+        F2["ggresource.nativebundles<br/>0.1.0-preview.1<br/>NativeBundleLoader"]:::packageNode
+        F3["ggresource.versioning<br/>0.1.0-preview.1<br/>BundleVersionStore"]:::packageNode
         F20["GGResource 完整工程"]:::hostNode
     end
     subgraph Repo2["GGFramework-GGNetwork"]
-        F6["ggnetwork.websocket<br/>0.1.0-preview.1<br/>WebSocketPomeloClient"]:::packageNode
-        F7["ggnetwork.transport<br/>0.1.0-preview.5<br/>RawHttpClient"]:::packageNode
-        F8["ggnetwork.httpdns<br/>0.1.0-preview.2<br/>HttpDnsResolver"]:::packageNode
+        F4["ggnetwork.websocket<br/>0.1.0-preview.1<br/>WebSocketPomeloClient"]:::packageNode
+        F5["ggnetwork.transport<br/>0.1.0-preview.5<br/>RawHttpClient"]:::packageNode
+        F6["ggnetwork.httpdns<br/>0.1.0-preview.2<br/>HttpDnsResolver"]:::packageNode
         F21["GGNetwork 完整工程"]:::hostNode
     end
     subgraph Repo3["GGFramework-GGUI"]
-        F9["ggui.ugui<br/>0.1.0-preview.4<br/>UIHost"]:::packageNode
+        F7["ggui.ugui<br/>0.1.0-preview.4<br/>UIHost"]:::packageNode
         F22["GGUI 完整工程"]:::hostNode
     end
     subgraph Repo4["GGFramework-GGUser"]
-        F10["gguser.auth.ggnetwork<br/>0.1.0-preview.1<br/>GGNetworkGameServerTransport"]:::packageNode
-        F11["gguser.auth<br/>0.1.0-preview.1<br/>GameServerSession"]:::packageNode
-        F12["gguser.channels<br/>0.1.0-preview.1<br/>ChannelSdkSession"]:::packageNode
-        F13["gguser.startup<br/>0.1.0-preview.1<br/>GameServerStartup"]:::packageNode
+        F8["gguser.auth.ggnetwork<br/>0.1.0-preview.1<br/>GGNetworkGameServerTransport"]:::packageNode
+        F9["gguser.auth<br/>0.1.0-preview.1<br/>GameServerSession"]:::packageNode
+        F10["gguser.channels<br/>0.1.0-preview.1<br/>ChannelSdkSession"]:::packageNode
+        F11["gguser.startup<br/>0.1.0-preview.1<br/>GameServerStartup"]:::packageNode
         F23["GGUser 完整工程"]:::hostNode
     end
     subgraph Repo5["GGFramework-GGRendering"]
-        F14["ggrendering.effects<br/>0.1.0-preview.2<br/>EffectPlayer"]:::packageNode
+        F12["ggrendering.effects<br/>0.1.0-preview.2<br/>EffectPlayer"]:::packageNode
         F24["GGRendering 回归宿主"]:::hostNode
     end
     subgraph Repo6["GGFramework-GGClient"]
-        F15["ggclient.flow<br/>0.1.0-preview.1<br/>ClientFlow"]:::packageNode
-        F16["ggclient.recovery<br/>0.1.0-preview.1<br/>ClientRecovery"]:::packageNode
-        F17["ggclient.runtime<br/>0.1.0-preview.1<br/>GameClient"]:::packageNode
-        F18["ggclient.startup<br/>0.1.0-preview.2<br/>StartupFlow"]:::packageNode
+        F13["ggclient.flow<br/>0.1.0-preview.1<br/>ClientFlow"]:::packageNode
+        F14["ggclient.recovery<br/>0.1.0-preview.1<br/>ClientRecovery"]:::packageNode
+        F15["ggclient.runtime<br/>0.1.0-preview.1<br/>GameClient"]:::packageNode
+        F16["ggclient.startup<br/>0.1.0-preview.2<br/>StartupFlow"]:::packageNode
     end
     subgraph Repo7["GGFramework-GGAudio"]
-        F19["core.audio<br/>0.1.0-preview.2<br/>AudioChannels"]:::packageNode
+        F17["core.audio<br/>0.1.0-preview.2<br/>AudioChannels"]:::packageNode
     end
-    F1 --> F0
-    F8 --> F7
-    F10 --> F11
-    F10 --> F7
-    F12 --> F2
-    F13 --> F18
-    F13 --> F11
-    F14 --> F2
-    F15 --> F17
-    F16 --> F17
-    F17 --> F2
-    F18 --> F2
-    F20 -.-> F2
-    F21 -.-> F2
-    F22 -.-> F2
-    F23 -.-> F2
-    F23 -.-> F7
-    F24 -.-> F2
-    F24 -.-> F14
+    subgraph Repo8["GGFramework-GGData"]
+        F18["core.persistence<br/>0.1.0-preview.2<br/>CompareExchangeTextFile"]:::packageNode
+        F19["core.securestorage<br/>0.1.0-preview.1<br/>SecureDirectory"]:::packageNode
+        F25["GGData 回归宿主"]:::hostNode
+    end
+    F6 --> F5
+    F8 --> F9
+    F8 --> F5
+    F10 --> F0
+    F11 --> F16
+    F11 --> F9
+    F12 --> F0
+    F13 --> F15
+    F14 --> F15
+    F15 --> F0
+    F16 --> F0
+    F19 --> F18
+    F20 -.-> F0
+    F21 -.-> F0
+    F22 -.-> F0
+    F23 -.-> F0
+    F23 -.-> F5
+    F24 -.-> F0
+    F24 -.-> F12
+    F25 -.-> F18
+    F25 -.-> F19
     classDef packageNode fill:#e5f5f0,stroke:#28746c,color:#172f38
     classDef hostNode fill:#194a76,stroke:#102f4c,color:#fff
     style Repo0 fill:#f3f6fb,stroke:#7b8da3,color:#273954
@@ -202,6 +209,7 @@ flowchart TB
     style Repo5 fill:#f3f6fb,stroke:#7b8da3,color:#273954
     style Repo6 fill:#f3f6fb,stroke:#7b8da3,color:#273954
     style Repo7 fill:#f3f6fb,stroke:#7b8da3,color:#273954
+    style Repo8 fill:#f3f6fb,stroke:#7b8da3,color:#273954
     linkStyle default stroke:#647c93,stroke-width:1.35px
 ```
 <!-- framework-architecture:end -->
@@ -215,6 +223,7 @@ flowchart TB
 - **启动与会话**　离线启动只需 Core 和 GGClient 的 ClientStartup。联机时可挂载 GGUser 启动适配包，登录成功后把会话交给大厅。GGUser 的网络适配器通过 GGNetwork Transport 发送请求。[客户端启动接线指南](architecture/technical-solution.md#客户端启动接线指南)
 - **资源与特效**　Demo 通过 GGResource Groups 异步获取命中特效的 Prefab 租约，交给 GGRendering Effects 播放和复用，退出场景时清理。[Effects 依赖关系](architecture/dependency-graph.md#effects-的包依赖与命中特效)
 - **音频**　Demo 直接安装 GGAudio，使用两个声部播放三次音效，并验证音乐暂停和续播。音频包只依赖 Unity Audio。原包 ID `com.gonglei.ggframework.core.audio` 继续使用。[迁移决策](adr/0004-ggaudio-独立仓库.md) · [独立克隆验收](https://github.com/gonglei007/GGFramework-Demo/blob/d7df814badcafa1297f0e7b5679bde265845ff37/documents/showcase-verification.md#ggaudio-独立包回归)
+- **存档**　Demo 使用 GGData Persistence 拒绝旧快照写入，保留当前存档和上一版备份。SecureStorage 依赖 Persistence 与 Android JNI，仅在 GGData 双包宿主验证。两包均独立于 Core。[迁移决策](adr/0005-ggdata-双包与发布边界.md) · [独立克隆验收](https://github.com/gonglei007/GGFramework-Demo/blob/aaf2e45b09cf3832322e4a8f4f13c50d6a9b0fd3/documents/showcase-verification.md#ggdata-persistence-独立包回归)
 
 ### Demo 接入示例
 
@@ -224,7 +233,7 @@ flowchart TB
 下图按来源仓库分组。**深蓝色**是 Demo 宿主，**浅青色**是框架包。**实线**指向包依赖并标出声明版本，**虚线**指向 Demo 直接安装的包。节点显示实际解析版本、Git 锁定提交和关键接口。Unity 内置包和第三方依赖可在锁文件中查看。
 
 <!-- demo-dependencies:start -->
-锁文件快照 [`d7df814`](https://github.com/gonglei007/GGFramework-Demo/blob/d7df814badcafa1297f0e7b5679bde265845ff37/unity_project/Packages/packages-lock.json)
+锁文件快照 [`aaf2e45`](https://github.com/gonglei007/GGFramework-Demo/blob/aaf2e45b09cf3832322e4a8f4f13c50d6a9b0fd3/unity_project/Packages/packages-lock.json)
 
 ```mermaid
 ---
@@ -239,34 +248,36 @@ flowchart TB
     Demo["GGFramework-Demo<br/>Unity 宿主"]:::demoHost
     subgraph Repo0["GGFramework-Core"]
         P0["主包<br/>0.4.0-preview.3 · 7bb636f<br/>GenerationScope<br/>Pool"]:::frameworkPackage
-        P2["Persistence<br/>0.1.0-preview.1 · 10dcb4e<br/>CompareExchangeTextFile"]:::frameworkPackage
     end
     subgraph Repo1["GGFramework-GGAudio"]
         P1["GGAudio<br/>0.1.0-preview.2 · b9d35f6<br/>AudioChannels"]:::frameworkPackage
     end
-    subgraph Repo2["GGFramework-GGClient"]
+    subgraph Repo2["GGFramework-GGData"]
+        P2["Persistence<br/>0.1.0-preview.2 · 612b956<br/>CompareExchangeTextFile"]:::frameworkPackage
+    end
+    subgraph Repo3["GGFramework-GGClient"]
         P3["ClientFlow<br/>0.1.0-preview.1 · 655730c<br/>ClientFlow"]:::frameworkPackage
         P4["ClientRecovery<br/>0.1.0-preview.1 · 655730c<br/>ClientRecovery<br/>RetryPolicy"]:::frameworkPackage
         P5["ClientRuntime<br/>0.1.0-preview.1 · 655730c<br/>GameClient<br/>ClientScope"]:::frameworkPackage
         P6["ClientStartup<br/>0.1.0-preview.2 · 7c3f47e<br/>StartupFlow"]:::frameworkPackage
     end
-    subgraph Repo3["GGFramework-GGNetwork"]
+    subgraph Repo4["GGFramework-GGNetwork"]
         P7["HttpDNS<br/>0.1.0-preview.2 · 35d90b2<br/>HttpDnsResolver"]:::frameworkPackage
         P8["Transport<br/>0.1.0-preview.5 · c988306<br/>RawHttpClient<br/>FileDownloadClient"]:::frameworkPackage
         P9["WebSocket<br/>0.1.0-preview.1 · faaf563<br/>WebSocketPomeloClient"]:::frameworkPackage
     end
-    subgraph Repo4["GGFramework-GGRendering"]
+    subgraph Repo5["GGFramework-GGRendering"]
         P10["Effects<br/>0.1.0-preview.2 · 1d0365a<br/>EffectPrefabLease"]:::frameworkPackage
     end
-    subgraph Repo5["GGFramework-GGResource"]
+    subgraph Repo6["GGFramework-GGResource"]
         P11["Groups<br/>0.1.0-preview.1 · 747d8a0<br/>ResourceGroups.Listen"]:::frameworkPackage
         P12["Native AssetBundles<br/>0.1.0-preview.1 · 6668567<br/>NativeBundleLoader"]:::frameworkPackage
         P13["Version Store<br/>0.1.0-preview.1 · fb82f48<br/>BundleVersionStore"]:::frameworkPackage
     end
-    subgraph Repo6["GGFramework-GGUI"]
+    subgraph Repo7["GGFramework-GGUI"]
         P14["UGUI/TMP<br/>0.1.0-preview.4 · e9fd344<br/>UIHost<br/>UISystem"]:::frameworkPackage
     end
-    subgraph Repo7["GGFramework-GGUser"]
+    subgraph Repo8["GGFramework-GGUser"]
         P15["Auth<br/>0.1.0-preview.1 · 26f93c5<br/>GameServerSession<br/>IGameServerTransport"]:::frameworkPackage
         P16["GGNetwork 认证适配<br/>0.1.0-preview.1 · 26f93c5<br/>GGNetworkGameServerTransport"]:::frameworkPackage
         P17["Channels<br/>0.1.0-preview.1 · f30d0c8<br/>ChannelSdkSession"]:::frameworkPackage
@@ -314,6 +325,7 @@ flowchart TB
     style Repo5 fill:#f3f6fb,stroke:#7b8da3,color:#273954
     style Repo6 fill:#f3f6fb,stroke:#7b8da3,color:#273954
     style Repo7 fill:#f3f6fb,stroke:#7b8da3,color:#273954
+    style Repo8 fill:#f3f6fb,stroke:#7b8da3,color:#273954
     linkStyle default stroke:#647c93,stroke-width:1.35px
 ```
 <!-- demo-dependencies:end -->
@@ -365,6 +377,7 @@ Demo 默认从 ClientStartup 选择离线或联机。联机大厅接管 GGUser �
 - [ADR-0002 从源码副本迁移到 UPM](adr/0002-vendoring-转-upm-迁移路线.md)
 - [ADR-0003 Phase 3 调整为副本对齐](adr/0003-phase3-改为副本对齐.md)
 - [ADR-0004 GGAudio 独立发布与兼容迁移](adr/0004-ggaudio-独立仓库.md)
+- [ADR-0005 GGData 双包与发布边界](adr/0005-ggdata-双包与发布边界.md)
 
 ## 迭代计划与路线图
 
@@ -385,7 +398,7 @@ Demo 默认从 ClientStartup 选择离线或联机。联机大厅接管 GGUser �
 </details>
 
 - **正式版发布**　[发布路线图](roadmap/stable-release-roadmap.md)与[验收清单](roadmap/release-acceptance-checklist.md)记录首批三个包的放行条件和后续包的验收进度。[GGClient ClientStartup 验收](roadmap/release-acceptance-checklist.md#后续包-ggclient-clientstartup)
-- **历史提案**　[贴纸游戏 Unity 移植驱动的能力扩展计划](roadmap/sticker-game-unity-porting.md)记录《贴纸小日子》移植时的需求。代次令牌与 Persistence 见 [Core README](https://github.com/gonglei007/GGFramework-Core#快速开始)，音频见 [GGAudio 使用说明](https://github.com/gonglei007/GGFramework-GGAudio#快速开始)。
+- **历史提案**　[贴纸游戏 Unity 移植驱动的能力扩展计划](roadmap/sticker-game-unity-porting.md)记录《贴纸小日子》移植时的需求。存档见 [GGData 使用说明](https://github.com/gonglei007/GGFramework-GGData#快速开始)，代次令牌见 [Core README](https://github.com/gonglei007/GGFramework-Core#快速开始)，音频见 [GGAudio 使用说明](https://github.com/gonglei007/GGFramework-GGAudio#快速开始)。
 
 ## 项目完成度
 
@@ -393,8 +406,8 @@ Demo 默认从 ClientStartup 选择离线或联机。联机大厅接管 GGUser �
 
 - **稳定版**　[Core v0.3.0](https://github.com/gonglei007/GGFramework-Core/tree/v0.3.0) 可按该版本的 API 和支持范围评估接入。
 - **候选验收**　Core、GGNetwork Transport、GGUI UGUI/TMP 的 1.0.0 候选已通过[组合回归](roadmap/first-wave-1.0.0-distribution-verification.md)，尚未发布 `1.0.0` 标签。GGUI 还需纳入后续弹窗修复并复验。
-- **预览版**　GGResource、GGUser、GGClient、GGAudio、GGRendering Effects，以及 GGNetwork 的 HttpDNS 和 WebSocket 等包可在 Demo 中体验。接入前请核对[实际锁定版本](architecture/dependency-graph.md#demo-独立包与兼容代码)和目标平台。
-- **实验性**　Core SecureStorage、GGNetwork Outbox 和 GGUser Hosted Session 尚未独立发布，未纳入 Demo 锁文件。
+- **预览版**　GGResource、GGUser、GGClient、GGAudio、GGData Persistence、GGRendering Effects，以及 GGNetwork 的 HttpDNS 和 WebSocket 等包可在 Demo 中体验。接入前请核对[实际锁定版本](architecture/dependency-graph.md#demo-独立包与兼容代码)和目标平台。
+- **实验性**　GGData SecureStorage、GGNetwork Outbox 和 GGUser Hosted Session 尚未独立发布，未纳入 Demo 锁文件。
 - **兼容工程**　Loxodon、NGUI 等既有接入方式随完整工程维护，需单独验证第三方依赖。
 
 <a id="功能里程碑"></a><a id="正式发布里程碑"></a>

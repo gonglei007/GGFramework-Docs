@@ -2,13 +2,13 @@
 
 [返回项目总览](../README.md#项目完成度)
 
-GGAudio 的[独立预览版](https://github.com/gonglei007/GGFramework-GGAudio/releases/tag/v0.1.0-preview.2)与[集成验收](https://github.com/gonglei007/GGFramework-Demo/blob/d7df814badcafa1297f0e7b5679bde265845ff37/documents/showcase-verification.md#ggaudio-独立包回归)单独记录。GGRendering Effects 见[预览版说明](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.2)，未纳入下表的里程碑评分。
+GGData 的 [Persistence 预览版](https://github.com/gonglei007/GGFramework-GGData/releases/tag/persistence-v0.1.0-preview.2)、[双包回归](https://github.com/gonglei007/GGFramework-GGData/actions/runs/50602025785)及 [Demo 验收](https://github.com/gonglei007/GGFramework-Demo/blob/aaf2e45b09cf3832322e4a8f4f13c50d6a9b0fd3/documents/showcase-verification.md#ggdata-persistence-独立包回归)单列，SecureStorage 保持实验性。GGAudio 的[独立预览版](https://github.com/gonglei007/GGFramework-GGAudio/releases/tag/v0.1.0-preview.2)与[集成验收](https://github.com/gonglei007/GGFramework-Demo/blob/d7df814badcafa1297f0e7b5679bde265845ff37/documents/showcase-verification.md#ggaudio-独立包回归)单独记录。GGRendering Effects 见[预览版说明](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.2)，未纳入下表的里程碑评分。
 
 核对日期 **2026-12-11**，GGClient 的启动与运行期证据于 **2026-12-14** 更新。功能完成度衡量功能交付与验证，正式发布准备度衡量本轮发布单元的放行进度。分数按已完成里程碑计算。
 
 | 项目 | 功能完成度 | 正式发布准备度 | 当前阶段 | 已交付与验证 | 剩余工作 |
 | --- | --- | --- | --- | --- | --- |
-| **Core** | **100%** `██████████` | **60%** `██████░░░░` | 现有稳定版 `v0.3.0`。`1.0.0` 待放行 | 共享运行时、代次令牌、预算缓存、请求准入和 GZip 已交付。首批候选完成双 Unity 版本独立宿主、升级回退及 Windows Player 验证。 [Core 候选验收](core-rc2-verification.md) | 确认首发 API、支持范围和分发授权，回读最终构件。GGAudio、Persistence 独立验收。 |
+| **Core** | **100%** `██████████` | **60%** `██████░░░░` | 现有稳定版 `v0.3.0`。`1.0.0` 待放行 | 共享运行时、代次令牌、预算缓存、请求准入和 GZip 已交付。首批候选完成双 Unity 版本独立宿主、升级回退及 Windows Player 验证。 [Core 候选验收](core-rc2-verification.md) | 确认首发 API、支持范围和分发授权，回读最终构件。GGAudio、GGData 独立验收。 |
 | **GGResource** | **80%** `████████░░` | **20%** `██░░░░░░░░` | 三个独立包已进入预览 | Groups、Native AssetBundles、Version Store 均有 `0.1.0-preview.1`。Demo 已验证分组隔离、依赖加载、资源释放，以及热更校验失败后的版本回退。 [分组体验](https://github.com/gonglei007/GGFramework-Demo/blob/367e7544cbf82e1d897a0951f32b72a821f81ab6/documents/resource-groups-showcase.md) · [组合回归](first-wave-1.0.0-distribution-verification.md) | 分别补三个包的独立候选安装、升级回退和支持矩阵，记录 `main` 新增资源获取句柄的验收。 |
 | **GGNetwork** | **80%** `████████░░` | **60%** `██████░░░░` | Transport `1.0.0` 待放行。HttpDNS、WebSocket 已进入预览 | Transport 已验证 HTTPS、取消、流式下载与文件保全，并进入首批组合回归。HttpDNS 和 WebSocket 可在 Demo 使用回环服务体验。 [Transport 验收](transport-rc1-verification.md) · [网络模块说明](https://github.com/gonglei007/GGFramework-GGNetwork/blob/193ac951935fa242d5607bdf839bb070591cda60/README.md) | 关闭 Transport 授权及正式分发验收项。HttpDNS、WebSocket 分别补独立候选证据。BestHTTP 和 EagleEye 仍需对应插件及真实服务验证。 |
 | **GGUI** | **80%** `████████░░` | **60%** `██████░░░░` | UGUI/TMP `1.0.0` 待放行。完整工程单独验收 | 独立包通过 Prefab 升级回退、多宿主隔离和图形 Player 回归。完整工程 Flight Control 示例另有 Windows Player 画面。 [UGUI/TMP 验收](ugui-rc1-verification.md) · [完整工程示例](https://github.com/gonglei007/GGFramework-GGUI/blob/4e6812b01cdd83713e6245999117d326ebe8f1a5/README.md) | 实体键鼠待验。确认授权及正式支持范围。完整工程的 NGUI、资源接入和新增 UI 示例按各自范围验收。 |

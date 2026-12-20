@@ -18,6 +18,7 @@
 | --- | --- | --- | --- | --- |
 | 2026-12-14 | 立项基线 | [Demo b3b91c9](https://github.com/gonglei007/GGFramework-Demo/commit/b3b91c9ea3863b1fd7286ac7bb6f7012560945e4) | [Unity 6000.7.0f1 回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49210889709) 11/11 阶段，启动与运行期 Editor、Windows Player 各 33/33 | 仅覆盖已有流程。I1 新用例待验，Groups 回退基线见下节。 |
 | 2026-12-20 | GGAudio 独立发布 | [GGAudio v0.1.0-preview.2](https://github.com/gonglei007/GGFramework-GGAudio/releases/tag/v0.1.0-preview.2) · [ADR-0004](../adr/0004-ggaudio-独立仓库.md) | Unity 6000.7.0f1，[独立包 Play Mode 15/15](https://github.com/gonglei007/GGFramework-GGAudio/actions/runs/50596344044)，[Demo Editor 与 Windows Player](https://github.com/gonglei007/GGFramework-Demo/blob/d7df814badcafa1297f0e7b5679bde265845ff37/documents/showcase-verification.md#ggaudio-独立包回归) | 未复验移动端。恢复迁移前的 Demo 清单和锁文件。 |
+| 2026-12-20 | GGData 双包迁移 | [Persistence 预览版](https://github.com/gonglei007/GGFramework-GGData/releases/tag/persistence-v0.1.0-preview.2) · [ADR-0005](../adr/0005-ggdata-双包与发布边界.md) | Unity 6000.7.0f1，[Edit Mode 22/22 与 Windows Player 4/4](https://github.com/gonglei007/GGFramework-GGData/actions/runs/50602025785)、[Demo 11/11](https://github.com/gonglei007/GGFramework-Demo/blob/aaf2e45b09cf3832322e4a8f4f13c50d6a9b0fd3/documents/showcase-verification.md#ggdata-persistence-独立包回归) | SecureStorage 尚未完成移动端真机验证。按[迁移说明](https://github.com/gonglei007/GGFramework-GGData#安装与迁移)回退。 |
 
 ## I1 资源生命周期
 
@@ -56,7 +57,7 @@
 
 **目标**　修改配置即可改变商店商品，错误数据不会破坏已运行的商店。沿用 I1 的图标持有和页面释放规则。
 
-- [ ] **I2-01**　盘点 Demo 启动 JSON 和业务配置，确定 GGConfig 的包边界、格式与依赖。首批只做 JSON、强类型读取、按 ID 查询、重复 ID 和必填项及引用校验。
+- [ ] **I2-01**　盘点 Demo 启动 JSON 和业务配置，在 GGData 仓库确定 Config 独立包的边界、格式与依赖。首批只做 JSON、强类型读取、按 ID 查询、重复 ID 和必填项及引用校验。
 - [ ] **I2-02**　实现候选配置全量校验、成功后一次替换和失败保留旧版本。Demo 商店展示名称、价格和异步图标。保留原启动配置的兼容读取。
 - [ ] **I2-03**　验证有效配置即时生效，错误引用、缺字段或重复 ID 时仍显示上一版，快速换表和关页后旧图标不能覆盖新商品。验证不安装资源适配器也能读取本地表。
 
@@ -87,7 +88,7 @@
 
 **目标**　在 Demo 保留各模块独立入口，新增一个最小 2D 闯关流程，验证 I1–I5 能在同一产品中配合工作。
 
-- [ ] **I6-01**　从默认启动进入大厅，配置选择关卡，加载资源并开局。用 GGUI 展示结算，GGRendering 与 GGAudio 提供命中反馈，Persistence 保存进度。
+- [ ] **I6-01**　从默认启动进入大厅，配置选择关卡，加载资源并开局。用 GGUI 展示结算，GGRendering 与 GGAudio 提供命中反馈，GGData Persistence 保存进度。
 - [ ] **I6-02**　离线完成一关、重开读取进度，联机中断后恢复并继续。覆盖失败重试、返回大厅和切换账号。多轮往返后资源及订阅回到基线，移除诊断模块仍可完成游戏。保留独立模块冒烟用例。
 
 ## 候选清单
@@ -96,12 +97,15 @@
 
 | 优先级 | 责任范围 | 下一步与验收重点 |
 | --- | --- | --- |
-| P1 | GGConfig 扩展 | 按策划需求引入 CSV、Excel 导入、代码生成、环境覆盖及多字段索引。导入错误定位到表和行。 |
-| P1 | Core、GGUI | 数据观察和绑定、虚拟列表、红点、Loading、Toast 和引导。页面退出解除订阅，复用行不残留旧数据。 |
+| P1 | GGData Config 扩展 | 按策划需求引入 CSV、Excel 导入、代码生成、环境覆盖及多字段索引。导入错误定位到表和行。 |
+| P1 | Core、GGData、GGUI | 通用观察机制、游戏数据模型和界面绑定、虚拟列表、红点、Loading、Toast 和引导。页面退出解除订阅，复用行不残留旧数据。 |
 | P1 | GGLocalization 提案 | 文本、字体和图片随语言切换，缺键回退，旧语言资源可释放。 |
 | P1 | GGAudio | 分组音量、淡入淡出、音乐交叉切换和并发上限。暂停与场景退出后无残留声源。 |
 | P1 | GGRendering | 编排闪白、拖尾、震屏与音效反馈，取消时恢复原相机和材质状态。 |
-| P2 | Core Persistence | 多账号、多槽位、存档迁移。验证升级失败可恢复，账号之间互不可见。 |
+| P1 | GGData SaveGame（规划） | 在 Persistence 上封装类型化存档、版本迁移与备份恢复。多账号、多槽位互不可见，升级失败后旧档仍能读取。 |
+| P1 | GGData SecureStorage（实验性） | 分别在 Android 和 iOS 真机验证安装、密钥访问、升级、保留原件和中断恢复。通过后再评估独立标签。 |
+| P2 | GGData、GGClient | 按需扩展 Preferences、自动保存和退出时机。验证切换账号不会跨账号写入。 |
+| P2 | GGData、GGNetwork、GGUser | 评估云存档和离线冲突合并，网络重试及身份授权由对应模块负责。 |
 | P2 | GGUser | 游客绑定、渠道切换、真机登录与沙箱支付补单。重复通知只处理一次，明确渠道和设备范围。 |
 | P2 | 编辑器工具 | 从空项目选择离线或联机组合，生成可复验的配置和依赖，重复运行不覆盖用户配置。 |
 | P2 | Core、GGDebug | 比较多轮切场的内存、计时器、对象池与资源持有快照，定位未释放对象。 |

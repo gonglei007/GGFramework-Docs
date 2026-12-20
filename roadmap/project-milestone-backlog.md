@@ -7,11 +7,11 @@
 | 顺序 | 优先级 | 交付目标 | 主责 | 状态 |
 | --- | --- | --- | --- | --- |
 | [I1](feature-iterations.md#i1-资源生命周期) | P0 | 资源随页面、场景、账号退出而释放 | GGResource、Demo | 待开始 |
-| [I2](feature-iterations.md#i2-配置驱动) | P0 | 配置驱动商店，错误配置可回退 | GGConfig 提案、Demo | 待开始 |
+| [I2](feature-iterations.md#i2-配置驱动) | P0 | 配置驱动商店，错误配置可回退 | GGData Config（规划）、Demo | 待开始 |
 | [I3](feature-iterations.md#i3-联机恢复) | P0 | 前后台、认证与长连接协同恢复 | GGClient、GGUser、GGNetwork、Demo | 待开始 |
 | [I4](feature-iterations.md#i4-跨启动更新) | P0 | 资源差异更新、中断续传与跨启动回退 | GGResource、GGNetwork、Demo | 待开始 |
 | [I5](feature-iterations.md#i5-运行时诊断) | P1 | 运行时诊断与故障模拟 | GGDebug 提案、Demo | 待开始 |
-| [I6](feature-iterations.md#i6-完整游戏样例) | P1 | 一款可从启动玩到结算的 2D 游戏样例 | Demo | 待开始 |
+| [I6](feature-iterations.md#i6-完整游戏样例) | P1 | 一款可从启动玩到结算的 2D 游戏样例 | Demo、GGData（存档） | 待开始 |
 
 后续开发默认按表中顺序推进。每次完成一项，按[迭代规则](feature-iterations.md#迭代规则)更新下一项工作、状态和验收记录。新增需求先进入[候选清单](feature-iterations.md#候选清单)。[回到 Docs 首页](../README.md)
 
@@ -53,7 +53,7 @@ Core 主包、GGNetwork Transport、GGUI UGUI/TMP 均已完成 R1 范围与基�
 
 | 包 | C2 须确认的边界 | 最终包专项验收 |
 | --- | --- | --- |
-| Core 主包 | 基础运行时、代次令牌、缓存和请求准入、GZip 的公开 API。复核 Windows 下 Unity 2021.3.45f1 与 6000.3.13f1 的支持承诺。GGAudio、Persistence 各自验收。 | 已确认的平台完成干净安装与 Player 回归。用 0.3.0 做升级回退，旧存档、场景和 Prefab 按候选基线保持兼容。 [Core RC.2](core-rc2-verification.md) |
+| Core 主包 | 基础运行时、代次令牌、缓存和请求准入、GZip 的公开 API。复核 Windows 下 Unity 2021.3.45f1 与 6000.3.13f1 的支持承诺。GGAudio、GGData 各自验收。 | 已确认的平台完成干净安装与 Player 回归。用 0.3.0 做升级回退，旧存档、场景和 Prefab 按候选基线保持兼容。 [Core RC.2](core-rc2-verification.md) |
 | GGNetwork Transport | raw HTTP 请求与响应快照、流式文件下载、下载任务和宿主释放。诊断计数及 RawHttpResponse.Capture 的承诺范围须明确。复核 Unity 6000.3.13f1、Windows x64 Mono。 | HTTPS、重定向、超时、取消、临时文件清理和同路径互斥通过。用 0.1.0-preview.5 做升级回退，原目标文件受保护。 [Transport RC.1](transport-rc1-verification.md) |
 | GGUI UGUI/TMP | 稳定的 UIHost 与窗口租约、页面栈、叠层及公开组件，确认 Unity 6000.3.13f1、Windows x64 Mono、Direct3D 11 和当前输入模式。完整工程 NGUI 按单独范围验收。 | 0.1.0-preview.4 的脚本 GUID、场景和 Prefab 保持兼容，多宿主和图形 UGUI 回归通过，并收齐 C3 的实体键鼠记录。 [UGUI/TMP RC.1](ugui-rc1-verification.md) |
 

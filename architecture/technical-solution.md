@@ -54,7 +54,7 @@ GGFramework 是面向 Unity 游戏客户端的一组**可插拔框架模块**：
 ├───────────────────────────────────────────────┤
 │  功能模块层       GGResource · GGNetwork ·        │  ← 各自独立、可插拔
 │                   GGUI · GGUser · GGAudio         │
-│                   GGRendering · GGClient          │
+│                   GGRendering · GGClient · GGData │
 ├───────────────────────────────────────────────┤
 │  基础设施层       GGFramework-Core                │  ← 共享基础类单一源
 │                   Singleton / CoroutineUtil /     │
@@ -169,6 +169,7 @@ Core 是 UPM 包，**仓库根即包根**（无需 `?path=`），包名 `com.gon
 | GGUser | 6000.7.0f1 | main |
 | GGRendering | Effects 回归宿主 6000.7.0f1；包声明 6000.3+ | main |
 | GGAudio | 独立 UPM 包声明 2021.3+，空宿主 Play Mode 使用 6000.7.0f1 | main |
+| GGData | Persistence、SecureStorage 声明 2021.3+，Validation 双包回归使用 6000.7.0f1 | main |
 | GGClient | 四个独立包均声明 6000.7，空宿主验证使用 6000.7.0f1 | main |
 | Demo | 6000.7.0f1 | main |
 
@@ -213,6 +214,7 @@ Core 包内 `Tests/` 属 UPM 包测试，**消费工程须在 `manifest.json` �
 | Core、GGResource、GGNetwork、GGUI、GGUser | [Demo `285e4c5`](https://github.com/gonglei007/GGFramework-Demo/tree/285e4c50eb0d8df8690527396999ea7cc7ee8d45/tools/ci) |
 | GGRendering | [Demo `654ddfa`](https://github.com/gonglei007/GGFramework-Demo/tree/654ddfaef078c62dec98c21e9ee4e497e08e1ef9/tools/ci) |
 | GGAudio | [Demo `4fcb686`](https://github.com/gonglei007/GGFramework-Demo/tree/4fcb6865db452940849c800cedc7117db48ed819/tools/ci) |
+| GGData | [Demo `d7df814`](https://github.com/gonglei007/GGFramework-Demo/tree/d7df814badcafa1297f0e7b5679bde265845ff37/tools/ci) |
 | Demo | [随 Demo 提交检出的脚本](https://github.com/gonglei007/GGFramework-Demo/tree/main/tools/ci) |
 
 在 GitHub Actions 中核对目标 SHA 的实际 Unity 作业和上传的 `results.json`。契约检查单独通过时，Unity 仍可能在排队。使用默认 SSD 目录的 [Demo `4fcb686` 回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50591817308)通过了全部 11 个阶段。

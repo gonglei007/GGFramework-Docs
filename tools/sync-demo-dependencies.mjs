@@ -8,7 +8,7 @@ const host = 'demo';
 const packageLabels = {
   core: ['Core 主包', 'GenerationScope · Pool'],
   'core.audio': ['GGAudio', 'AudioChannels'],
-  'core.persistence': ['Core Persistence', 'CompareExchangeTextFile'],
+  'core.persistence': ['GGData Persistence', 'CompareExchangeTextFile'],
   'ggresource.groups': ['GGResource Groups', 'ResourceGroups.Listen'],
   'ggresource.nativebundles': ['GGResource Native AssetBundles', 'NativeBundleLoader'],
   'ggresource.versioning': ['GGResource Version Store', 'BundleVersionStore'],

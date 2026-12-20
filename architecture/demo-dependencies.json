@@ -1,7 +1,7 @@
 {
-  "revision": "d7df814badcafa1297f0e7b5679bde265845ff37",
-  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/d7df814badcafa1297f0e7b5679bde265845ff37/unity_project/Packages/packages-lock.json",
-  "lockSha256": "334af3b297656f2a3334ace46b136abe5faed6b3711e9627100030c5decccd5b",
+  "revision": "aaf2e45b09cf3832322e4a8f4f13c50d6a9b0fd3",
+  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/aaf2e45b09cf3832322e4a8f4f13c50d6a9b0fd3/unity_project/Packages/packages-lock.json",
+  "lockSha256": "783664b985d3b54e6f11aa775c4ab606774c096e3c53d9da20c9f95c173b2c73",
   "packages": [
     {
       "id": "com.gonglei.ggframework.core",
@@ -29,15 +29,15 @@
     },
     {
       "id": "com.gonglei.ggframework.core.persistence",
-      "label": "Core Persistence",
+      "label": "GGData Persistence",
       "api": "CompareExchangeTextFile",
-      "version": "https://github.com/gonglei007/GGFramework-Core.git?path=/Optional~/Persistence#10dcb4e05dfaed3fdb683028c5400360c44bd49d",
-      "pin": "10dcb4e",
-      "revision": "10dcb4e05dfaed3fdb683028c5400360c44bd49d",
+      "version": "https://github.com/gonglei007/GGFramework-GGData.git?path=/Persistence#persistence-v0.1.0-preview.2",
+      "pin": "persistence-v0.1.0-preview.2",
+      "revision": "612b956ad348851c8afccf3b1899fc3fa4f208ae",
       "direct": true,
-      "packageVersion": "0.1.0-preview.1",
-      "commitUrl": "https://github.com/gonglei007/GGFramework-Core/commit/10dcb4e05dfaed3fdb683028c5400360c44bd49d",
-      "manifestUrl": "https://github.com/gonglei007/GGFramework-Core/blob/10dcb4e05dfaed3fdb683028c5400360c44bd49d/Optional~/Persistence/package.json"
+      "packageVersion": "0.1.0-preview.2",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGData/commit/612b956ad348851c8afccf3b1899fc3fa4f208ae",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGData/blob/612b956ad348851c8afccf3b1899fc3fa4f208ae/Persistence/package.json"
     },
     {
       "id": "com.gonglei.ggframework.ggclient.flow",
