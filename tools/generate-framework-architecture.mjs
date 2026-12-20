@@ -18,6 +18,7 @@ const entryPoints = {
   'core.securestorage': 'SecureDirectory',
   'ggdata.config': 'ConfigTable',
   'ggresource.groups': 'AcquireAsset',
+  'ggresource.loading': 'GroupedAssetLoader',
   'ggresource.nativebundles': 'NativeBundleLoader',
   'ggresource.versioning': 'BundleVersionStore',
   'ggnetwork.transport': 'RawHttpClient',

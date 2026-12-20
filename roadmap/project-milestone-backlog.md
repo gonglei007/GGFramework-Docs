@@ -2,11 +2,11 @@
 
 ## 当前功能迭代
 
-**下一项工作为 I1-01**。在 GGResource 对照现有源码、测试和 Demo 锁文件，确认借用、持有与释放的边界。[查看首轮任务和验收用例](feature-iterations.md#i1-资源生命周期)。
+**下一项工作为 I1-04**。Demo 从 `747d8a0` 切到 [Groups preview.2](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/groups-v0.1.0-preview.2)，更新 Unity 锁文件，按[调用审查](https://github.com/gonglei007/GGFramework-GGResource/blob/0050ea65f884653c3aaff5157ebef7075a422f11/documents/groups-lifetime.md)验证本地缓存、双组共享、配置商店与特效。[查看首轮任务和验收用例](feature-iterations.md#i1-资源生命周期)。
 
 | 顺序 | 优先级 | 交付目标 | 主责 | 状态 |
 | --- | --- | --- | --- | --- |
-| [I1](feature-iterations.md#i1-资源生命周期) | P0 | 资源随页面、场景、账号退出而释放 | GGResource、Demo | 待开始 |
+| [I1](feature-iterations.md#i1-资源生命周期) | P0 | 资源随页面、场景、账号退出而释放 | GGResource、Demo | 进行中，I1-01～03 已完成，I1-04～06 待验 |
 | [I2](feature-iterations.md#i2-配置驱动) | P0 | 配置驱动商店，错误配置可回退 | GGData Config、Demo | [已完成](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/documents/showcase-verification.md#ggdata-config-配置商店) |
 | [I3](feature-iterations.md#i3-联机恢复) | P0 | 前后台、认证与长连接协同恢复 | GGClient、GGUser、GGNetwork、Demo | 待开始 |
 | [I4](feature-iterations.md#i4-跨启动更新) | P0 | 资源差异更新、中断续传与跨启动回退 | GGResource、GGNetwork、Demo | 待开始 |

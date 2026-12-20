@@ -138,69 +138,72 @@ flowchart TB
         F0["core<br/>0.4.0-preview.3<br/>GenerationScope"]:::packageNode
     end
     subgraph Repo1["GGFramework-GGResource"]
-        F1["ggresource.groups<br/>0.1.0-preview.1<br/>AcquireAsset"]:::packageNode
-        F2["ggresource.nativebundles<br/>0.1.0-preview.1<br/>NativeBundleLoader"]:::packageNode
-        F3["ggresource.versioning<br/>0.1.0-preview.1<br/>BundleVersionStore"]:::packageNode
-        F21["GGResource 完整工程"]:::hostNode
+        F1["ggresource.groups<br/>0.1.0-preview.2<br/>AcquireAsset"]:::packageNode
+        F2["ggresource.loading<br/>0.1.0<br/>GroupedAssetLoader"]:::packageNode
+        F3["ggresource.nativebundles<br/>0.1.0-preview.1<br/>NativeBundleLoader"]:::packageNode
+        F4["ggresource.versioning<br/>0.1.0-preview.1<br/>BundleVersionStore"]:::packageNode
+        F22["GGResource 完整工程"]:::hostNode
     end
     subgraph Repo2["GGFramework-GGNetwork"]
-        F4["ggnetwork.websocket<br/>0.1.0-preview.1<br/>WebSocketPomeloClient"]:::packageNode
-        F5["ggnetwork.transport<br/>0.1.0-preview.5<br/>RawHttpClient"]:::packageNode
-        F6["ggnetwork.httpdns<br/>0.1.0-preview.2<br/>HttpDnsResolver"]:::packageNode
-        F22["GGNetwork 完整工程"]:::hostNode
+        F5["ggnetwork.websocket<br/>0.1.0-preview.1<br/>WebSocketPomeloClient"]:::packageNode
+        F6["ggnetwork.transport<br/>0.1.0-preview.5<br/>RawHttpClient"]:::packageNode
+        F7["ggnetwork.httpdns<br/>0.1.0-preview.2<br/>HttpDnsResolver"]:::packageNode
+        F23["GGNetwork 完整工程"]:::hostNode
     end
     subgraph Repo3["GGFramework-GGUI"]
-        F7["ggui.ugui<br/>0.1.0-preview.4<br/>UIHost"]:::packageNode
-        F23["GGUI 完整工程"]:::hostNode
+        F8["ggui.ugui<br/>0.1.0-preview.4<br/>UIHost"]:::packageNode
+        F24["GGUI 完整工程"]:::hostNode
     end
     subgraph Repo4["GGFramework-GGUser"]
-        F8["gguser.auth.ggnetwork<br/>0.1.0-preview.1<br/>GGNetworkGameServerTransport"]:::packageNode
-        F9["gguser.auth<br/>0.1.0-preview.1<br/>GameServerSession"]:::packageNode
-        F10["gguser.channels<br/>0.1.0-preview.1<br/>ChannelSdkSession"]:::packageNode
-        F11["gguser.startup<br/>0.1.0-preview.1<br/>GameServerStartup"]:::packageNode
-        F24["GGUser 完整工程"]:::hostNode
+        F9["gguser.auth.ggnetwork<br/>0.1.0-preview.1<br/>GGNetworkGameServerTransport"]:::packageNode
+        F10["gguser.auth<br/>0.1.0-preview.1<br/>GameServerSession"]:::packageNode
+        F11["gguser.channels<br/>0.1.0-preview.1<br/>ChannelSdkSession"]:::packageNode
+        F12["gguser.startup<br/>0.1.0-preview.1<br/>GameServerStartup"]:::packageNode
+        F25["GGUser 完整工程"]:::hostNode
     end
     subgraph Repo5["GGFramework-GGRendering"]
-        F12["ggrendering.effects<br/>0.1.0-preview.2<br/>EffectPlayer"]:::packageNode
-        F25["GGRendering 回归宿主"]:::hostNode
+        F13["ggrendering.effects<br/>0.1.0-preview.2<br/>EffectPlayer"]:::packageNode
+        F26["GGRendering 回归宿主"]:::hostNode
     end
     subgraph Repo6["GGFramework-GGClient"]
-        F13["ggclient.flow<br/>0.1.0-preview.1<br/>ClientFlow"]:::packageNode
-        F14["ggclient.recovery<br/>0.1.0-preview.1<br/>ClientRecovery"]:::packageNode
-        F15["ggclient.runtime<br/>0.1.0-preview.1<br/>GameClient"]:::packageNode
-        F16["ggclient.startup<br/>0.1.0-preview.2<br/>StartupFlow"]:::packageNode
+        F14["ggclient.flow<br/>0.1.0-preview.1<br/>ClientFlow"]:::packageNode
+        F15["ggclient.recovery<br/>0.1.0-preview.1<br/>ClientRecovery"]:::packageNode
+        F16["ggclient.runtime<br/>0.1.0-preview.1<br/>GameClient"]:::packageNode
+        F17["ggclient.startup<br/>0.1.0-preview.2<br/>StartupFlow"]:::packageNode
     end
     subgraph Repo7["GGFramework-GGAudio"]
-        F17["core.audio<br/>0.1.0-preview.2<br/>AudioChannels"]:::packageNode
+        F18["core.audio<br/>0.1.0-preview.2<br/>AudioChannels"]:::packageNode
     end
     subgraph Repo8["GGFramework-GGData"]
-        F18["ggdata.config<br/>0.1.0-preview.1<br/>ConfigTable"]:::packageNode
-        F19["core.persistence<br/>0.1.0-preview.2<br/>CompareExchangeTextFile"]:::packageNode
-        F20["core.securestorage<br/>0.1.0-preview.1<br/>SecureDirectory"]:::packageNode
-        F26["GGData 回归宿主"]:::hostNode
+        F19["ggdata.config<br/>0.1.0-preview.1<br/>ConfigTable"]:::packageNode
+        F20["core.persistence<br/>0.1.0-preview.2<br/>CompareExchangeTextFile"]:::packageNode
+        F21["core.securestorage<br/>0.1.0-preview.1<br/>SecureDirectory"]:::packageNode
+        F27["GGData 回归宿主"]:::hostNode
     end
-    F6 --> F5
-    F8 --> F9
-    F8 --> F5
-    F10 --> F0
-    F11 --> F16
-    F11 --> F9
-    F12 --> F0
-    F13 --> F15
-    F14 --> F15
-    F15 --> F0
+    F2 --> F0
+    F2 --> F1
+    F7 --> F6
+    F9 --> F10
+    F9 --> F6
+    F11 --> F0
+    F12 --> F17
+    F12 --> F10
+    F13 --> F0
+    F14 --> F16
+    F15 --> F16
     F16 --> F0
-    F20 --> F19
-    F21 -.-> F0
+    F17 --> F0
+    F21 --> F20
     F22 -.-> F0
     F23 -.-> F0
     F24 -.-> F0
-    F24 -.-> F5
     F25 -.-> F0
-    F25 -.-> F12
-    F26 -.-> F19
-    F26 -.-> F20
-    F26 -.-> F18
+    F25 -.-> F6
+    F26 -.-> F0
+    F26 -.-> F13
+    F27 -.-> F20
+    F27 -.-> F21
+    F27 -.-> F19
     classDef packageNode fill:#e5f5f0,stroke:#28746c,color:#172f38
     classDef hostNode fill:#194a76,stroke:#102f4c,color:#fff
     style Repo0 fill:#f3f6fb,stroke:#7b8da3,color:#273954
