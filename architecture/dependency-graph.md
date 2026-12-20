@@ -225,6 +225,16 @@ Git 包的解析版本取自锁定提交中的 `package.json`。版本链接指�
 | GGUser 可选启动适配 | `com.gonglei.ggframework.gguser.startup` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGUser/blob/a6ace652db0fbdc1a70ddab696833a858312f079/Startup/package.json) | [`a6ace65`](https://github.com/gonglei007/GGFramework-GGUser/commit/a6ace652db0fbdc1a70ddab696833a858312f079) | 直接安装 |
 <!-- demo-dependencies:end -->
 
+### I1 资源生命周期验收
+
+[Demo 4416f0b](https://github.com/gonglei007/GGFramework-Demo/blob/4416f0baf4b4e90646ffb2f69621fdee83a5c409/documents/showcase-verification.md#i1-06-资源生命周期验收) 在 Unity 6000.7.0f1 通过全部 7 项条件。[实际 Unity 作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50647533782/job/156281596144)与独立克隆的测试名和断言一致。上表记录最后修改锁文件的提交 `48d57f3`，后续接线与补测沿用这一份锁。下表只列出本轮直接参与资源管理的包。
+
+| 运行时职责 | Demo 实际解析 | 验收结果 |
+| --- | --- | --- |
+| GGResource Groups | [0.1.0-preview.2](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/groups-v0.1.0-preview.2) · `0050ea6` | 包内 16/16，另有 1 项旧宿主测试。[独立安装与原地升级回退](https://github.com/gonglei007/GGFramework-GGResource/releases/download/groups-v0.1.0-preview.2/groups-validation.json) |
+| GGClient Runtime、Flow | 均为 0.1.0-preview.1 · `655730c` | [场景交接](https://github.com/gonglei007/GGFramework-Demo/blob/4416f0baf4b4e90646ffb2f69621fdee83a5c409/unity_project/Assets/FrameworkShowcase/FrameworkShowcase.ClientRuntime.cs)失败或取消只清候选，成功后旧资源只销毁一次。换会话保留全局徽标。 |
+| GGUI UGUI | 0.1.0-preview.4 · `e9fd344` | [同名页面重开](https://github.com/gonglei007/GGFramework-Demo/blob/4416f0baf4b4e90646ffb2f69621fdee83a5c409/unity_project/Assets/FrameworkShowcase/ShowcaseSmoke.cs)拒绝前一次加载结果，持有数回到进入前。 |
+
 Demo 的包覆盖基础设施、配置商店、音频与存档、资源分组与热更回退、回环 HTTP、文件下载、HttpDNS 与 Pomelo 长连接、UGUI 导航、Token 刷新与模拟支付，以及[命中特效](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/effects-showcase.md)。
 
 旧业务场景、部分旧热更 Prefab、Loxodon Simulation 与 ToLua 绑定继续使用兼容实现。旧 `HttpNetworkSystem`、`DownloadSystem` 和 `PackageSystem` 的资源下载已使用 Transport。旧 C# 与 ToLua 请求入口使用 Demo 自有请求句柄。完整 GGNetwork 工程中的 `HTTPDNSSystem` 与 Demo 中的独立包使用同一份解析器源码。具体体验与代码边界见 [Demo 体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md)。
@@ -255,6 +265,7 @@ GGNetwork 完整工程和 Demo 的旧网络文本解码共用 `GZipText`，Demo 
 | GGRendering | Effects 包 Edit Mode 和 Windows D3D11 Player 图形断言 | [契约](https://github.com/gonglei007/GGFramework-GGRendering/blob/main/ci/unity-regression.json) |
 | GGAudio | 独立空宿主 Play Mode 15/15，Demo 验证音效复用和音乐暂停续播 | [契约](https://github.com/gonglei007/GGFramework-GGAudio/blob/main/ci/unity-regression.json) · [GitHub Actions](https://github.com/gonglei007/GGFramework-GGAudio/actions/runs/50596344044) · [Demo 验收](https://github.com/gonglei007/GGFramework-Demo/blob/d7df814badcafa1297f0e7b5679bde265845ff37/documents/showcase-verification.md#ggaudio-独立包回归) |
 | GGData 存储基线 | 双包 Edit Mode 22/22、Windows Player 4/4，含保留备份和临时文件的中断恢复 | [契约](https://github.com/gonglei007/GGFramework-GGData/blob/612b956ad348851c8afccf3b1899fc3fa4f208ae/ci/unity-regression.json) · [GitHub Actions](https://github.com/gonglei007/GGFramework-GGData/actions/runs/50602025785) · [Demo 验收](https://github.com/gonglei007/GGFramework-Demo/blob/aaf2e45b09cf3832322e4a8f4f13c50d6a9b0fd3/documents/showcase-verification.md#ggdata-persistence-独立包回归) |
+| I1-06 资源生命周期 | [I1-04 远端](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50616415738)、[I1-05 远端](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50644853583)、[4416f0b 远端](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50647533782) 各通过 11/11 阶段。Editor 与 Windows Player 的启动与运行期均从 33 项增至 41 项，补测后为 42 项。 | [逐项验收](https://github.com/gonglei007/GGFramework-Demo/blob/4416f0baf4b4e90646ffb2f69621fdee83a5c409/documents/showcase-verification.md#i1-06-资源生命周期验收) |
 | I1-05 资源作用域 | 页面释放、候选回滚、取消与同名重试、账号隔离、共享徽标保留及异常退出 | [双端独立克隆验收](https://github.com/gonglei007/GGFramework-Demo/blob/f5d3a9b5ee4392d4401a6b55e33e6184e1395d17/documents/showcase-verification.md#i1-05-四类资源作用域) |
 | Groups preview.2 | [四处资源迁移](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/resource-groups-showcase.md)，两端各 9 项新增断言，兼容旧监听和按名计数 | [I1-04 独立克隆验收](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/showcase-verification.md#i1-04-groups-preview2) |
 | GGData Config | 单装 18/18，三包 Edit Mode 40/40、Windows Player 5/5。Demo 两端验证正常更新、三种拒绝和旧图标回调隔离 | [Config 回归](https://github.com/gonglei007/GGFramework-GGData/actions/runs/50606229717) · [Demo 验收](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/documents/showcase-verification.md#ggdata-config-配置商店) |

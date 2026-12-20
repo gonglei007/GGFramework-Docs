@@ -23,6 +23,7 @@
 | 2026-12-20 | I1-01～03 Groups | [调用审查与复验](https://github.com/gonglei007/GGFramework-GGResource/blob/0050ea65f884653c3aaff5157ebef7075a422f11/documents/groups-lifetime.md) · [groups-v0.1.0-preview.2](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/groups-v0.1.0-preview.2) | Windows Unity 6000.7.0f1。独立 Git 项目旧版 5/5 → 候选 17/17 → 旧版 5/5，干净标签 17/17。完整工程 Edit Mode 51/51，Play Mode 3/3。[锁文件与用例结果](https://github.com/gonglei007/GGFramework-GGResource/releases/download/groups-v0.1.0-preview.2/groups-validation.json) | Demo 尚未切换，I1-04～06 待验。回退到 [preview.1](https://github.com/gonglei007/GGFramework-GGResource/tree/groups-v0.1.0-preview.1)，恢复配套消费代码和锁文件。 |
 | 2026-12-20 | I1-04 | [Demo 48d57f3](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/resource-groups-showcase.md) · [Groups preview.2](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/groups-v0.1.0-preview.2) | [Windows / Unity 6000.7.0f1 独立克隆](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/showcase-verification.md#i1-04-groups-preview2) 11/11 阶段。Editor、Windows Player 各 9/9 项新增断言，覆盖借用、双组持有、换表、并发特效和旧接口。 | [远端回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50616415738)对应此锁变更。跨作用域见下一行。恢复 [1e2bd5d](https://github.com/gonglei007/GGFramework-Demo/tree/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c) 的消费代码、测试、CI 清单与两份 UPM 文件。 |
 | 2026-12-20 | I1-05 | [Demo f5d3a9b](https://github.com/gonglei007/GGFramework-Demo/blob/f5d3a9b5ee4392d4401a6b55e33e6184e1395d17/documents/client-startup-showcase.md#四类资源作用域) · [资源登记](https://github.com/gonglei007/GGFramework-Demo/blob/f5d3a9b5ee4392d4401a6b55e33e6184e1395d17/unity_project/Assets/FrameworkShowcase/ResourceGroups/FrameworkShowcase.ResourceScopes.cs) | [Windows Unity 6000.7.0f1 本地独立克隆](https://github.com/gonglei007/GGFramework-Demo/blob/f5d3a9b5ee4392d4401a6b55e33e6184e1395d17/documents/showcase-verification.md#i1-05-四类资源作用域) 11/11 阶段，启动与运行期两端各 41/41。含切页、失败与取消回退、同名重试、切换账号和异常退出。 | [远端 Unity 回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50644853583)以宿主提交为准，未验移动端。UPM 清单与锁不变，回退到 [Demo 48d57f3](https://github.com/gonglei007/GGFramework-Demo/tree/48d57f3297e301c47c0d4cf46ea1644a66630cb7) 的宿主代码、测试和 CI 清单。 |
+| 2026-12-21 | I1-06 | [Demo 4416f0b](https://github.com/gonglei007/GGFramework-Demo/blob/4416f0baf4b4e90646ffb2f69621fdee83a5c409/documents/showcase-verification.md#i1-06-资源生命周期验收) · [版本矩阵](../architecture/dependency-graph.md#i1-资源生命周期验收) | [48d57f3](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50616415738)、[f5d3a9b](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50644853583) 与 [4416f0b 远端](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50647533782) 均通过 11/11 阶段。独立克隆复验一致，7/7 条件满足。 | Windows Editor 与 x64 Mono Player。移动端未测。撤销补测可恢复 f5d3a9b 的测试与 CI 清单，整轮回退见下文。 |
 
 ## I1 资源生命周期
 
@@ -41,7 +42,7 @@
 - [x] **I1-03 · GGResource**　更新 Groups 包版本、安装与迁移说明、变更记录。用公开 Git 验证旧版 → 候选 → 旧版，保留锁和测试报告。发布新预览版后核对标签、包版本与实际解析提交一致。
 - [x] **I1-04 · Demo**　固定发布版本并更新锁。检查[本地缓存与双组加载](https://github.com/gonglei007/GGFramework-Demo/tree/main/unity_project/Assets/FrameworkShowcase/ResourceGroups)和[特效加载](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Assets/FrameworkShowcase/Effects/FrameworkShowcase.Effects.cs)。即时读取用借用，跨帧使用由句柄持有。保留需要条目元数据的旧路径和兼容测试。
 - [x] **I1-05 · Demo、GGClient、GGUI**　先用现有 API 将全局、账号、候选场景与[页面](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Assets/FrameworkShowcase/FrameworkShowcase.PageLoading.cs)的资源分别登记。让用户可以切页、切场、切换账号并观察持有数。只在出现通用接口缺口时修改基础包。
-- [ ] **I1-06 · Demo 与 Docs**　汇总 I1-01～05 的包级与集成结果，对照通过条件核查独立克隆完整回归和[体验验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-verification.md)。同步矩阵和依赖图，回填本轮证据，复用到[里程碑清单](project-milestone-backlog.md)。I2 已提前完成，验收后继续 I3。
+- [x] **I1-06 · Demo 与 Docs**　汇总 I1-01～05 的包级与集成结果，对照通过条件核查独立克隆完整回归和[体验验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-verification.md)。同步矩阵和依赖图，回填本轮证据，复用到[里程碑清单](project-milestone-backlog.md)。I2 已提前完成，验收后继续 I3。
 
 ### 通过条件
 
@@ -55,7 +56,15 @@
 | 集成 | 共享资源跨大厅与关卡，切换账号后退出 | 退出单组时另一组可用。旧账号资源清零，全局资源保持到客户端关闭。 |
 | 集成 | 单项清理抛错、重复退出 | 其他资源仍释放，错误可追踪。既有缓存、特效复用、启动及独立入口回归通过。 |
 
-回退时成组恢复 Demo 的消费代码、manifest 和锁，再核对实际解析结果。仅降级依赖会使新接口调用无法编译。
+### I1 验收结论
+
+2026-12-21，**已完成 7/7**。[Demo 验收明细](https://github.com/gonglei007/GGFramework-Demo/blob/4416f0baf4b4e90646ffb2f69621fdee83a5c409/documents/showcase-verification.md#i1-06-资源生命周期验收)逐项对应上表。Windows / Unity 6000.7.0f1 的包级与双端集成证据如下。
+
+- **I1-01～03**　核对 [Groups 调用边界](https://github.com/gonglei007/GGFramework-GGResource/blob/0050ea65f884653c3aaff5157ebef7075a422f11/documents/groups-lifetime.md)和公开报告。16 项包测试覆盖借用、双持有与替换、失败、取消及迟到完成。加旧宿主后，原地升级和回退为 5 → 17 → 5 项，干净安装新标签 17/17。
+- **I1-04～05**　[四处迁移](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50616415738)和[四类作用域](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50644853583)两次远端实际 Unity 作业均通过。后者两端各 9 项 Groups、11 项作用域断言，覆盖切页、切场失败与取消、换账号、共享和异常清理。
+- **I1-06**　独立克隆与 [4416f0b 远端](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50647533782) 均补验同名页旧请求和同名资源替换后的销毁次数。[实际 Unity 作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50647533782/job/156281596144)通过 11/11 阶段，Edit Mode 250/250，Audio Play Mode 15/15。Editor、Windows Player 冒烟分别为 140/140、139/139，启动与运行期均为 42/42。两端各通过 9 项 Groups 与 13 项作用域断言，含本轮新增的两项。UPM 依赖不变。移动端与 WebGL 未验。I2 已完成，下一项为 [I3-01](#i3-联机恢复)。
+
+整轮回退到 [Demo 1e2bd5d](https://github.com/gonglei007/GGFramework-Demo/tree/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c) 时成组恢复消费代码、测试、CI 清单、manifest 和锁，再核对实际解析结果。仅降级依赖会使新接口调用无法编译。
 
 ## I2 配置驱动
 
