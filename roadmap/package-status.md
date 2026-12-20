@@ -10,7 +10,7 @@
 
 - **稳定版**适合按该版本的 API 与支持范围接入。**公开预览**和**源码预览**可供试用，升级前请核对变更和回退路径。**实验性**包尚未独立发布。
 - **公开标签**链接到对应标签下的包清单。无标签时可查看源码清单，但清单中的版本号本身不表示已发布。表内包名下方是包 ID 去掉 `com.gonglei.ggframework.` 后的部分。
-- **Demo** 列显示实际安装的版本与提交。相同版本号可能对应不同代码。复现实例时使用 [Demo 锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/unity_project/Packages/packages-lock.json)，不要直接以最新标签替换。
+- **Demo** 列显示实际安装的版本与提交。相同版本号可能对应不同代码。复现实例时使用 [版本矩阵所列的锁文件](../architecture/dependency-graph.md#demo-独立包与兼容代码)，不要直接以最新标签替换。
 
 ## Core
 

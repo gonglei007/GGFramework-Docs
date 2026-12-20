@@ -1,3 +1,6 @@
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { readDemoLock } from './read-demo-lock.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -28,19 +31,14 @@ const packageLabels = {
   'gguser.startup': ['GGUser 可选启动适配', 'GameServerStartup'],
 };
 
+// Use the same proxy-aware HTTPS client as the snapshot check in CI.
+const execute = promisify(execFile);
 async function fetchText(url) {
-  for (let attempt = 0; ; attempt++) {
-    let response;
-    try {
-      response = await fetch(url, { signal: AbortSignal.timeout(20_000) });
-      if (response.ok) return await response.text();
-    } catch (cause) {
-      if (attempt === 0) continue;
-      throw new Error(`Unable to read ${url}`, { cause });
-    }
-    if (attempt === 0 && response.status >= 500) continue;
-    throw new Error(`${response.status} ${url}`);
-  }
+  const { stdout } = await execute('curl', [
+    '--disable', '--proto', '=https', '--fail', '--silent', '--show-error',
+    '--retry', '3', '--retry-all-errors', '--max-time', '25', '--', url,
+  ], { encoding: 'utf8', timeout: 120_000 });
+  return stdout;
 }
 
 const args = process.argv.slice(2);
@@ -55,12 +53,9 @@ if (local.length) {
   revision = local[1];
   text = readFileSync(local[0], 'utf8');
 } else {
-  const query = new URLSearchParams({ sha: 'main', path: lockPath, per_page: '1' });
-  const commits = JSON.parse(await fetchText(`https://api.github.com/repos/${demo}/commits?${query}`));
-  revision = commits[0]?.sha;
+  ({ revision, text } = readDemoLock());
 }
 if (!/^[0-9a-f]{40}$/.test(revision)) throw new Error('Invalid Demo lock revision');
-text ??= await fetchText(`https://raw.githubusercontent.com/${demo}/${revision}/${lockPath}`);
 text = text.replaceAll('\r\n', '\n');
 
 const lock = JSON.parse(text).dependencies;
