@@ -6,6 +6,8 @@
 
 按需接入独立 UPM 包，或在集成 Demo 中观察资源释放、网络重试和切场恢复。
 
+[![GGFramework 公开预览](https://img.shields.io/badge/GGFramework-%E5%85%AC%E5%BC%80%E9%A2%84%E8%A7%88-2563eb)](roadmap/package-status.md) [![Core v0.3.0](https://img.shields.io/badge/Core-v0.3.0-15803d)](https://github.com/gonglei007/GGFramework-Core/tree/v0.3.0)
+
 本仓库提供架构与接入文档。运行示例请克隆 [Demo 工程](https://github.com/gonglei007/GGFramework-Demo#readme)。
 
 <a id="项目导航"></a>
@@ -374,9 +376,12 @@ Demo 默认从 ClientStartup 选择离线或联机。联机大厅接管 GGUser �
 
 ## 项目完成度
 
+**[独立包发布状态](roadmap/package-status.md)**　按模块查看公开标签、源码清单版本和 Demo 实际使用的提交。框架整体处于公开预览阶段，各包独立发布。
+
 - **稳定版**　[Core v0.3.0](https://github.com/gonglei007/GGFramework-Core/tree/v0.3.0) 可按该版本的 API 和支持范围评估接入。
-- **候选版**　Core、GGNetwork Transport、GGUI UGUI/TMP 的 1.0.0 候选已通过[组合回归](roadmap/first-wave-1.0.0-distribution-verification.md)，仍待正式放行。
+- **候选验收**　Core、GGNetwork Transport、GGUI UGUI/TMP 的 1.0.0 候选已通过[组合回归](roadmap/first-wave-1.0.0-distribution-verification.md)，尚未发布 `1.0.0` 标签。GGUI 还需纳入后续弹窗修复并复验。
 - **预览版**　GGResource、GGUser、GGClient、GGRendering Effects，以及 GGNetwork 的 HttpDNS 和 WebSocket 等包可在 Demo 中体验。接入前请核对[实际锁定版本](architecture/dependency-graph.md#demo-独立包与兼容代码)和目标平台。
+- **实验性**　Core SecureStorage、GGNetwork Outbox 和 GGUser Hosted Session 尚未独立发布，未纳入 Demo 锁文件。
 - **兼容工程**　Loxodon、NGUI 等既有接入方式随完整工程维护，需单独验证第三方依赖。
 
 <a id="功能里程碑"></a><a id="正式发布里程碑"></a>
