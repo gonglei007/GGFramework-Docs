@@ -4,11 +4,13 @@
 
 [交互式项目与模块关系图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html)的「Demo 包依赖」、[README 模块图](../README.md#了解架构)和本文的 [Demo 版本矩阵](#demo-独立包与兼容代码)使用同一个 [Demo 锁快照](demo-dependencies.json)。三处显示同一个锁文件提交，实线表示 GGFramework 包依赖，虚线表示 Demo 直接安装。在线图下方还保留带采集提交的源码证据，可查看跨模块引用、接口和调用链。
 
-Demo 的 [锁变更通知](https://github.com/gonglei007/GGFramework-Demo/blob/main/.github/workflows/notify-docs-demo-lock.yml)比较每次主分支推送前后的 `packages-lock.json`。检测到变化就请求运行 Docs 的 [同步工作流](../.github/workflows/sync-demo-dependencies.yml)。Docs 读取 Demo 当时最新的锁快照，在一次运行中生成 README、版本矩阵、交互图内嵌数据和 JSON，将更新提交到主分支并部署 Pages。约每 30 分钟的定时检查继续兜底，Docs 也可手动触发。
+[同步工作流](../.github/workflows/sync-demo-dependencies.yml)在 Docs 主线更新、手动运行和定时任务中，从 Demo 公开 Git 历史读取同一份 main 快照。它核对锁文件最后一次变更的提交与当前文件内容，生成 README、版本矩阵、交互图和 JSON。只有内容变化才提交。定时任务每小时第 7、17、27、37、47、57 分钟计划运行，实际可能排队。没有变化也会核对 Pages，发现落后会重新发布。
 
-启用即时通知时，在 Demo 仓库的 Actions secrets 配置 `DOCS_WORKFLOW_DISPATCH_TOKEN`。使用仅授权 GGFramework-Docs 的 fine-grained PAT，授予 `Actions: Read and write`。未配置时，锁有变更的通知任务会提示缺少凭据。测试时可以手动运行 Demo 通知任务，用 `compare_to` 指定一条旧的 Demo 提交。 [Demo Actions secrets 设置](https://github.com/gonglei007/GGFramework-Demo/settings/secrets/actions) · [GitHub 的触发权限](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event)
+[Demo 锁检查](https://github.com/gonglei007/GGFramework-Demo/blob/main/.github/workflows/notify-docs-demo-lock.yml)只在锁内容变化时检查拉取入口、比较摘要。检查成功仅说明完成比对，发布以 [Docs 作业](https://github.com/gonglei007/GGFramework-Docs/actions/workflows/sync-demo-dependencies.yml)和 [Pages 快照](https://gonglei007.github.io/GGFramework-Docs/architecture/demo-dependencies.json)为准。需要立即更新可在 Docs 手动运行，输入的 Demo 提交用于追踪请求，读取仍以 main 为准。
 
-本地可从 Docs 仓库根目录运行 `node tools/sync-demo-dependencies.mjs`，加 `--check` 可校验已提交文件。
+默认无需跨仓密钥。可选即时通知须在 Demo 配置仅限 Docs 且具有 Actions 写权限的专用 `DOCS_WORKFLOW_DISPATCH_TOKEN`，再将变量 `DOCS_IMMEDIATE_DISPATCH` 设为 `true`。凭据失效时该步骤会报错，定时拉取独立运行。可用 `compare_to` 指定锁不同的旧提交测试通知路径。
+
+本地使用 Node 22、Git 和 curl（支持 `--retry-all-errors`），从 Docs 仓库根目录运行 `node tools/sync-demo-dependencies.mjs`，加 `--check` 可校验已提交文件。
 
 ## 1. 接线前现状（源码拷贝 / vendoring，历史快照）
 

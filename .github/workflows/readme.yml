@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Test Demo lock provenance
+        run: node --test tools/test-demo-lock.mjs
       - name: Check the recorded Demo snapshot
         run: |
           revision=$(node -p "require('./architecture/demo-dependencies.json').revision")
