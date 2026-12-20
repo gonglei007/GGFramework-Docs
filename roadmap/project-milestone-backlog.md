@@ -2,11 +2,11 @@
 
 ## 当前功能迭代
 
-**下一项工作为 I1-05**。基于 [I1-04 的 Groups 句柄](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/resource-groups-showcase.md)，将全局、账号、候选场景和页面资源分别登记到现有作用域，观察切页、切场与换账号时的持有数和回滚结果。[查看本轮任务和验收用例](feature-iterations.md#i1-资源生命周期)。
+**下一项工作为 I1-06**。对照[首轮通过条件](feature-iterations.md#通过条件)，复核 I1-01～05 的包级测试、升级回退、独立克隆与[四类作用域验收](https://github.com/gonglei007/GGFramework-Demo/blob/f5d3a9b5ee4392d4401a6b55e33e6184e1395d17/documents/showcase-verification.md#i1-05-四类资源作用域)，补齐缺项并汇总结论。I2 已提前交付，I1 验收后按顺序推进 I3。
 
 | 顺序 | 优先级 | 交付目标 | 主责 | 状态 |
 | --- | --- | --- | --- | --- |
-| [I1](feature-iterations.md#i1-资源生命周期) | P0 | 资源随页面、场景、账号退出而释放 | GGResource、Demo | 进行中，I1-01～04 已完成，I1-05～06 待验 |
+| [I1](feature-iterations.md#i1-资源生命周期) | P0 | 资源随页面、场景、账号退出而释放 | GGResource、Demo | 待验收，I1-01～05 已完成，I1-06 待汇总 |
 | [I2](feature-iterations.md#i2-配置驱动) | P0 | 配置驱动商店，错误配置可回退 | GGData Config、Demo | [已完成](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/documents/showcase-verification.md#ggdata-config-配置商店) |
 | [I3](feature-iterations.md#i3-联机恢复) | P0 | 前后台、认证与长连接协同恢复 | GGClient、GGUser、GGNetwork、Demo | 待开始 |
 | [I4](feature-iterations.md#i4-跨启动更新) | P0 | 资源差异更新、中断续传与跨启动回退 | GGResource、GGNetwork、Demo | 待开始 |

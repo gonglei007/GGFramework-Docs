@@ -112,11 +112,18 @@ flowchart LR
     Host -->|"传递大厅数据与释放责任"| Lobby["Demo 体验大厅"]
     Lobby -->|"会话持有交接"| Runtime["ClientRuntime<br/>runtime-v0.1.0-preview.1"]
     Runtime -->|"代次令牌"| Core
+    Lobby -->|"管理持有期"| Scopes["Demo · 资源作用域"]
+    Scopes -->|"借用与持有"| Groups["GGResource Groups preview.2"]
+    Scopes -->|"全局与账号"| Runtime
+    Scopes -->|"候选与当前场景"| Flow
+    Scopes -->|"可见页切换"| Navigation["GGUI 页面栈"]
     Lobby -->|"练习场景切换"| Flow["ClientFlow<br/>flow-v0.1.0-preview.1"]
     Lobby -->|"资料恢复与重试策略"| Recovery["ClientRecovery<br/>recovery-v0.1.0-preview.1"]
     Flow --> Runtime
     Recovery --> Runtime
 ```
+
+[Demo 的四类资源作用域](https://github.com/gonglei007/GGFramework-Demo/blob/f5d3a9b5ee4392d4401a6b55e33e6184e1395d17/documents/client-startup-showcase.md#四类资源作用域)由宿主组合。GGResource Groups 提供资源句柄，GGClient 管理释放时机，GGUI 提供当前可见页。共享徽标只在最后一个持有者退出后销毁。此次没有新增 UPM 依赖。
 
 ClientStartup 依赖 Core，负责编排阶段、报告进度、取消和隔离旧尝试。Demo 的启动场景读取 JSON 配置，通过适配器调用 GGNetwork 和 GGResource。每次尝试使用独立的临时版本目录。默认使用回环服务，正常启动读取 v2，启用回退时可在 v3 校验失败后读取本次已安装的 v1。[GGClient 启动流程](https://github.com/gonglei007/GGFramework-GGClient) · [ClientStartup 发布](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.2) · [Demo 配置说明](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md#配置启动体验)
 
@@ -246,6 +253,7 @@ GGNetwork 完整工程和 Demo 的旧网络文本解码共用 `GZipText`，Demo 
 | GGRendering | Effects 包 Edit Mode 和 Windows D3D11 Player 图形断言 | [契约](https://github.com/gonglei007/GGFramework-GGRendering/blob/main/ci/unity-regression.json) |
 | GGAudio | 独立空宿主 Play Mode 15/15，Demo 验证音效复用和音乐暂停续播 | [契约](https://github.com/gonglei007/GGFramework-GGAudio/blob/main/ci/unity-regression.json) · [GitHub Actions](https://github.com/gonglei007/GGFramework-GGAudio/actions/runs/50596344044) · [Demo 验收](https://github.com/gonglei007/GGFramework-Demo/blob/d7df814badcafa1297f0e7b5679bde265845ff37/documents/showcase-verification.md#ggaudio-独立包回归) |
 | GGData 存储基线 | 双包 Edit Mode 22/22、Windows Player 4/4，含保留备份和临时文件的中断恢复 | [契约](https://github.com/gonglei007/GGFramework-GGData/blob/612b956ad348851c8afccf3b1899fc3fa4f208ae/ci/unity-regression.json) · [GitHub Actions](https://github.com/gonglei007/GGFramework-GGData/actions/runs/50602025785) · [Demo 验收](https://github.com/gonglei007/GGFramework-Demo/blob/aaf2e45b09cf3832322e4a8f4f13c50d6a9b0fd3/documents/showcase-verification.md#ggdata-persistence-独立包回归) |
+| I1-05 资源作用域 | 页面释放、候选回滚、取消与同名重试、账号隔离、共享徽标保留及异常退出 | [双端独立克隆验收](https://github.com/gonglei007/GGFramework-Demo/blob/f5d3a9b5ee4392d4401a6b55e33e6184e1395d17/documents/showcase-verification.md#i1-05-四类资源作用域) |
 | Groups preview.2 | [四处资源迁移](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/resource-groups-showcase.md)，两端各 9 项新增断言，兼容旧监听和按名计数 | [I1-04 独立克隆验收](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/showcase-verification.md#i1-04-groups-preview2) |
 | GGData Config | 单装 18/18，三包 Edit Mode 40/40、Windows Player 5/5。Demo 两端验证正常更新、三种拒绝和旧图标回调隔离 | [Config 回归](https://github.com/gonglei007/GGFramework-GGData/actions/runs/50606229717) · [Demo 验收](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/documents/showcase-verification.md#ggdata-config-配置商店) |
 | GGClient 运行期标签 | Demo `b3b91c9` 通过 11/11 阶段，Editor 与 Windows Player 启动和运行期各 33/33 | [回归契约](https://github.com/gonglei007/GGFramework-Demo/blob/b3b91c9ea3863b1fd7286ac7bb6f7012560945e4/ci/unity-regression.json) · [GitHub Actions](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49210889709) |

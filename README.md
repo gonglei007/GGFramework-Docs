@@ -396,7 +396,7 @@ Demo 默认从 ClientStartup 选择离线或联机。联机大厅接管 GGUser �
 
 | 迭代 | 开发目标 | 预期体验 |
 | --- | --- | --- |
-| [I1](roadmap/feature-iterations.md#i1-资源生命周期) | 资源生命周期自动管理 | [四处句柄迁移](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/showcase-verification.md#i1-04-groups-preview2)已完成。下一步将资源归还绑定到页面、场景和账号的退出流程。 |
+| [I1](roadmap/feature-iterations.md#i1-资源生命周期) | 资源生命周期自动管理 | [四处句柄迁移](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/showcase-verification.md#i1-04-groups-preview2)和[四类作用域](https://github.com/gonglei007/GGFramework-Demo/blob/f5d3a9b5ee4392d4401a6b55e33e6184e1395d17/documents/client-startup-showcase.md#四类资源作用域)已接入。切场失败保留原场景，换账号后全局徽标仍可用。[双端验收](https://github.com/gonglei007/GGFramework-Demo/blob/f5d3a9b5ee4392d4401a6b55e33e6184e1395d17/documents/showcase-verification.md#i1-05-四类资源作用域) |
 | [I2](roadmap/feature-iterations.md#i2-配置驱动) | 游戏配置驱动 | [配置商店](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/config-shop.md)已交付，支持整表切换、失败保留和图标隔离。 |
 | [I3](roadmap/feature-iterations.md#i3-联机恢复) | 联机恢复 | 回到前台时恢复会话与长连接，避免重复订阅。 |
 | [I4](roadmap/feature-iterations.md#i4-跨启动更新) | 跨启动资源更新 | 中断后重开可续传，校验失败可回退。 |
