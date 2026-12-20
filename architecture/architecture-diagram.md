@@ -22,6 +22,7 @@ graph TD
         GGUI["GGUI<br/>UI 框架"]
         GGUser["GGUser<br/>用户系统"]
         Effects["GGRendering<br/>Effects 场景特效"]
+        Audio["GGAudio<br/>音效与音乐"]
         Client["GGClient<br/>启动与运行期<br/>流程切换和恢复"]
     end
 
@@ -41,12 +42,15 @@ graph TD
     Demo --> GGUI
     Demo --> GGUser
     Demo -->|"命中特效"| Effects
+    Demo -->|"音频 / 存档页"| Audio
+    Audio --> UnityAudio["Unity Audio 模块"]
     Demo -->|"默认首场景"| Client
     Game --> GGResource
     Game --> GGNetwork
     Game --> GGUI
     Game --> GGUser
     Game --> Effects
+    Game --> Audio
     Game --> Client
 
     GGResource --> Core

@@ -1,7 +1,7 @@
 {
-  "revision": "b3b91c9ea3863b1fd7286ac7bb6f7012560945e4",
-  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/b3b91c9ea3863b1fd7286ac7bb6f7012560945e4/unity_project/Packages/packages-lock.json",
-  "lockSha256": "48539611118a4f0d45456ba9bac83d472137297f71e498dcab4e2fdce5aa10a9",
+  "revision": "d7df814badcafa1297f0e7b5679bde265845ff37",
+  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/d7df814badcafa1297f0e7b5679bde265845ff37/unity_project/Packages/packages-lock.json",
+  "lockSha256": "334af3b297656f2a3334ace46b136abe5faed6b3711e9627100030c5decccd5b",
   "packages": [
     {
       "id": "com.gonglei.ggframework.core",
@@ -17,15 +17,15 @@
     },
     {
       "id": "com.gonglei.ggframework.core.audio",
-      "label": "Core Audio",
+      "label": "GGAudio",
       "api": "AudioChannels",
-      "version": "https://github.com/gonglei007/GGFramework-Core.git?path=/Optional~/Audio#10dcb4e05dfaed3fdb683028c5400360c44bd49d",
-      "pin": "10dcb4e",
-      "revision": "10dcb4e05dfaed3fdb683028c5400360c44bd49d",
+      "version": "https://github.com/gonglei007/GGFramework-GGAudio.git#v0.1.0-preview.2",
+      "pin": "v0.1.0-preview.2",
+      "revision": "b9d35f696c182fa3a6f1f41c163b35527d47e766",
       "direct": true,
       "packageVersion": "0.1.0-preview.2",
-      "commitUrl": "https://github.com/gonglei007/GGFramework-Core/commit/10dcb4e05dfaed3fdb683028c5400360c44bd49d",
-      "manifestUrl": "https://github.com/gonglei007/GGFramework-Core/blob/10dcb4e05dfaed3fdb683028c5400360c44bd49d/Optional~/Audio/package.json"
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGAudio/commit/b9d35f696c182fa3a6f1f41c163b35527d47e766",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGAudio/blob/b9d35f696c182fa3a6f1f41c163b35527d47e766/package.json"
     },
     {
       "id": "com.gonglei.ggframework.core.persistence",

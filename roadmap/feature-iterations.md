@@ -17,6 +17,7 @@
 | 日期 | 任务编号 | 仓库与提交或标签 | 验收环境与结果链接 | 未覆盖项与回退方式 |
 | --- | --- | --- | --- | --- |
 | 2026-12-14 | 立项基线 | [Demo b3b91c9](https://github.com/gonglei007/GGFramework-Demo/commit/b3b91c9ea3863b1fd7286ac7bb6f7012560945e4) | [Unity 6000.7.0f1 回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49210889709) 11/11 阶段，启动与运行期 Editor、Windows Player 各 33/33 | 仅覆盖已有流程。I1 新用例待验，Groups 回退基线见下节。 |
+| 2026-12-20 | GGAudio 独立发布 | [GGAudio v0.1.0-preview.2](https://github.com/gonglei007/GGFramework-GGAudio/releases/tag/v0.1.0-preview.2) · [ADR-0004](../adr/0004-ggaudio-独立仓库.md) | Unity 6000.7.0f1，[独立包 Play Mode 15/15](https://github.com/gonglei007/GGFramework-GGAudio/actions/runs/50596344044)，[Demo Editor 与 Windows Player](https://github.com/gonglei007/GGFramework-Demo/blob/d7df814badcafa1297f0e7b5679bde265845ff37/documents/showcase-verification.md#ggaudio-独立包回归) | 未复验移动端。恢复迁移前的 Demo 清单和锁文件。 |
 
 ## I1 资源生命周期
 
@@ -86,7 +87,7 @@
 
 **目标**　在 Demo 保留各模块独立入口，新增一个最小 2D 闯关流程，验证 I1–I5 能在同一产品中配合工作。
 
-- [ ] **I6-01**　从默认启动进入大厅，配置选择关卡，加载资源并开局。用 GGUI 展示结算，GGRendering 与 Audio 提供命中反馈，Persistence 保存进度。
+- [ ] **I6-01**　从默认启动进入大厅，配置选择关卡，加载资源并开局。用 GGUI 展示结算，GGRendering 与 GGAudio 提供命中反馈，Persistence 保存进度。
 - [ ] **I6-02**　离线完成一关、重开读取进度，联机中断后恢复并继续。覆盖失败重试、返回大厅和切换账号。多轮往返后资源及订阅回到基线，移除诊断模块仍可完成游戏。保留独立模块冒烟用例。
 
 ## 候选清单
@@ -98,7 +99,7 @@
 | P1 | GGConfig 扩展 | 按策划需求引入 CSV、Excel 导入、代码生成、环境覆盖及多字段索引。导入错误定位到表和行。 |
 | P1 | Core、GGUI | 数据观察和绑定、虚拟列表、红点、Loading、Toast 和引导。页面退出解除订阅，复用行不残留旧数据。 |
 | P1 | GGLocalization 提案 | 文本、字体和图片随语言切换，缺键回退，旧语言资源可释放。 |
-| P1 | Core Audio | 分组音量、淡入淡出、音乐交叉切换和并发上限。暂停与场景退出后无残留声源。 |
+| P1 | GGAudio | 分组音量、淡入淡出、音乐交叉切换和并发上限。暂停与场景退出后无残留声源。 |
 | P1 | GGRendering | 编排闪白、拖尾、震屏与音效反馈，取消时恢复原相机和材质状态。 |
 | P2 | Core Persistence | 多账号、多槽位、存档迁移。验证升级失败可恢复，账号之间互不可见。 |
 | P2 | GGUser | 游客绑定、渠道切换、真机登录与沙箱支付补单。重复通知只处理一次，明确渠道和设备范围。 |

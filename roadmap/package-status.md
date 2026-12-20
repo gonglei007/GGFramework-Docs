@@ -2,22 +2,21 @@
 
 [返回框架首页](../README.md) · [Demo 依赖图与版本矩阵](../architecture/dependency-graph.md#demo-独立包与兼容代码) · [功能与发布里程碑](project-status.md)
 
-2026-12-20 核对。GGFramework 整体处于**公开预览**阶段。7 个模块仓库共维护 22 个独立包或导出方案，16 个有公开版本标签，3 个通过固定提交提供预览，另有 3 个处于实验阶段。Demo 与 Docs 分别作为集成体验和文档入口持续更新。
+2026-12-20 核对。GGFramework 整体处于**公开预览**阶段。8 个模块仓库共维护 22 个独立包或导出方案，17 个有公开版本标签，2 个通过固定提交提供预览，另有 3 个处于实验阶段。Demo 与 Docs 分别作为集成体验和文档入口持续更新。
 
-[Core](#core) · [GGClient](#ggclient) · [GGResource](#ggresource) · [GGNetwork](#ggnetwork) · [GGUI](#ggui) · [GGUser](#gguser) · [GGRendering](#ggrendering) · [首批候选](#首批候选)
+[Core](#core) · [GGClient](#ggclient) · [GGResource](#ggresource) · [GGNetwork](#ggnetwork) · [GGUI](#ggui) · [GGUser](#gguser) · [GGRendering](#ggrendering) · [GGAudio](#ggaudio) · [首批候选](#首批候选)
 
 ## 如何选择版本
 
 - **稳定版**适合按该版本的 API 与支持范围接入。**公开预览**和**源码预览**可供试用，升级前请核对变更和回退路径。**实验性**包尚未独立发布。
 - **公开标签**链接到对应标签下的包清单。无标签时可查看源码清单，但清单中的版本号本身不表示已发布。表内包名下方是包 ID 去掉 `com.gonglei.ggframework.` 后的部分。
-- **Demo** 列显示实际安装的版本与提交。相同版本号可能对应不同代码。复现实例时使用 [Demo 锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/b3b91c9ea3863b1fd7286ac7bb6f7012560945e4/unity_project/Packages/packages-lock.json)，不要直接以最新标签替换。
+- **Demo** 列显示实际安装的版本与提交。相同版本号可能对应不同代码。复现实例时使用 [Demo 锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/d7df814badcafa1297f0e7b5679bde265845ff37/unity_project/Packages/packages-lock.json)，不要直接以最新标签替换。
 
 ## Core
 
 | 独立包 | 成熟度 | 公开标签 | 源码清单 | Demo 版本与提交 |
 | --- | --- | --- | --- | --- |
 | Core Runtime<br>`core` | 稳定版、公开预览 | [`v0.3.0`](https://github.com/gonglei007/GGFramework-Core/blob/v0.3.0/package.json)<br>[`v0.4.0-preview.3`](https://github.com/gonglei007/GGFramework-Core/blob/v0.4.0-preview.3/package.json) | [`0.4.0-preview.3`](https://github.com/gonglei007/GGFramework-Core/blob/1052d0ba53023e93ebde31654b12ea05cd0e64b9/package.json) | `0.4.0-preview.3` · [`7bb636f`](https://github.com/gonglei007/GGFramework-Core/blob/7bb636fafc54521676da4e7ac08a7d98e4ad9876/package.json) |
-| Audio<br>`core.audio` | 源码预览 | 无 | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-Core/blob/1052d0ba53023e93ebde31654b12ea05cd0e64b9/Optional~/Audio/package.json) | `0.1.0-preview.2` · [`10dcb4e`](https://github.com/gonglei007/GGFramework-Core/blob/10dcb4e05dfaed3fdb683028c5400360c44bd49d/Optional~/Audio/package.json) |
 | Persistence<br>`core.persistence` | 源码预览 | 无 | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-Core/blob/1052d0ba53023e93ebde31654b12ea05cd0e64b9/Optional~/Persistence/package.json) | `0.1.0-preview.1` · [`10dcb4e`](https://github.com/gonglei007/GGFramework-Core/blob/10dcb4e05dfaed3fdb683028c5400360c44bd49d/Optional~/Persistence/package.json) |
 | SecureStorage<br>`core.securestorage` | 实验性 | 无 | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-Core/blob/1052d0ba53023e93ebde31654b12ea05cd0e64b9/Optional~/SecureStorage/package.json) | 未接入 |
 
@@ -84,6 +83,14 @@ Auth 和 GGNetwork 认证适配器共用一个标签，安装路径不同。标�
 | Effects<br>`ggrendering.effects` | 公开预览 | [`v0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGRendering/blob/v0.1.0-preview.2/Effects/package.json) | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGRendering/blob/2357515dd27d00efc0290bbb22f6bc6a05b9fe75/Effects/package.json) | `0.1.0-preview.2` · [`1d0365a`](https://github.com/gonglei007/GGFramework-GGRendering/blob/1d0365a98800b71782f2237b720e64a0d61dd93b/Effects/package.json) |
 
 Demo 的清单版本与公开预览版相同，但 `1d0365a` 还包含[单个租约释放异常时继续清理其他实例](https://github.com/gonglei007/GGFramework-GGRendering/commit/1d0365a)的修复。复现该行为请使用 Demo 锁定提交。[已发布版本与未发布变更](https://github.com/gonglei007/GGFramework-GGRendering/blob/main/CHANGELOG.md) · [上一预览版](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.1)
+
+## GGAudio
+
+| 独立包 | 成熟度 | 公开标签 | 源码清单 | Demo 版本与提交 |
+| --- | --- | --- | --- | --- |
+| GGAudio<br>`core.audio` | 公开预览 | [`v0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGAudio/blob/v0.1.0-preview.2/package.json) | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGAudio/blob/b9d35f696c182fa3a6f1f41c163b35527d47e766/package.json) | `0.1.0-preview.2` · [`b9d35f6`](https://github.com/gonglei007/GGFramework-GGAudio/commit/b9d35f696c182fa3a6f1f41c163b35527d47e766) |
+
+[首个独立预览版](https://github.com/gonglei007/GGFramework-GGAudio/releases/tag/v0.1.0-preview.2)保留了原包 ID、命名空间、程序集和 Unity GUID。迁移时替换依赖 URL，保留 [Core 旧包](https://github.com/gonglei007/GGFramework-Core/tree/10dcb4e05dfaed3fdb683028c5400360c44bd49d/Optional~/Audio)对应的清单和锁文件供回退。[独立包回归](https://github.com/gonglei007/GGFramework-GGAudio/actions/runs/50596344044) · [Demo 验收](https://github.com/gonglei007/GGFramework-Demo/blob/d7df814badcafa1297f0e7b5679bde265845ff37/documents/showcase-verification.md#ggaudio-独立包回归)
 
 ## 首批候选
 

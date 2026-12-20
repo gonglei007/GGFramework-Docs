@@ -2,7 +2,7 @@
   "repositories": [
     {
       "repo": "Core",
-      "sha": "255b2c64a3d678739b6957f2fe43ab3dba87e7af"
+      "sha": "3197cca882e5b6d23e3d75f1b9cdc185174902cc"
     },
     {
       "repo": "GGResource",
@@ -27,75 +27,78 @@
     {
       "repo": "GGClient",
       "sha": "655730ce3577d6776933671047d7cf565349e41f"
+    },
+    {
+      "repo": "GGAudio",
+      "sha": "b9d35f696c182fa3a6f1f41c163b35527d47e766"
     }
   ],
   "packages": [
     {
-      "id": "com.gonglei.ggframework.core.audio",
-      "label": "GGFramework Core Audio Channels",
-      "repo": "Core",
-      "revision": "255b2c64a3d678739b6957f2fe43ab3dba87e7af",
-      "tag": "",
-      "version": "0.1.0-preview.2",
-      "unity": "2021.3",
-      "dependencies": {
-        "com.unity.modules.audio": "1.0.0"
-      },
-      "manifest": "https://github.com/gonglei007/GGFramework-Core/blob/255b2c64a3d678739b6957f2fe43ab3dba87e7af/Optional~/Audio/package.json",
-      "assemblies": [
-        {
-          "name": "GGFramework.Core.Audio.Runtime",
-          "references": [],
-          "source": "https://github.com/gonglei007/GGFramework-Core/blob/255b2c64a3d678739b6957f2fe43ab3dba87e7af/Optional~/Audio/Runtime/GGFramework.Core.Audio.Runtime.asmdef"
-        }
-      ],
-      "api": {
-        "name": "AudioChannels",
-        "source": "https://github.com/gonglei007/GGFramework-Core/blob/255b2c64a3d678739b6957f2fe43ab3dba87e7af/Optional~/Audio/Runtime/AudioChannels.cs"
-      }
-    },
-    {
       "id": "com.gonglei.ggframework.core.persistence",
       "label": "GGFramework Core Persistence",
       "repo": "Core",
-      "revision": "255b2c64a3d678739b6957f2fe43ab3dba87e7af",
+      "revision": "3197cca882e5b6d23e3d75f1b9cdc185174902cc",
       "tag": "",
-      "version": "0.1.0-preview.1",
+      "version": "0.1.0-preview.2",
       "unity": "2021.3",
       "dependencies": {},
-      "manifest": "https://github.com/gonglei007/GGFramework-Core/blob/255b2c64a3d678739b6957f2fe43ab3dba87e7af/Optional~/Persistence/package.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-Core/blob/3197cca882e5b6d23e3d75f1b9cdc185174902cc/Optional~/Persistence/package.json",
       "assemblies": [
         {
           "name": "GGFramework.Core.Persistence.Runtime",
           "references": [],
-          "source": "https://github.com/gonglei007/GGFramework-Core/blob/255b2c64a3d678739b6957f2fe43ab3dba87e7af/Optional~/Persistence/Runtime/GGFramework.Core.Persistence.Runtime.asmdef"
+          "source": "https://github.com/gonglei007/GGFramework-Core/blob/3197cca882e5b6d23e3d75f1b9cdc185174902cc/Optional~/Persistence/Runtime/GGFramework.Core.Persistence.Runtime.asmdef"
         }
       ],
       "api": {
         "name": "CompareExchangeTextFile",
-        "source": "https://github.com/gonglei007/GGFramework-Core/blob/255b2c64a3d678739b6957f2fe43ab3dba87e7af/Optional~/Persistence/Runtime/CompareExchangeTextFile.cs"
+        "source": "https://github.com/gonglei007/GGFramework-Core/blob/3197cca882e5b6d23e3d75f1b9cdc185174902cc/Optional~/Persistence/Runtime/CompareExchangeTextFile.cs"
       }
+    },
+    {
+      "id": "com.gonglei.ggframework.core.securestorage",
+      "label": "GGFramework Core Secure Storage",
+      "repo": "Core",
+      "revision": "3197cca882e5b6d23e3d75f1b9cdc185174902cc",
+      "tag": "",
+      "version": "0.1.0-preview.1",
+      "unity": "2021.3",
+      "dependencies": {
+        "com.unity.modules.androidjni": "1.0.0",
+        "com.gonglei.ggframework.core.persistence": "0.1.0-preview.2"
+      },
+      "manifest": "https://github.com/gonglei007/GGFramework-Core/blob/3197cca882e5b6d23e3d75f1b9cdc185174902cc/Optional~/SecureStorage/package.json",
+      "assemblies": [
+        {
+          "name": "GGFramework.Core.SecureStorage.Runtime",
+          "references": [
+            "GGFramework.Core.Persistence.Runtime"
+          ],
+          "source": "https://github.com/gonglei007/GGFramework-Core/blob/3197cca882e5b6d23e3d75f1b9cdc185174902cc/Optional~/SecureStorage/Runtime/GGFramework.Core.SecureStorage.Runtime.asmdef"
+        }
+      ]
     },
     {
       "id": "com.gonglei.ggframework.core",
       "label": "GGFramework Core",
       "repo": "Core",
-      "revision": "255b2c64a3d678739b6957f2fe43ab3dba87e7af",
+      "revision": "3197cca882e5b6d23e3d75f1b9cdc185174902cc",
       "tag": "",
       "version": "0.4.0-preview.3",
       "unity": "2021.3",
       "dependencies": {},
-      "manifest": "https://github.com/gonglei007/GGFramework-Core/blob/255b2c64a3d678739b6957f2fe43ab3dba87e7af/package.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-Core/blob/3197cca882e5b6d23e3d75f1b9cdc185174902cc/package.json",
       "assemblies": [
         {
           "name": "GGFramework.Core.Runtime",
           "references": [],
-          "source": "https://github.com/gonglei007/GGFramework-Core/blob/255b2c64a3d678739b6957f2fe43ab3dba87e7af/Runtime/GGFramework.Core.Runtime.asmdef"
+          "source": "https://github.com/gonglei007/GGFramework-Core/blob/3197cca882e5b6d23e3d75f1b9cdc185174902cc/Runtime/GGFramework.Core.Runtime.asmdef"
         }
       ],
       "api": {
         "name": "GenerationScope",
-        "source": "https://github.com/gonglei007/GGFramework-Core/blob/255b2c64a3d678739b6957f2fe43ab3dba87e7af/Runtime/GenerationScope.cs"
+        "source": "https://github.com/gonglei007/GGFramework-Core/blob/3197cca882e5b6d23e3d75f1b9cdc185174902cc/Runtime/GenerationScope.cs"
       }
     },
     {
@@ -508,6 +511,30 @@
         "name": "StartupFlow",
         "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientStartup/Runtime/StartupFlow.cs"
       }
+    },
+    {
+      "id": "com.gonglei.ggframework.core.audio",
+      "label": "GGFramework Core Audio Channels",
+      "repo": "GGAudio",
+      "revision": "b9d35f696c182fa3a6f1f41c163b35527d47e766",
+      "tag": "",
+      "version": "0.1.0-preview.2",
+      "unity": "2021.3",
+      "dependencies": {
+        "com.unity.modules.audio": "1.0.0"
+      },
+      "manifest": "https://github.com/gonglei007/GGFramework-GGAudio/blob/b9d35f696c182fa3a6f1f41c163b35527d47e766/package.json",
+      "assemblies": [
+        {
+          "name": "GGFramework.Core.Audio.Runtime",
+          "references": [],
+          "source": "https://github.com/gonglei007/GGFramework-GGAudio/blob/b9d35f696c182fa3a6f1f41c163b35527d47e766/Runtime/GGFramework.Core.Audio.Runtime.asmdef"
+        }
+      ],
+      "api": {
+        "name": "AudioChannels",
+        "source": "https://github.com/gonglei007/GGFramework-GGAudio/blob/b9d35f696c182fa3a6f1f41c163b35527d47e766/Runtime/AudioChannels.cs"
+      }
     }
   ],
   "hosts": [
@@ -790,11 +817,25 @@
   ],
   "relations": [
     {
-      "from": "com.gonglei.ggframework.core.audio",
-      "to": "com.unity.modules.audio",
+      "from": "com.gonglei.ggframework.core.securestorage",
+      "to": "com.unity.modules.androidjni",
       "kind": "package",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-Core/blob/255b2c64a3d678739b6957f2fe43ab3dba87e7af/Optional~/Audio/package.json"
+      "source": "https://github.com/gonglei007/GGFramework-Core/blob/3197cca882e5b6d23e3d75f1b9cdc185174902cc/Optional~/SecureStorage/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.core.securestorage",
+      "to": "com.gonglei.ggframework.core.persistence",
+      "kind": "package",
+      "declaration": "0.1.0-preview.2",
+      "source": "https://github.com/gonglei007/GGFramework-Core/blob/3197cca882e5b6d23e3d75f1b9cdc185174902cc/Optional~/SecureStorage/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.core.securestorage",
+      "to": "com.gonglei.ggframework.core.persistence",
+      "kind": "assembly",
+      "declaration": "GGFramework.Core.Persistence.Runtime",
+      "source": "https://github.com/gonglei007/GGFramework-Core/blob/3197cca882e5b6d23e3d75f1b9cdc185174902cc/Optional~/SecureStorage/Runtime/GGFramework.Core.SecureStorage.Runtime.asmdef"
     },
     {
       "from": "com.gonglei.ggframework.ggresource.nativebundles",
@@ -1040,6 +1081,13 @@
       "kind": "assembly",
       "declaration": "GGFramework.Core.Runtime",
       "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientStartup/Runtime/GGFramework.GGClient.Startup.asmdef"
+    },
+    {
+      "from": "com.gonglei.ggframework.core.audio",
+      "to": "com.unity.modules.audio",
+      "kind": "package",
+      "declaration": "1.0.0",
+      "source": "https://github.com/gonglei007/GGFramework-GGAudio/blob/b9d35f696c182fa3a6f1f41c163b35527d47e766/package.json"
     },
     {
       "from": "host:GGResource",

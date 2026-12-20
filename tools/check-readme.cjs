@@ -6,7 +6,7 @@ const { packages, source } = require('../architecture/demo-dependencies.json');
 
 const ref = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 const repo = 'https://github.com/' + (process.env.GITHUB_REPOSITORY || 'gonglei007/GGFramework-Docs');
-const modules = ['Core', 'GGResource', 'GGNetwork', 'GGUI', 'GGUser', 'GGRendering', 'GGClient'];
+const modules = ['Core', 'GGResource', 'GGNetwork', 'GGUI', 'GGUser', 'GGRendering', 'GGAudio', 'GGClient'];
 const links = [
   ['运行 Demo', '快速开始'], ['选择模块', '模块仓库索引'],
   ['架构', '模块关系'], ['实践', '工程实践'],

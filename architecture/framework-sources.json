@@ -1,7 +1,7 @@
 [
   {
     "repo": "Core",
-    "sha": "255b2c64a3d678739b6957f2fe43ab3dba87e7af"
+    "sha": "3197cca882e5b6d23e3d75f1b9cdc185174902cc"
   },
   {
     "repo": "GGResource",
@@ -55,5 +55,9 @@
   {
     "repo": "GGClient",
     "sha": "655730ce3577d6776933671047d7cf565349e41f"
+  },
+  {
+    "repo": "GGAudio",
+    "sha": "b9d35f696c182fa3a6f1f41c163b35527d47e766"
   }
 ]

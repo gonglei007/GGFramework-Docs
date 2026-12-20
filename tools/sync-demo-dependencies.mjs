@@ -7,7 +7,7 @@ const prefix = 'com.gonglei.ggframework.';
 const host = 'demo';
 const packageLabels = {
   core: ['Core 主包', 'GenerationScope · Pool'],
-  'core.audio': ['Core Audio', 'AudioChannels'],
+  'core.audio': ['GGAudio', 'AudioChannels'],
   'core.persistence': ['Core Persistence', 'CompareExchangeTextFile'],
   'ggresource.groups': ['GGResource Groups', 'ResourceGroups.Listen'],
   'ggresource.nativebundles': ['GGResource Native AssetBundles', 'NativeBundleLoader'],
