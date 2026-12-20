@@ -10,7 +10,7 @@ const packageLabels = {
   'core.audio': ['GGAudio', 'AudioChannels'],
   'core.persistence': ['GGData Persistence', 'CompareExchangeTextFile'],
   'ggdata.config': ['GGData Config', 'ConfigTable'],
-  'ggresource.groups': ['GGResource Groups', 'ResourceGroups.Listen'],
+  'ggresource.groups': ['GGResource Groups', 'FindAsset · AcquireAsset'],
   'ggresource.nativebundles': ['GGResource Native AssetBundles', 'NativeBundleLoader'],
   'ggresource.versioning': ['GGResource Version Store', 'BundleVersionStore'],
   'ggui.ugui': ['GGUI UGUI/TMP', 'UIHost · UISystem'],

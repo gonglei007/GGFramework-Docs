@@ -98,7 +98,7 @@ git clone https://github.com/gonglei007/GGFramework-Demo.git
 - GGUser　[可选启动适配包](https://github.com/gonglei007/GGFramework-GGUser/blob/a6ace652db0fbdc1a70ddab696833a858312f079/Startup/README.md) · [游戏服会话](https://github.com/gonglei007/GGFramework-GGUser/blob/main/documents/game-server-session.md)
 - GGRendering　[Effects 预览版](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.2) · [上一个预览版](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.1) · [Demo 命中特效](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/effects-showcase.md)
 - GGAudio　[独立预览版](https://github.com/gonglei007/GGFramework-GGAudio/releases/tag/v0.1.0-preview.2) · [从 Core 迁移](https://github.com/gonglei007/GGFramework-GGAudio#安装与迁移) · [声音体验](https://github.com/gonglei007/GGFramework-Demo/blob/d7df814badcafa1297f0e7b5679bde265845ff37/documents/optional-core-showcase.md#audio)
-- GGData　[Config 预览版](https://github.com/gonglei007/GGFramework-GGData/releases/tag/config-v0.1.0-preview.1) · [商店体验](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/documents/config-shop.md) · [Persistence 预览版](https://github.com/gonglei007/GGFramework-GGData/releases/tag/persistence-v0.1.0-preview.2) · [安装与回退](https://github.com/gonglei007/GGFramework-GGData#安装与迁移) · [存档体验](https://github.com/gonglei007/GGFramework-Demo/blob/aaf2e45b09cf3832322e4a8f4f13c50d6a9b0fd3/documents/optional-core-showcase.md#persistence)
+- GGData　[Config 预览版](https://github.com/gonglei007/GGFramework-GGData/releases/tag/config-v0.1.0-preview.1) · [商店体验](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/config-shop.md) · [Persistence 预览版](https://github.com/gonglei007/GGFramework-GGData/releases/tag/persistence-v0.1.0-preview.2) · [安装与回退](https://github.com/gonglei007/GGFramework-GGData#安装与迁移) · [存档体验](https://github.com/gonglei007/GGFramework-Demo/blob/aaf2e45b09cf3832322e4a8f4f13c50d6a9b0fd3/documents/optional-core-showcase.md#persistence)
 - GGClient　[启动依赖图](architecture/dependency-graph.md#clientstartup-的依赖与启动流程) · [启动预览版](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.2) · [运行期接入](https://github.com/gonglei007/GGFramework-GGClient/blob/runtime-v0.1.0-preview.1/Validation/README.md) · [Demo 启动体验](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md)
 
 </details>
@@ -226,9 +226,9 @@ flowchart TB
 ### 模块如何协作
 
 - **启动与会话**　离线启动只需 Core 和 GGClient 的 ClientStartup。联机时可挂载 GGUser 启动适配包，登录成功后把会话交给大厅。GGUser 的网络适配器通过 GGNetwork Transport 发送请求。[客户端启动接线指南](architecture/technical-solution.md#客户端启动接线指南)
-- **资源与特效**　Demo 通过 GGResource Groups 异步获取命中特效的 Prefab 租约，交给 GGRendering Effects 播放和复用，退出场景时清理。[Effects 依赖关系](architecture/dependency-graph.md#effects-的包依赖与命中特效)
+- **资源与特效**　Demo 使用 [Groups preview.2](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/resource-groups-showcase.md)。本地界面用 `FindAsset` 即时借用，跨帧的配置、双组副本、商店图标和特效 Prefab 用 `AcquireAsset` 持有。GGRendering Effects 复用 Prefab 租约，退出场景时清理。[Effects 依赖关系](architecture/dependency-graph.md#effects-的包依赖与命中特效)
 - **音频**　Demo 直接安装 GGAudio，使用两个声部播放三次音效，并验证音乐暂停和续播。音频包只依赖 Unity Audio。原包 ID `com.gonglei.ggframework.core.audio` 继续使用。[迁移决策](adr/0004-ggaudio-独立仓库.md) · [独立克隆验收](https://github.com/gonglei007/GGFramework-Demo/blob/d7df814badcafa1297f0e7b5679bde265845ff37/documents/showcase-verification.md#ggaudio-独立包回归)
-- **配置**　Demo 将本地 JSON 交给 GGData Config 建立 ID 索引，校验失败时继续显示上一版。图标由 Demo 通过 Core 代次和 GGResource Groups 管理。[配置商店](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/documents/config-shop.md) · [双端验收](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/documents/showcase-verification.md#ggdata-config-配置商店)
+- **配置**　Demo 将本地 JSON 交给 GGData Config 建立 ID 索引，校验失败时继续显示上一版。图标由 Demo 通过 Core 代次和 GGResource Groups 管理。[配置商店](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/config-shop.md) · [双端验收](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/documents/showcase-verification.md#ggdata-config-配置商店)
 - **存档**　Demo 使用 GGData Persistence 拒绝旧快照写入，保留当前存档和上一版备份。SecureStorage 依赖 Persistence 与 Android JNI，仅在 GGData 验证宿主接入。两包均独立于 Core。[迁移决策](adr/0005-ggdata-双包与发布边界.md) · [独立克隆验收](https://github.com/gonglei007/GGFramework-Demo/blob/aaf2e45b09cf3832322e4a8f4f13c50d6a9b0fd3/documents/showcase-verification.md#ggdata-persistence-独立包回归)
 
 ### Demo 接入示例
@@ -239,7 +239,7 @@ flowchart TB
 下图按来源仓库分组。**深蓝色**是 Demo 宿主，**浅青色**是框架包。**实线**指向包依赖并标出声明版本，**虚线**指向 Demo 直接安装的包。节点显示实际解析版本、Git 锁定提交和关键接口。Unity 内置包和第三方依赖可在锁文件中查看。
 
 <!-- demo-dependencies:start -->
-锁文件快照 [`1e2bd5d`](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/unity_project/Packages/packages-lock.json)
+锁文件快照 [`48d57f3`](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/unity_project/Packages/packages-lock.json)
 
 ```mermaid
 ---
@@ -277,7 +277,7 @@ flowchart TB
         P11["Effects<br/>0.1.0-preview.2 · 1d0365a<br/>EffectPrefabLease"]:::frameworkPackage
     end
     subgraph Repo6["GGFramework-GGResource"]
-        P12["Groups<br/>0.1.0-preview.1 · 747d8a0<br/>ResourceGroups.Listen"]:::frameworkPackage
+        P12["Groups<br/>0.1.0-preview.2 · 0050ea6<br/>FindAsset<br/>AcquireAsset"]:::frameworkPackage
         P13["Native AssetBundles<br/>0.1.0-preview.1 · 6668567<br/>NativeBundleLoader"]:::frameworkPackage
         P14["Version Store<br/>0.1.0-preview.1 · fb82f48<br/>BundleVersionStore"]:::frameworkPackage
     end
@@ -396,8 +396,8 @@ Demo 默认从 ClientStartup 选择离线或联机。联机大厅接管 GGUser �
 
 | 迭代 | 开发目标 | 预期体验 |
 | --- | --- | --- |
-| [I1](roadmap/feature-iterations.md#i1-资源生命周期) | 资源生命周期自动管理 | 关闭页面、切场或切换账号时释放各自的资源，共享资源继续可用。 |
-| [I2](roadmap/feature-iterations.md#i2-配置驱动) | 游戏配置驱动 | [配置商店](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/documents/config-shop.md)已交付，支持整表切换、失败保留和图标隔离。 |
+| [I1](roadmap/feature-iterations.md#i1-资源生命周期) | 资源生命周期自动管理 | [四处句柄迁移](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/showcase-verification.md#i1-04-groups-preview2)已完成。下一步将资源归还绑定到页面、场景和账号的退出流程。 |
+| [I2](roadmap/feature-iterations.md#i2-配置驱动) | 游戏配置驱动 | [配置商店](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/config-shop.md)已交付，支持整表切换、失败保留和图标隔离。 |
 | [I3](roadmap/feature-iterations.md#i3-联机恢复) | 联机恢复 | 回到前台时恢复会话与长连接，避免重复订阅。 |
 | [I4](roadmap/feature-iterations.md#i4-跨启动更新) | 跨启动资源更新 | 中断后重开可续传，校验失败可回退。 |
 | [I5](roadmap/feature-iterations.md#i5-运行时诊断) | 运行时调试 | 在开发构建中查看资源持有、网络重试与页面栈，模拟故障。 |

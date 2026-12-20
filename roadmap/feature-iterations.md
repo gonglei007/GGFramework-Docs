@@ -21,6 +21,7 @@
 | 2026-12-20 | GGData 双包迁移 | [Persistence 预览版](https://github.com/gonglei007/GGFramework-GGData/releases/tag/persistence-v0.1.0-preview.2) · [ADR-0005](../adr/0005-ggdata-双包与发布边界.md) | Unity 6000.7.0f1，[Edit Mode 22/22 与 Windows Player 4/4](https://github.com/gonglei007/GGFramework-GGData/actions/runs/50602025785)、[Demo 11/11](https://github.com/gonglei007/GGFramework-Demo/blob/aaf2e45b09cf3832322e4a8f4f13c50d6a9b0fd3/documents/showcase-verification.md#ggdata-persistence-独立包回归) | SecureStorage 尚未完成移动端真机验证。按[迁移说明](https://github.com/gonglei007/GGFramework-GGData#安装与迁移)回退。 |
 | 2026-12-20 | I2-01～03 配置商店 | [Config 独立标签](https://github.com/gonglei007/GGFramework-GGData/releases/tag/config-v0.1.0-preview.1) · [Demo](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/documents/config-shop.md) | Unity 6000.7.0f1，[GGData 三包 40/40 与 Player 5/5](https://github.com/gonglei007/GGFramework-GGData/actions/runs/50606229717) · [Demo 独立克隆 11/11](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/documents/showcase-verification.md#ggdata-config-配置商店) | 未验移动端。还原 Demo `aaf2e45` 的消费代码、资源、清单与锁。 |
 | 2026-12-20 | I1-01～03 Groups | [调用审查与复验](https://github.com/gonglei007/GGFramework-GGResource/blob/0050ea65f884653c3aaff5157ebef7075a422f11/documents/groups-lifetime.md) · [groups-v0.1.0-preview.2](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/groups-v0.1.0-preview.2) | Windows Unity 6000.7.0f1。独立 Git 项目旧版 5/5 → 候选 17/17 → 旧版 5/5，干净标签 17/17。完整工程 Edit Mode 51/51，Play Mode 3/3。[锁文件与用例结果](https://github.com/gonglei007/GGFramework-GGResource/releases/download/groups-v0.1.0-preview.2/groups-validation.json) | Demo 尚未切换，I1-04～06 待验。回退到 [preview.1](https://github.com/gonglei007/GGFramework-GGResource/tree/groups-v0.1.0-preview.1)，恢复配套消费代码和锁文件。 |
+| 2026-12-20 | I1-04 | [Demo 48d57f3](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/resource-groups-showcase.md) · [Groups preview.2](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/groups-v0.1.0-preview.2) | [Windows / Unity 6000.7.0f1 独立克隆](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/showcase-verification.md#i1-04-groups-preview2) 11/11 阶段。Editor、Windows Player 各 9/9 项新增断言，覆盖借用、双组持有、换表、并发特效和旧接口。 | I1-05～06 的跨作用域整体验收待做。恢复 [1e2bd5d](https://github.com/gonglei007/GGFramework-Demo/tree/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c) 的消费代码、测试、CI 清单与两份 UPM 文件。 |
 
 ## I1 资源生命周期
 
@@ -29,7 +30,7 @@
 ### 起点
 
 - [Groups 实现](https://github.com/gonglei007/GGFramework-GGResource/blob/main/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/Runtime/ResourceGroups.cs)自 [32e10dd](https://github.com/gonglei007/GGFramework-GGResource/commit/32e10dda034f54509f183889e49a5f01debedc9f) 提供 `FindAsset` 和 `AcquireAsset`。前者临时借用，后者返回 `IDisposable`。已有[替换资源与最后一次释放测试](https://github.com/gonglei007/GGFramework-GGResource/blob/main/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/Tests/Editor/ResourceGroupsTests.cs)。
-- [Demo 基线锁](https://github.com/gonglei007/GGFramework-Demo/blob/b3b91c9ea3863b1fd7286ac7bb6f7012560945e4/unity_project/Packages/packages-lock.json)的 Groups 仍为 [groups-v0.1.0-preview.1](https://github.com/gonglei007/GGFramework-GGResource/tree/groups-v0.1.0-preview.1) 对应的 `747d8a0`。用它复验兼容入口，并保留与该锁匹配的 Demo 源码。
+- [Demo 基线锁](https://github.com/gonglei007/GGFramework-Demo/blob/b3b91c9ea3863b1fd7286ac7bb6f7012560945e4/unity_project/Packages/packages-lock.json)的 Groups 当时为 [groups-v0.1.0-preview.1](https://github.com/gonglei007/GGFramework-GGResource/tree/groups-v0.1.0-preview.1) 对应的 `747d8a0`。用它复验兼容入口，并保留与该锁匹配的 Demo 源码。
 - [GGClient](https://github.com/gonglei007/GGFramework-GGClient) 已有会话、候选场景和退出清理能力。[Demo 运行期](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Assets/FrameworkShowcase/FrameworkShowcase.ClientRuntime.cs)负责把资源交给相应作用域。GGUI 页面由宿主绑定自己的释放动作。
 
 ### 任务顺序
@@ -37,7 +38,7 @@
 - [x] **I1-01 · GGResource 与 Demo**　审查缓存命中、加载中、替换、清组和退出时的回调顺序。列出各消费点的借用、持有、释放责任和缺失测试。区分资源加载请求与持有句柄，记录取消其中一个对其他请求的影响。
 - [x] **I1-02 · GGResource**　按下表补齐缺失的包级用例和最小宿主，复验旧 `Listen`、`Retain`、`Release`。只修复可复现的缺陷，写清同步回调、空结果和清组语义。
 - [x] **I1-03 · GGResource**　更新 Groups 包版本、安装与迁移说明、变更记录。用公开 Git 验证旧版 → 候选 → 旧版，保留锁和测试报告。发布新预览版后核对标签、包版本与实际解析提交一致。
-- [ ] **I1-04 · Demo**　固定发布版本并更新锁。检查[本地缓存与双组加载](https://github.com/gonglei007/GGFramework-Demo/tree/main/unity_project/Assets/FrameworkShowcase/ResourceGroups)和[特效加载](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Assets/FrameworkShowcase/Effects/FrameworkShowcase.Effects.cs)。即时读取用借用，跨帧使用由句柄持有。保留需要条目元数据的旧路径和兼容测试。
+- [x] **I1-04 · Demo**　固定发布版本并更新锁。检查[本地缓存与双组加载](https://github.com/gonglei007/GGFramework-Demo/tree/main/unity_project/Assets/FrameworkShowcase/ResourceGroups)和[特效加载](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Assets/FrameworkShowcase/Effects/FrameworkShowcase.Effects.cs)。即时读取用借用，跨帧使用由句柄持有。保留需要条目元数据的旧路径和兼容测试。
 - [ ] **I1-05 · Demo、GGClient、GGUI**　先用现有 API 将全局、账号、候选场景与[页面](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Assets/FrameworkShowcase/ShowcaseUguiNavigation.cs)的资源分别登记。让用户可以切页、切场、切换账号并观察持有数。只在出现通用接口缺口时修改基础包。
 - [ ] **I1-06 · Demo 与 Docs**　独立克隆跑完整回归，追加[体验验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-verification.md)。同步矩阵和依赖图，回填本轮证据，复用到[里程碑清单](project-milestone-backlog.md)，再进入 I2。
 
@@ -57,7 +58,7 @@
 
 ## I2 配置驱动
 
-**已完成**　按本轮指定优先交付独立 Config。I1 尚未整体完成，商店使用现有 Groups `Listen(retain: true)` 管理图标，后续在 I1-04 迁移图标持有。Config 只依赖 Unity Newtonsoft JSON，不介入加载或存档。保留启动 JSON、特效配方与资源缓存示例原有格式。
+**已完成**　按本轮指定优先交付独立 Config。I1 尚未整体完成，商店初版使用 `Listen(retain: true)`，已在 [I1-04](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/showcase-verification.md#i1-04-groups-preview2) 切换到 `AcquireAsset`。Config 只依赖 Unity Newtonsoft JSON，不介入加载或存档。保留启动 JSON、特效配方与资源缓存示例原有格式。
 
 [Config 使用说明](https://github.com/gonglei007/GGFramework-GGData/blob/594e914e028749bb8a80cf11234a88ebeee1644b/Config/README.md) · [商店与错误表](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/documents/config-shop.md) · [安装、回退与双端验收](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/documents/showcase-verification.md#ggdata-config-配置商店)
 

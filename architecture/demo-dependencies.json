@@ -1,7 +1,7 @@
 {
-  "revision": "1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c",
-  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/unity_project/Packages/packages-lock.json",
-  "lockSha256": "9175bb536c4c1fe731d45776ecdaae1be83e5c733786de8ba4601bfef567ad5a",
+  "revision": "48d57f3297e301c47c0d4cf46ea1644a66630cb7",
+  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/unity_project/Packages/packages-lock.json",
+  "lockSha256": "e181733389cb9ad000853901693244c61f3c6e0570cc6deb6d1fd6113f493fc4",
   "packages": [
     {
       "id": "com.gonglei.ggframework.core",
@@ -150,14 +150,14 @@
     {
       "id": "com.gonglei.ggframework.ggresource.groups",
       "label": "GGResource Groups",
-      "api": "ResourceGroups.Listen",
-      "version": "https://github.com/gonglei007/GGFramework-GGResource.git?path=/GGResource/Packages/com.gonglei.ggframework.ggresource.groups#747d8a0dc0897d4e116f434cf1a2a0c07aea7995",
-      "pin": "747d8a0",
-      "revision": "747d8a0dc0897d4e116f434cf1a2a0c07aea7995",
+      "api": "FindAsset · AcquireAsset",
+      "version": "https://github.com/gonglei007/GGFramework-GGResource.git?path=/GGResource/Packages/com.gonglei.ggframework.ggresource.groups#groups-v0.1.0-preview.2",
+      "pin": "groups-v0.1.0-preview.2",
+      "revision": "0050ea65f884653c3aaff5157ebef7075a422f11",
       "direct": true,
-      "packageVersion": "0.1.0-preview.1",
-      "commitUrl": "https://github.com/gonglei007/GGFramework-GGResource/commit/747d8a0dc0897d4e116f434cf1a2a0c07aea7995",
-      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGResource/blob/747d8a0dc0897d4e116f434cf1a2a0c07aea7995/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/package.json"
+      "packageVersion": "0.1.0-preview.2",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGResource/commit/0050ea65f884653c3aaff5157ebef7075a422f11",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGResource/blob/0050ea65f884653c3aaff5157ebef7075a422f11/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/package.json"
     },
     {
       "id": "com.gonglei.ggframework.ggresource.nativebundles",

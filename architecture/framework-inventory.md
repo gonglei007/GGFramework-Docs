@@ -2,7 +2,7 @@
 
 架构快照以 [九个框架仓库的提交及独立包导出](framework-sources.json)为依据。埋点、示例和 Demo 的消费版本另见 [Demo 版本矩阵](dependency-graph.md#demo-独立包与兼容代码)。版本取对应源码的包清单，主分支快照与发布标签分开记录。工程的 Git 依赖可固定在与源码快照不同的版本。
 
-本次架构快照列出 22 个包。另有实验性的 GGNetwork Outbox 和 GGUser Hosted Session 记在[发布状态](../roadmap/package-status.md)，未纳入这组固定源码快照。Demo 实际使用 20 个框架包，其中包括 GGData Config 和 Persistence，不含 SecureStorage 和 GGResource Loading。Groups 源码快照为 preview.2，Demo 仍固定在 preview.1。
+本次架构快照列出 22 个包。另有实验性的 GGNetwork Outbox 和 GGUser Hosted Session 记在[发布状态](../roadmap/package-status.md)，未纳入这组固定源码快照。Demo 实际使用 20 个框架包，其中包括 GGData Config 和 Persistence，不含 SecureStorage 和 GGResource Loading。Groups 源码快照与 Demo 均为 [preview.2](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/groups-v0.1.0-preview.2)。Loading 仍按发布清单列出对 preview.1 的依赖。
 
 - **包依赖**来自各包的 `package.json`，包括 Unity 内置模块与第三方包。
 - **宿主声明**来自仓库里有固定 `Packages/manifest.json` 的 Unity 工程。GGRendering 的 EffectsHost 和 GGData 的 Validation 是回归工程，Core 和 GGAudio 的最小回归宿主分别由 CI 创建。[GGAudio 回归契约](https://github.com/gonglei007/GGFramework-GGAudio/blob/b9d35f696c182fa3a6f1f41c163b35527d47e766/ci/unity-regression.json) · [Core 回归契约](https://github.com/gonglei007/GGFramework-Core/blob/ede03316a3316bc916570475d5e72da8ed61d74f/ci/unity-regression.json)
