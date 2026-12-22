@@ -2,14 +2,14 @@
 
 [返回框架首页](../README.md) · [Demo 依赖图与版本矩阵](../architecture/dependency-graph.md#demo-独立包与兼容代码) · [功能与发布里程碑](project-status.md)
 
-2026-12-20 核对。GGFramework 整体处于**公开预览**阶段。9 个模块仓库共维护 24 个独立包或导出方案，20 个有公开版本标签，1 个通过固定提交提供预览，另有 3 个处于实验阶段。Demo 与 Docs 分别作为集成体验和文档入口持续更新。
+2026-12-22 更新。GGFramework 整体处于**公开预览**阶段。9 个模块仓库共维护 27 个独立包或导出方案，23 个有公开版本标签，1 个通过固定提交提供预览，另有 3 个处于实验阶段。Demo 与 Docs 分别作为集成体验和文档入口持续更新。
 
 [Core](#core) · [GGData](#ggdata) · [GGClient](#ggclient) · [GGResource](#ggresource) · [GGNetwork](#ggnetwork) · [GGUI](#ggui) · [GGUser](#gguser) · [GGRendering](#ggrendering) · [GGAudio](#ggaudio) · [首批候选](#首批候选)
 
 ## 如何选择版本
 
 - **稳定版**适合按该版本的 API 与支持范围接入。**公开预览**和**源码预览**可供试用，升级前请核对变更和回退路径。**实验性**包尚未独立发布。
-- **公开标签**链接到对应标签下的包清单。无标签时可查看源码清单，但清单中的版本号本身不表示已发布。表内包名下方是包 ID 去掉 `com.gonglei.ggframework.` 后的部分。
+- **公开标签**链接到对应的发布页或包清单。无标签时可查看源码清单，但清单中的版本号本身不表示已发布。表内包名下方是包 ID 去掉 `com.gonglei.ggframework.` 后的部分。
 - **Demo** 列显示实际安装的版本与提交。相同版本号可能对应不同代码。复现实例时使用 [版本矩阵所列的锁文件](../architecture/dependency-graph.md#demo-独立包与兼容代码)，不要直接以最新标签替换。
 
 ## Core
@@ -45,12 +45,13 @@ ClientStartup 独立发布。Demo 固定的 `7c3f47e` 与启动标签的清单�
 
 ## GGResource
 
-GGHotUpdate、GGLua、GGHotUpdate.Editor 三个 `0.1.0-preview.1` 包的源码位于 GGFramework-GGResource 的 `HotUpdate/`、`Lua/`、`HotUpdate.Editor/`。Demo 通过 `Packages/Previews/` 中的本地压缩包接入。2026-12-22 的 Editor 与 Windows Player 冒烟均通过 11 项新增热更检查。三个包尚无发布标签，未计入下表的已发布版本。
-
-[热更新接入与发布指南 · d97ea7c](https://github.com/gonglei007/GGFramework-GGResource/blob/d97ea7c9b07ff9c4986b860cd9be0573340a65f5/documents/hot-update.md) · [Demo 验收记录 · 399c643](https://github.com/gonglei007/GGFramework-Demo/blob/399c643141ff49fe3afc4f535ce57c6e4fbfeefb/documents/hot-release.md)
+Demo 从 [1eca736](https://github.com/gonglei007/GGFramework-Demo/blob/1eca736ca20e755ff4bca524fc6b0f151b74244c/unity_project/Packages/packages-lock.json) 起通过 UPM 直接引用三个热更新 Git 标签。运行时依赖 GGNetwork Transport 和 GGResource Versioning，GGLua 可独立安装。[接入与发布指南](https://github.com/gonglei007/GGFramework-GGResource/blob/main/documents/hot-update.md) · [Demo 验证步骤](https://github.com/gonglei007/GGFramework-Demo/blob/1eca736ca20e755ff4bca524fc6b0f151b74244c/documents/hot-release.md)
 
 | 独立包 | 成熟度 | 公开标签 | 源码清单 | Demo 版本与提交 |
 | --- | --- | --- | --- | --- |
+| GGHotUpdate<br>`gghotupdate` | 公开预览 | [`hotupdate-v0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-v0.1.0-preview.1) | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.1/HotUpdate/package.json) | `0.1.0-preview.1` · [`d97ea7c`](https://github.com/gonglei007/GGFramework-GGResource/commit/d97ea7c9b07ff9c4986b860cd9be0573340a65f5) |
+| GGLua<br>`gglua` | 公开预览 | [`lua-v0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/lua-v0.1.0-preview.1) | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGResource/blob/lua-v0.1.0-preview.1/Lua/package.json) | `0.1.0-preview.1` · [`d97ea7c`](https://github.com/gonglei007/GGFramework-GGResource/commit/d97ea7c9b07ff9c4986b860cd9be0573340a65f5) |
+| GGHotUpdate.Editor<br>`gghotupdate.editor` | 公开预览 | [`hotupdate-editor-v0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-editor-v0.1.0-preview.1) | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-editor-v0.1.0-preview.1/HotUpdate.Editor/package.json) | `0.1.0-preview.1` · [`d97ea7c`](https://github.com/gonglei007/GGFramework-GGResource/commit/d97ea7c9b07ff9c4986b860cd9be0573340a65f5) |
 | Groups<br>`ggresource.groups` | 公开预览 | [`groups-v0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGResource/blob/groups-v0.1.0-preview.2/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/package.json) | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGResource/blob/0050ea65f884653c3aaff5157ebef7075a422f11/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/package.json) | `0.1.0-preview.2` · [`0050ea6`](https://github.com/gonglei007/GGFramework-GGResource/blob/0050ea65f884653c3aaff5157ebef7075a422f11/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/package.json) |
 | Loading<br>`ggresource.loading` | 已打标签 | [`loading-v0.1.0`](https://github.com/gonglei007/GGFramework-GGResource/blob/loading-v0.1.0/GGResource/Packages/com.gonglei.ggframework.ggresource.loading/package.json) | [`0.1.0`](https://github.com/gonglei007/GGFramework-GGResource/blob/94e8900b8c82e3c4f984387419f0734648c69364/GGResource/Packages/com.gonglei.ggframework.ggresource.loading/package.json) | 未接入 |
 | Native AssetBundles<br>`ggresource.nativebundles` | 公开预览 | [`nativebundles-v0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGResource/blob/nativebundles-v0.1.0-preview.1/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles/package.json) | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGResource/blob/f096ce0c6385c1b6202ccb6125960bf34a08ac01/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles/package.json) | `0.1.0-preview.1` · [`6668567`](https://github.com/gonglei007/GGFramework-GGResource/blob/666856737c5a4653ebd8dcea181aae4edcd69c79/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles/package.json) |
