@@ -4,7 +4,9 @@
 
 **下一项工作为 [I3-03 退出与旧回调隔离](feature-iterations.md#i3-联机恢复)**。I1 和 I2 已完成。[I3-01 远端回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51083158782)通过 11/11 阶段。Editor 与 Windows Player 启动与运行期各 54/54，其中[联机恢复 12/12](https://github.com/gonglei007/GGFramework-Demo/blob/31760b04bfd52ba7d05302396c042c6f93fb1766/documents/showcase-verification.md#i3-01-联机恢复)，覆盖前台与断线合并、按需重连、恢复订阅和补拉。
 
-[I3-02 独立克隆验收](https://github.com/gonglei007/GGFramework-Demo/blob/2e358e6d9c459e89c8763ac56dadbce2eab36f44/documents/showcase-verification.md#i3-02-联机故障注入)通过 11/11 阶段，Editor 和 Windows Player 启动与运行期各 64/64。新增 10 项验证覆盖双断线、单次刷新、单份订阅、有限重试和登录、模拟支付不自动重放。下一步在重连等待期间退出、登出或切换账号，验证旧连接和迟到回调不能恢复旧状态。移动真机切后台和切网单独记录。
+[I3-02 独立克隆](https://github.com/gonglei007/GGFramework-Demo/blob/2e358e6d9c459e89c8763ac56dadbce2eab36f44/documents/showcase-verification.md#i3-02-联机故障注入)与[远端回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51102824866)均通过 11/11 阶段，Editor 和 Windows Player 启动与运行期各 64/64。[新增 10 项断言](https://github.com/gonglei007/GGFramework-Demo/blob/a79ec0435f904d2efe5d4a5fd3552c06486593c1/documents/showcase-verification.md#i3-02-联机故障注入)在两端均通过，覆盖双断线、单次刷新、单份订阅、有限重试和登录、模拟支付不自动重放。[Android APK 构建与签名检查](https://github.com/gonglei007/GGFramework-Demo/blob/a79ec0435f904d2efe5d4a5fd3552c06486593c1/documents/showcase-verification.md#android-apk-构建检查)通过，未运行真机测试。
+
+下一步在重连等待期间退出、登出或切换账号，验证旧连接和迟到回调不能恢复旧状态。移动真机切后台和切网单独记录。
 
 | 顺序 | 优先级 | 交付目标 | 主责 | 状态 |
 | --- | --- | --- | --- | --- |
