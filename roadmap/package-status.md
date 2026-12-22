@@ -45,6 +45,10 @@ ClientStartup 独立发布。Demo 固定的 `7c3f47e` 与启动标签的清单�
 
 ## GGResource
 
+GGHotUpdate、GGLua、GGHotUpdate.Editor 三个 `0.1.0-preview.1` 包的源码位于 GGFramework-GGResource 的 `HotUpdate/`、`Lua/`、`HotUpdate.Editor/`。Demo 通过 `Packages/Previews/` 中的本地压缩包接入。2026-12-22 的 Editor 与 Windows Player 冒烟均通过 11 项新增热更检查。三个包尚无发布标签，未计入下表的已发布版本。
+
+[热更新接入与发布指南 · d97ea7c](https://github.com/gonglei007/GGFramework-GGResource/blob/d97ea7c9b07ff9c4986b860cd9be0573340a65f5/documents/hot-update.md) · [Demo 验收记录 · 399c643](https://github.com/gonglei007/GGFramework-Demo/blob/399c643141ff49fe3afc4f535ce57c6e4fbfeefb/documents/hot-release.md)
+
 | 独立包 | 成熟度 | 公开标签 | 源码清单 | Demo 版本与提交 |
 | --- | --- | --- | --- | --- |
 | Groups<br>`ggresource.groups` | 公开预览 | [`groups-v0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGResource/blob/groups-v0.1.0-preview.2/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/package.json) | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGResource/blob/0050ea65f884653c3aaff5157ebef7075a422f11/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/package.json) | `0.1.0-preview.2` · [`0050ea6`](https://github.com/gonglei007/GGFramework-GGResource/blob/0050ea65f884653c3aaff5157ebef7075a422f11/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/package.json) |
