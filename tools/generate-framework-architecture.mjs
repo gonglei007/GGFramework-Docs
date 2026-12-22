@@ -21,6 +21,9 @@ const entryPoints = {
   'ggresource.loading': 'GroupedAssetLoader',
   'ggresource.nativebundles': 'NativeBundleLoader',
   'ggresource.versioning': 'BundleVersionStore',
+  gghotupdate: 'UpdateClient',
+  'gghotupdate.editor': 'ReleasePublisher',
+  gglua: 'LuaPatches',
   'ggnetwork.transport': 'RawHttpClient',
   'ggnetwork.httpdns': 'HttpDnsResolver',
   'ggnetwork.websocket': 'WebSocketPomeloClient',
@@ -55,7 +58,8 @@ for (const { repo, sha, exports = [], host, asm, testHost } of sources) {
   for (const entry of manifests) {
     const manifest = parse(entry.sha, entry.path);
     if (!manifest.name.startsWith(family)) continue;
-    const folder = dirname(entry.path) === '.' ? 'Runtime/' : dirname(entry.path).replaceAll('\\', '/') + '/Runtime/';
+    const base = dirname(entry.path) === '.' ? '' : dirname(entry.path).replaceAll('\\', '/') + '/';
+    const folder = base + (entry.assemblyFolder ?? 'Runtime') + '/';
     const assemblyFiles = (entry.sha === sha ? files : tree(entry.sha)).filter(path => path.startsWith(folder) && path.endsWith('.asmdef'));
     const api = entryPoints[manifest.name.slice(family.length)];
     const declaration = `(class|struct|interface|enum) ${api}([[:space:]<:{]|$)|[[:space:]]public .* ${api}\\(`;
@@ -129,7 +133,7 @@ const linked = (title, source) => `[${title}](${source})`;
 const cell = items => items.length ? items.join('<br>') : '—';
 const pinLabel = declaration => declaration.includes('#') ? declaration.split('#').at(-1) : declaration;
 const matrix = [
-  '| 包 ID | 版本与源码基线 | 包声明的依赖 | Runtime 程序集 | 关键入口 |',
+  '| 包 ID | 版本与源码基线 | 包声明的依赖 | 包程序集 | 关键入口 |',
   '| --- | --- | --- | --- | --- |',
   ...packages.map(pkg => `| ${pkg.id} | ${linked(pkg.version + ' · ' + (pkg.tag || pkg.revision.slice(0, 7)), pkg.manifest)} | ${cell(Object.entries(pkg.dependencies).map(([id, version]) => id + ' @ ' + version))} | ${cell(pkg.assemblies.map(asm => linked(asm.name, asm.source)))} | ${pkg.api ? linked(pkg.api.name, pkg.api.source) : '—'} |`),
   '',

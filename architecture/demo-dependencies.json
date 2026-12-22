@@ -102,7 +102,7 @@
     {
       "id": "com.gonglei.ggframework.gghotupdate",
       "label": "GGHotUpdate",
-      "api": "",
+      "api": "UpdateClient",
       "version": "https://github.com/gonglei007/GGFramework-GGResource.git?path=/HotUpdate#hotupdate-v0.1.0-preview.1",
       "pin": "hotupdate-v0.1.0-preview.1",
       "revision": "d97ea7c9b07ff9c4986b860cd9be0573340a65f5",
@@ -113,8 +113,8 @@
     },
     {
       "id": "com.gonglei.ggframework.gghotupdate.editor",
-      "label": "GGHotUpdate Editor",
-      "api": "",
+      "label": "GGHotUpdate.Editor",
+      "api": "ReleasePublisher",
       "version": "https://github.com/gonglei007/GGFramework-GGResource.git?path=/HotUpdate.Editor#hotupdate-editor-v0.1.0-preview.1",
       "pin": "hotupdate-editor-v0.1.0-preview.1",
       "revision": "d97ea7c9b07ff9c4986b860cd9be0573340a65f5",
@@ -126,7 +126,7 @@
     {
       "id": "com.gonglei.ggframework.gglua",
       "label": "GGLua",
-      "api": "",
+      "api": "LuaPatches · LuaPatchSession",
       "version": "https://github.com/gonglei007/GGFramework-GGResource.git?path=/Lua#lua-v0.1.0-preview.1",
       "pin": "lua-v0.1.0-preview.1",
       "revision": "d97ea7c9b07ff9c4986b860cd9be0573340a65f5",

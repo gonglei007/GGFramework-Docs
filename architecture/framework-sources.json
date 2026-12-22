@@ -7,7 +7,25 @@
     "repo": "GGResource",
     "sha": "0050ea65f884653c3aaff5157ebef7075a422f11",
     "host": "GGResource/Packages/manifest.json",
-    "asm": "GGResource/Assets/Scripts/GGResource/GGFramework.GGResource.asmdef"
+    "asm": "GGResource/Assets/Scripts/GGResource/GGFramework.GGResource.asmdef",
+    "exports": [
+      {
+        "tag": "hotupdate-v0.1.0-preview.1",
+        "sha": "d97ea7c9b07ff9c4986b860cd9be0573340a65f5",
+        "path": "HotUpdate/package.json"
+      },
+      {
+        "tag": "lua-v0.1.0-preview.1",
+        "sha": "d97ea7c9b07ff9c4986b860cd9be0573340a65f5",
+        "path": "Lua/package.json"
+      },
+      {
+        "tag": "hotupdate-editor-v0.1.0-preview.1",
+        "sha": "d97ea7c9b07ff9c4986b860cd9be0573340a65f5",
+        "path": "HotUpdate.Editor/package.json",
+        "assemblyFolder": "Editor"
+      }
+    ]
   },
   {
     "repo": "GGNetwork",

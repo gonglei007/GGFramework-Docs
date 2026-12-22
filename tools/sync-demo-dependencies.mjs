@@ -10,9 +10,6 @@ const lockPath = 'unity_project/Packages/packages-lock.json';
 const prefix = 'com.gonglei.ggframework.';
 const host = 'demo';
 const packageLabels = {
-  gghotupdate: ['GGHotUpdate'],
-  'gghotupdate.editor': ['GGHotUpdate Editor'],
-  gglua: ['GGLua'],
   core: ['Core 主包', 'GenerationScope · Pool'],
   'core.audio': ['GGAudio', 'AudioChannels'],
   'core.persistence': ['GGData Persistence', 'CompareExchangeTextFile'],
@@ -20,6 +17,9 @@ const packageLabels = {
   'ggresource.groups': ['GGResource Groups', 'FindAsset · AcquireAsset'],
   'ggresource.nativebundles': ['GGResource Native AssetBundles', 'NativeBundleLoader'],
   'ggresource.versioning': ['GGResource Version Store', 'BundleVersionStore'],
+  gghotupdate: ['GGHotUpdate', 'UpdateClient'],
+  'gghotupdate.editor': ['GGHotUpdate.Editor', 'ReleasePublisher'],
+  gglua: ['GGLua', 'LuaPatches · LuaPatchSession'],
   'ggui.ugui': ['GGUI UGUI/TMP', 'UIHost · UISystem'],
   'ggrendering.effects': ['GGRendering Effects', 'EffectPrefabLease'],
   'ggclient.startup': ['GGClient ClientStartup', 'StartupFlow'],

@@ -142,68 +142,74 @@ flowchart TB
         F2["ggresource.loading<br/>0.1.0<br/>GroupedAssetLoader"]:::packageNode
         F3["ggresource.nativebundles<br/>0.1.0-preview.1<br/>NativeBundleLoader"]:::packageNode
         F4["ggresource.versioning<br/>0.1.0-preview.1<br/>BundleVersionStore"]:::packageNode
-        F22["GGResource 完整工程"]:::hostNode
+        F5["gghotupdate<br/>0.1.0-preview.1<br/>UpdateClient"]:::packageNode
+        F6["gglua<br/>0.1.0-preview.1<br/>LuaPatches"]:::packageNode
+        F7["gghotupdate.editor<br/>0.1.0-preview.1<br/>ReleasePublisher"]:::packageNode
+        F25["GGResource 完整工程"]:::hostNode
     end
     subgraph Repo2["GGFramework-GGNetwork"]
-        F5["ggnetwork.websocket<br/>0.1.0-preview.1<br/>WebSocketPomeloClient"]:::packageNode
-        F6["ggnetwork.transport<br/>0.1.0-preview.5<br/>RawHttpClient"]:::packageNode
-        F7["ggnetwork.httpdns<br/>0.1.0-preview.2<br/>HttpDnsResolver"]:::packageNode
-        F23["GGNetwork 完整工程"]:::hostNode
+        F8["ggnetwork.websocket<br/>0.1.0-preview.1<br/>WebSocketPomeloClient"]:::packageNode
+        F9["ggnetwork.transport<br/>0.1.0-preview.5<br/>RawHttpClient"]:::packageNode
+        F10["ggnetwork.httpdns<br/>0.1.0-preview.2<br/>HttpDnsResolver"]:::packageNode
+        F26["GGNetwork 完整工程"]:::hostNode
     end
     subgraph Repo3["GGFramework-GGUI"]
-        F8["ggui.ugui<br/>0.1.0-preview.4<br/>UIHost"]:::packageNode
-        F24["GGUI 完整工程"]:::hostNode
+        F11["ggui.ugui<br/>0.1.0-preview.4<br/>UIHost"]:::packageNode
+        F27["GGUI 完整工程"]:::hostNode
     end
     subgraph Repo4["GGFramework-GGUser"]
-        F9["gguser.auth.ggnetwork<br/>0.1.0-preview.1<br/>GGNetworkGameServerTransport"]:::packageNode
-        F10["gguser.auth<br/>0.1.0-preview.1<br/>GameServerSession"]:::packageNode
-        F11["gguser.channels<br/>0.1.0-preview.1<br/>ChannelSdkSession"]:::packageNode
-        F12["gguser.startup<br/>0.1.0-preview.1<br/>GameServerStartup"]:::packageNode
-        F25["GGUser 完整工程"]:::hostNode
+        F12["gguser.auth.ggnetwork<br/>0.1.0-preview.1<br/>GGNetworkGameServerTransport"]:::packageNode
+        F13["gguser.auth<br/>0.1.0-preview.1<br/>GameServerSession"]:::packageNode
+        F14["gguser.channels<br/>0.1.0-preview.1<br/>ChannelSdkSession"]:::packageNode
+        F15["gguser.startup<br/>0.1.0-preview.1<br/>GameServerStartup"]:::packageNode
+        F28["GGUser 完整工程"]:::hostNode
     end
     subgraph Repo5["GGFramework-GGRendering"]
-        F13["ggrendering.effects<br/>0.1.0-preview.2<br/>EffectPlayer"]:::packageNode
-        F26["GGRendering 回归宿主"]:::hostNode
+        F16["ggrendering.effects<br/>0.1.0-preview.2<br/>EffectPlayer"]:::packageNode
+        F29["GGRendering 回归宿主"]:::hostNode
     end
     subgraph Repo6["GGFramework-GGClient"]
-        F14["ggclient.flow<br/>0.1.0-preview.1<br/>ClientFlow"]:::packageNode
-        F15["ggclient.recovery<br/>0.1.0-preview.1<br/>ClientRecovery"]:::packageNode
-        F16["ggclient.runtime<br/>0.1.0-preview.1<br/>GameClient"]:::packageNode
-        F17["ggclient.startup<br/>0.1.0-preview.2<br/>StartupFlow"]:::packageNode
+        F17["ggclient.flow<br/>0.1.0-preview.1<br/>ClientFlow"]:::packageNode
+        F18["ggclient.recovery<br/>0.1.0-preview.1<br/>ClientRecovery"]:::packageNode
+        F19["ggclient.runtime<br/>0.1.0-preview.1<br/>GameClient"]:::packageNode
+        F20["ggclient.startup<br/>0.1.0-preview.2<br/>StartupFlow"]:::packageNode
     end
     subgraph Repo7["GGFramework-GGAudio"]
-        F18["core.audio<br/>0.1.0-preview.2<br/>AudioChannels"]:::packageNode
+        F21["core.audio<br/>0.1.0-preview.2<br/>AudioChannels"]:::packageNode
     end
     subgraph Repo8["GGFramework-GGData"]
-        F19["ggdata.config<br/>0.1.0-preview.1<br/>ConfigTable"]:::packageNode
-        F20["core.persistence<br/>0.1.0-preview.2<br/>CompareExchangeTextFile"]:::packageNode
-        F21["core.securestorage<br/>0.1.0-preview.1<br/>SecureDirectory"]:::packageNode
-        F27["GGData 回归宿主"]:::hostNode
+        F22["ggdata.config<br/>0.1.0-preview.1<br/>ConfigTable"]:::packageNode
+        F23["core.persistence<br/>0.1.0-preview.2<br/>CompareExchangeTextFile"]:::packageNode
+        F24["core.securestorage<br/>0.1.0-preview.1<br/>SecureDirectory"]:::packageNode
+        F30["GGData 回归宿主"]:::hostNode
     end
     F2 --> F0
     F2 --> F1
-    F7 --> F6
-    F9 --> F10
-    F9 --> F6
-    F11 --> F0
-    F12 --> F17
-    F12 --> F10
-    F13 --> F0
-    F14 --> F16
-    F15 --> F16
+    F5 --> F4
+    F5 --> F9
+    F7 --> F5
+    F10 --> F9
+    F12 --> F13
+    F12 --> F9
+    F14 --> F0
+    F15 --> F20
+    F15 --> F13
     F16 --> F0
-    F17 --> F0
-    F21 --> F20
-    F22 -.-> F0
-    F23 -.-> F0
-    F24 -.-> F0
+    F17 --> F19
+    F18 --> F19
+    F19 --> F0
+    F20 --> F0
+    F24 --> F23
     F25 -.-> F0
-    F25 -.-> F6
     F26 -.-> F0
-    F26 -.-> F13
-    F27 -.-> F20
-    F27 -.-> F21
-    F27 -.-> F19
+    F27 -.-> F0
+    F28 -.-> F0
+    F28 -.-> F9
+    F29 -.-> F0
+    F29 -.-> F16
+    F30 -.-> F23
+    F30 -.-> F24
+    F30 -.-> F22
     classDef packageNode fill:#e5f5f0,stroke:#28746c,color:#172f38
     classDef hostNode fill:#194a76,stroke:#102f4c,color:#fff
     style Repo0 fill:#f3f6fb,stroke:#7b8da3,color:#273954
@@ -269,9 +275,9 @@ flowchart TB
         P6["ClientStartup<br/>0.1.0-preview.2 · 7c3f47e<br/>StartupFlow"]:::frameworkPackage
     end
     subgraph Repo4["GGFramework-GGResource"]
-        P8["GGHotUpdate<br/>0.1.0-preview.1 · d97ea7c"]:::frameworkPackage
-        P9["GGHotUpdate Editor<br/>0.1.0-preview.1 · d97ea7c"]:::frameworkPackage
-        P10["GGLua<br/>0.1.0-preview.1 · d97ea7c"]:::frameworkPackage
+        P8["GGHotUpdate<br/>0.1.0-preview.1 · d97ea7c<br/>UpdateClient"]:::frameworkPackage
+        P9["GGHotUpdate.Editor<br/>0.1.0-preview.1 · d97ea7c<br/>ReleasePublisher"]:::frameworkPackage
+        P10["GGLua<br/>0.1.0-preview.1 · d97ea7c<br/>LuaPatches<br/>LuaPatchSession"]:::frameworkPackage
         P15["Groups<br/>0.1.0-preview.2 · 0050ea6<br/>FindAsset<br/>AcquireAsset"]:::frameworkPackage
         P16["Native AssetBundles<br/>0.1.0-preview.1 · 6668567<br/>NativeBundleLoader"]:::frameworkPackage
         P17["Version Store<br/>0.1.0-preview.1 · fb82f48<br/>BundleVersionStore"]:::frameworkPackage
