@@ -1,7 +1,7 @@
 {
-  "revision": "48d57f3297e301c47c0d4cf46ea1644a66630cb7",
-  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/unity_project/Packages/packages-lock.json",
-  "lockSha256": "e181733389cb9ad000853901693244c61f3c6e0570cc6deb6d1fd6113f493fc4",
+  "revision": "399c643141ff49fe3afc4f535ce57c6e4fbfeefb",
+  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/399c643141ff49fe3afc4f535ce57c6e4fbfeefb/unity_project/Packages/packages-lock.json",
+  "lockSha256": "19d4e9cb0989f96d5b778073168ba2fc391627ba0d79928e06d4ec0818246bef",
   "packages": [
     {
       "id": "com.gonglei.ggframework.core",
@@ -98,6 +98,45 @@
       "packageVersion": "0.1.0-preview.1",
       "commitUrl": "https://github.com/gonglei007/GGFramework-GGData/commit/594e914e028749bb8a80cf11234a88ebeee1644b",
       "manifestUrl": "https://github.com/gonglei007/GGFramework-GGData/blob/594e914e028749bb8a80cf11234a88ebeee1644b/Config/package.json"
+    },
+    {
+      "id": "com.gonglei.ggframework.gghotupdate",
+      "label": "GGHotUpdate",
+      "api": "",
+      "version": "file:Previews/com.gonglei.ggframework.gghotupdate.tgz",
+      "pin": "file:Previews/com.gonglei.ggframework.gghotupdate.tgz",
+      "revision": "399c643141ff49fe3afc4f535ce57c6e4fbfeefb",
+      "direct": true,
+      "packageVersion": "0.1.0-preview.1",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-Demo/commit/399c643141ff49fe3afc4f535ce57c6e4fbfeefb",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-Demo/blob/399c643141ff49fe3afc4f535ce57c6e4fbfeefb/unity_project/Packages/Previews/com.gonglei.ggframework.gghotupdate.tgz",
+      "archiveSha256": "df3c246355d15d5a9d1687193d2571b265f37ade1d1b1e4c282a5ec4e6e39233"
+    },
+    {
+      "id": "com.gonglei.ggframework.gghotupdate.editor",
+      "label": "GGHotUpdate Editor",
+      "api": "",
+      "version": "file:Previews/com.gonglei.ggframework.gghotupdate.editor.tgz",
+      "pin": "file:Previews/com.gonglei.ggframework.gghotupdate.editor.tgz",
+      "revision": "399c643141ff49fe3afc4f535ce57c6e4fbfeefb",
+      "direct": true,
+      "packageVersion": "0.1.0-preview.1",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-Demo/commit/399c643141ff49fe3afc4f535ce57c6e4fbfeefb",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-Demo/blob/399c643141ff49fe3afc4f535ce57c6e4fbfeefb/unity_project/Packages/Previews/com.gonglei.ggframework.gghotupdate.editor.tgz",
+      "archiveSha256": "c90ca24c1c0de427a6a4caa6cb026674b571f50d281d099d3e8857d7f3b7df48"
+    },
+    {
+      "id": "com.gonglei.ggframework.gglua",
+      "label": "GGLua",
+      "api": "",
+      "version": "file:Previews/com.gonglei.ggframework.gglua.tgz",
+      "pin": "file:Previews/com.gonglei.ggframework.gglua.tgz",
+      "revision": "399c643141ff49fe3afc4f535ce57c6e4fbfeefb",
+      "direct": true,
+      "packageVersion": "0.1.0-preview.1",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-Demo/commit/399c643141ff49fe3afc4f535ce57c6e4fbfeefb",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-Demo/blob/399c643141ff49fe3afc4f535ce57c6e4fbfeefb/unity_project/Packages/Previews/com.gonglei.ggframework.gglua.tgz",
+      "archiveSha256": "c22a808225f01258397cbc1dab92a39d4c2027801461e24e300a25bc7f413a7f"
     },
     {
       "id": "com.gonglei.ggframework.ggnetwork.httpdns",
@@ -307,6 +346,39 @@
     {
       "from": "demo",
       "to": "com.gonglei.ggframework.ggdata.config",
+      "kind": "host"
+    },
+    {
+      "from": "demo",
+      "to": "com.gonglei.ggframework.gghotupdate",
+      "kind": "host"
+    },
+    {
+      "from": "com.gonglei.ggframework.gghotupdate",
+      "to": "com.gonglei.ggframework.ggnetwork.transport",
+      "kind": "package",
+      "version": "0.1.0-preview.5"
+    },
+    {
+      "from": "com.gonglei.ggframework.gghotupdate",
+      "to": "com.gonglei.ggframework.ggresource.versioning",
+      "kind": "package",
+      "version": "0.1.0-preview.1"
+    },
+    {
+      "from": "demo",
+      "to": "com.gonglei.ggframework.gghotupdate.editor",
+      "kind": "host"
+    },
+    {
+      "from": "com.gonglei.ggframework.gghotupdate.editor",
+      "to": "com.gonglei.ggframework.gghotupdate",
+      "kind": "package",
+      "version": "0.1.0-preview.1"
+    },
+    {
+      "from": "demo",
+      "to": "com.gonglei.ggframework.gglua",
       "kind": "host"
     },
     {

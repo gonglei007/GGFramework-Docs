@@ -239,7 +239,7 @@ flowchart TB
 下图按来源仓库分组。**深蓝色**是 Demo 宿主，**浅青色**是框架包。**实线**指向包依赖并标出声明版本，**虚线**指向 Demo 直接安装的包。节点显示实际解析版本、Git 锁定提交和关键接口。Unity 内置包和第三方依赖可在锁文件中查看。
 
 <!-- demo-dependencies:start -->
-锁文件快照 [`48d57f3`](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/unity_project/Packages/packages-lock.json)
+锁文件快照 [`399c643`](https://github.com/gonglei007/GGFramework-Demo/blob/399c643141ff49fe3afc4f535ce57c6e4fbfeefb/unity_project/Packages/packages-lock.json)
 
 ```mermaid
 ---
@@ -268,27 +268,32 @@ flowchart TB
         P5["ClientRuntime<br/>0.1.0-preview.1 · 655730c<br/>GameClient<br/>ClientScope"]:::frameworkPackage
         P6["ClientStartup<br/>0.1.0-preview.2 · 7c3f47e<br/>StartupFlow"]:::frameworkPackage
     end
-    subgraph Repo4["GGFramework-GGNetwork"]
-        P8["HttpDNS<br/>0.1.0-preview.2 · 35d90b2<br/>HttpDnsResolver"]:::frameworkPackage
-        P9["Transport<br/>0.1.0-preview.5 · c988306<br/>RawHttpClient<br/>FileDownloadClient"]:::frameworkPackage
-        P10["WebSocket<br/>0.1.0-preview.1 · faaf563<br/>WebSocketPomeloClient"]:::frameworkPackage
+    subgraph Repo4["GGFramework-Demo"]
+        P8["GGHotUpdate<br/>0.1.0-preview.1 · 399c643"]:::frameworkPackage
+        P9["GGHotUpdate Editor<br/>0.1.0-preview.1 · 399c643"]:::frameworkPackage
+        P10["GGLua<br/>0.1.0-preview.1 · 399c643"]:::frameworkPackage
     end
-    subgraph Repo5["GGFramework-GGRendering"]
-        P11["Effects<br/>0.1.0-preview.2 · 1d0365a<br/>EffectPrefabLease"]:::frameworkPackage
+    subgraph Repo5["GGFramework-GGNetwork"]
+        P11["HttpDNS<br/>0.1.0-preview.2 · 35d90b2<br/>HttpDnsResolver"]:::frameworkPackage
+        P12["Transport<br/>0.1.0-preview.5 · c988306<br/>RawHttpClient<br/>FileDownloadClient"]:::frameworkPackage
+        P13["WebSocket<br/>0.1.0-preview.1 · faaf563<br/>WebSocketPomeloClient"]:::frameworkPackage
     end
-    subgraph Repo6["GGFramework-GGResource"]
-        P12["Groups<br/>0.1.0-preview.2 · 0050ea6<br/>FindAsset<br/>AcquireAsset"]:::frameworkPackage
-        P13["Native AssetBundles<br/>0.1.0-preview.1 · 6668567<br/>NativeBundleLoader"]:::frameworkPackage
-        P14["Version Store<br/>0.1.0-preview.1 · fb82f48<br/>BundleVersionStore"]:::frameworkPackage
+    subgraph Repo6["GGFramework-GGRendering"]
+        P14["Effects<br/>0.1.0-preview.2 · 1d0365a<br/>EffectPrefabLease"]:::frameworkPackage
     end
-    subgraph Repo7["GGFramework-GGUI"]
-        P15["UGUI/TMP<br/>0.1.0-preview.4 · e9fd344<br/>UIHost<br/>UISystem"]:::frameworkPackage
+    subgraph Repo7["GGFramework-GGResource"]
+        P15["Groups<br/>0.1.0-preview.2 · 0050ea6<br/>FindAsset<br/>AcquireAsset"]:::frameworkPackage
+        P16["Native AssetBundles<br/>0.1.0-preview.1 · 6668567<br/>NativeBundleLoader"]:::frameworkPackage
+        P17["Version Store<br/>0.1.0-preview.1 · fb82f48<br/>BundleVersionStore"]:::frameworkPackage
     end
-    subgraph Repo8["GGFramework-GGUser"]
-        P16["Auth<br/>0.1.0-preview.1 · 26f93c5<br/>GameServerSession<br/>IGameServerTransport"]:::frameworkPackage
-        P17["GGNetwork 认证适配<br/>0.1.0-preview.1 · 26f93c5<br/>GGNetworkGameServerTransport"]:::frameworkPackage
-        P18["Channels<br/>0.1.0-preview.1 · f30d0c8<br/>ChannelSdkSession"]:::frameworkPackage
-        P19["可选启动适配<br/>0.1.0-preview.1 · a6ace65<br/>GameServerStartup"]:::frameworkPackage
+    subgraph Repo8["GGFramework-GGUI"]
+        P18["UGUI/TMP<br/>0.1.0-preview.4 · e9fd344<br/>UIHost<br/>UISystem"]:::frameworkPackage
+    end
+    subgraph Repo9["GGFramework-GGUser"]
+        P19["Auth<br/>0.1.0-preview.1 · 26f93c5<br/>GameServerSession<br/>IGameServerTransport"]:::frameworkPackage
+        P20["GGNetwork 认证适配<br/>0.1.0-preview.1 · 26f93c5<br/>GGNetworkGameServerTransport"]:::frameworkPackage
+        P21["Channels<br/>0.1.0-preview.1 · f30d0c8<br/>ChannelSdkSession"]:::frameworkPackage
+        P22["可选启动适配<br/>0.1.0-preview.1 · a6ace65<br/>GameServerStartup"]:::frameworkPackage
     end
 
     Demo -.-> P0
@@ -304,24 +309,30 @@ flowchart TB
     P6 -->|"0.4.0-preview.3"| P0
     Demo -.-> P7
     Demo -.-> P8
-    P8 -->|"0.1.0-preview.5"| P9
+    P8 -->|"0.1.0-preview.5"| P12
+    P8 -->|"0.1.0-preview.1"| P17
     Demo -.-> P9
+    P9 -->|"0.1.0-preview.1"| P8
     Demo -.-> P10
     Demo -.-> P11
-    P11 -->|"0.4.0-preview.3"| P0
+    P11 -->|"0.1.0-preview.5"| P12
     Demo -.-> P12
     Demo -.-> P13
     Demo -.-> P14
+    P14 -->|"0.4.0-preview.3"| P0
     Demo -.-> P15
     Demo -.-> P16
     Demo -.-> P17
-    P17 -->|"0.1.0-preview.3"| P9
-    P17 -->|"0.1.0-preview.1"| P16
     Demo -.-> P18
-    P18 -->|"0.2.0"| P0
     Demo -.-> P19
-    P19 -->|"0.1.0-preview.2"| P6
-    P19 -->|"0.1.0-preview.1"| P16
+    Demo -.-> P20
+    P20 -->|"0.1.0-preview.3"| P12
+    P20 -->|"0.1.0-preview.1"| P19
+    Demo -.-> P21
+    P21 -->|"0.2.0"| P0
+    Demo -.-> P22
+    P22 -->|"0.1.0-preview.2"| P6
+    P22 -->|"0.1.0-preview.1"| P19
 
     classDef demoHost fill:#194a76,stroke:#102f4c,stroke-width:2px,color:#fff
     classDef frameworkPackage fill:#e5f5f0,stroke:#28746c,color:#172f38
@@ -334,6 +345,7 @@ flowchart TB
     style Repo6 fill:#f3f6fb,stroke:#7b8da3,color:#273954
     style Repo7 fill:#f3f6fb,stroke:#7b8da3,color:#273954
     style Repo8 fill:#f3f6fb,stroke:#7b8da3,color:#273954
+    style Repo9 fill:#f3f6fb,stroke:#7b8da3,color:#273954
     linkStyle default stroke:#647c93,stroke-width:1.35px
 ```
 <!-- demo-dependencies:end -->

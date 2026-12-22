@@ -16,7 +16,7 @@ export function readDemoLock(url = 'https://github.com/gonglei007/GGFramework-De
   try {
     git('clone', '--quiet', '--bare', '--single-branch', '--branch', 'main',
       '--filter=blob:none', '--no-tags', '--', url, '.');
-    const revision = git('log', '-1', '--format=%H', 'HEAD', '--', lock).trim();
+    const revision = git('log', '-1', '--format=%H', 'HEAD', '--', lock, 'unity_project/Packages/Previews/*.tgz').trim();
     if (!/^[0-9a-f]{40}$/.test(revision)) throw new Error('Missing Demo lock history');
     const blob = git('rev-parse', 'HEAD:' + lock).trim();
     if (blob !== git('rev-parse', revision + ':' + lock).trim())
