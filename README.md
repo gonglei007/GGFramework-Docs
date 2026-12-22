@@ -239,7 +239,7 @@ flowchart TB
 下图按来源仓库分组。**深蓝色**是 Demo 宿主，**浅青色**是框架包。**实线**指向包依赖并标出声明版本，**虚线**指向 Demo 直接安装的包。节点显示实际解析版本、Git 锁定提交和关键接口。Unity 内置包和第三方依赖可在锁文件中查看。
 
 <!-- demo-dependencies:start -->
-锁文件快照 [`399c643`](https://github.com/gonglei007/GGFramework-Demo/blob/399c643141ff49fe3afc4f535ce57c6e4fbfeefb/unity_project/Packages/packages-lock.json)
+锁文件快照 [`1eca736`](https://github.com/gonglei007/GGFramework-Demo/blob/1eca736ca20e755ff4bca524fc6b0f151b74244c/unity_project/Packages/packages-lock.json)
 
 ```mermaid
 ---
@@ -268,10 +268,13 @@ flowchart TB
         P5["ClientRuntime<br/>0.1.0-preview.1 · 655730c<br/>GameClient<br/>ClientScope"]:::frameworkPackage
         P6["ClientStartup<br/>0.1.0-preview.2 · 7c3f47e<br/>StartupFlow"]:::frameworkPackage
     end
-    subgraph Repo4["GGFramework-Demo"]
-        P8["GGHotUpdate<br/>0.1.0-preview.1 · 399c643"]:::frameworkPackage
-        P9["GGHotUpdate Editor<br/>0.1.0-preview.1 · 399c643"]:::frameworkPackage
-        P10["GGLua<br/>0.1.0-preview.1 · 399c643"]:::frameworkPackage
+    subgraph Repo4["GGFramework-GGResource"]
+        P8["GGHotUpdate<br/>0.1.0-preview.1 · d97ea7c"]:::frameworkPackage
+        P9["GGHotUpdate Editor<br/>0.1.0-preview.1 · d97ea7c"]:::frameworkPackage
+        P10["GGLua<br/>0.1.0-preview.1 · d97ea7c"]:::frameworkPackage
+        P15["Groups<br/>0.1.0-preview.2 · 0050ea6<br/>FindAsset<br/>AcquireAsset"]:::frameworkPackage
+        P16["Native AssetBundles<br/>0.1.0-preview.1 · 6668567<br/>NativeBundleLoader"]:::frameworkPackage
+        P17["Version Store<br/>0.1.0-preview.1 · fb82f48<br/>BundleVersionStore"]:::frameworkPackage
     end
     subgraph Repo5["GGFramework-GGNetwork"]
         P11["HttpDNS<br/>0.1.0-preview.2 · 35d90b2<br/>HttpDnsResolver"]:::frameworkPackage
@@ -281,15 +284,10 @@ flowchart TB
     subgraph Repo6["GGFramework-GGRendering"]
         P14["Effects<br/>0.1.0-preview.2 · 1d0365a<br/>EffectPrefabLease"]:::frameworkPackage
     end
-    subgraph Repo7["GGFramework-GGResource"]
-        P15["Groups<br/>0.1.0-preview.2 · 0050ea6<br/>FindAsset<br/>AcquireAsset"]:::frameworkPackage
-        P16["Native AssetBundles<br/>0.1.0-preview.1 · 6668567<br/>NativeBundleLoader"]:::frameworkPackage
-        P17["Version Store<br/>0.1.0-preview.1 · fb82f48<br/>BundleVersionStore"]:::frameworkPackage
-    end
-    subgraph Repo8["GGFramework-GGUI"]
+    subgraph Repo7["GGFramework-GGUI"]
         P18["UGUI/TMP<br/>0.1.0-preview.4 · e9fd344<br/>UIHost<br/>UISystem"]:::frameworkPackage
     end
-    subgraph Repo9["GGFramework-GGUser"]
+    subgraph Repo8["GGFramework-GGUser"]
         P19["Auth<br/>0.1.0-preview.1 · 26f93c5<br/>GameServerSession<br/>IGameServerTransport"]:::frameworkPackage
         P20["GGNetwork 认证适配<br/>0.1.0-preview.1 · 26f93c5<br/>GGNetworkGameServerTransport"]:::frameworkPackage
         P21["Channels<br/>0.1.0-preview.1 · f30d0c8<br/>ChannelSdkSession"]:::frameworkPackage
@@ -345,7 +343,6 @@ flowchart TB
     style Repo6 fill:#f3f6fb,stroke:#7b8da3,color:#273954
     style Repo7 fill:#f3f6fb,stroke:#7b8da3,color:#273954
     style Repo8 fill:#f3f6fb,stroke:#7b8da3,color:#273954
-    style Repo9 fill:#f3f6fb,stroke:#7b8da3,color:#273954
     linkStyle default stroke:#647c93,stroke-width:1.35px
 ```
 <!-- demo-dependencies:end -->

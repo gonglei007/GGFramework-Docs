@@ -37,7 +37,7 @@ const packageLabels = {
 
 // Use the same proxy-aware HTTPS client as the snapshot check in CI.
 const execute = promisify(execFile);
-async function fetchText(url, encoding = 'utf8') {
+async function fetchContent(url, encoding = 'utf8') {
   const { stdout } = await execute('curl', [
     '--disable', '--proto', '=https', '--fail', '--silent', '--show-error',
     '--retry', '3', '--retry-all-errors', '--max-time', '25', '--', url,
@@ -72,7 +72,7 @@ const semver = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 
 async function packageRelease(id, entry) {
   if (entry.source === 'local-tarball') {
-    return previewRelease(id, entry, revision, url => fetchText(url, 'buffer'));
+    return previewRelease(id, entry, revision, url => fetchContent(url, 'buffer'));
   }
   if (entry.source === 'registry' && semver.test(entry.version)) {
     return { packageVersion: entry.version, commitUrl: '', manifestUrl: '' };
@@ -96,7 +96,7 @@ async function packageRelease(id, entry) {
   if (!check && cached?.manifestUrl === manifestUrl && semver.test(cached.packageVersion)) {
     return { packageVersion: cached.packageVersion, commitUrl, manifestUrl };
   }
-  const manifest = JSON.parse(await fetchText(rawUrl));
+  const manifest = JSON.parse(await fetchContent(rawUrl));
   if (manifest.name !== id || typeof manifest.version !== 'string' || !semver.test(manifest.version)) {
     throw new Error(`Invalid pinned manifest for ${id}: ${manifestUrl}`);
   }
@@ -184,8 +184,8 @@ const mermaid = [
 const matrix = [
   lockLink,
   '',
-  '本地预览包的版本取自 Demo 固定提交的 tgz 内部清单，提交列指向 Demo。包摘要见[依赖快照](demo-dependencies.json)。',
-  '',
+  ...(packages.some(pkg => pkg.archiveSha256)
+    ? ['本地预览包的版本取自 Demo 固定提交的 tgz 内部清单，提交列指向 Demo。包摘要见[依赖快照](demo-dependencies.json)。', ''] : []),
   '| 包 | UPM 包 ID | 解析版本 | 锁定提交 | 安装方式 |',
   '| --- | --- | --- | --- | --- |',
   ...packages.map(pkg => {
