@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>热更新架构与 Lua 回退 · GGFramework</title>
+<style>
+:root{color-scheme:light dark;--background:#fff;--foreground:#182733;--muted-foreground:#526475;--viz-series-1:#0965ba;--viz-series-2:#ad5103;--red:#ba3038}
+@media(prefers-color-scheme:dark){
+  :root{--background:#121a22;--foreground:#edf3fc;--muted-foreground:#b1c1d1;--viz-series-1:#71c0ff;--viz-series-2:#ffb575;--red:#ff8787}
+}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:920px;padding:clamp(12px,3vw,28px);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:var(--foreground);background:var(--background)}
+nav,footer,.viz-controls{display:flex;gap:8px 16px;flex-wrap:wrap}
+nav,footer{font-size:14px}
+a{color:var(--viz-series-1);text-underline-offset:4px}
+main{padding:20px 0}
+h1{font-size:clamp(21px,4vw,28px);line-height:1.3;margin:0 0 4px}
+.text-small{font-size:13px;color:var(--muted-foreground)}
+.viz-controls{gap:6px}
+.btn{cursor:pointer;font:inherit;font-size:14px;background:var(--background);color:var(--foreground);padding:7px 13px;border:1px solid var(--edge);border-radius:22px}
+.btn:hover{border-color:var(--viz-series-1)}
+.btn[aria-pressed=true]{font-weight:600;background:var(--viz-series-1);border-color:var(--viz-series-1);color:var(--background)}
+@media(pointer:coarse){.btn{min-height:44px}}
+@media print{nav,footer,.viz-controls{display:none} .step{break-inside:avoid}}
+#gg-hu-map{--edge:color-mix(in srgb,var(--foreground) 52%,var(--background));--line:color-mix(in srgb,var(--foreground) 18%,var(--background));container-type:inline-size;line-height:1.5}
+#gg-hu-map .topline{margin-bottom:14px}
+#gg-hu-map .flow{position:relative;margin-top:8px}
+#gg-hu-map .step{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1.16fr);gap:14px;align-items:center;min-height:91px;--ink:var(--viz-series-1)}
+#gg-hu-map .step:nth-child(n+5){--ink:var(--viz-series-2)}
+#gg-hu-map .art{width:100%;height:60px;overflow:visible;--wash:color-mix(in srgb,var(--ink) 14%,var(--background));--side:color-mix(in srgb,var(--foreground) 7%,var(--background));stroke:var(--edge);fill:var(--background);stroke-linejoin:round;stroke-linecap:round}
+#gg-hu-map .art *{vector-effect:non-scaling-stroke}
+#gg-hu-map .art .accent{fill:var(--wash);stroke:var(--ink)}
+#gg-hu-map .art .mark{stroke:var(--ink);fill:none;stroke-width:1.8}
+#gg-hu-map .step .who,#gg-hu-map .step .what{overflow-wrap:anywhere;padding:10px 0}
+#gg-hu-map .step .who{display:grid;gap:2px}
+#gg-hu-map .step .what{display:grid;gap:3px}
+#gg-hu-map .sub{font-size:12px;color:var(--muted-foreground)}
+#gg-hu-map .tag{font-size:12px;color:color-mix(in srgb,var(--ink) 58%,var(--foreground));font-weight:500}
+#gg-hu-map .name{font-weight:500;font-size:15px}
+#gg-hu-map .step:not(:last-of-type){background:linear-gradient(var(--line),var(--line)) right bottom/calc(100% - 124px) 1px no-repeat}
+#gg-hu-map .links{position:absolute;inset:0;pointer-events:none}
+#gg-hu-map .step.fault .what{border-left:3px solid var(--red);padding-left:10px}
+#gg-hu-map .result{padding:11px 14px;background:color-mix(in srgb,var(--viz-series-2) 9%,var(--background));border-radius:10px;overflow-wrap:anywhere}
+@container (max-width:560px){
+#gg-hu-map .step{grid-template-columns:84px minmax(0,1fr);gap:0 10px;padding:11px 0;min-height:102px}
+#gg-hu-map .step .art{grid-row:1/3}
+#gg-hu-map .step .who,#gg-hu-map .step .what{padding:0;gap:1px}
+#gg-hu-map .step .what{margin-top:4px}
+#gg-hu-map .step:not(:last-of-type){background-size:calc(100% - 94px) 1px}
+
+
+}
+</style>
+</head>
+<body>
+<nav aria-label="文档导航">
+  <a href="https://github.com/gonglei007/GGFramework-Docs#readme">GGFramework 文档</a>
+  <a href="ggframework-architecture.html">整体架构</a>
+</nav>
+<main id="gg-hu-map">
+<div class="topline"><h1>GGFramework 热更新架构</h1><div class="text-small text-muted">内容发布与运行时调用 · 0.1.0-preview.1</div></div>
+<div class="viz-controls" role="group" aria-label="查看架构或 Demo 场景">
+<button type="button" class="btn" aria-pressed="true">架构总览</button>
+<button type="button" class="btn" aria-pressed="false">v1 → v2</button>
+<button type="button" class="btn" aria-pressed="false">v3 校验失败</button>
+<button type="button" class="btn" aria-pressed="false">Lua 语法错误</button>
+</div>
+<div class="flow">
+<div class="step">
+<svg class="art" aria-hidden="true" viewBox="0 0 100 60">
+<g transform="matrix(1 .2 -.53 .72 31 3)">
+<path d="M0 13H63V57H0Z" fill="var(--side)"/><path d="M0 6H63V50H0Z"/>
+<path d="M0 0H63V44H0Z"/><path class="accent" d="M7 7H55V16H7Z"/>
+<path d="M8 24H15M21 24H55M8 30H15M21 30H55M8 36H15M21 36H45" fill="none"/>
+</g></svg>
+<div class="who"><span class="tag">编辑器 · 构建</span><span class="name">GGHotUpdate.Editor</span><span class="sub">ReleasePublisher</span></div>
+<div class="what"><span>按 table、asset 分组构建</span><span class="sub">版本描述、文件清单、摘要、可选 ZIP</span></div>
+</div>
+<div class="step">
+<svg class="art" aria-hidden="true" viewBox="0 0 100 60">
+<path d="M15 17L36 5H86L66 17Z" fill="var(--side)"/><path d="M66 17L86 5V40L66 53Z" fill="var(--side)"/>
+<path d="M15 17H66V53H15Z M15 29H66M15 41H66"/><path d="M23 23H41M23 35H41M23 47H41" fill="none"/>
+<path d="M54 23H59M54 35H59M54 47H59" class="mark"/>
+</svg>
+<div class="who"><span class="tag">发布工具与内容服务</span><span class="name">publish.py · 源站 / CDN</span><span class="sub">Demo 使用 ShowcaseServer</span></div>
+<div class="what"><span>先上传并回读文件，再切换入口</span><span class="sub">静态 GET 或旧接口 GetHotfixInfo POST</span></div>
+</div>
+<div class="step">
+<svg class="art" aria-hidden="true" viewBox="0 0 100 60">
+<path d="M16 9H66V48H16Z"/><path d="M16 17H66" fill="none"/><path d="M22 13H27M31 13H35" class="mark"/>
+<path d="M23 25H49M23 32H42M23 39H49" fill="none"/><path class="accent" d="M67 20L84 26V36Q84 47 67 55Q50 47 50 36V26Z"/>
+<path class="mark" d="M59 36L65 42L76 30"/>
+</svg>
+<div class="who"><span class="tag">客户端 · 下载与校验</span><span class="name">GGHotUpdate</span><span class="sub">UpdateClient · GGNetwork Transport</span></div>
+<div class="what"><span>检查兼容性，复用相同文件</span><span class="sub">按差异下载 · ZIP 损坏时逐文件补齐</span></div>
+</div>
+<div class="step">
+<svg class="art" aria-hidden="true" viewBox="0 0 100 60">
+<path fill="var(--side)" d="M13 10H36L43 16H69V43H13Z"/><path d="M13 43L23 22H76L66 43Z"/>
+<path d="M28 23H51L57 28H83V52H28Z"/><path class="accent" d="M28 52L38 33H91L81 52Z"/><path d="M52 42L57 47L68 37" class="mark"/>
+</svg>
+<div class="who"><span class="tag">磁盘 · 每组独立切换</span><span class="name">GGResource Versioning</span><span class="sub">BundleVersionStore.Activate</span></div>
+<div class="what"><span>暂存目录 → 校验 → 选中快照</span><span class="sub">table 交给表格读取器 · asset 提供脚本目录</span></div>
+</div>
+<div class="step">
+<svg class="art" aria-hidden="true" viewBox="0 0 100 60">
+<path d="M13 9H43L53 19V48H13Z M43 9V19H53"/><path class="mark" d="M27 25L20 31L27 37M38 25L45 31L38 37M35 23L30 39"/>
+<path d="M52 24H83V51H52Z" class="accent"/><path d="M59 30H76V45H59Z"/><path class="mark" d="M59 19V24M67 19V24M75 19V24M59 51V56M67 51V56M75 51V56M83 31H88M83 38H88M83 45H88"/>
+</svg>
+<div class="who"><span class="tag">内存 · Lua 补丁</span><span class="name">GGLua</span><span class="sub">LuaPatches · LuaPatchSession</span></div>
+<div class="what"><span>宿主创建候选 VM，加载并检查函数</span><span class="sub">成功才替换旧 VM · 解释器接口 ILuaRuntime</span></div>
+</div>
+<div class="step">
+<svg class="art" aria-hidden="true" viewBox="0 0 100 60">
+<rect x="31" y="3" width="38" height="54" rx="6" fill="var(--side)"/><path d="M35 10H65V48H35Z"/>
+<path class="mark" d="M46 6.5H54M47 52H53"/><path class="accent" d="M40 17H60V37H40Z"/><path class="mark" d="M44 27L49 32L56 22"/><path d="M41 42H59"/>
+</svg>
+<div class="who"><span class="tag">Demo · 业务调用与平台绑定</span><span class="name">ReleaseExercise · RewardVm</span><span class="sub">ToLua · Android ARM64 libtolua.so</span></div>
+<div class="what"><span>调用 Reward_HF.Grant(7)</span><span class="sub">有补丁走 Lua，缺少补丁执行 C# 原逻辑</span></div>
+</div>
+<svg class="links" aria-hidden="true" width="100%" height="100%" fill="none" stroke="var(--edge)" stroke-width="1.4"><path/></svg>
+</div>
+<div class="result" aria-live="polite">Demo 用 ReleaseExercise 串联文件安装和 Lua 激活。两个运行时包可独立使用。</div>
+</main>
+<footer>
+  <a href="https://github.com/gonglei007/GGFramework-GGResource/blob/main/documents/hot-update.md">安装与发布指南</a>
+  <a href="https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/hot-release.md">Demo 验证步骤</a>
+  <a href="https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.cs">Lua 换版源码</a>
+</footer>
+<script>
+(()=>{
+ const root=document.getElementById('gg-hu-map');
+ const steps=[...root.querySelectorAll('.step')], buttons=[...root.querySelectorAll('button')];
+ const fields=steps.map(step=>[...step.querySelectorAll('.what span')]);
+ const result=root.querySelector('.result'), flow=root.querySelector('.flow');
+ const scenarios=[
+ [fields.map(pair=>pair.map(x=>x.textContent)),result.textContent,-1],
+ [[['构建 asset/v2','Reward_HF.lua 的倍率从 1 改为 2'],['Demo 回环 HTTP 提供 v2.json','Demo 包内的两版脚本'],['复用 1 个文件，下载 1 个文件','复用 shared.txt · 下载 Reward_HF.lua'],['选中 v2，保留 v1 快照','obsolete.txt 只存在于旧版'],['检查 Reward_HF.Grant 后切换 VM','新 VM 接管调用，旧 VM 释放'],['Grant(7) 返回 14','v1 返回 7 · v2 返回 14']],'正常换版　磁盘 v2　／　运行中 VM v2　／　返回 14',-1],
+ [[['构建 asset/v3','正常生成脚本和 SHA-256 摘要'],['Demo 故意损坏 v3 脚本','响应内容首字节被改写'],['拒绝下载的脚本','SHA-256 与清单不符，清理暂存目录'],['保持 v2 快照','未执行新版本激活'],['继续使用 v2 VM','损坏的脚本未交给解释器'],['Grant(7) 仍返回 14','未执行 v3 脚本']],'校验失败　磁盘 v2　／　运行中 VM v2　／　返回 14',2],
+ [[['沿用已安装的 v2','该用例未构建新版本'],['未请求源站','Demo 在本地构造语法错误'],['跳过下载流程','直接测试候选 VM 的加载行为'],['保持 v2 快照','错误脚本存于独立的候选目录'],['候选 VM 编译失败','释放候选 VM，保留原 VM 实例'],['Grant(7) 仍返回 14','v2 的函数仍可调用']],'独立语法测试　未切换磁盘版本　／　运行中 VM v2　／　返回 14',4]
+ ];
+ function draw(){
+   const box=flow.getBoundingClientRect(), path=flow.querySelector('.links path');
+   const art=steps.map(s=>s.querySelector('.art').getBoundingClientRect());
+   path.setAttribute('d',art.slice(1).map((next,i)=>{
+     const x=art[i].left+art[i].width/2-box.left,y=art[i].bottom-box.top+8,b=next.top-box.top-8;
+     return 'M'+x+' '+y+'V'+b+'m-4 -5l4 5 4 -5';
+   }).join(' '));
+ }
+ function show(n){
+   if(!Number.isInteger(n)||n<0||n>=scenarios.length)n=0;
+   const [rows,summary,error]=scenarios[n];
+   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+   fields.forEach((pair,i)=>{steps[i].classList.toggle('fault',i===error);pair.forEach((s,j)=>s.textContent=rows[i][j])});
+   result.textContent=summary;
+   draw();
+ }
+ const views=['overview','upgrade','digest','syntax'];
+ function selectView(){show(views.indexOf(location.hash.slice(1)))}
+ buttons.forEach((button,i)=>button.addEventListener('click',()=>{location.hash=views[i]}));
+ window.addEventListener('hashchange',selectView);
+ selectView();
+ new ResizeObserver(draw).observe(flow);
+})();
+</script>
+</body>
+</html>

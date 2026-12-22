@@ -85,6 +85,20 @@ graph TD
 
 ---
 
+### 热更新与 Lua 补丁
+
+[打开交互图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html) · [正常换版](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#upgrade) · [文件校验失败](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#digest) · [Lua 语法错误](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#syntax)
+
+[![GGFramework 热更新架构，从编辑器分组构建、内容发布、客户端下载校验、磁盘快照选择，到 Lua 虚拟机切换和业务调用](../images/hot-update-architecture.png)](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html)
+
+**磁盘版本和运行中的 Lua 虚拟机分别切换。** [UpdateClient](https://github.com/gonglei007/GGFramework-GGResource/blob/main/HotUpdate/Runtime/UpdateClient.cs) 校验暂存文件后按组选择快照。[LuaPatchSession](https://github.com/gonglei007/GGFramework-GGResource/blob/main/Lua/Runtime/LuaPatches.cs) 在候选虚拟机成功加载补丁并通过函数检查后才替换旧实例。
+
+Demo 的 [ReleaseExercise](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.cs) 用两种故障验证这条边界。v3 的摘要错误会阻止文件安装。语法错误用例单独加载本地候选脚本，原虚拟机仍能执行 v2，`Grant(7)` 返回 14。若项目要求语法错误也阻止磁盘切换，可在 `UpdateOptions.ValidateContent` 中预检暂存脚本。虚拟机加载失败不会自动回滚已选中的文件快照。
+
+[安装与发布指南](https://github.com/gonglei007/GGFramework-GGResource/blob/main/documents/hot-update.md) · [Demo 热更验证](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/hot-release.md) · [Android 真机验证流程](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/android-regression.md)
+
+---
+
 ## 2. Phase 2 接线进度（已完成）
 
 粗实线 = 已接线（UPM git URL 引用 Core `#v0.1.1` 并删除本地副本）。**5 个消费方全部接线完成**，基础类副本漂移已消除。
@@ -152,7 +166,7 @@ graph LR
 
 ## 5. 图表格式与维护约定
 
-GGFramework 的图表分两类载体，按「是否随文档/代码频繁演进、是否需要精细视觉排版」选择，**同一张图不两种载体并存**（避免源与导出漂移）。
+每张图只维护一份源文件。交互式架构图以 GitHub Pages 页面为准，[热更新架构图](hot-update-architecture.html) 的 Markdown 预览从页面的「架构总览」视图导出，更新页面时同步截图。其余图表按下表选择载体。
 
 | 载体 | 适用场景 | 位置约定 | 现状 |
 |---|---|---|---|

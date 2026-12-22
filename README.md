@@ -229,6 +229,8 @@ flowchart TB
 
 [在线框架依赖图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html#framework-graph-title) · [包与程序集清单](architecture/framework-inventory.md) · [运行时路径与证据](architecture/runtime-paths.md)
 
+**[热更新交互架构图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html)** 展示从分组发布到 Lua 补丁生效的过程，可切换正常换版、文件校验失败和 Lua 语法错误三个场景。[查看图解与源码入口](architecture/architecture-diagram.md#热更新与-lua-补丁)
+
 ### 模块如何协作
 
 - **启动与会话**　离线启动只需 Core 和 GGClient 的 ClientStartup。联机时可挂载 GGUser 启动适配包，登录成功后把会话交给大厅。GGUser 的网络适配器通过 GGNetwork Transport 发送请求。[客户端启动接线指南](architecture/technical-solution.md#客户端启动接线指南)
