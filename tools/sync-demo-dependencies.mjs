@@ -1,5 +1,6 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { previewRelease } from './read-preview.mjs';
 import { readDemoLock } from './read-demo-lock.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -36,11 +37,11 @@ const packageLabels = {
 
 // Use the same proxy-aware HTTPS client as the snapshot check in CI.
 const execute = promisify(execFile);
-async function fetchText(url) {
+async function fetchContent(url, encoding = 'utf8') {
   const { stdout } = await execute('curl', [
     '--disable', '--proto', '=https', '--fail', '--silent', '--show-error',
     '--retry', '3', '--retry-all-errors', '--max-time', '25', '--', url,
-  ], { encoding: 'utf8', timeout: 120_000 });
+  ], { encoding, maxBuffer: 8 * 1024 * 1024, timeout: 120_000 });
   return stdout;
 }
 
@@ -70,6 +71,9 @@ const cachedPackages = new Map(previous.packages.map(pkg => [pkg.id, pkg]));
 const semver = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 
 async function packageRelease(id, entry) {
+  if (entry.source === 'local-tarball') {
+    return previewRelease(id, entry, revision, url => fetchContent(url, 'buffer'));
+  }
   if (entry.source === 'registry' && semver.test(entry.version)) {
     return { packageVersion: entry.version, commitUrl: '', manifestUrl: '' };
   }
@@ -92,7 +96,7 @@ async function packageRelease(id, entry) {
   if (!check && cached?.manifestUrl === manifestUrl && semver.test(cached.packageVersion)) {
     return { packageVersion: cached.packageVersion, commitUrl, manifestUrl };
   }
-  const manifest = JSON.parse(await fetchText(rawUrl));
+  const manifest = JSON.parse(await fetchContent(rawUrl));
   if (manifest.name !== id || typeof manifest.version !== 'string' || !semver.test(manifest.version)) {
     throw new Error(`Invalid pinned manifest for ${id}: ${manifestUrl}`);
   }
@@ -180,12 +184,14 @@ const mermaid = [
 const matrix = [
   lockLink,
   '',
+  ...(packages.some(pkg => pkg.archiveSha256)
+    ? ['本地预览包的版本取自 Demo 固定提交的 tgz 内部清单，提交列指向 Demo。包摘要见[依赖快照](demo-dependencies.json)。', ''] : []),
   '| 包 | UPM 包 ID | 解析版本 | 锁定提交 | 安装方式 |',
   '| --- | --- | --- | --- | --- |',
   ...packages.map(pkg => {
     const version = code(pkg.packageVersion);
     const sha = pkg.revision ? code(pkg.revision.slice(0, 7)) : '—';
-    const install = pkg.direct ? '直接安装' : '传递依赖';
+    const install = (pkg.direct ? '直接安装' : '传递依赖') + (pkg.archiveSha256 ? ' · 本地预览包' : '');
     const tag = pkg.revision && /^(?:[a-z0-9-]+-)?v\d+\.\d+\.\d+(?:-[\w.-]+)?$/.test(pkg.pin) ? ' · ' + code(pkg.pin) : '';
     return `| ${pkg.label} | ${code(pkg.id)} | ${pkg.manifestUrl ? `[${version}](${pkg.manifestUrl})` : version} | ${pkg.commitUrl ? `[${sha}](${pkg.commitUrl})` : sha} | ${install}${tag} |`;
   }),
