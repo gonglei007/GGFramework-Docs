@@ -2,7 +2,7 @@
 
 ## 当前功能迭代
 
-**下一项工作为 [I3-02 联机故障注入](feature-iterations.md#i3-联机恢复)**。I1 和 I2 已完成。[I3-01](https://github.com/gonglei007/GGFramework-Demo/blob/47296372546d7825a0252a8b9f8ba48a555a7d85/documents/showcase-verification.md#i3-01-联机恢复)已验证前台与断线合并、按需重连、恢复订阅和补拉。下一步在同一恢复过程中注入重复断线、并发 401、短暂 503 和刷新拒绝，验证有限重试及登录、支付不会自动重放。
+**下一项工作为 [I3-02 联机故障注入](feature-iterations.md#i3-联机恢复)**。I1 和 I2 已完成。[I3-01 远端回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51083158782)通过 11/11 阶段。Editor 与 Windows Player 启动与运行期各 54/54，其中[联机恢复 12/12](https://github.com/gonglei007/GGFramework-Demo/blob/31760b04bfd52ba7d05302396c042c6f93fb1766/documents/showcase-verification.md#i3-01-联机恢复)，覆盖前台与断线合并、按需重连、恢复订阅和补拉。下一步在同一恢复过程中注入重复断线、并发 401、短暂 503 和刷新拒绝，验证有限重试及登录、支付不会自动重放。
 
 | 顺序 | 优先级 | 交付目标 | 主责 | 状态 |
 | --- | --- | --- | --- | --- |
