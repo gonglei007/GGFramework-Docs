@@ -24,6 +24,7 @@
 | 2026-12-20 | I1-04 | [Demo 48d57f3](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/resource-groups-showcase.md) · [Groups preview.2](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/groups-v0.1.0-preview.2) | [Windows / Unity 6000.7.0f1 独立克隆](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/showcase-verification.md#i1-04-groups-preview2) 11/11 阶段。Editor、Windows Player 各 9/9 项新增断言，覆盖借用、双组持有、换表、并发特效和旧接口。 | [远端回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50616415738)对应此锁变更。跨作用域见下一行。恢复 [1e2bd5d](https://github.com/gonglei007/GGFramework-Demo/tree/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c) 的消费代码、测试、CI 清单与两份 UPM 文件。 |
 | 2026-12-20 | I1-05 | [Demo f5d3a9b](https://github.com/gonglei007/GGFramework-Demo/blob/f5d3a9b5ee4392d4401a6b55e33e6184e1395d17/documents/client-startup-showcase.md#四类资源作用域) · [资源登记](https://github.com/gonglei007/GGFramework-Demo/blob/f5d3a9b5ee4392d4401a6b55e33e6184e1395d17/unity_project/Assets/FrameworkShowcase/ResourceGroups/FrameworkShowcase.ResourceScopes.cs) | [Windows Unity 6000.7.0f1 本地独立克隆](https://github.com/gonglei007/GGFramework-Demo/blob/f5d3a9b5ee4392d4401a6b55e33e6184e1395d17/documents/showcase-verification.md#i1-05-四类资源作用域) 11/11 阶段，启动与运行期两端各 41/41。含切页、失败与取消回退、同名重试、切换账号和异常退出。 | [远端 Unity 回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50644853583)以宿主提交为准，未验移动端。UPM 清单与锁不变，回退到 [Demo 48d57f3](https://github.com/gonglei007/GGFramework-Demo/tree/48d57f3297e301c47c0d4cf46ea1644a66630cb7) 的宿主代码、测试和 CI 清单。 |
 | 2026-12-21 | I1-06 | [Demo 4416f0b](https://github.com/gonglei007/GGFramework-Demo/blob/4416f0baf4b4e90646ffb2f69621fdee83a5c409/documents/showcase-verification.md#i1-06-资源生命周期验收) · [版本矩阵](../architecture/dependency-graph.md#i1-资源生命周期验收) | [48d57f3](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50616415738)、[f5d3a9b](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50644853583) 与 [4416f0b 远端](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50647533782) 均通过 11/11 阶段。独立克隆复验一致，7/7 条件满足。 | Windows Editor 与 x64 Mono Player。移动端未测。撤销补测可恢复 f5d3a9b 的测试与 CI 清单，整轮回退见下文。 |
+| 2026-12-22 | I3-01 | [Demo 4729637](https://github.com/gonglei007/GGFramework-Demo/blob/47296372546d7825a0252a8b9f8ba48a555a7d85/documents/client-startup-showcase.md#联机恢复) · [恢复流程](https://github.com/gonglei007/GGFramework-Demo/blob/47296372546d7825a0252a8b9f8ba48a555a7d85/unity_project/Assets/FrameworkShowcase/WebSocket/FrameworkShowcase.OnlineRecovery.cs) | [Windows / Unity 6000.7.0f1 独立克隆](https://github.com/gonglei007/GGFramework-Demo/blob/47296372546d7825a0252a8b9f8ba48a555a7d85/documents/showcase-verification.md#i3-01-联机恢复) 11/11 阶段。Editor 与 Windows Player 各 54/54，含 12 项新断言。 | 桌面模拟，移动端待验。未改 UPM，恢复到 [8de2f16](https://github.com/gonglei007/GGFramework-Demo/tree/8de2f16411e299903c898bc01b2e49e4ec0aaa1a) 的宿主代码、测试与 CI 清单即可回退。 |
 
 ## I1 资源生命周期
 
@@ -82,9 +83,11 @@
 
 **目标**　前台恢复和断线事件同时发生时，客户端只执行一次恢复。使用现有 [ClientRecovery](https://github.com/gonglei007/GGFramework-GGClient/tree/main/ClientRecovery)、GGUser 会话和 GGNetwork 长连接，恢复顺序由宿主指定。
 
-- [ ] **I3-01**　沿用现有 `OnApplicationPause`，合并同一会话的恢复请求。先确认会话有效，再按需重连、恢复订阅和补拉遗漏状态。离线分支无需安装 GGUser 或网络适配器。
+- [x] **I3-01**　沿用现有 `OnApplicationPause`，合并同一会话的恢复请求。先确认会话有效，再按需重连、恢复订阅和补拉遗漏状态。离线分支无需安装 GGUser 或网络适配器。
 - [ ] **I3-02**　回环服务注入重复断线、并发 401、瞬时 503 和刷新拒绝。验证单次刷新、单次有效订阅、有限重试和返回登录。只重放明确允许的请求，登录、支付不自动重放。
 - [ ] **I3-03**　重连等待期间退出、登出或换账号，旧连接和迟到回调都不能恢复旧状态。分别记录桌面事件模拟与移动设备切后台、切网结果，真机未测时保留待验项。
+
+**I3-01 验收**　[桌面双端实测](https://github.com/gonglei007/GGFramework-Demo/blob/47296372546d7825a0252a8b9f8ba48a555a7d85/documents/showcase-verification.md#i3-01-联机恢复)通过。健康连接回到前台时保留订阅。后台断线与会话过期同时发生时，只发起一轮恢复和一次刷新，重连后补回两条变更。超过 32 条历史时读取快照。刷新被拒后停止，重新登录后建立新订阅。以上结果来自回环服务，真实切网与切后台留到 I3-03。[操作步骤](https://github.com/gonglei007/GGFramework-Demo/blob/47296372546d7825a0252a8b9f8ba48a555a7d85/documents/client-startup-showcase.md#联机恢复)
 
 ## I4 跨启动更新
 

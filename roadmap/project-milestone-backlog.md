@@ -2,13 +2,13 @@
 
 ## 当前功能迭代
 
-**下一项工作为 [I3-01 联机恢复](feature-iterations.md#i3-联机恢复)**。I1 的 [7 项通过条件](https://github.com/gonglei007/GGFramework-Demo/blob/4416f0baf4b4e90646ffb2f69621fdee83a5c409/documents/showcase-verification.md#i1-06-资源生命周期验收)全部满足，I2 已提前交付。接下来合并同一会话的前台恢复与断线事件，依次核对会话、重连、恢复订阅和补拉状态，保留离线入口。
+**下一项工作为 [I3-02 联机故障注入](feature-iterations.md#i3-联机恢复)**。I1 和 I2 已完成。[I3-01](https://github.com/gonglei007/GGFramework-Demo/blob/47296372546d7825a0252a8b9f8ba48a555a7d85/documents/showcase-verification.md#i3-01-联机恢复)已验证前台与断线合并、按需重连、恢复订阅和补拉。下一步在同一恢复过程中注入重复断线、并发 401、短暂 503 和刷新拒绝，验证有限重试及登录、支付不会自动重放。
 
 | 顺序 | 优先级 | 交付目标 | 主责 | 状态 |
 | --- | --- | --- | --- | --- |
 | [I1](feature-iterations.md#i1-资源生命周期) | P0 | 资源随页面、场景、账号退出而释放 | GGResource、Demo | [已完成 · 7/7](feature-iterations.md#i1-验收结论) |
 | [I2](feature-iterations.md#i2-配置驱动) | P0 | 配置驱动商店，错误配置可回退 | GGData Config、Demo | [已完成](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/documents/showcase-verification.md#ggdata-config-配置商店) |
-| [I3](feature-iterations.md#i3-联机恢复) | P0 | 前后台、认证与长连接协同恢复 | GGClient、GGUser、GGNetwork、Demo | 待开始 |
+| [I3](feature-iterations.md#i3-联机恢复) | P0 | 前后台、认证与长连接协同恢复 | GGClient、GGUser、GGNetwork、Demo | I3-01 已完成，I3-02 待开始 |
 | [I4](feature-iterations.md#i4-跨启动更新) | P0 | 资源差异更新、中断续传与跨启动回退 | GGResource、GGNetwork、Demo | 待开始 |
 | [I5](feature-iterations.md#i5-运行时诊断) | P1 | 运行时诊断与故障模拟 | GGDebug 提案、Demo | 待开始 |
 | [I6](feature-iterations.md#i6-完整游戏样例) | P1 | 一款可从启动玩到结算的 2D 游戏样例 | Demo、GGData（存档） | 待开始 |

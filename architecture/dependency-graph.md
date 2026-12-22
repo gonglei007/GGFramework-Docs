@@ -120,7 +120,7 @@ flowchart LR
     Scopes -->|"候选与当前场景"| Flow
     Scopes -->|"可见页切换"| Navigation["GGUI 页面栈"]
     Lobby -->|"练习场景切换"| Flow["ClientFlow<br/>flow-v0.1.0-preview.1"]
-    Lobby -->|"资料恢复与重试策略"| Recovery["ClientRecovery<br/>recovery-v0.1.0-preview.1"]
+    Lobby -->|"资料重试与联机恢复分别协调"| Recovery["ClientRecovery<br/>recovery-v0.1.0-preview.1"]
     Flow --> Runtime
     Recovery --> Runtime
 ```
@@ -152,6 +152,11 @@ flowchart TD
     Adapter --> Init
     Init -->|"当前尝试成功"| Take["宿主领取一次性交接"]
     Take -->|"数据，联机另交接会话"| Lobby["同一体验大厅<br/>接管交接资源"]
+    Lobby -->|"仅联机时，前台或断线"| Resume["Demo 调用 ClientRecovery<br/>合并同一会话的恢复任务"]
+    Resume --> Verify["GGUser 验证会话<br/>必要时刷新"]
+    Verify -->|"继续"| Socket["GGNetwork WebSocket<br/>按需握手、恢复订阅"]
+    Verify -->|"刷新被拒"| Login["停止恢复，提示登录"]
+    Socket --> Replay["按序号补拉积分<br/>历史不足时获取快照"]
     Lobby -->|"成为活动场景"| Unload["卸载启动场景"]
     Modules["Modules 菜单或显式 Player 参数"] -.->|"独立体验"| Direct["功能大厅 / UGUI Sample"]
     Direct -.->|"UGUI 返回"| Scene
@@ -162,6 +167,8 @@ flowchart TD
 Demo `3bd235c` 将同一启动场景设为默认入口。远端 Unity `6000.7.0f1` 回归 **11/11 阶段通过**，Editor 和 Windows x64 Mono Player 启动断言各 **25/25**。两端验证默认入口、离线跳过认证、联机会话交接和退出释放。独立功能大厅冒烟在 Editor **119/119**、Player **118/118**，Player 独立 UGUI **14/14**。[启动接线指南](technical-solution.md#客户端启动接线指南) · [GitHub Actions](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49128583320) · [Demo 验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/ca561116681d09bef9e30c1779c9a6175a71148d/documents/showcase-verification.md#远端-unity-regression)
 
 此前 Demo `22abec2` 的远端回归通过 **11 个阶段**，两端启动断言各 **20/20**，可选适配包测试 **5/5**。独立单机宿主只安装 Core 和 ClientStartup，也通过了 Editor 和 Windows Player 的启动验证。[可选适配包验收](https://github.com/gonglei007/GGFramework-Demo/blob/d749f8f2318abdd67a739bab7c301369566cb028/documents/showcase-verification.md#gguser-可选启动适配验收)
+
+[联机恢复面板](https://github.com/gonglei007/GGFramework-Demo/blob/47296372546d7825a0252a8b9f8ba48a555a7d85/documents/client-startup-showcase.md#联机恢复)由 Demo 组合现有包。首次使用交接的会话和资料校验结果。前台与断线事件共用一个恢复任务，连接健康时只校验并同步，重建连接时等待订阅确认后再补拉。离线分支不自动创建会话、连接或订阅。锁文件与包依赖保持不变。
 
 ## 本批源码与验收更新
 
@@ -265,6 +272,7 @@ GGNetwork 完整工程和 Demo 的旧网络文本解码共用 `GZipText`，Demo 
 | GGRendering | Effects 包 Edit Mode 和 Windows D3D11 Player 图形断言 | [契约](https://github.com/gonglei007/GGFramework-GGRendering/blob/main/ci/unity-regression.json) |
 | GGAudio | 独立空宿主 Play Mode 15/15，Demo 验证音效复用和音乐暂停续播 | [契约](https://github.com/gonglei007/GGFramework-GGAudio/blob/main/ci/unity-regression.json) · [GitHub Actions](https://github.com/gonglei007/GGFramework-GGAudio/actions/runs/50596344044) · [Demo 验收](https://github.com/gonglei007/GGFramework-Demo/blob/d7df814badcafa1297f0e7b5679bde265845ff37/documents/showcase-verification.md#ggaudio-独立包回归) |
 | GGData 存储基线 | 双包 Edit Mode 22/22、Windows Player 4/4，含保留备份和临时文件的中断恢复 | [契约](https://github.com/gonglei007/GGFramework-GGData/blob/612b956ad348851c8afccf3b1899fc3fa4f208ae/ci/unity-regression.json) · [GitHub Actions](https://github.com/gonglei007/GGFramework-GGData/actions/runs/50602025785) · [Demo 验收](https://github.com/gonglei007/GGFramework-Demo/blob/aaf2e45b09cf3832322e4a8f4f13c50d6a9b0fd3/documents/showcase-verification.md#ggdata-persistence-独立包回归) |
+| I3-01 联机恢复 | 独立克隆 11/11 阶段，Editor 和 Windows Player 启动与运行期各 54/54，含 12 项联机恢复断言 | [实际接线](https://github.com/gonglei007/GGFramework-Demo/blob/47296372546d7825a0252a8b9f8ba48a555a7d85/unity_project/Assets/FrameworkShowcase/WebSocket/FrameworkShowcase.OnlineRecovery.cs) · [本地回归](https://github.com/gonglei007/GGFramework-Demo/blob/47296372546d7825a0252a8b9f8ba48a555a7d85/documents/showcase-verification.md#i3-01-联机恢复) |
 | I1-06 资源生命周期 | [I1-04 远端](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50616415738)、[I1-05 远端](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50644853583)、[4416f0b 远端](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50647533782) 各通过 11/11 阶段。Editor 与 Windows Player 的启动与运行期均从 33 项增至 41 项，补测后为 42 项。 | [逐项验收](https://github.com/gonglei007/GGFramework-Demo/blob/4416f0baf4b4e90646ffb2f69621fdee83a5c409/documents/showcase-verification.md#i1-06-资源生命周期验收) |
 | I1-05 资源作用域 | 页面释放、候选回滚、取消与同名重试、账号隔离、共享徽标保留及异常退出 | [双端独立克隆验收](https://github.com/gonglei007/GGFramework-Demo/blob/f5d3a9b5ee4392d4401a6b55e33e6184e1395d17/documents/showcase-verification.md#i1-05-四类资源作用域) |
 | Groups preview.2 | [四处资源迁移](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/resource-groups-showcase.md)，两端各 9 项新增断言，兼容旧监听和按名计数 | [I1-04 独立克隆验收](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/showcase-verification.md#i1-04-groups-preview2) |

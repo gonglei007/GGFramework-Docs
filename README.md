@@ -398,7 +398,7 @@ Demo 默认从 ClientStartup 选择离线或联机。联机大厅接管 GGUser �
 | --- | --- | --- |
 | [I1](roadmap/feature-iterations.md#i1-资源生命周期) | 资源生命周期自动管理 | [四处句柄迁移](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/showcase-verification.md#i1-04-groups-preview2)和[四类作用域](https://github.com/gonglei007/GGFramework-Demo/blob/f5d3a9b5ee4392d4401a6b55e33e6184e1395d17/documents/client-startup-showcase.md#四类资源作用域)已接入。[7 项通过条件全部满足](https://github.com/gonglei007/GGFramework-Demo/blob/4416f0baf4b4e90646ffb2f69621fdee83a5c409/documents/showcase-verification.md#i1-06-资源生命周期验收)，包括同名页重开和最后一份持有归还后的销毁计数。 |
 | [I2](roadmap/feature-iterations.md#i2-配置驱动) | 游戏配置驱动 | [配置商店](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/config-shop.md)已交付，支持整表切换、失败保留和图标隔离。 |
-| [I3](roadmap/feature-iterations.md#i3-联机恢复) | 联机恢复 | 回到前台时恢复会话与长连接，避免重复订阅。 |
+| [I3](roadmap/feature-iterations.md#i3-联机恢复) | 联机恢复 | [联机恢复面板](https://github.com/gonglei007/GGFramework-Demo/blob/47296372546d7825a0252a8b9f8ba48a555a7d85/documents/client-startup-showcase.md#联机恢复)已接入。前台与断线事件合并，恢复订阅后补拉遗漏积分。[双端验收](https://github.com/gonglei007/GGFramework-Demo/blob/47296372546d7825a0252a8b9f8ba48a555a7d85/documents/showcase-verification.md#i3-01-联机恢复) |
 | [I4](roadmap/feature-iterations.md#i4-跨启动更新) | 跨启动资源更新 | 中断后重开可续传，校验失败可回退。 |
 | [I5](roadmap/feature-iterations.md#i5-运行时诊断) | 运行时调试 | 在开发构建中查看资源持有、网络重试与页面栈，模拟故障。 |
 | [I6](roadmap/feature-iterations.md#i6-完整游戏样例) | 完整 2D 游戏样例 | 从启动进入关卡，完成结算并在重开后读取进度。 |

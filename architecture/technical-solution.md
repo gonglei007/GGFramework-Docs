@@ -88,6 +88,8 @@ Demo 的 **Play Showcase** 和 Windows Player 默认入口都打开 `ClientStart
 
 在[四类资源作用域](https://github.com/gonglei007/GGFramework-Demo/blob/f5d3a9b5ee4392d4401a6b55e33e6184e1395d17/documents/client-startup-showcase.md#四类资源作用域)中，`ClientScope.Own` 持有 Groups 句柄。资源模块与客户端一起退出，`GameClient.Session` 在换账号时替换。GGUI 可见页使用会话子作用域，场景使用 `ClientFlow` 提供的候选作用域。准备成功后候选成为当前场景，失败或取消时原场景保持可用。当前页、当前会话和全局模块共用一枚徽标。进入训练场后徽标持有数为 4，准备下一场景时为 5，失败后恢复到 4，退出账号并留在大厅后为 3。[操作和测试记录](https://github.com/gonglei007/GGFramework-Demo/blob/f5d3a9b5ee4392d4401a6b55e33e6184e1395d17/documents/showcase-verification.md#i1-05-四类资源作用域)
 
+[联机大厅](https://github.com/gonglei007/GGFramework-Demo/blob/47296372546d7825a0252a8b9f8ba48a555a7d85/documents/client-startup-showcase.md#联机恢复)把前台恢复和 WebSocket 断线交给同一个 ClientRecovery。会话通过验证后，健康连接保留已有订阅，新连接重新订阅。客户端用最后确认的序号补拉遗漏变更。刷新被拒后停止恢复，等待用户登录。普通资料读取使用独立的重试任务，避免与整条联机恢复混用结果。离线启动跳过上述步骤。
+
 单独调试时，Editor 从 **GGFramework → Demo → Modules** 打开 **Play Feature Lobby** 或 **Play UGUI Sample**。Windows Player 对应 `--showcase-lobby` 和 `--ugui`。功能大厅保留各模块体验页，UGUI 的 **Back to startup** 返回默认启动场景。
 
 Demo [`b3b91c9`](https://github.com/gonglei007/GGFramework-Demo/commit/b3b91c9ea3863b1fd7286ac7bb6f7012560945e4) 将 Runtime、Flow 和 Recovery 切换到各自的 `0.1.0-preview.1` 标签后，远端 Unity Regression **11/11 阶段通过**，Editor 和 Windows x64 Mono Player 的启动与运行期断言各 **33/33**。两端均验证了离线启动、联机大厅接管会话、旧回调隔离、切场回退、503 重试和换账号清理。[GitHub Actions](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49210889709) · [实际 Unity 作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49210889709/job/151409379436) · [Demo 验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/7313db09d2b115728aa680d85155b3d200ab0004/documents/showcase-verification.md#ggclient-运行期标签切换远端-unity-regression)
