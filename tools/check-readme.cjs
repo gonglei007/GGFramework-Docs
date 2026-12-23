@@ -49,6 +49,13 @@ async function audit(page, url) {
     assert.equal(target.origin + target.pathname, 'https://github.com/gonglei007/GGFramework-' + name);
     assert.ok(target.hash);
   }
+  const performanceLinks = [
+    ['看四组对照', 'https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/Unity客户端性能与渲染实测.md'],
+    ['在 Demo 中复现', demo + '/blob/main/documents/player-performance.md'],
+  ];
+  for (const [label, target] of performanceLinks) {
+    assert.equal(decodeURIComponent(await link(label).getAttribute('href')), target);
+  }
   const practiceLinks = await article.locator('a[href*="GameDevMind/blob/main/docs/"]').evaluateAll(
     list => list.map(a => decodeURIComponent(a.pathname)).filter(p => p.endsWith('实践.md')));
   assert.equal(new Set(practiceLinks).size, 6);
@@ -59,6 +66,10 @@ async function audit(page, url) {
       const r = img.getBoundingClientRect();
       return r.width > 0 && r.left >= 0 && r.right <= innerWidth;
     }));
+    for (const [name] of performanceLinks) {
+      assert.ok(await link(name).evaluate(el => [...el.getClientRects()].every(r =>
+        r.width > 0 && r.left >= 0 && r.right <= innerWidth + 1)), name);
+    }
     for (const [name, section] of links) {
       await link(name).click();
       await page.waitForFunction(el => {
