@@ -2,17 +2,19 @@
 
 ## 当前功能迭代
 
-**下一项工作为 [I3-03 退出与旧回调隔离](feature-iterations.md#i3-联机恢复)**。I1 和 I2 已完成。[I3-01 远端回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51083158782)通过 11/11 阶段。Editor 与 Windows Player 启动与运行期各 54/54，其中[联机恢复 12/12](https://github.com/gonglei007/GGFramework-Demo/blob/31760b04bfd52ba7d05302396c042c6f93fb1766/documents/showcase-verification.md#i3-01-联机恢复)，覆盖前台与断线合并、按需重连、恢复订阅和补拉。
+**[I3-03 退出与旧回调隔离](feature-iterations.md#i3-联机恢复)桌面通过，Android 真机待验**。I1 和 I2 已完成。[I3-01 远端回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51083158782)通过 11/11 阶段。Editor 与 Windows Player 启动与运行期各 54/54，其中[联机恢复 12/12](https://github.com/gonglei007/GGFramework-Demo/blob/31760b04bfd52ba7d05302396c042c6f93fb1766/documents/showcase-verification.md#i3-01-联机恢复)，覆盖前台与断线合并、按需重连、恢复订阅和补拉。
 
 [I3-02 独立克隆](https://github.com/gonglei007/GGFramework-Demo/blob/2e358e6d9c459e89c8763ac56dadbce2eab36f44/documents/showcase-verification.md#i3-02-联机故障注入)与[远端回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51102824866)均通过 11/11 阶段，Editor 和 Windows Player 启动与运行期各 64/64。[新增 10 项断言](https://github.com/gonglei007/GGFramework-Demo/blob/a79ec0435f904d2efe5d4a5fd3552c06486593c1/documents/showcase-verification.md#i3-02-联机故障注入)在两端均通过，覆盖双断线、单次刷新、单份订阅、有限重试和登录、模拟支付不自动重放。[Android APK 构建与签名检查](https://github.com/gonglei007/GGFramework-Demo/blob/a79ec0435f904d2efe5d4a5fd3552c06486593c1/documents/showcase-verification.md#android-apk-构建检查)通过，未运行真机测试。
 
-下一步在重连等待期间退出、登出或切换账号，验证旧连接和迟到回调不能恢复旧状态。移动真机切后台和切网单独记录。
+[I3-03 独立克隆](https://github.com/gonglei007/GGFramework-Demo/blob/53d2de22c78bb150b42582d5202a8e440506d917/documents/showcase-verification.md#i3-03-重连等待与旧回调隔离)通过 11/11 阶段。Editor 与 Windows Player 启动与运行期各 74/74，含新增各 10/10。[重连等待期间退出、登出或换号](https://github.com/gonglei007/GGFramework-Demo/blob/53d2de22c78bb150b42582d5202a8e440506d917/documents/client-startup-showcase.md#重连等待时退出或换号)后，旧连接不能恢复会话，迟到的积分推送不影响新账号。
+
+下一步在已授权的 Android 真机上分别验证[切后台和切网](https://github.com/gonglei007/GGFramework-Demo/blob/53d2de22c78bb150b42582d5202a8e440506d917/documents/android-regression.md#i3-03-真机切后台与切网)。当前 ADB 未发现设备。切网还需要非回环测试端点和实际断线证据。等待设备期间可先推进 [I4-01 清单差异与空间检查](feature-iterations.md#i4-跨启动更新)。
 
 | 顺序 | 优先级 | 交付目标 | 主责 | 状态 |
 | --- | --- | --- | --- | --- |
 | [I1](feature-iterations.md#i1-资源生命周期) | P0 | 资源随页面、场景、账号退出而释放 | GGResource、Demo | [已完成 · 7/7](feature-iterations.md#i1-验收结论) |
 | [I2](feature-iterations.md#i2-配置驱动) | P0 | 配置驱动商店，错误配置可回退 | GGData Config、Demo | [已完成](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/documents/showcase-verification.md#ggdata-config-配置商店) |
-| [I3](feature-iterations.md#i3-联机恢复) | P0 | 前后台、认证与长连接协同恢复 | GGClient、GGUser、GGNetwork、Demo | I3-01、I3-02 已完成，I3-03 待开始 |
+| [I3](feature-iterations.md#i3-联机恢复) | P0 | 前后台、认证与长连接协同恢复 | GGClient、GGUser、GGNetwork、Demo | I3-01、I3-02 已完成，I3-03 桌面通过，真机两项待验 |
 | [I4](feature-iterations.md#i4-跨启动更新) | P0 | 资源差异更新、中断续传与跨启动回退 | GGResource、GGNetwork、Demo | 待开始 |
 | [I5](feature-iterations.md#i5-运行时诊断) | P1 | 运行时诊断与故障模拟 | GGDebug 提案、Demo | 待开始 |
 | [I6](feature-iterations.md#i6-完整游戏样例) | P1 | 一款可从启动玩到结算的 2D 游戏样例 | Demo、GGData（存档） | 待开始 |
