@@ -10,6 +10,8 @@
 
 [补拉交接](https://github.com/gonglei007/GGFramework-Demo/blob/1f1cebaad8d26ae00b20ff2c9ea97376d111b9bf/documents/cross-module-regression.md#i3-03-重连中结束会话)在订阅恢复后暂扣回复，再执行登出、换号或重复关闭。[主线回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51209012676/job/158171391432)两端启动各 82/82，包含原有的 10 条重试等待检查和新增的 8 条补拉交接检查。Android 构建成功，两项真机验证仍待执行。
 
+[7da04fa 远端复核](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51244664774)通过 11/11 阶段。Editor 与 Windows Player 启动与运行期各 82/82，[重连等待 10 项和补拉交接 8 项](https://github.com/gonglei007/GGFramework-Demo/blob/c3eb8f48a61caed139932073ba51cc1b4c7201d2/documents/showcase-verification.md#7da04fa-远端验收)在每端各通过一次。Android 开发包构建与签名检查通过，真机运行状态为 `NotRun`。
+
 下一步在已授权的 Android 真机上分别验证[切后台和切网](https://github.com/gonglei007/GGFramework-Demo/blob/53d2de22c78bb150b42582d5202a8e440506d917/documents/android-regression.md#i3-03-真机切后台与切网)。当前 ADB 未发现设备。切网还需要非回环测试端点和实际断线证据。等待设备期间可先推进 [I4-01 清单差异与空间检查](feature-iterations.md#i4-跨启动更新)。
 
 | 顺序 | 优先级 | 交付目标 | 主责 | 状态 |
