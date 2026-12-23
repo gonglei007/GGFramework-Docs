@@ -87,6 +87,30 @@ graph TD
 
 ### 热更新与 Lua 补丁
 
+#### preview.2 跨分组更新
+
+[发布工具](https://github.com/gonglei007/GGFramework-GGResource/blob/9c9706162f67120bb43974de5874d8323a509e0d/HotUpdate.Editor/Editor/ReleasePublisher.cs) 把各组版本和摘要写入一份总清单。客户端只读取 `release-sets/current.json`。各组版本号可以不同，发布时由同一份清单指定组合。
+
+```mermaid
+flowchart TD
+    A[ReleasePublisher.PublishSet] --> B[版本集清单]
+    B --> C[HotUpdateManager.UpdateAsync]
+    C --> D[table 配置]
+    C --> E[bundle 资源]
+    C --> F[asset 脚本]
+    D --> G[准备并验证完整候选运行时]
+    E --> G
+    F --> G
+    G -->|成功| H[替换统一选择文件并切换 Active]
+    G -->|失败或取消| I[保留原版本和运行时]
+    J[RollbackAsync 复验上一套并重建运行时] -->|成功| H
+    J -->|失败| I
+```
+
+[HotUpdateManager](https://github.com/gonglei007/GGFramework-GGResource/blob/9c9706162f67120bb43974de5874d8323a509e0d/HotUpdate/Runtime/HotUpdateManager.cs) 在提交前等待业务检查完成。[Demo 的验证场景](https://github.com/gonglei007/GGFramework-Demo/blob/1833ed53205f31bc7129546a1686f512d93c0c36/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.Sets.cs) 从同一套目录读取 CSV、加载真实 Bundle、检查 Lua 函数。即使脚本摘要正确，语法错误仍会阻止三组一起切换。离线恢复时若当前文件被等长替换，管理器通过摘要校验识别损坏并尝试恢复上一套。
+
+#### preview.1 单组更新与 Lua 补丁
+
 [打开交互图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html) · [正常换版](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#upgrade) · [文件校验失败](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#digest) · [Lua 语法错误](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#syntax)
 
 [![GGFramework 热更新架构，从编辑器分组构建、内容发布、客户端下载校验、磁盘快照选择，到 Lua 虚拟机切换和业务调用](../images/hot-update-architecture.png)](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html)

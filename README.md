@@ -142,9 +142,9 @@ flowchart TB
         F2["ggresource.loading<br/>0.1.0<br/>GroupedAssetLoader"]:::packageNode
         F3["ggresource.nativebundles<br/>0.1.0-preview.1<br/>NativeBundleLoader"]:::packageNode
         F4["ggresource.versioning<br/>0.1.0-preview.1<br/>BundleVersionStore"]:::packageNode
-        F5["gghotupdate<br/>0.1.0-preview.1<br/>UpdateClient"]:::packageNode
+        F5["gghotupdate<br/>0.1.0-preview.2<br/>HotUpdateManager"]:::packageNode
         F6["gglua<br/>0.1.0-preview.1<br/>LuaPatches"]:::packageNode
-        F7["gghotupdate.editor<br/>0.1.0-preview.1<br/>ReleasePublisher"]:::packageNode
+        F7["gghotupdate.editor<br/>0.1.0-preview.2<br/>ReleasePublisher"]:::packageNode
         F25["GGResource 完整工程"]:::hostNode
     end
     subgraph Repo2["GGFramework-GGNetwork"]
@@ -229,7 +229,9 @@ flowchart TB
 
 [在线框架依赖图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html#framework-graph-title) · [包与程序集清单](architecture/framework-inventory.md) · [运行时路径与证据](architecture/runtime-paths.md)
 
-**[热更新交互架构图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html)** 展示从分组发布到 Lua 补丁生效的过程，可切换正常换版、文件校验失败和 Lua 语法错误三个场景。[查看图解与源码入口](architecture/architecture-diagram.md#热更新与-lua-补丁)
+**[统一热更新与整体回滚](architecture/architecture-diagram.md#热更新与-lua-补丁)** 说明配置、AssetBundle 和 Lua 如何共同激活与恢复。下方交互图保留单组流程的示例。
+
+**[单组热更新交互架构图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html)** 展示从分组发布到 Lua 补丁生效的过程，可切换正常换版、文件校验失败和 Lua 语法错误三个场景。[查看图解与源码入口](architecture/architecture-diagram.md#热更新与-lua-补丁)
 
 ### 模块如何协作
 
@@ -247,7 +249,7 @@ flowchart TB
 下图按来源仓库分组。**深蓝色**是 Demo 宿主，**浅青色**是框架包。**实线**指向包依赖并标出声明版本，**虚线**指向 Demo 直接安装的包。节点显示实际解析版本、Git 锁定提交和关键接口。Unity 内置包和第三方依赖可在锁文件中查看。
 
 <!-- demo-dependencies:start -->
-锁文件快照 [`1eca736`](https://github.com/gonglei007/GGFramework-Demo/blob/1eca736ca20e755ff4bca524fc6b0f151b74244c/unity_project/Packages/packages-lock.json)
+锁文件快照 [`1833ed5`](https://github.com/gonglei007/GGFramework-Demo/blob/1833ed53205f31bc7129546a1686f512d93c0c36/unity_project/Packages/packages-lock.json)
 
 ```mermaid
 ---
@@ -277,8 +279,8 @@ flowchart TB
         P6["ClientStartup<br/>0.1.0-preview.2 · 7c3f47e<br/>StartupFlow"]:::frameworkPackage
     end
     subgraph Repo4["GGFramework-GGResource"]
-        P8["GGHotUpdate<br/>0.1.0-preview.1 · d97ea7c<br/>UpdateClient"]:::frameworkPackage
-        P9["GGHotUpdate.Editor<br/>0.1.0-preview.1 · d97ea7c<br/>ReleasePublisher"]:::frameworkPackage
+        P8["GGHotUpdate<br/>0.1.0-preview.2 · 9c97061<br/>HotUpdateManager<br/>UpdateClient"]:::frameworkPackage
+        P9["GGHotUpdate.Editor<br/>0.1.0-preview.2 · 9c97061<br/>ReleasePublisher"]:::frameworkPackage
         P10["GGLua<br/>0.1.0-preview.1 · d97ea7c<br/>LuaPatches<br/>LuaPatchSession"]:::frameworkPackage
         P15["Groups<br/>0.1.0-preview.2 · 0050ea6<br/>FindAsset<br/>AcquireAsset"]:::frameworkPackage
         P16["Native AssetBundles<br/>0.1.0-preview.1 · 6668567<br/>NativeBundleLoader"]:::frameworkPackage
@@ -318,7 +320,7 @@ flowchart TB
     P8 -->|"0.1.0-preview.5"| P12
     P8 -->|"0.1.0-preview.1"| P17
     Demo -.-> P9
-    P9 -->|"0.1.0-preview.1"| P8
+    P9 -->|"0.1.0-preview.2"| P8
     Demo -.-> P10
     Demo -.-> P11
     P11 -->|"0.1.0-preview.5"| P12

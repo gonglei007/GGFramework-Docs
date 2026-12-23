@@ -21,7 +21,7 @@ const entryPoints = {
   'ggresource.loading': 'GroupedAssetLoader',
   'ggresource.nativebundles': 'NativeBundleLoader',
   'ggresource.versioning': 'BundleVersionStore',
-  gghotupdate: 'UpdateClient',
+  gghotupdate: 'HotUpdateManager',
   'gghotupdate.editor': 'ReleasePublisher',
   gglua: 'LuaPatches',
   'ggnetwork.transport': 'RawHttpClient',
