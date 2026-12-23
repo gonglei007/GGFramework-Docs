@@ -144,9 +144,9 @@ flowchart TB
         F2["ggresource.loading<br/>0.1.0<br/>GroupedAssetLoader"]:::packageNode
         F3["ggresource.nativebundles<br/>0.1.0-preview.1<br/>NativeBundleLoader"]:::packageNode
         F4["ggresource.versioning<br/>0.1.0-preview.1<br/>BundleVersionStore"]:::packageNode
-        F5["gghotupdate<br/>0.1.0-preview.1<br/>UpdateClient"]:::packageNode
+        F5["gghotupdate<br/>0.1.0-preview.2<br/>HotUpdateManager"]:::packageNode
         F6["gglua<br/>0.1.0-preview.1<br/>LuaPatches"]:::packageNode
-        F7["gghotupdate.editor<br/>0.1.0-preview.1<br/>ReleasePublisher"]:::packageNode
+        F7["gghotupdate.editor<br/>0.1.0-preview.2<br/>ReleasePublisher"]:::packageNode
         F25["GGResource 完整工程"]:::hostNode
     end
     subgraph Repo2["GGFramework-GGNetwork"]
@@ -231,7 +231,9 @@ flowchart TB
 
 [在线框架依赖图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html#framework-graph-title) · [包与程序集清单](architecture/framework-inventory.md) · [运行时路径与证据](architecture/runtime-paths.md)
 
-**[热更新交互架构图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html)** 展示从分组发布到 Lua 补丁生效的过程，可切换正常换版、文件校验失败和 Lua 语法错误三个场景。[查看图解与源码入口](architecture/architecture-diagram.md#热更新与-lua-补丁)
+**[统一热更新与整体回滚](architecture/architecture-diagram.md#热更新与-lua-补丁)** 说明配置、AssetBundle 和 Lua 如何共同激活与恢复。下方交互图保留单组流程的示例。
+
+**[单组热更新交互架构图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html)** 展示从分组发布到 Lua 补丁生效的过程，可切换正常换版、文件校验失败和 Lua 语法错误三个场景。[查看图解与源码入口](architecture/architecture-diagram.md#热更新与-lua-补丁)
 
 ### 模块如何协作
 
@@ -249,7 +251,7 @@ flowchart TB
 下图按来源仓库分组。**深蓝色**是 Demo 宿主，**浅青色**是框架包。**实线**指向包依赖并标出声明版本，**虚线**指向 Demo 直接安装的包。节点显示实际解析版本、Git 锁定提交和关键接口。Unity 内置包和第三方依赖可在锁文件中查看。
 
 <!-- demo-dependencies:start -->
-锁文件快照 [`1eca736`](https://github.com/gonglei007/GGFramework-Demo/blob/1eca736ca20e755ff4bca524fc6b0f151b74244c/unity_project/Packages/packages-lock.json)
+锁文件快照 [`1833ed5`](https://github.com/gonglei007/GGFramework-Demo/blob/1833ed53205f31bc7129546a1686f512d93c0c36/unity_project/Packages/packages-lock.json)
 
 ```mermaid
 ---
@@ -279,8 +281,8 @@ flowchart TB
         P6["ClientStartup<br/>0.1.0-preview.2 · 7c3f47e<br/>StartupFlow"]:::frameworkPackage
     end
     subgraph Repo4["GGFramework-GGResource"]
-        P8["GGHotUpdate<br/>0.1.0-preview.1 · d97ea7c<br/>UpdateClient"]:::frameworkPackage
-        P9["GGHotUpdate.Editor<br/>0.1.0-preview.1 · d97ea7c<br/>ReleasePublisher"]:::frameworkPackage
+        P8["GGHotUpdate<br/>0.1.0-preview.2 · 9c97061<br/>HotUpdateManager<br/>UpdateClient"]:::frameworkPackage
+        P9["GGHotUpdate.Editor<br/>0.1.0-preview.2 · 9c97061<br/>ReleasePublisher"]:::frameworkPackage
         P10["GGLua<br/>0.1.0-preview.1 · d97ea7c<br/>LuaPatches<br/>LuaPatchSession"]:::frameworkPackage
         P15["Groups<br/>0.1.0-preview.2 · 0050ea6<br/>FindAsset<br/>AcquireAsset"]:::frameworkPackage
         P16["Native AssetBundles<br/>0.1.0-preview.1 · 6668567<br/>NativeBundleLoader"]:::frameworkPackage
@@ -320,7 +322,7 @@ flowchart TB
     P8 -->|"0.1.0-preview.5"| P12
     P8 -->|"0.1.0-preview.1"| P17
     Demo -.-> P9
-    P9 -->|"0.1.0-preview.1"| P8
+    P9 -->|"0.1.0-preview.2"| P8
     Demo -.-> P10
     Demo -.-> P11
     P11 -->|"0.1.0-preview.5"| P12
@@ -417,7 +419,7 @@ Demo 默认从 ClientStartup 选择离线或联机。联机大厅接管 GGUser �
 | --- | --- | --- |
 | [I1](roadmap/feature-iterations.md#i1-资源生命周期) | 资源生命周期自动管理 | [四处句柄迁移](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/showcase-verification.md#i1-04-groups-preview2)和[四类作用域](https://github.com/gonglei007/GGFramework-Demo/blob/f5d3a9b5ee4392d4401a6b55e33e6184e1395d17/documents/client-startup-showcase.md#四类资源作用域)已接入。[7 项通过条件全部满足](https://github.com/gonglei007/GGFramework-Demo/blob/4416f0baf4b4e90646ffb2f69621fdee83a5c409/documents/showcase-verification.md#i1-06-资源生命周期验收)，包括同名页重开和最后一份持有归还后的销毁计数。 |
 | [I2](roadmap/feature-iterations.md#i2-配置驱动) | 游戏配置驱动 | [配置商店](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/config-shop.md)已交付，支持整表切换、失败保留和图标隔离。 |
-| [I3](roadmap/feature-iterations.md#i3-联机恢复) | 联机恢复 | [I3-03 重连中结束会话](https://github.com/gonglei007/GGFramework-Demo/blob/1f1cebaad8d26ae00b20ff2c9ea97376d111b9bf/documents/cross-module-regression.md#i3-03-重连中结束会话)覆盖重试等待和补拉交接。[53d2de2 重连等待](https://github.com/gonglei007/GGFramework-Demo/blob/7da04fa2cc3a9b7a28f3193340b33fc951fb6caa/documents/showcase-verification.md#53d2de2-远端验收)两端各 74/74。加入 8 项补拉检查后，[1f1ceba 桌面回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51209012676/job/158171391432)和 [7da04fa 远端复核](https://github.com/gonglei007/GGFramework-Demo/blob/c3eb8f48a61caed139932073ba51cc1b4c7201d2/documents/showcase-verification.md#7da04fa-远端验收)的 Editor 与 Windows Player 均为 82/82。真机切后台与切网待验。 |
+| [I3](roadmap/feature-iterations.md#i3-联机恢复) | 联机恢复 | [I3-03 重连中结束会话](https://github.com/gonglei007/GGFramework-Demo/blob/1f1cebaad8d26ae00b20ff2c9ea97376d111b9bf/documents/cross-module-regression.md#i3-03-重连中结束会话)覆盖重试等待和补拉交接。[53d2de2 重连等待](https://github.com/gonglei007/GGFramework-Demo/blob/7da04fa2cc3a9b7a28f3193340b33fc951fb6caa/documents/showcase-verification.md#53d2de2-远端验收)两端各 74/74。加入 8 项补拉检查后，[1f1ceba 桌面回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51209012676/job/158171391432)、[7da04fa 远端复核](https://github.com/gonglei007/GGFramework-Demo/blob/c3eb8f48a61caed139932073ba51cc1b4c7201d2/documents/showcase-verification.md#7da04fa-远端验收)和 [c3eb8f4 远端复核](https://github.com/gonglei007/GGFramework-Demo/blob/ab1a1791ede179f01b1f2b8a57ed0b873512b978/documents/showcase-verification.md#c3eb8f4-远端验收)的 Editor 与 Windows Player 均为 82/82。真机切后台与切网待验。 |
 | [I4](roadmap/feature-iterations.md#i4-跨启动更新) | 跨启动资源更新 | 中断后重开可续传，校验失败可回退。 |
 | [I5](roadmap/feature-iterations.md#i5-运行时诊断) | 运行时调试 | 在开发构建中查看资源持有、网络重试与页面栈，模拟故障。 |
 | [I6](roadmap/feature-iterations.md#i6-完整游戏样例) | 完整 2D 游戏样例 | 从启动进入关卡，完成结算并在重开后读取进度。 |

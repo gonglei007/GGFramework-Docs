@@ -17,7 +17,7 @@ const packageLabels = {
   'ggresource.groups': ['GGResource Groups', 'FindAsset · AcquireAsset'],
   'ggresource.nativebundles': ['GGResource Native AssetBundles', 'NativeBundleLoader'],
   'ggresource.versioning': ['GGResource Version Store', 'BundleVersionStore'],
-  gghotupdate: ['GGHotUpdate', 'UpdateClient'],
+  gghotupdate: ['GGHotUpdate', 'HotUpdateManager · UpdateClient'],
   'gghotupdate.editor': ['GGHotUpdate.Editor', 'ReleasePublisher'],
   gglua: ['GGLua', 'LuaPatches · LuaPatchSession'],
   'ggui.ugui': ['GGUI UGUI/TMP', 'UIHost · UISystem'],

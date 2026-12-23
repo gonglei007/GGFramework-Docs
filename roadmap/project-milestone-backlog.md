@@ -12,6 +12,8 @@
 
 [7da04fa 远端复核](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51244664774)通过 11/11 阶段。Editor 与 Windows Player 启动与运行期各 82/82，[重连等待 10 项和补拉交接 8 项](https://github.com/gonglei007/GGFramework-Demo/blob/c3eb8f48a61caed139932073ba51cc1b4c7201d2/documents/showcase-verification.md#7da04fa-远端验收)在每端各通过一次。Android 开发包构建与签名检查通过，真机运行状态为 `NotRun`。
 
+[c3eb8f4 远端回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51249858397)通过 11/11 阶段。Editor 和 Windows Player 启动与运行期各 82/82，其中[重连等待各 10/10、补拉交接各 8/8](https://github.com/gonglei007/GGFramework-Demo/blob/ab1a1791ede179f01b1f2b8a57ed0b873512b978/documents/showcase-verification.md#c3eb8f4-远端验收)。Android 开发包构建与签名检查通过，真机两项仍待验。
+
 下一步在已授权的 Android 真机上分别验证[切后台和切网](https://github.com/gonglei007/GGFramework-Demo/blob/53d2de22c78bb150b42582d5202a8e440506d917/documents/android-regression.md#i3-03-真机切后台与切网)。当前 ADB 未发现设备。切网还需要非回环测试端点和实际断线证据。等待设备期间可先推进 [I4-01 清单差异与空间检查](feature-iterations.md#i4-跨启动更新)。
 
 | 顺序 | 优先级 | 交付目标 | 主责 | 状态 |
