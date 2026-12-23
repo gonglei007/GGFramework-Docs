@@ -8,6 +8,8 @@
 
 [I3-03 独立克隆](https://github.com/gonglei007/GGFramework-Demo/blob/53d2de22c78bb150b42582d5202a8e440506d917/documents/showcase-verification.md#i3-03-重连等待与旧回调隔离)通过 11/11 阶段。Editor 与 Windows Player 启动与运行期各 74/74，含新增各 10/10。[重连等待期间退出、登出或换号](https://github.com/gonglei007/GGFramework-Demo/blob/53d2de22c78bb150b42582d5202a8e440506d917/documents/client-startup-showcase.md#重连等待时退出或换号)后，旧连接不能恢复会话，迟到的积分推送不影响新账号。
 
+[补拉交接](https://github.com/gonglei007/GGFramework-Demo/blob/1f1cebaad8d26ae00b20ff2c9ea97376d111b9bf/documents/cross-module-regression.md#i3-03-重连中结束会话)在订阅恢复后暂扣回复，再执行登出、换号或重复关闭。[主线回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51209012676/job/158171391432)两端启动各 82/82，包含原有的 10 条重试等待检查和新增的 8 条补拉交接检查。Android 构建成功，两项真机验证仍待执行。
+
 下一步在已授权的 Android 真机上分别验证[切后台和切网](https://github.com/gonglei007/GGFramework-Demo/blob/53d2de22c78bb150b42582d5202a8e440506d917/documents/android-regression.md#i3-03-真机切后台与切网)。当前 ADB 未发现设备。切网还需要非回环测试端点和实际断线证据。等待设备期间可先推进 [I4-01 清单差异与空间检查](feature-iterations.md#i4-跨启动更新)。
 
 | 顺序 | 优先级 | 交付目标 | 主责 | 状态 |
