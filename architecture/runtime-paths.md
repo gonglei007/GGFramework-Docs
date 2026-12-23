@@ -40,6 +40,19 @@ sequenceDiagram
 
 这类接口接线由宿主实现决定。框架的包依赖显示 Effects 引用 Core，运行路径再说明宿主如何把加载能力交给 Effects。 [Effects 源码](https://github.com/gonglei007/GGFramework-GGRendering/blob/faebc309169786f7f6b4c4208c748cc8951ed60b/Effects/Runtime/EffectPlayer.cs#L82)
 
+## Windows Player 的工作量和释放
+
+[四组实测](https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/Unity客户端性能与渲染实测.md)使用独立的 D3D11 开发版 Player。普通启动不进入测量流程。[复现方法与检查脚本](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/player-performance.md)列出了固定设置。用同一提交生成的 `performance.json` 核对每轮结果。
+
+| 改动 | 谁负责收尾 | 先排除什么误差 |
+|---|---|---|
+| 复用命中对象 | 测量场景拥有预建对象，卸载后检查实例 | 不漏掉池初始化成本和延迟销毁 |
+| 局部更新 UI | 网格持有 128 个图标，按变化标脏 | 核对全部最终颜色，单独测真实界面的字体和遮挡 |
+| 共享图标纹理 | 使用方随场景销毁，再由加载方卸载 | 分开计时资源就绪和逐帧查找 |
+| 合并静态网格 | 释放相机渲染目标、合并 Mesh 和材质 | 先对比像素，再判断实际绘制调用和帧间隔 |
+
+这些实验测量 Unity 原语和合成负载。它们不能证明 GGResource 缓存、GGUI 页面或 GGRendering 模块带来同等加速。接入项目时应换成实际资源、镜头和交互轨迹，在目标设备复测。
+
 ## 继续补证的运行边界
 
 | 边界 | 所需证据 |
