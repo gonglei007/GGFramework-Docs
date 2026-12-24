@@ -52,6 +52,14 @@ sequenceDiagram
 
 移动实验的 UDP 代理在同一台机器上转发包。积分实验走 WebSocket 与本地 Pomelo 服务。移动输入可以重放，积分事件只能入账一次，支付请求还需要独立的业务幂等键和查单。任何一层的通过都不能替代其他层的验证。
 
+## 领取超时后查什么
+
+1. 先看帐号、会话代次、原业务键和发起次数。[Demo 启动回归](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/cross-module-regression.md#结算结果未知时)能检查模拟支付出现错误时是否自动重发，也能检查积分补拉后是否重复应用。
+2. 再查权威回执。若收到的是旧帐号的回调，不能修改当前界面。若当前帐号的结算结果未知，保留原键待查。不要用客户端重试次数推断到账次数。
+3. 由服务端按原键核对结算意图、回执、余额和榜单版本。[进程退出与缓存中断实验](https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/服务端多进程与故障恢复实测.md)展示了提交前回滚和提交后丢失确认的区别。已入账但榜单滞后时只修复读榜。
+
+第二步是接入建议。第三步是独立的 PostgreSQL 与 Redis 实验。GGFramework-Demo 没有接入这套服务，两端的结果不能合并为一次端到端验收。
+
 ## Windows Player 的工作量和释放
 
 [四组实测](https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/Unity客户端性能与渲染实测.md)使用独立的 D3D11 开发版 Player。普通启动不进入测量流程。[复现方法与检查脚本](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/player-performance.md)列出了固定设置。用同一提交生成的 `performance.json` 核对每轮结果。

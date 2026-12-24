@@ -115,6 +115,8 @@ GameDevMind 的[六篇实践导读](https://github.com/gonglei007/GameDevMind/bl
 
 **弱网与重连**　角色位置回弹和积分少了一笔，分别要查什么？[比较九组 UDP 数据](https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/多人游戏弱网、预测与状态恢复.md) · [复查补拉与快照](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/cross-module-regression.md#弱网与恢复对照)
 
+**结算恢复**　领取超时后，奖励发了吗？[核对服务端流水](https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/服务端多进程与故障恢复实测.md) · [检查客户端重发](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/cross-module-regression.md#结算结果未知时)
+
 **Windows Player 实测 · Unity 6000.7.0f1**　绘制调用减少，帧间隔也会降吗？[看四组对照](https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/Unity客户端性能与渲染实测.md) · [在 Demo 中复现](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/player-performance.md)
 
 [发布状态](#项目完成度) · [文档导航](#文档导航) · [迭代路线](#迭代计划与路线图)
