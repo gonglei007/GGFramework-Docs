@@ -113,6 +113,8 @@ GameDevMind 的[六篇实践导读](https://github.com/gonglei007/GameDevMind/bl
 
 复现这组文章请按[固定版本运行步骤](https://github.com/gonglei007/GameDevMind/blob/main/docs/工程实践/GGFramework.md#运行一次完整体验)检出 Demo [`e2a7586`](https://github.com/gonglei007/GGFramework-Demo/tree/e2a7586a1325fc8dd762b55d1105de81b9825154)，使用 Unity 6000.3.13f1 和 Core v0.3.0。接入当前模块请查各仓库的安装说明。
 
+**完整业务流程**　登录后切换帐号，连玩三局还会收到旧回调吗？[运行五条路径](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/cross-module-regression.md#从登录到连续重玩) · [核对实测与真机边界](https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/GGFramework完整业务流程与真机验证.md)
+
 **弱网与重连**　角色位置回弹和积分少了一笔，分别要查什么？[比较九组 UDP 数据](https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/多人游戏弱网、预测与状态恢复.md) · [复查补拉与快照](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/cross-module-regression.md#弱网与恢复对照)
 
 **结算恢复**　领取超时后，奖励发了吗？[核对服务端流水](https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/服务端多进程与故障恢复实测.md) · [检查客户端重发](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/cross-module-regression.md#结算结果未知时)
