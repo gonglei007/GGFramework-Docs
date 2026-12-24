@@ -40,6 +40,18 @@ sequenceDiagram
 
 这类接口接线由宿主实现决定。框架的包依赖显示 Effects 引用 Core，运行路径再说明宿主如何把加载能力交给 Effects。 [Effects 源码](https://github.com/gonglei007/GGFramework-GGRendering/blob/faebc309169786f7f6b4c4208c748cc8951ed60b/Effects/Runtime/EffectPlayer.cs#L82)
 
+## 弱网时恢复哪一层
+
+[知识库的三进程实验](https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/多人游戏弱网、预测与状态恢复.md)和 [Demo 的联机恢复](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/cross-module-regression.md#弱网与恢复对照)分别回答位置误差与业务进度的问题。排查时先画出各自的时间线。
+
+| 观察 | 记录并核对 | 拒绝继续的条件 |
+|---|---|---|
+| 按下移动键有反馈，但随后跳回 | 本地预测首次呈现、快照号、连续确认号、同一输入时点的位置和待确认后缀 | 用最新预测直接与旧快照比较，或把缺口后的输入提前确认 |
+| 远端角色停顿 | 快照到达时间、目标播放时刻两侧的样本、缓冲长度 | 插值偷看未来到达的数据，或只报流畅度不报额外等待 |
+| 恢复连接但积分还落后 | 会话、订阅确认、服务端事件序号、本地已应用游标和保留窗口 | 同一条推送被应用两次，或旧账号的补拉写入新会话 |
+
+移动实验的 UDP 代理在同一台机器上转发包。积分实验走 WebSocket 与本地 Pomelo 服务。移动输入可以重放，积分事件只能入账一次，支付请求还需要独立的业务幂等键和查单。任何一层的通过都不能替代其他层的验证。
+
 ## Windows Player 的工作量和释放
 
 [四组实测](https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/Unity客户端性能与渲染实测.md)使用独立的 D3D11 开发版 Player。普通启动不进入测量流程。[复现方法与检查脚本](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/player-performance.md)列出了固定设置。用同一提交生成的 `performance.json` 核对每轮结果。
