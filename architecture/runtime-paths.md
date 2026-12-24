@@ -54,6 +54,20 @@ sequenceDiagram
 
 [知识库的实测记录](https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/GGFramework完整业务流程与真机验证.md)区分桌面进程、Android 开发包与[真机两轮冷启动](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/android-regression.md)。真机复核需额外记录设备、安装包和两轮进程。应用内触发的暂停事件不覆盖系统切后台与低内存回收。
 
+## 先让错误复现
+
+想知道测试能不能抓住一次退化，在 Test Runner 的 EditMode 下运行 [FailureControlTests](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/cross-module-regression.md#先证明错误能被发现)。每项用同一个输入跑两种策略，错误侧要准确重现症状，修复侧还要保持正常功能。只看成功次数容易漏掉没有触发的故障。
+
+| 交接点 | 保留什么对照 | 如何识别假通过 |
+|---|---|---|
+| 事件与退出 | 退出者最后一次调用、另一位监听者收到的总数 | 清空整条事件会误伤存活者 |
+| 归还与再借 | 同一 GameObject 两次取出时的缩放 | 换了新实例就没有测到复用 |
+| 资源与页面 | 旧结果到达后，是否写回、是否释放 | 跳过完成回调会同时掩盖两个问题 |
+| 跨组发布 | 拒绝后读取两份版本，另验合法更新 | 永远停在旧组也能通过单一失败用例 |
+| 刷新批次 | 提交次数、写入次数、逐格颜色 | 少画内容也会让工作量下降 |
+
+这里使用编辑器隔离样例。验证真实组件协作要回到[启动和重玩](#从启动到连续重玩)及发布回退。对照[原始计时与两组服务端重试](https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/失败案例与反向验证.md)，区分单次故障复现与生产结论。
+
 ## 弱网时恢复哪一层
 
 [知识库的三进程实验](https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/多人游戏弱网、预测与状态恢复.md)和 [Demo 的联机恢复](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/cross-module-regression.md#弱网与恢复对照)分别回答位置误差与业务进度的问题。排查时先画出各自的时间线。

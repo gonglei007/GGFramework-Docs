@@ -115,6 +115,8 @@ GameDevMind 的[六篇实践导读](https://github.com/gonglei007/GameDevMind/bl
 
 **完整业务流程**　登录后切换帐号，连玩三局还会收到旧回调吗？[运行五条路径](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/cross-module-regression.md#从登录到连续重玩) · [核对实测与真机边界](https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/GGFramework完整业务流程与真机验证.md)
 
+**验证一次修复**　关掉页面后，旧请求还能写回来吗？[复现五组失败对照](architecture/runtime-paths.md#先让错误复现) · [查看七组实测证据](https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/失败案例与反向验证.md)
+
 **弱网与重连**　角色位置回弹和积分少了一笔，分别要查什么？[比较九组 UDP 数据](https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/多人游戏弱网、预测与状态恢复.md) · [复查补拉与快照](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/cross-module-regression.md#弱网与恢复对照)
 
 **结算恢复**　领取超时后，奖励发了吗？[核对服务端流水](https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/服务端多进程与故障恢复实测.md) · [检查客户端重发](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/cross-module-regression.md#结算结果未知时)

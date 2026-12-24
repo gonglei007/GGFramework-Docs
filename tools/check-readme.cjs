@@ -79,6 +79,8 @@ async function audit(page, url) {
     ['比较九组 UDP 数据', 'https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/多人游戏弱网、预测与状态恢复.md'],
     ['复查补拉与快照', 'https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/cross-module-regression.md#弱网与恢复对照'],
     ['运行五条路径', 'https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/cross-module-regression.md#从登录到连续重玩'],
+    ['复现五组失败对照', 'architecture/runtime-paths.md#先让错误复现'],
+    ['查看七组实测证据', 'https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/失败案例与反向验证.md'],
     ['核对实测与真机边界', 'https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/GGFramework完整业务流程与真机验证.md'],
     ['核对服务端流水', 'https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/服务端多进程与故障恢复实测.md'],
     ['检查客户端重发', 'https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/cross-module-regression.md#结算结果未知时'],
@@ -86,7 +88,14 @@ async function audit(page, url) {
     ['在 Demo 中复现', demo + '/blob/main/documents/player-performance.md'],
   ];
   for (const [label, target] of experimentLinks) {
-    assert.equal(decodeURIComponent(await link(label).getAttribute('href')), target);
+    const href = decodeURIComponent(await link(label).getAttribute('href'));
+    if (target.startsWith('architecture/')) {
+      const url = new URL(href, repo);
+      assert.equal(url.origin, 'https://github.com');
+      assert.ok(href.includes('/gonglei007/GGFramework-Docs/blob/') && href.endsWith('/' + target));
+    } else {
+      assert.equal(href, target);
+    }
   }
   const practiceLinks = await article.locator('a[href*="GameDevMind/blob/main/docs/"]').evaluateAll(
     list => list.map(a => decodeURIComponent(a.pathname)).filter(p => p.endsWith('实践.md')));
