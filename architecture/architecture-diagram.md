@@ -7,7 +7,18 @@
 
 ## 1. 分层架构总览（目标态）
 
-依赖方向主要为 **集成层 → 功能模块层 → 基础设施层**。跨模块接线由宿主或专用适配包承担。图中的第三方依赖来自完整工程；独立包的依赖以版本矩阵和各包清单为准。
+竖图中的箭头表示分层方向。应用层的 Demo 或游戏项目按需组合功能模块，由宿主或专用适配包连接各模块。模块按需复用 Core，例如 GGClient 使用代次令牌，GGRendering Effects 使用对象池。GGAudio 和 GGData 的独立包可脱离 Core 使用。
+
+<p align="center">
+  <a href="../images/ggframework-architecture-mobile.png"><img src="../images/ggframework-architecture-mobile.png" width="540" alt="GGFramework 竖版总体架构图，离线用 Core 和 ClientStartup 启动，联机挂载 GGUser 后将会话交给大厅"></a>
+</p>
+
+[查看高清竖图](../images/ggframework-architecture-mobile.png) · [SVG 源文件](../images/ggframework-architecture-mobile.svg) · [打开完整交互式架构图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html)
+
+<details>
+<summary>展开模块连线与第三方依赖</summary>
+
+下图的集成层对应竖图的应用层。第三方依赖来自完整工程，独立包的依赖以[版本矩阵](dependency-graph.md)和各包清单为准。
 
 ```mermaid
 graph TD
@@ -78,6 +89,8 @@ graph TD
     GGResource --> Loxodon
     GGUser --> SimpleJson
 ```
+
+</details>
 
 > Demo 的默认首场景用 ClientStartup 编排离线和联机启动。联机按需注册 GGUser 认证阶段，成功后由同一大厅接管会话。独立功能大厅和 UGUI 仍可单独打开。[启动分支与入口图](dependency-graph.md#单机与联机接入) · [启动接线指南](technical-solution.md#客户端启动接线指南)
 
@@ -266,7 +279,9 @@ graph LR
 
 ## 5. 图表格式与维护约定
 
-每张图只维护一份源文件。交互式架构图以 GitHub Pages 页面为准，[preview.1 单组热更新交互图](hot-update-architecture.html) 的 Markdown 预览从页面的「架构总览」视图导出，更新页面时同步截图。preview.4 的两张图以 `images/` 下的 SVG 为源文件，修改后同步导出同名 PNG。其余图表按下表选择载体。
+每张图只维护一份源文件。交互式架构图以 GitHub Pages 页面为准，[preview.1 单组热更新交互图](hot-update-architecture.html) 的 Markdown 预览从页面的「架构总览」视图导出，更新页面时同步截图。
+
+竖版总体架构图和 preview.4 的两张热更新图以 `images/` 下的 SVG 为源文件，修改后同步导出同名 PNG。竖图使用 720 × 1248 画布，按 3 倍导出为 2160 × 3744。README 和本文共用同一张 PNG。其余图表按下表选择载体。
 
 | 载体 | 适用场景 | 位置约定 | 现状 |
 |---|---|---|---|

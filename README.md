@@ -129,10 +129,18 @@ GameDevMind 的[六篇实践导读](https://github.com/gonglei007/GameDevMind/bl
 
 ### 了解架构
 
-框架图以各仓库的包清单和 Unity 工程声明为依据，标出可独立接入的包与完整工程。**实线**表示框架包声明的依赖，**虚线**表示框架自带 Unity 工程声明的框架包。节点版本来自图中对应的源码包。外部依赖、程序集引用与运行时路径可从图下继续查看。
+从上到下看游戏项目如何组合功能模块、复用 Core。图中以 GGClient 为例，标出了离线启动和联机登录的接入方式。
+
+<p align="center">
+  <a href="images/ggframework-architecture-mobile.png"><img src="images/ggframework-architecture-mobile.png" width="440" alt="GGFramework 竖版总体架构图，展示应用层、八个功能模块和 Core 基础设施层"></a>
+</p>
+
+[高清竖图](images/ggframework-architecture-mobile.png) · [SVG 源文件](images/ggframework-architecture-mobile.svg) · [打开交互式架构图查看依赖](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html)
 
 <details>
 <summary>展开完整包依赖与版本</summary>
+
+下图依据各仓库的包清单和 Unity 工程声明生成。**实线**表示框架包声明的依赖，**虚线**表示框架自带 Unity 工程声明的框架包。节点版本来自对应的源码包。
 
 <!-- framework-architecture:start -->
 ```mermaid
