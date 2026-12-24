@@ -2,167 +2,490 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>热更新架构与 Lua 回退 · GGFramework</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>统一热更新架构 · GGHotUpdate preview.4 · GGFramework</title>
 <style>
-:root{color-scheme:light dark;--background:#fff;--foreground:#182733;--muted-foreground:#526475;--viz-series-1:#0965ba;--viz-series-2:#ad5103;--red:#ba3038}
-@media(prefers-color-scheme:dark){
-  :root{--background:#121a22;--foreground:#edf3fc;--muted-foreground:#b1c1d1;--viz-series-1:#71c0ff;--viz-series-2:#ffb575;--red:#ff8787}
-}
 *{box-sizing:border-box}
-body{margin:0 auto;max-width:920px;padding:clamp(12px,3vw,28px);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:var(--foreground);background:var(--background)}
-nav,footer,.viz-controls{display:flex;gap:8px 16px;flex-wrap:wrap}
-nav,footer{font-size:14px}
-a{color:var(--viz-series-1);text-underline-offset:4px}
-main{padding:20px 0}
-h1{font-size:clamp(21px,4vw,28px);line-height:1.3;margin:0 0 4px}
-.text-small{font-size:13px;color:var(--muted-foreground)}
-.viz-controls{gap:6px}
-.btn{cursor:pointer;font:inherit;font-size:14px;background:var(--background);color:var(--foreground);padding:7px 13px;border:1px solid var(--edge);border-radius:22px}
-.btn:hover{border-color:var(--viz-series-1)}
-.btn[aria-pressed=true]{font-weight:600;background:var(--viz-series-1);border-color:var(--viz-series-1);color:var(--background)}
-@media(pointer:coarse){.btn{min-height:44px}}
-@media print{nav,footer,.viz-controls{display:none} .step{break-inside:avoid}}
-#gg-hu-map{--edge:color-mix(in srgb,var(--foreground) 52%,var(--background));--line:color-mix(in srgb,var(--foreground) 18%,var(--background));container-type:inline-size;line-height:1.5}
-#gg-hu-map .topline{margin-bottom:14px}
-#gg-hu-map .flow{position:relative;margin-top:8px}
-#gg-hu-map .step{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1.16fr);gap:14px;align-items:center;min-height:91px;--ink:var(--viz-series-1)}
-#gg-hu-map .step:nth-child(n+5){--ink:var(--viz-series-2)}
-#gg-hu-map .art{width:100%;height:60px;overflow:visible;--wash:color-mix(in srgb,var(--ink) 14%,var(--background));--side:color-mix(in srgb,var(--foreground) 7%,var(--background));stroke:var(--edge);fill:var(--background);stroke-linejoin:round;stroke-linecap:round}
-#gg-hu-map .art *{vector-effect:non-scaling-stroke}
-#gg-hu-map .art .accent{fill:var(--wash);stroke:var(--ink)}
-#gg-hu-map .art .mark{stroke:var(--ink);fill:none;stroke-width:1.8}
-#gg-hu-map .step .who,#gg-hu-map .step .what{overflow-wrap:anywhere;padding:10px 0}
-#gg-hu-map .step .who{display:grid;gap:2px}
-#gg-hu-map .step .what{display:grid;gap:3px}
-#gg-hu-map .sub{font-size:12px;color:var(--muted-foreground)}
-#gg-hu-map .tag{font-size:12px;color:color-mix(in srgb,var(--ink) 58%,var(--foreground));font-weight:500}
-#gg-hu-map .name{font-weight:500;font-size:15px}
-#gg-hu-map .step:not(:last-of-type){background:linear-gradient(var(--line),var(--line)) right bottom/calc(100% - 124px) 1px no-repeat}
-#gg-hu-map .links{position:absolute;inset:0;pointer-events:none}
-#gg-hu-map .step.fault .what{border-left:3px solid var(--red);padding-left:10px}
-#gg-hu-map .result{padding:11px 14px;background:color-mix(in srgb,var(--viz-series-2) 9%,var(--background));border-radius:10px;overflow-wrap:anywhere}
-@container (max-width:560px){
-#gg-hu-map .step{grid-template-columns:84px minmax(0,1fr);gap:0 10px;padding:11px 0;min-height:102px}
-#gg-hu-map .step .art{grid-row:1/3}
-#gg-hu-map .step .who,#gg-hu-map .step .what{padding:0;gap:1px}
-#gg-hu-map .step .what{margin-top:4px}
-#gg-hu-map .step:not(:last-of-type){background-size:calc(100% - 94px) 1px}
-
-
+:root{--ink:#142846;--muted:#536784;--line:#d6e0ed;--blue:#195bda;--soft:#edf4ff;--red:#b8303d}
+body{margin:0;background:#f4f7fc;color:var(--ink);font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+h1,h2,h3,p{margin:0}
+button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none}
+button{background:none;padding:0;border:0}
+button:disabled{cursor:default;opacity:.45}
+a:hover{color:var(--blue);text-decoration:underline}
+:focus-visible{outline:3px solid #3885fa;outline-offset:3px}
+[hidden]{display:none!important}
+svg{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.defs{position:absolute;width:0;height:0}
+.wrap{max-width:1296px;margin:auto;padding:0 28px}
+.flex,nav,header .wrap,footer,.record,.active,.choice,.controls,.row{display:flex;align-items:center;gap:10px}
+header{background:white;border-bottom:1px solid var(--line)}
+header .wrap{height:64px;gap:16px}
+.brand{font-size:18px;letter-spacing:-.5px}
+.brand svg{width:30px;height:32px;color:var(--blue)}
+.spacer{flex:1}
+header a,footer,.small,.node small,.choice small{font-size:13px;color:var(--muted)}
+header a svg,footer svg{width:14px;margin-left:3px}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:26px 0 22px}
+h1{font-size:29px;letter-spacing:-.7px}
+.heading p{margin-top:3px;color:var(--muted)}
+.tag,.badge{font-size:12px;font-weight:650;line-height:1.5;border-radius:6px;white-space:nowrap;padding:3px 8px;color:var(--blue);background:var(--soft)}
+.tag{border:1px solid #c4d9fc;font-size:13px}
+nav{border:1px solid var(--line);padding:5px;background:white;border-radius:12px;gap:4px}
+nav a{padding:9px 14px;font-weight:600;border-radius:8px;white-space:nowrap}
+nav svg{margin-right:6px;width:17px}
+nav a:hover,.choice:hover,.track button:hover,.controls button:enabled:hover,.faults a:hover{background:#ebf2ff;text-decoration:none;color:var(--blue)}
+nav [aria-current],nav [aria-current]:hover,.controls button.primary:enabled{background:var(--blue);color:white}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 354px;gap:20px}
+figure,aside{margin:0;background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 14px #213d6810;min-width:0}
+figure{display:flex;flex-direction:column}
+figcaption,.side-head{display:flex;align-items:center;gap:9px;padding:16px 22px;border-bottom:1px solid #e2e8f2}
+h2{font-size:16px}
+figcaption svg,.side-head svg{color:var(--blue)}
+.map{flex:1;padding:24px;background:radial-gradient(#dee6f1 .85px,transparent 1px) 0 0 / 16px 16px,#f9fbff;border-radius:0 0 16px 16px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
+.node,.record{position:relative;border:1px solid #c6d5e9;background:white;border-radius:11px;text-align:left;box-shadow:0 2px 4px #163c7810}
+.node{padding:15px;width:100%;align-self:stretch;display:flex;flex-direction:column;gap:7px}
+.node strong,.record strong{font-size:16px}
+.node small,.record small{display:block;overflow-wrap:anywhere}
+.node svg,.record svg{color:var(--hue,var(--blue));width:23px;height:23px}
+.node .flex{gap:8px}
+.node small+small{margin-top:-5px}
+.top .node:not(:last-child):after,.top .node:not(:last-child):before{content:"";position:absolute;top:50%;left:calc(100% + 1px);width:33px;border-top:2px solid #8aa3c3}
+.top .node:not(:last-child):after{left:calc(100% + 24px);height:7px;width:7px;border-right:2px solid #8aa3c3;transform:translateY(-40%) rotate(45deg)}
+.split{display:block;width:100%;height:46px;stroke:#8aa3c3;stroke-width:2;border-radius:0}
+.group{border-color:var(--edge);background:var(--wash);gap:10px}
+.group strong,.group b,.group .badge{color:var(--hue)}
+.group .badge{background:white;border:1px solid var(--edge);font-family:Consolas,monospace;margin-left:auto}
+.group .flex,.group b{width:100%}
+.group b{font-weight:600;border-top:1px solid var(--edge);padding-top:8px;margin-top:auto;font-size:13px}
+.table{--hue:#185dc7;--edge:#b6d1fa;--wash:#eff6ff}
+.bundle{--hue:#007667;--edge:#9cded3;--wash:#ecfbf7}
+.asset{--hue:#7241bd;--edge:#d8c4f9;--wash:#f7f2ff}
+.record{padding:16px 20px;width:100%;gap:14px}
+.record .badge{margin-left:auto;font-size:13px}
+.record small{font-size:13px;color:var(--muted)}
+.down{height:36px;display:flex;justify-content:center}
+.down svg{height:100%;width:24px;color:#7894b9}
+.active{background:#142e54;border-radius:11px;padding:19px 12px;color:white;gap:0}
+.active div{flex:1;text-align:center;border-left:1px solid #476080}
+.active div:first-child{border:0}
+.active span{display:block;font-size:13px;color:#c8dcfa}
+.active strong{display:block;font-size:20px;margin-top:3px}
+.active div:first-child strong{color:#68e5c1}
+.active i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#68e5c1;margin-right:6px}
+.map button:hover,.focus{outline:2px solid var(--blue);outline-offset:2px}
+.focus{box-shadow:0 0 0 6px #1965de14}
+.failed,.failed:hover{outline-color:var(--red)!important;background:#fff3f4;border-color:#f2a1aa}
+.failed b,.failed .badge,.error{color:var(--red)}
+.offline .top button:nth-child(-n+2),.offline .top button:nth-child(-n+2):before,.offline .top button:nth-child(-n+2):after{opacity:.5}
+.offline .top button:nth-child(-n+2){border-style:dashed}
+aside{display:flex;flex-direction:column}
+.panel{padding:20px;display:flex;flex:1;flex-direction:column;gap:14px}
+.panel p{color:var(--muted);line-height:1.75}
+.choice{border:1px solid var(--line);border-radius:11px;padding:14px 11px;gap:12px}
+.choice:hover{border-color:#aec8f5}
+.choice>svg:first-child{color:var(--hue);background:var(--wash);border-radius:10px;padding:9px;width:42px;height:42px}
+.choice strong,.choice small{display:block}
+.choice strong{font-size:16px;margin-bottom:3px}
+.choice>svg:last-child{margin-left:auto;color:#7388a7;width:16px}
+.faults{border-top:1px solid var(--line);padding-top:15px;margin-top:auto}
+.faults .flex{gap:7px;margin-top:10px;flex-wrap:wrap}
+.faults a,.controls button,.continue{border:1px solid var(--line);padding:7px 10px;border-radius:7px;font-size:13px;font-weight:600}
+.faults a[aria-current]{color:var(--red);background:#fff2f2;border-color:#f0bcc2}
+.hint{font-size:13px;background:#f3f7fd;padding:12px 14px;border-radius:9px}
+.track{display:grid;gap:4px}
+.track button{display:flex;align-items:center;gap:10px;font-size:13px;border-radius:8px;text-align:left;padding:7px;color:var(--muted)}
+.track span{width:22px;line-height:22px;text-align:center;border-radius:50%;background:#eef2f8;font-size:12px}
+.track .done span{background:#e0f6ef;color:#08715d}
+.track [aria-current]{background:var(--soft);color:var(--blue);font-weight:bold}
+.track [aria-current] span{background:var(--blue);color:white}
+.track .bad[aria-current]{background:#fff0f2;color:var(--red)}
+.track .bad[aria-current] span{background:var(--red)}
+.description{min-height:126px}
+.compact{display:none}
+.map button:disabled{cursor:default;outline:none}
+.map button:disabled:hover{outline:none}
+@media(max-height:810px) and (min-width:991px){
+ .heading{margin:12px 0}header .wrap{height:50px}
+ .map{padding:16px}.split{height:34px}.down{height:28px}
+ .active{padding:14px 8px}.panel{padding:14px;gap:10px}
+ .track button{padding:5px 7px}
+}
+.description h3{font-size:17px;margin-bottom:4px}
+.controls{gap:7px}
+.controls button{flex:1;white-space:nowrap;height:39px}
+.controls svg{width:15px;margin-right:3px}
+.controls button.primary:enabled:hover,.continue:hover{background:#104cb9;color:white}
+.continue{text-align:center;color:var(--blue);background:var(--soft);border-color:transparent}
+footer{padding:18px 2px 24px;flex-wrap:wrap;column-gap:18px}
+footer a{color:#2557a5}
+@media(max-width:1220px){
+ .wrap{padding:0 16px}.layout{grid-template-columns:minmax(0,1fr) 322px;gap:12px}.map,.panel{padding:15px}
+ .row{gap:22px}.node{padding:12px}.node strong{font-size:15px}.node small,.group b{font-size:12px}
+ .top .node:not(:last-child):before{width:21px}.top .node:not(:last-child):after{left:calc(100% + 11px)}
+ nav a{padding:9px}.group .badge{padding:2px 4px}.group .flex{gap:4px}.faults a{padding:7px}
+}
+@media(max-width:990px){
+ .heading{flex-direction:column;align-items:stretch;gap:12px;margin:16px 0}.layout{display:flex;flex-direction:column}
+ nav a{flex:1;text-align:center}.side-head{padding:10px 15px}
+ body.demo aside{order:-1}
+ .compact{display:block;padding:9px 5px;background:#142e54;color:white;text-align:center;border-radius:7px;font-size:13px}
+ .compact strong{color:#68e5c1}.panel{gap:10px}#intro{display:grid;grid-template-columns:repeat(3,1fr)}
+ #intro p,#intro .faults{grid-column:1/-1}.choice{padding:10px}.choice>svg:first-child{display:none}
+ .track{display:flex;flex-wrap:wrap}.track button{padding:5px}.description{min-height:0}
+ .faults{display:flex;align-items:center;gap:12px;padding-top:10px}.faults .flex{margin:0}
+}
+@media(max-width:660px){
+ .wrap{padding:0 10px}header .wrap{height:50px;gap:9px}.brand{font-size:15px}.brand svg{width:23px}
+ h1{font-size:23px}.heading p{font-size:13px}nav{gap:2px;padding:3px}nav a{font-size:13px;padding:9px 0}nav svg,header a svg{display:none}
+ figcaption{padding:12px;flex-wrap:wrap}figcaption .small{font-size:12px} .layout{gap:12px}
+ .map{padding:12px}.top{grid-template-columns:1fr;gap:18px}.top .node{padding:10px;gap:3px}
+ .top .node:not(:last-child):before{width:0;height:16px;border-top:0;border-left:2px solid #8aa3c3;top:100%;left:50%}
+ .top .node:not(:last-child):after{top:calc(100% + 8px);left:calc(50% - 3.5px);transform:rotate(135deg)}
+ .split{display:none}.mobile-link{height:28px;position:relative}
+ .mobile-link:before,.mobile-link:after{content:"";position:absolute;left:50%;height:14px;border-left:2px solid #8aa3c3}
+ .mobile-link:after{top:14px;left:16%;right:16%;border-top:2px solid #8aa3c3;border-right:2px solid #8aa3c3;height:12px}
+ .groups+.mobile-link{transform:rotate(180deg)}
+ .mobile-link:before{height:100%}
+ .offline .top button:nth-child(-n+2){display:none}
+ .compact{font-size:12px}
+ .groups{gap:6px}.group{padding:9px 4px;text-align:center;align-items:center}.group .flex{flex-direction:column}
+ .group .badge{margin:auto}.group strong{font-size:13px}.group b{overflow-wrap:anywhere}
+ .record{padding:10px;gap:6px;flex-wrap:wrap}.record .badge{margin:0}.record svg{width:18px}.record strong{font-size:14px}
+ .active{padding:13px 0}.active span{font-size:11px}.active strong{font-size:14px}.active i{width:6px;height:6px;margin-right:3px}
+ #intro{display:flex}.choice>svg:first-child{display:block}.panel{padding:12px}.faults{display:block}.faults .flex{margin-top:6px}
+ .track button{padding:4px;gap:4px;font-size:12px}.track span{width:18px;line-height:18px}.track{gap:3px}
+ .controls button{padding:6px}.description p{font-size:13px}.description h3{font-size:15px}
+ footer .spacer{display:none}footer span:first-child{width:100%}footer{gap:10px}
 }
 </style>
 </head>
 <body>
-<nav aria-label="文档导航">
-  <a href="https://github.com/gonglei007/GGFramework-Docs#readme">GGFramework 文档</a>
-  <a href="ggframework-architecture.html">整体架构</a>
-</nav>
-<main id="gg-hu-map">
-<div class="topline"><h1>GGFramework 热更新架构</h1><div class="text-small text-muted">内容发布与运行时调用 · 0.1.0-preview.1</div></div>
-<div class="viz-controls" role="group" aria-label="查看架构或 Demo 场景">
-<button type="button" class="btn" aria-pressed="true">架构总览</button>
-<button type="button" class="btn" aria-pressed="false">v1 → v2</button>
-<button type="button" class="btn" aria-pressed="false">v3 校验失败</button>
-<button type="button" class="btn" aria-pressed="false">Lua 语法错误</button>
-</div>
-<div class="flow">
-<div class="step">
-<svg class="art" aria-hidden="true" viewBox="0 0 100 60">
-<g transform="matrix(1 .2 -.53 .72 31 3)">
-<path d="M0 13H63V57H0Z" fill="var(--side)"/><path d="M0 6H63V50H0Z"/>
-<path d="M0 0H63V44H0Z"/><path class="accent" d="M7 7H55V16H7Z"/>
-<path d="M8 24H15M21 24H55M8 30H15M21 30H55M8 36H15M21 36H45" fill="none"/>
-</g></svg>
-<div class="who"><span class="tag">编辑器 · 构建</span><span class="name">GGHotUpdate.Editor</span><span class="sub">ReleasePublisher</span></div>
-<div class="what"><span>按 table、asset 分组构建</span><span class="sub">版本描述、文件清单、摘要、可选 ZIP</span></div>
-</div>
-<div class="step">
-<svg class="art" aria-hidden="true" viewBox="0 0 100 60">
-<path d="M15 17L36 5H86L66 17Z" fill="var(--side)"/><path d="M66 17L86 5V40L66 53Z" fill="var(--side)"/>
-<path d="M15 17H66V53H15Z M15 29H66M15 41H66"/><path d="M23 23H41M23 35H41M23 47H41" fill="none"/>
-<path d="M54 23H59M54 35H59M54 47H59" class="mark"/>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+<symbol id="get" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
+<symbol id="join" viewBox="0 0 24 24"><path d="M4 3v5q0 2 2 2h12q2 0 2-2V3m-8 0v18m-5-5 5 5 5-5"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v5l3 2"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="M2 7 12 2l10 5v10l-10 5-10-5zM2 7l10 5 10-5M12 12v10M7 5l10 5"/></symbol>
+<symbol id="net" viewBox="0 0 24 24"><path d="M6 19a5 5 0 0 1-1-10 7 7 0 0 1 14 2 4 4 0 0 1-1 8z"/></symbol>
+<symbol id="table" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20M2 15h20M9 10v10"/></symbol>
+<symbol id="lua" viewBox="0 0 24 24"><path d="m7 6-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5zM14 2v6h6M9 14l2 2 5-5"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+</defs>
 </svg>
-<div class="who"><span class="tag">发布工具与内容服务</span><span class="name">publish.py · 源站 / CDN</span><span class="sub">Demo 使用 ShowcaseServer</span></div>
-<div class="what"><span>先上传并回读文件，再切换入口</span><span class="sub">静态 GET 或旧接口 GetHotfixInfo POST</span></div>
-</div>
-<div class="step">
-<svg class="art" aria-hidden="true" viewBox="0 0 100 60">
-<path d="M16 9H66V48H16Z"/><path d="M16 17H66" fill="none"/><path d="M22 13H27M31 13H35" class="mark"/>
-<path d="M23 25H49M23 32H42M23 39H49" fill="none"/><path class="accent" d="M67 20L84 26V36Q84 47 67 55Q50 47 50 36V26Z"/>
-<path class="mark" d="M59 36L65 42L76 30"/>
-</svg>
-<div class="who"><span class="tag">客户端 · 下载与校验</span><span class="name">GGHotUpdate</span><span class="sub">UpdateClient · GGNetwork Transport</span></div>
-<div class="what"><span>检查兼容性，复用相同文件</span><span class="sub">按差异下载 · ZIP 损坏时逐文件补齐</span></div>
-</div>
-<div class="step">
-<svg class="art" aria-hidden="true" viewBox="0 0 100 60">
-<path fill="var(--side)" d="M13 10H36L43 16H69V43H13Z"/><path d="M13 43L23 22H76L66 43Z"/>
-<path d="M28 23H51L57 28H83V52H28Z"/><path class="accent" d="M28 52L38 33H91L81 52Z"/><path d="M52 42L57 47L68 37" class="mark"/>
-</svg>
-<div class="who"><span class="tag">磁盘 · 每组独立切换</span><span class="name">GGResource Versioning</span><span class="sub">BundleVersionStore.Activate</span></div>
-<div class="what"><span>暂存目录 → 校验 → 选中快照</span><span class="sub">table 交给表格读取器 · asset 提供脚本目录</span></div>
-</div>
-<div class="step">
-<svg class="art" aria-hidden="true" viewBox="0 0 100 60">
-<path d="M13 9H43L53 19V48H13Z M43 9V19H53"/><path class="mark" d="M27 25L20 31L27 37M38 25L45 31L38 37M35 23L30 39"/>
-<path d="M52 24H83V51H52Z" class="accent"/><path d="M59 30H76V45H59Z"/><path class="mark" d="M59 19V24M67 19V24M75 19V24M59 51V56M67 51V56M75 51V56M83 31H88M83 38H88M83 45H88"/>
-</svg>
-<div class="who"><span class="tag">内存 · Lua 补丁</span><span class="name">GGLua</span><span class="sub">LuaPatches · LuaPatchSession</span></div>
-<div class="what"><span>宿主创建候选 VM，加载并检查函数</span><span class="sub">成功才替换旧 VM · 解释器接口 ILuaRuntime</span></div>
-</div>
-<div class="step">
-<svg class="art" aria-hidden="true" viewBox="0 0 100 60">
-<rect x="31" y="3" width="38" height="54" rx="6" fill="var(--side)"/><path d="M35 10H65V48H35Z"/>
-<path class="mark" d="M46 6.5H54M47 52H53"/><path class="accent" d="M40 17H60V37H40Z"/><path class="mark" d="M44 27L49 32L56 22"/><path d="M41 42H59"/>
-</svg>
-<div class="who"><span class="tag">Demo · 业务调用与平台绑定</span><span class="name">ReleaseExercise · RewardVm</span><span class="sub">ToLua · Android ARM64 libtolua.so</span></div>
-<div class="what"><span>调用 Reward_HF.Grant(7)</span><span class="sub">有补丁走 Lua，缺少补丁执行 C# 原逻辑</span></div>
-</div>
-<svg class="links" aria-hidden="true" width="100%" height="100%" fill="none" stroke="var(--edge)" stroke-width="1.4"><path/></svg>
-</div>
-<div class="result" aria-live="polite">Demo 用 ReleaseExercise 串联文件安装和 Lua 激活。两个运行时包可独立使用。</div>
+<header><div class="wrap">
+  <strong class="brand flex"><svg aria-hidden="true"><use href="#layers"/></svg>GGFramework</strong>
+  <span class="spacer"></span>
+  <a href="https://github.com/gonglei007/GGFramework-Docs/blob/main/architecture/architecture-diagram.md#热更新与-lua-补丁">架构文档<svg><use href="#out"/></svg></a>
+  <a href="https://github.com/gonglei007/GGFramework-Demo/blob/e7fef8baf6a0f25255ecd531ffb6dcc46b26ed59/documents/hot-release.md">Demo 验证<svg><use href="#out"/></svg></a>
+</div></header>
+<main class="wrap" id="gg-hu-map">
+  <div class="heading">
+    <div>
+      <div class="flex"><h1>统一热更新架构</h1><span class="tag">preview.4</span></div>
+      <p>配置、资源和 Lua 分组构建，由同一份版本集清单决定哪些版本一起生效。</p>
+    </div>
+    <nav aria-label="选择演示场景">
+      <a href="#overview"><svg><use href="#grid"/></svg>架构总览</a>
+      <a href="#download"><svg><use href="#get"/></svg>统一下载</a>
+      <a href="#upgrade"><svg><use href="#join"/></svg>跨组激活</a>
+      <a href="#rollback"><svg><use href="#undo"/></svg>整体回滚</a>
+    </nav>
+  </div>
+  <div class="layout">
+    <figure>
+      <figcaption><svg><use href="#layers"/></svg><h2 id="mapTitle">版本集更新路径</h2><span class="spacer"></span><span class="small" id="network"></span></figcaption>
+      <div class="map">
+        <div class="row top">
+          <button class="node" data-part="build">
+            <span class="flex"><svg><use href="#box"/></svg><strong>分组构建</strong></span>
+            <small>ReleasePublisher</small><small>清单 · 文件 · 全量与增量包</small>
+          </button>
+          <button class="node" data-part="cdn">
+            <span class="flex"><svg><use href="#net"/></svg><strong>发布到 CDN</strong></span>
+            <small>release-sets/current.json</small><small>回读校验后切换总入口</small>
+          </button>
+          <button class="node" data-part="plan">
+            <span class="flex"><svg><use href="#get"/></svg><strong id="planTitle"></strong></span>
+            <small>HotUpdateManager&lt;T&gt;</small><small id="planText"></small>
+          </button>
+        </div>
+        <svg class="split" viewBox="0 0 600 46" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M508 0V21H92V44M300 21V44M508 21V44M87 38l5 6 5-6M295 38l5 6 5-6M503 38l5 6 5-6"/>
+        </svg>
+        <div class="mobile-link"></div>
+        <div class="row groups">
+          <button class="node group table" data-part="table">
+            <span class="flex"><svg><use href="#table"/></svg><strong>配置表</strong><span class="badge">table</span></span>
+            <small>读取 CSV · 检查字段</small><b></b>
+          </button>
+          <button class="node group bundle" data-part="bundle">
+            <span class="flex"><svg><use href="#box"/></svg><strong>二进制资源</strong><span class="badge">bundle</span></span>
+            <small>加载 AssetBundle</small><b></b>
+          </button>
+          <button class="node group asset" data-part="asset">
+            <span class="flex"><svg><use href="#lua"/></svg><strong>Lua 逻辑</strong><span class="badge">asset</span></span>
+            <small>隔离 VM · 检查 Grant</small><b></b>
+          </button>
+        </div>
+        <div class="mobile-link"></div>
+        <svg class="split" viewBox="0 0 600 46" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M92 0V21H508V0M300 0V44M295 38l5 6 5-6"/>
+        </svg>
+        <button class="record" data-part="record">
+          <svg><use href="#file"/></svg>
+          <span><strong id="recordTitle"></strong><small>release-selection.json</small></span>
+          <span class="badge" id="pointers"></span>
+        </button>
+        <div class="down"><svg viewBox="0 0 24 36" aria-hidden="true"><path d="M12 0v33m-5-6 5 6 5-6"/></svg></div>
+        <div class="active" aria-label="当前运行时的实际读数">
+          <div><span><i></i>Active</span><strong></strong></div>
+          <div><span>金币配置</span><strong></strong></div>
+          <div><span>资源标识</span><strong></strong></div>
+          <div><span>Grant(7)</span><strong></strong></div>
+        </div>
+      </div>
+    </figure>
+    <aside>
+      <div class="side-head"><svg><use href="#play"/></svg><h2 id="sideTitle">交互演示</h2><span class="spacer"></span><span class="small" id="counter">Demo 模拟</span></div>
+      <div class="panel" id="intro">
+        <p>选择一条流程，逐步查看候选内容、磁盘记录和运行时读数的变化。</p>
+        <a class="choice table" href="#download"><svg><use href="#get"/></svg><span><strong>统一下载</strong><small>合并请求，续传剩余的 128 KiB</small></span><svg><use href="#right"/></svg></a>
+        <a class="choice bundle" href="#upgrade"><svg><use href="#join"/></svg><span><strong>跨组激活</strong><small>观察三组何时从 v1 一起切到 v2</small></span><svg><use href="#right"/></svg></a>
+        <a class="choice asset" href="#rollback"><svg><use href="#undo"/></svg><span><strong>整体回滚</strong><small>离线复验 v1，交换两套版本</small></span><svg><use href="#right"/></svg></a>
+        <p class="hint">点击图中节点可跳到对应步骤。深色区域显示业务当前读到的值。</p>
+      </div>
+      <div class="panel" id="demo" hidden>
+        <div class="track" role="group" aria-label="跳到指定步骤"></div>
+        <div class="description" aria-live="polite" aria-atomic="true"><h3></h3><p></p></div>
+        <div class="compact"><strong></strong> · <span></span></div>
+        <div class="controls">
+          <button id="prev">上一步</button>
+          <button id="playback"></button>
+          <button id="next" class="primary">下一步</button>
+        </div>
+        <a class="continue" hidden></a>
+      </div>
+      <div class="faults">
+        <strong>故障演示</strong>
+        <div class="flex"><a href="#digest">摘要错误</a><a href="#syntax">Lua 语法错误</a><a href="#write">写盘失败</a></div>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    <span>GGHotUpdate &amp; Editor 0.1.0-preview.4 · Transport 0.1.0-preview.6</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.4/documents/hot-update.md">安装与发布指南</a>
+    <a href="https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.4/HotUpdate/Runtime/ReleaseDownload.Plan.cs">下载计划</a>
+    <a href="https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.4/HotUpdate/Runtime/HotUpdateManager.cs">激活与回滚</a>
+  </footer>
 </main>
-<footer>
-  <a href="https://github.com/gonglei007/GGFramework-GGResource/blob/main/documents/hot-update.md">安装与发布指南</a>
-  <a href="https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/hot-release.md">Demo 验证步骤</a>
-  <a href="https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.cs">Lua 换版源码</a>
-</footer>
 <script>
-(()=>{
- const root=document.getElementById('gg-hu-map');
- const steps=[...root.querySelectorAll('.step')], buttons=[...root.querySelectorAll('button')];
- const fields=steps.map(step=>[...step.querySelectorAll('.what span')]);
- const result=root.querySelector('.result'), flow=root.querySelector('.flow');
- const scenarios=[
- [fields.map(pair=>pair.map(x=>x.textContent)),result.textContent,-1],
- [[['构建 asset/v2','Reward_HF.lua 的倍率从 1 改为 2'],['Demo 回环 HTTP 提供 v2.json','Demo 包内的两版脚本'],['复用 1 个文件，下载 1 个文件','复用 shared.txt · 下载 Reward_HF.lua'],['选中 v2，保留 v1 快照','obsolete.txt 只存在于旧版'],['检查 Reward_HF.Grant 后切换 VM','新 VM 接管调用，旧 VM 释放'],['Grant(7) 返回 14','v1 返回 7 · v2 返回 14']],'正常换版　磁盘 v2　／　运行中 VM v2　／　返回 14',-1],
- [[['构建 asset/v3','正常生成脚本和 SHA-256 摘要'],['Demo 故意损坏 v3 脚本','响应内容首字节被改写'],['拒绝下载的脚本','SHA-256 与清单不符，清理暂存目录'],['保持 v2 快照','未执行新版本激活'],['继续使用 v2 VM','损坏的脚本未交给解释器'],['Grant(7) 仍返回 14','未执行 v3 脚本']],'校验失败　磁盘 v2　／　运行中 VM v2　／　返回 14',2],
- [[['沿用已安装的 v2','该用例未构建新版本'],['未请求源站','Demo 在本地构造语法错误'],['跳过下载流程','直接测试候选 VM 的加载行为'],['保持 v2 快照','错误脚本存于独立的候选目录'],['候选 VM 编译失败','释放候选 VM，保留原 VM 实例'],['Grant(7) 仍返回 14','v2 的函数仍可调用']],'独立语法测试　未切换磁盘版本　／　运行中 VM v2　／　返回 14',4]
- ];
- function draw(){
-   const box=flow.getBoundingClientRect(), path=flow.querySelector('.links path');
-   const art=steps.map(s=>s.querySelector('.art').getBoundingClientRect());
-   path.setAttribute('d',art.slice(1).map((next,i)=>{
-     const x=art[i].left+art[i].width/2-box.left,y=art[i].bottom-box.top+8,b=next.top-box.top-8;
-     return 'M'+x+' '+y+'V'+b+'m-4 -5l4 5 4 -5';
-   }).join(' '));
- }
- function show(n){
-   if(!Number.isInteger(n)||n<0||n>=scenarios.length)n=0;
-   const [rows,summary,error]=scenarios[n];
-   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
-   fields.forEach((pair,i)=>{steps[i].classList.toggle('fault',i===error);pair.forEach((s,j)=>s.textContent=rows[i][j])});
-   result.textContent=summary;
-   draw();
- }
- const views=['overview','upgrade','digest','syntax'];
- function selectView(){show(views.indexOf(location.hash.slice(1)))}
- buttons.forEach((button,i)=>button.addEventListener('click',()=>{location.hash=views[i]}));
- window.addEventListener('hashchange',selectView);
- selectView();
- new ResizeObserver(draw).observe(flow);
-})();
+'use strict';
+const $ = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const overview = {
+  plan: '去重 · 续传 · 一次确认',
+  groups: ['候选 v2 · 金币 20', '候选 v2 · Bundle v2', '候选 v2 · Grant(7) = 14'],
+  record: '三组通过后，原子替换主记录'
+};
+const files = ['配置已校验', '资源已校验', '脚本已校验'];
+const prepared = version => ['金币 ' + version * 10, 'Bundle v' + version, 'Grant(7) = ' + version * 7];
+const step = (label, part, title, text, changes = {}) => ({label, part, title, text, ...changes});
+
+// Each step is a snapshot. Only a committed step can replace both selection and Active.
+const publish = step('构建三组内容', 'build', '先生成不可变的发布文件',
+  'GGHotUpdate.Editor 分组生成清单、文件摘要和可选的 ZIP。版本集记录每组的版本和摘要，各组版本号可以不同。');
+const download = {
+  title:'统一下载', from:1, to:2, next:'upgrade', steps:[
+    publish,
+    step('读取统一入口', 'cdn', '客户端只读一个版本集入口',
+      'publish.py 上传并回读校验所有文件，最后切换总入口。客户端核对兼容性、授权和各组清单，避免拼出不同批次的版本。'),
+    step('按摘要去重', 'plan', '为三组计算一次下载量',
+      '示例中配置已命中缓存，两个路径共用同一份脚本。按 SHA-256 去重，再比较散文件、全量 ZIP 和匹配基线的增量 ZIP，选传输量较小的方案。',
+      {groups:['缓存复验通过','256 KiB · 已有一半','2 个路径 · 1 KiB'],plan:'选择散文件 · 2 个对象'}),
+    step('确认 129 KiB', 'plan', '空间足够，统一确认一次',
+      'Bundle 已知长度和摘要，磁盘有 128 KiB 的 .part。扣除前缀后，Confirm 只需确认 128 + 1 KiB。此处为模拟数据，实际重试会增加流量。',
+      {groups:['复用 · 0 B','待续传 128 KiB','待下载 1 KiB'],plan:'Confirm(2, 132096)'}),
+    step('断点续传', 'bundle', '只接收 Bundle 的后半段',
+      'Transport 从字节 131072 请求到末尾。206 的 Content-Range 必须精确匹配，200 则从头覆盖。完整文件通过摘要检查后才成为可复用的 .blob。',
+      {groups:['复用 · 0 B','206 · 补齐 128 KiB','503 · 等待重试'],plan:'散文件并发 · 共享重试预算'}),
+    step('仅重试脚本', 'asset', '三组都已下载，业务仍用 v1',
+      '脚本请求遇到 503，退避后只补传 1 KiB。已校验的 Bundle 不再下载。文件复制到独立目录，接下来还要构建候选运行时。',
+      {groups:files,plan:'2 个对象已校验',record:'下载完成 · 尚未激活'})
+  ]
+};
+function activation(from, to, offline) {
+  const v = 'v' + to;
+  const values = prepared(to);
+  const begin = offline
+    ? step('读取上一套', 'plan', 'RollbackAsync 只使用本地记录',
+        '从主记录找到上一套 ' + v + '。本次不访问 CDN，也不按目录名猜测版本。.bak 仅镜像已提交的选择记录。')
+    : step('隔离候选目录', 'plan', '文件就绪，旧运行时继续服务',
+        'UpdateAsync 在独立目录准备整套文件。管理器在构造候选运行时前复查授权。接下来的三项检查由 Demo 的候选工厂执行。',
+        {groups:files});
+  const validate = step('复验上一套', 'table bundle asset', '重新检查本地内容',
+    '复验整套的兼容性、授权和文件摘要。任一组损坏或被拒绝，显式回滚就会停止，当前版本继续运行。',{groups:files});
+  const steps = [
+    begin, ...(offline ? [validate] : []),
+    step('读取配置', 'table', '检查 CSV 结构与字段',
+      '候选表读到金币 ' + (to * 10) + '。只有工厂能读取候选内容，业务仍通过 Active 访问原来的表。',{groups:[values[0],files[1],files[2]]}),
+    step('加载 Bundle', 'bundle', '在候选目录加载资源',
+      '候选资源标识为 ' + values[1] + '。即使配置和资源都准备成功，也必须等 Lua 检查完成。',{groups:[values[0],values[1],files[2]]}),
+    step('验证 Lua', 'asset', '用独立虚拟机加载补丁',
+      '检查 Reward_HF.lua 能否编译、Grant 函数是否可用。三组候选内容都已就绪，主记录尚未替换。',{groups:values,record:'等待授权复查与主记录提交'}),
+    step(offline ? '交换两套版本' : '提交并激活', 'record active', '三组同时切到 ' + v,
+      '提交前复查授权，原子替换主记录成功后才切换 Active、释放旧运行时。v' + from + ' 成为上一套。随后刷新 .bak，镜像失败不撤销主提交。',
+      {groups:values,record:'主记录已提交 · Active 已切换',committed:true})
+  ];
+  return {title:offline ? '整体回滚' : '跨组激活', from, to, previous:offline ? to : null, offline, steps,
+          next:to === 1 ? 'return' : 'rollback'};
+}
+const upgrade = activation(1,2,false);
+const rollback = activation(2,1,true);
+const faults = {
+  digest:{title:'摘要错误',from:2,to:3,previous:1,steps:[
+    step('请求 v3', 'cdn', '模拟下载内容被改写',
+      '清单记录了正确的 SHA-256，但服务器返回的 v3 脚本有一个字节被改写。三组共用请求预算。'),
+    step('比对完整摘要', 'asset', '损坏脚本不能进入缓存',
+      '文件长度相同也必须校验完整摘要。丢弃错误内容，按策略尝试其他镜像或重试。',{groups:[files[0],files[1],'SHA-256 不匹配'],failed:true}),
+    step('停止本次更新', 'asset', '耗尽重试预算，保留整套 v2',
+      '坏脚本没有交给解释器。配置和 Bundle 即使通过了文件检查也不会单独安装，Grant(7) 仍返回 14。',
+      {groups:[files[0],files[1],'已拒绝脚本'],failed:true,record:'下载失败 · 未提交'})
+  ]},
+  syntax:{title:'Lua 语法错误',from:2,to:3,previous:1,steps:[
+    step('检查三组文件', 'plan', '摘要正确的脚本也可能有语法错误',
+      '本例构造语法错误的 v3 脚本并使用对应摘要。文件检查全部通过，随后进入候选运行时检查。',{groups:files}),
+    step('加载配置和资源', 'table bundle', '前两组已通过业务检查',
+      '候选表和 Bundle 都能读取。此时没有替换磁盘记录，也没有更换运行中的 VM。',{groups:['候选表已读取','候选资源已加载',files[2]]}),
+    step('丢弃整套候选', 'asset', '编译失败，三组仍用 v2',
+      '候选 VM 加载失败，释放本次创建的对象。旧 VM 仍可调用，Grant(7) 返回 14。主记录从未改变，无需额外回滚。',
+      {groups:['放弃候选表','释放候选资源','Lua 编译失败'],record:'候选失败 · 未提交',failed:true})
+  ]},
+  write:{...upgrade,title:'写盘失败',next:null,steps:[
+    upgrade.steps[0],upgrade.steps[3],
+    step('主记录写入失败', 'record', '未能持久化，继续使用 v1',
+      '模拟替换 release-selection.json 时发生 I/O 错误。释放整套候选，Active 不变。若仅在主提交后写 .bak 失败，已生效的版本会保留。',
+      {groups:['放弃候选表','释放候选资源','释放候选 VM'],record:'主记录替换失败',failed:true})
+  ]}
+};
+const scenes = {download,upgrade,rollback,return:activation(1,2,true),...faults};
+let key, scene, index, timer;
+const controls = $('#playback');
+const track = $('.track');
+const set = (selector,value) => { $(selector).textContent = value; };
+function mark(el,selected) {
+  if (selected) el.setAttribute('aria-current','step');
+  else el.removeAttribute('aria-current');
+}
+function playback(on) {
+  clearInterval(timer);
+  timer = on ? setInterval(() => render(index + 1),4000) : null;
+  controls.innerHTML = '<svg aria-hidden="true"><use href="#' + (on?'pause':'play') + '"/></svg>' + (on?'暂停':'播放');
+}
+function render(position) {
+  index = position;
+  const s = scene?.steps[index] || overview;
+  const end = scene && index === scene.steps.length-1;
+  if (end) playback(false);
+  const from = scene?.from || 1;
+  const current = s.committed ? scene.to : from;
+  const previous = s.committed ? from : scene?.previous;
+  const offline = !!scene?.offline;
+  const target = 'v' + (scene?.to || 2);
+  const pending = offline ? '等待本地复验' : '等待准备';
+  const groups = s.groups || [pending,pending,pending];
+  const parts = (s.part || '').split(' ');
+  $('.map').classList.toggle('offline',offline);
+  all('.top button:not(:last-child)').forEach(el => { el.disabled = offline; });
+  all('[data-part],.active').forEach(el => {
+    const focused = parts.includes(el.dataset.part || 'active');
+    el.classList.toggle('focus',focused);
+    el.classList.toggle('failed',focused && !!s.failed);
+  });
+  set('#mapTitle',scene ? '版本集 v' + from + ' → ' + target : '版本集更新路径');
+  set('#network',offline ? '离线 · 仅使用本地快照' : 'GGHotUpdate.Editor → GGHotUpdate');
+  set('#planTitle',offline ? '本地回滚' : '统一下载');
+  set('#planText',s.plan || (offline ? 'RollbackAsync' : scene === download ? '核对版本集清单' : 'UpdateAsync'));
+  all('.group b').forEach((el,i) => { el.textContent = groups[i]; });
+  set('#recordTitle',s.record || '主记录保持不变');
+  set('#pointers','当前 v' + current + '　上一套 ' + (previous ? 'v'+previous : '—'));
+  const readings = ['v'+current,current*10,'Bundle v'+current,current*7];
+  all('.active strong').forEach((el,i) => { el.textContent = readings[i]; });
+  if (!scene) return;
+  set('.compact strong','Active ' + readings[0]);
+  set('.compact span','金币 ' + readings[1] + ' · ' + readings[2] + ' · Grant(7) = ' + readings[3]);
+  set('#counter','第 ' + (index+1) + ' / ' + scene.steps.length + ' 步');
+  [...track.children].forEach((el,i) => {
+    mark(el,i === index);
+    el.classList.toggle('done',i < index);
+    el.firstChild.textContent = i < index ? '✓' : i+1;
+  });
+  set('.description h3',s.title);
+  $('.description h3').classList.toggle('error',!!s.failed);
+  set('.description p',s.text);
+  $('#prev').disabled = !index;
+  set('#next',end ? '重播' : s.label === '确认 129 KiB' ? '确认下载' : '下一步');
+  const link = $('.continue');
+  link.hidden = !end;
+  link.href = '#' + (scene.next || 'overview');
+  link.textContent = scene.next === 'return' ? '再次回滚到 v2 →' : scene.next ? '继续演示' + scenes[scene.next].title + ' →' : '返回架构总览';
+}
+function select(name,position=0) {
+  playback(false);
+  key = name === 'activate' ? 'upgrade' : Object.hasOwn(scenes,name) ? name : 'overview';
+  scene = scenes[key];
+  document.body.classList.toggle('demo',!!scene);
+  $('#demo').hidden = !scene;
+  $('#intro').hidden = !!scene;
+  (scene ? $('#demo') : $('#intro')).append($('.faults'));
+  all('nav a,.faults a').forEach(el => mark(el,el.hash === '#' + (key === 'return' ? 'rollback' : key)));
+  set('#sideTitle',scene?.title || '交互演示');
+  set('#counter','Demo 模拟');
+  track.replaceChildren();
+  scene?.steps.forEach((s,i) => {
+    const el = document.createElement('button');
+    el.append(document.createElement('span'),s.label);
+    el.classList.toggle('bad',!!s.failed);
+    el.onclick = () => { playback(false); render(i); };
+    track.append(el);
+  });
+  render(position);
+}
+function navigate(name,position=0) {
+  if (location.hash !== '#'+name) history.pushState(null,'','#'+name);
+  select(name,position);
+  if (matchMedia('(max-width:990px)').matches) $('nav').scrollIntoView({block:'start'});
+}
+all('a[href^="#"],.continue').forEach(el => el.onclick = e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  navigate(el.hash.slice(1));
+});
+all('[data-part]').forEach(el => el.onclick = () => {
+  const part = el.dataset.part;
+  const local = scene?.steps.findIndex(s => s.part.split(' ').includes(part));
+  if (local >= 0) { navigate(key,local); return; }
+  if (scene === download && part === 'table') { navigate(key,2); return; }
+  const dest = ['build','cdn','plan'].includes(part) ? 'download' : 'upgrade';
+  navigate(dest,scenes[dest].steps.findIndex(s => s.part.split(' ').includes(part)));
+});
+$('#prev').onclick = () => { playback(false); render(index-1); };
+$('#next').onclick = () => { playback(false); render((index+1) % scene.steps.length); };
+controls.onclick = () => {
+  if (index === scene.steps.length-1) render(0);
+  playback(!timer);
+};
+document.addEventListener('visibilitychange',() => { if (document.hidden) playback(false); });
+window.addEventListener('hashchange',() => select(location.hash.slice(1)));
+select(location.hash.slice(1));
 </script>
 </body>
 </html>

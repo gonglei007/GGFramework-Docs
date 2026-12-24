@@ -247,7 +247,7 @@ flowchart TB
 
 **[统一热更新与整体回滚](architecture/architecture-diagram.md#热更新与-lua-补丁)**　GGHotUpdate preview.4 的[架构图](architecture/architecture-diagram.md#统一热更新架构图)展示配置、AssetBundle 和 Lua 如何统一发布与激活，[原理图](architecture/architecture-diagram.md#热更新原理图)用 Demo 的 v1 → v2 升级说明何时切换、何时保留旧版本。
 
-**[单组热更新交互架构图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html)** 展示从分组发布到 Lua 补丁生效的过程，可切换正常换版、文件校验失败和 Lua 语法错误三个场景。[查看图解与源码入口](architecture/architecture-diagram.md#热更新与-lua-补丁)
+**[preview.4 热更新交互图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html)**　从[统一下载](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#download)开始，逐步查看[跨组激活](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#upgrade)和[整体回滚](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#rollback)时金币、Bundle 和 Lua 返回值的变化。也可以模拟摘要错误、Lua 语法错误和主记录写入失败。
 
 ### 模块如何协作
 
