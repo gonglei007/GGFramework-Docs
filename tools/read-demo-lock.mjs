@@ -9,7 +9,11 @@ const lock = 'unity_project/Packages/packages-lock.json';
 // no working tree, no hooks or scripts from the Demo repository.
 export function readDemoLock(url = 'https://github.com/gonglei007/GGFramework-Demo.git') {
   const tmp = mkdtempSync(join(tmpdir(), 'demo-lock-'));
-  const git = (...args) => execFileSync('git', args, {
+  // A partial clone can start background maintenance on lazy object fetch.
+  // Keep it disabled only for this disposable repository and its subprocesses.
+  const git = (...args) => execFileSync('git', [
+    '-c', 'maintenance.auto=false', '-c', 'gc.auto=0', ...args,
+  ], {
     cwd: tmp, stdio: 'pipe', encoding: 'utf8', timeout: 90000,
     env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
   });
@@ -23,6 +27,6 @@ export function readDemoLock(url = 'https://github.com/gonglei007/GGFramework-De
       throw new Error('Inconsistent Demo lock revision');
     return { revision, text: git('show', revision + ':' + lock) };
   } finally {
-    rmSync(tmp, { recursive: true, force: true });
+    rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   }
 }

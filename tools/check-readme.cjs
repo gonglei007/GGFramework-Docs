@@ -12,6 +12,33 @@ const links = [
   ['架构', '模块关系'], ['实践', '工程实践'],
 ];
 
+// GitHub may replace the server-rendered article during hydration. Resolve
+// the current image on every poll and never retain its old element handle.
+async function waitForImage(page, name) {
+  await page.waitForFunction(alt => {
+    const images = [...document.querySelectorAll('article img, [role="article"] img')]
+      .filter(el => el.alt === alt);
+    if (images.length !== 1) return false;
+    const img = images[0];
+    img.scrollIntoView({ block: 'center', behavior: 'instant' });
+    return img.isConnected && img.complete && img.naturalWidth > 0 && img.naturalHeight > 0;
+  }, name, { polling: 100, timeout: 30000 });
+}
+
+async function testImageReplacement(page) {
+  await page.setContent('<article><img alt="fixture"></article>');
+  await page.evaluate(() => {
+    const first = document.querySelector('img');
+    first.scrollIntoView = () => {
+      const next = first.cloneNode();
+      next.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="2" height="1"/>');
+      first.replaceWith(next);
+    };
+  });
+  await waitForImage(page, 'fixture');
+  assert.equal(await page.locator('img').evaluate(img => img.naturalWidth), 2);
+}
+
 async function audit(page, url) {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
   const article = page.getByRole('article');
@@ -25,9 +52,8 @@ async function audit(page, url) {
     assert.ok(body.includes(step), 'Missing ' + step);
   }
   for (const name of ['GGFramework · Unity 模块化游戏框架', 'Windows Player 开发者体验大厅']) {
-    const img = article.getByRole('img', { name, exact: true });
-    await img.scrollIntoViewIfNeeded();
-    await page.waitForFunction(el => el.complete && el.naturalWidth > 0, await img.elementHandle());
+    await waitForImage(page, name);
+    await article.getByRole('img', { name, exact: true }).waitFor();
   }
   const demo = 'https://github.com/gonglei007/GGFramework-Demo';
   const lobby = article.getByRole('img', { name: 'Windows Player 开发者体验大厅', exact: true });
@@ -103,6 +129,7 @@ async function audit(page, url) {
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
+    await testImageReplacement(page);
     await audit(page, repo + '/blob/' + ref + '/README.md');
     if (process.env.GITHUB_EVENT_NAME === 'push') await audit(page, repo + '#readme');
   } finally {
