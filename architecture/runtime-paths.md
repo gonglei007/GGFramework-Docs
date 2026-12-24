@@ -40,6 +40,20 @@ sequenceDiagram
 
 这类接口接线由宿主实现决定。框架的包依赖显示 Effects 引用 Core，运行路径再说明宿主如何把加载能力交给 Effects。 [Effects 源码](https://github.com/gonglei007/GGFramework-GGRendering/blob/faebc309169786f7f6b4c4208c748cc8951ed60b/Effects/Runtime/EffectPlayer.cs#L82)
 
+## 从启动到连续重玩
+
+在 [Demo 启动套件](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/cross-module-regression.md#从登录到连续重玩)中筛选 `PASS: Journey`。先用一次完整报告复核下表，再用另一端的报告交叉验证。不同故障会重新进入大厅，换号和三局训练则在同一大厅连续执行。
+
+| 交接点 | 一起看什么 | 不能接受的结果 |
+|---|---|---|
+| 资源与登录 | v2、登录后的受保护资料、主页卡片 | 大厅还持有上一轮的资料 |
+| 换号 | A 的会话、房间与详情窗口，B 的第一条推送 | 旧房间仍在或新积分从旧值继续 |
+| 训练场重玩 | Core 状态、GGUI 窗口、资源句柄和推送游标 | 重复末击多加分或退场后仍持有特效 |
+| 热更失败 | 启动回退到 v1，另看冒烟中的表、Bundle 与 Lua | 只换了其中一组 |
+| 模拟后台断开 | 重连后的有效订阅、补拉条数与最终积分 | 有两个订阅或重复补入积分 |
+
+[知识库的实测记录](https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/GGFramework完整业务流程与真机验证.md)区分桌面进程、Android 开发包与[真机两轮冷启动](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/android-regression.md)。真机复核需额外记录设备、安装包和两轮进程。应用内触发的暂停事件不覆盖系统切后台与低内存回收。
+
 ## 弱网时恢复哪一层
 
 [知识库的三进程实验](https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/多人游戏弱网、预测与状态恢复.md)和 [Demo 的联机恢复](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/cross-module-regression.md#弱网与恢复对照)分别回答位置误差与业务进度的问题。排查时先画出各自的时间线。

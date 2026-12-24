@@ -78,6 +78,8 @@ async function audit(page, url) {
   const experimentLinks = [
     ['比较九组 UDP 数据', 'https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/多人游戏弱网、预测与状态恢复.md'],
     ['复查补拉与快照', 'https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/cross-module-regression.md#弱网与恢复对照'],
+    ['运行五条路径', 'https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/cross-module-regression.md#从登录到连续重玩'],
+    ['核对实测与真机边界', 'https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/GGFramework完整业务流程与真机验证.md'],
     ['核对服务端流水', 'https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/服务端多进程与故障恢复实测.md'],
     ['检查客户端重发', 'https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/cross-module-regression.md#结算结果未知时'],
     ['看四组对照', 'https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/Unity客户端性能与渲染实测.md'],
