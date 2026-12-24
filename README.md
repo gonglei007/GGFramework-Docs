@@ -237,7 +237,7 @@ flowchart TB
 
 [在线框架依赖图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html#framework-graph-title) · [包与程序集清单](architecture/framework-inventory.md) · [运行时路径与证据](architecture/runtime-paths.md)
 
-**[统一热更新与整体回滚](architecture/architecture-diagram.md#热更新与-lua-补丁)** 说明配置、AssetBundle 和 Lua 如何共同激活与恢复。下方交互图保留单组流程的示例。
+**[统一热更新与整体回滚](architecture/architecture-diagram.md#热更新与-lua-补丁)**　GGHotUpdate preview.4 的[架构图](architecture/architecture-diagram.md#统一热更新架构图)展示配置、AssetBundle 和 Lua 如何统一发布与激活，[原理图](architecture/architecture-diagram.md#热更新原理图)用 Demo 的 v1 → v2 升级说明何时切换、何时保留旧版本。
 
 **[单组热更新交互架构图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html)** 展示从分组发布到 Lua 补丁生效的过程，可切换正常换版、文件校验失败和 Lua 语法错误三个场景。[查看图解与源码入口](architecture/architecture-diagram.md#热更新与-lua-补丁)
 

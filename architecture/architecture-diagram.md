@@ -87,6 +87,22 @@ graph TD
 
 ### 热更新与 Lua 补丁
 
+#### 统一热更新架构图
+
+GGHotUpdate preview.4 允许配置、AssetBundle 和 Lua 分别构建。发布工具用一份版本集清单固定各组版本，客户端在独立目录里验证三组内容，再一起切换到新的运行时。
+
+[![GGHotUpdate preview.4 架构图。发布工具将内容上传至 CDN，统一更新管理器协调下载、缓存和候选运行时，最后提交整套版本。](../images/hot-update-architecture-preview4.png)](../images/hot-update-architecture-preview4.png)
+
+[查看高清原图](../images/hot-update-architecture-preview4.png) · [SVG 源文件](../images/hot-update-architecture-preview4.svg) · [更新管理器源码](https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.4/HotUpdate/Runtime/HotUpdateManager.cs)
+
+#### 热更新原理图
+
+以 Demo 从 v1 升到 v2 为例。即使文件已下载完毕，只要任一组校验失败或主选择记录写入失败，游戏仍使用完整的 v1。成功切换后，金币从 10 变为 20，Bundle 切到 v2，Lua 的 `Grant(7)` 返回值从 7 变为 14。此时仍可离线整套回滚到 v1。
+
+[![GGHotUpdate preview.4 原理图。从 v1 开始，依次确认下载量、续传和补传、复核候选内容与授权，提交成功切换到 v2，失败继续使用 v1。](../images/hot-update-principle-preview4.png)](../images/hot-update-principle-preview4.png)
+
+[查看高清原图](../images/hot-update-principle-preview4.png) · [SVG 源文件](../images/hot-update-principle-preview4.svg) · [Demo 跨组验证用例](https://github.com/gonglei007/GGFramework-Demo/blob/e7fef8baf6a0f25255ecd531ffb6dcc46b26ed59/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.Sets.cs)
+
 #### preview.4 下载和候选准备
 
 配置、AssetBundle 和 Lua 共用一份下载计划。GGHotUpdate 负责选择内容、限制并发和持久化，GGNetwork Transport preview.6 的 RangeTransport 只执行单次传输。下载失败时可以保留已校验文件和未完成的前缀，游戏继续读取原来的一整套内容。
@@ -250,7 +266,7 @@ graph LR
 
 ## 5. 图表格式与维护约定
 
-每张图只维护一份源文件。交互式架构图以 GitHub Pages 页面为准，[热更新架构图](hot-update-architecture.html) 的 Markdown 预览从页面的「架构总览」视图导出，更新页面时同步截图。其余图表按下表选择载体。
+每张图只维护一份源文件。交互式架构图以 GitHub Pages 页面为准，[preview.1 单组热更新交互图](hot-update-architecture.html) 的 Markdown 预览从页面的「架构总览」视图导出，更新页面时同步截图。preview.4 的两张图以 `images/` 下的 SVG 为源文件，修改后同步导出同名 PNG。其余图表按下表选择载体。
 
 | 载体 | 适用场景 | 位置约定 | 现状 |
 |---|---|---|---|
