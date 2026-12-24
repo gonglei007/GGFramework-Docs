@@ -26,7 +26,7 @@ const packageLabels = {
   'ggclient.runtime': ['GGClient ClientRuntime', 'GameClient · ClientScope'],
   'ggclient.flow': ['GGClient ClientFlow', 'ClientFlow'],
   'ggclient.recovery': ['GGClient ClientRecovery', 'ClientRecovery · RetryPolicy'],
-  'ggnetwork.transport': ['GGNetwork Transport', 'RawHttpClient · FileDownloadClient'],
+  'ggnetwork.transport': ['GGNetwork Transport', 'RawHttpClient · FileDownloadClient · RangeTransport'],
   'ggnetwork.httpdns': ['GGNetwork HttpDNS', 'HttpDnsResolver'],
   'ggnetwork.websocket': ['GGNetwork WebSocket', 'WebSocketPomeloClient'],
   'gguser.auth': ['GGUser Auth', 'GameServerSession · IGameServerTransport'],

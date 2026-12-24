@@ -255,7 +255,7 @@ flowchart TB
 下图按来源仓库分组。**深蓝色**是 Demo 宿主，**浅青色**是框架包。**实线**指向包依赖并标出声明版本，**虚线**指向 Demo 直接安装的包。节点显示实际解析版本、Git 锁定提交和关键接口。Unity 内置包和第三方依赖可在锁文件中查看。
 
 <!-- demo-dependencies:start -->
-锁文件快照 [`1833ed5`](https://github.com/gonglei007/GGFramework-Demo/blob/1833ed53205f31bc7129546a1686f512d93c0c36/unity_project/Packages/packages-lock.json)
+锁文件快照 [`e7fef8b`](https://github.com/gonglei007/GGFramework-Demo/blob/e7fef8baf6a0f25255ecd531ffb6dcc46b26ed59/unity_project/Packages/packages-lock.json)
 
 ```mermaid
 ---
@@ -285,8 +285,8 @@ flowchart TB
         P6["ClientStartup<br/>0.1.0-preview.2 · 7c3f47e<br/>StartupFlow"]:::frameworkPackage
     end
     subgraph Repo4["GGFramework-GGResource"]
-        P8["GGHotUpdate<br/>0.1.0-preview.2 · 9c97061<br/>HotUpdateManager<br/>UpdateClient"]:::frameworkPackage
-        P9["GGHotUpdate.Editor<br/>0.1.0-preview.2 · 9c97061<br/>ReleasePublisher"]:::frameworkPackage
+        P8["GGHotUpdate<br/>0.1.0-preview.4 · fa3d84e<br/>HotUpdateManager<br/>UpdateClient"]:::frameworkPackage
+        P9["GGHotUpdate.Editor<br/>0.1.0-preview.4 · fa3d84e<br/>ReleasePublisher"]:::frameworkPackage
         P10["GGLua<br/>0.1.0-preview.1 · d97ea7c<br/>LuaPatches<br/>LuaPatchSession"]:::frameworkPackage
         P15["Groups<br/>0.1.0-preview.2 · 0050ea6<br/>FindAsset<br/>AcquireAsset"]:::frameworkPackage
         P16["Native AssetBundles<br/>0.1.0-preview.1 · 6668567<br/>NativeBundleLoader"]:::frameworkPackage
@@ -294,7 +294,7 @@ flowchart TB
     end
     subgraph Repo5["GGFramework-GGNetwork"]
         P11["HttpDNS<br/>0.1.0-preview.2 · 35d90b2<br/>HttpDnsResolver"]:::frameworkPackage
-        P12["Transport<br/>0.1.0-preview.5 · c988306<br/>RawHttpClient<br/>FileDownloadClient"]:::frameworkPackage
+        P12["Transport<br/>0.1.0-preview.6 · 87067bb<br/>RawHttpClient<br/>FileDownloadClient<br/>RangeTransport"]:::frameworkPackage
         P13["WebSocket<br/>0.1.0-preview.1 · faaf563<br/>WebSocketPomeloClient"]:::frameworkPackage
     end
     subgraph Repo6["GGFramework-GGRendering"]
@@ -323,10 +323,10 @@ flowchart TB
     P6 -->|"0.4.0-preview.3"| P0
     Demo -.-> P7
     Demo -.-> P8
-    P8 -->|"0.1.0-preview.5"| P12
+    P8 -->|"0.1.0-preview.6"| P12
     P8 -->|"0.1.0-preview.1"| P17
     Demo -.-> P9
-    P9 -->|"0.1.0-preview.2"| P8
+    P9 -->|"0.1.0-preview.4"| P8
     Demo -.-> P10
     Demo -.-> P11
     P11 -->|"0.1.0-preview.5"| P12

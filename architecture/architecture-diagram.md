@@ -87,6 +87,66 @@ graph TD
 
 ### 热更新与 Lua 补丁
 
+#### preview.4 下载和候选准备
+
+配置、AssetBundle 和 Lua 共用一份下载计划。GGHotUpdate 负责选择内容、限制并发和持久化，GGNetwork Transport preview.6 的 RangeTransport 只执行单次传输。下载失败时可以保留已校验文件和未完成的前缀，游戏继续读取原来的一整套内容。
+
+```mermaid
+flowchart TD
+  A["检查版本、授权和分组清单"] --> B["后台比对当前内容、缓存和断点"]
+  B --> C["按组估算散文件、增量 ZIP、完整 ZIP 的剩余字节"]
+  C --> D{"空间足够且用户同意？"}
+  D -->|否| K["保留当前运行时"]
+  D -->|是| E["统一调度与重试预算"]
+  E --> F["Range 请求或完整下载"]
+  F -->|临时故障且有预算| E
+  F -->|授权失败或无法补齐| K
+  F --> G{"完整摘要与归档内容有效？"}
+  G -->|归档失败| H["逐文件补齐"]
+  H --> E
+  G -->|通过| I["发布已验证对象，复制到独立候选目录"]
+  I --> J{"所有组及候选运行时通过？"}
+  J -->|否| K
+  J -->|是| L["统一切换，保留上一套并清理缓存"]
+```
+
+网络流量按实际收到的字节统计。续传必须同时满足已知长度、SHA-256 和精确的 Content-Range。镜像忽略 Range 时覆盖临时文件，绝不把整个响应拼接到已有前缀。缓存与安装目录独立，缓存裁剪不影响当前套及回滚套。下载结束后仍须通过下述激活和恢复检查。
+
+#### preview.3 启动自愈与授权
+
+GGHotUpdate 与 GGHotUpdate.Editor 从 preview.3 起沿用跨组版本集。每次冷启动先找已提交的选择，再判断内容能否使用。管理器不扫描版本目录，防止把进程退出前尚未提交的候选误当作正式版本。
+
+```mermaid
+flowchart TD
+    A[冷启动并取得写入租约] --> B{主选择记录有效}
+    B -->|否| C{备份记录有效}
+    C -->|否| N[无本地运行时]
+    C -->|是| D[复验当前套的兼容性、内容和授权]
+    B -->|是| D
+    D --> E{候选运行时准备并复验成功}
+    E -->|是| H[使用当前套并按需修复选择记录]
+    E -->|否| F{上一套通过相同检查}
+    F -->|否| N
+    F -->|是| G{确认永久损坏且能持久化}
+    G -->|是| I[整套回退并移除损坏指针]
+    G -->|否| J[仅在内存中使用获准版本]
+    H --> U[检查线上版本集]
+    I --> U
+    J --> U
+    N --> U
+    U --> K{新版本兼容且获准}
+    K -->|是| L[准备三组并在提交前复查授权]
+    L --> M{主记录提交成功}
+    M -->|是| O[刷新备份并切换 Active]
+    M -->|否| P[保留现有运行时或由宿主提供修复入口]
+    K -->|否| P
+```
+
+- `RestoreAsync` 只做本地恢复。两套缓存都损坏或升级 APK 后都不兼容时，返回 false。`UpdateAsync` 仍能下载兼容版本，成功安装后不会把坏缓存当作回滚目标。
+- `release-selection.json` 是提交点。`.bak` 只镜像已提交的选择。旧版记录可直接读取，成功恢复后会补建备份。临时 IO 失败或拒绝授权时不删除原记录。只读回退由 `IsMemoryOnly` 标记。显式回滚、在线安装仍要求主记录成功写盘。
+- 传给管理器的授权规则覆盖恢复、更新和回滚。每次激活在工厂执行前、切换前分别检查。拒绝任一组即拒绝整套。更新选项中的授权回调不能放宽管理器的限制。
+- [框架接入指南](https://github.com/gonglei007/GGFramework-GGResource/blob/main/documents/hot-update.md) · [Demo 验收说明](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/hot-release.md)。[Demo 锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/e7fef8baf6a0f25255ecd531ffb6dcc46b26ed59/unity_project/Packages/packages-lock.json) 通过 UPM Git 标签引入 GGHotUpdate 与 GGHotUpdate.Editor preview.4，以及 Transport preview.6。下面的固定链接保留 preview.2 发布基线。
+
 #### preview.2 跨分组更新
 
 [发布工具](https://github.com/gonglei007/GGFramework-GGResource/blob/9c9706162f67120bb43974de5874d8323a509e0d/HotUpdate.Editor/Editor/ReleasePublisher.cs) 把各组版本和摘要写入一份总清单。客户端只读取 `release-sets/current.json`。各组版本号可以不同，发布时由同一份清单指定组合。
