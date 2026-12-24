@@ -4,7 +4,9 @@
 
 ## 1. 定位
 
-GGFramework 是面向 Unity 游戏客户端的一组**可插拔框架模块**，涵盖资源、网络、UI、用户系统、渲染特效、音频和客户端启动。Demo 提供集成体验，项目可按需安装独立包。
+GGFramework 是面向 Unity 游戏客户端的一组**可插拔框架模块**，涵盖资源、网络、UI、用户系统、渲染特效、音频、数据管理和客户端启动。Demo 提供集成体验，项目可按需安装独立包。
+
+通过[竖版总体架构图](architecture-diagram.md#1-分层架构总览目标态)了解各层职责，或打开[交互式架构图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html)查看包依赖与 Demo 接入关系。
 
 ## 2. 仓库拓扑（关键前提）
 

@@ -7,7 +7,18 @@
 
 ## 1. 分层架构总览（目标态）
 
-依赖方向主要为 **集成层 → 功能模块层 → 基础设施层**。跨模块接线由宿主或专用适配包承担。图中的第三方依赖来自完整工程；独立包的依赖以版本矩阵和各包清单为准。
+竖图中的箭头表示分层方向。应用层的 Demo 或游戏项目按需组合功能模块，由宿主或专用适配包连接各模块。模块按需复用 Core，例如 GGClient 使用代次令牌，GGRendering Effects 使用对象池。GGAudio 和 GGData 的独立包可脱离 Core 使用。
+
+<p align="center">
+  <a href="../images/ggframework-architecture-mobile.png"><img src="../images/ggframework-architecture-mobile.png" width="540" alt="GGFramework 竖版总体架构图，离线用 Core 和 ClientStartup 启动，联机挂载 GGUser 后将会话交给大厅"></a>
+</p>
+
+[查看高清竖图](../images/ggframework-architecture-mobile.png) · [SVG 源文件](../images/ggframework-architecture-mobile.svg) · [打开完整交互式架构图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html)
+
+<details>
+<summary>展开模块连线与第三方依赖</summary>
+
+下图的集成层对应竖图的应用层。第三方依赖来自完整工程，独立包的依赖以[版本矩阵](dependency-graph.md)和各包清单为准。
 
 ```mermaid
 graph TD
@@ -79,6 +90,8 @@ graph TD
     GGUser --> SimpleJson
 ```
 
+</details>
+
 > Demo 的默认首场景用 ClientStartup 编排离线和联机启动。联机按需注册 GGUser 认证阶段，成功后由同一大厅接管会话。独立功能大厅和 UGUI 仍可单独打开。[启动分支与入口图](dependency-graph.md#单机与联机接入) · [启动接线指南](technical-solution.md#客户端启动接线指南)
 
 > 现行版本与包级连线见[依赖图和版本矩阵](dependency-graph.md)。下方 §2 保留当时统一接入 Core `v0.1.1` 的五个消费方及验证结果。
@@ -86,6 +99,36 @@ graph TD
 ---
 
 ### 热更新与 Lua 补丁
+
+#### preview.4 热更新交互演示
+
+[打开架构总览](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html) · [统一下载](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#download) · [跨组激活](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#upgrade) · [整体回滚](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#rollback)
+
+点击图中节点可以跳到对应步骤，也可以自动播放。页面在浏览器内模拟 Demo 的版本变化，下载量用于说明计算方式，不会请求真实资源。
+
+1. **统一下载**　配置命中缓存，两个路径共用一份 1 KiB 脚本。256 KiB 的 Bundle 已下载一半，三组只需一次确认，计划传输 129 KiB。脚本重试时复用已校验的 Bundle。
+2. **跨组激活**　下载完成后，业务仍读到 10、Bundle v1、7。三组候选检查通过、主记录替换成功后，读数一起变为 20、Bundle v2、14。
+3. **整体回滚**　离线复验上一套并重建运行时，提交后当前版本和上一套互换。再次回滚可切回 v2。
+
+试试[摘要错误](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#digest)、[Lua 语法错误](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#syntax)和[写盘失败](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#write)，比较各自在哪一步停止。三个场景都保留原来的整套版本。
+
+[![GGHotUpdate preview.4 交互图。三组候选内容准备切到 v2，当前运行时仍使用 v1。](../images/hot-update-architecture.png)](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html)
+
+#### 统一热更新架构图
+
+GGHotUpdate preview.4 允许配置、AssetBundle 和 Lua 分别构建。发布工具用一份版本集清单固定各组版本，客户端在独立目录里验证三组内容，再一起切换到新的运行时。
+
+[![GGHotUpdate preview.4 架构图。发布工具将内容上传至 CDN，统一更新管理器协调下载、缓存和候选运行时，最后提交整套版本。](../images/hot-update-architecture-preview4.png)](../images/hot-update-architecture-preview4.png)
+
+[查看高清原图](../images/hot-update-architecture-preview4.png) · [SVG 源文件](../images/hot-update-architecture-preview4.svg) · [更新管理器源码](https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.4/HotUpdate/Runtime/HotUpdateManager.cs)
+
+#### 热更新原理图
+
+以 Demo 从 v1 升到 v2 为例。即使文件已下载完毕，只要任一组校验失败或主选择记录写入失败，游戏仍使用完整的 v1。成功切换后，金币从 10 变为 20，Bundle 切到 v2，Lua 的 `Grant(7)` 返回值从 7 变为 14。此时仍可离线整套回滚到 v1。
+
+[![GGHotUpdate preview.4 原理图。从 v1 开始，依次确认下载量、续传和补传、复核候选内容与授权，提交成功切换到 v2，失败继续使用 v1。](../images/hot-update-principle-preview4.png)](../images/hot-update-principle-preview4.png)
+
+[查看高清原图](../images/hot-update-principle-preview4.png) · [SVG 源文件](../images/hot-update-principle-preview4.svg) · [Demo 跨组验证用例](https://github.com/gonglei007/GGFramework-Demo/blob/e7fef8baf6a0f25255ecd531ffb6dcc46b26ed59/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.Sets.cs)
 
 #### preview.4 下载和候选准备
 
@@ -171,10 +214,6 @@ flowchart TD
 
 #### preview.1 单组更新与 Lua 补丁
 
-[打开交互图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html) · [正常换版](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#upgrade) · [文件校验失败](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#digest) · [Lua 语法错误](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#syntax)
-
-[![GGFramework 热更新架构，从编辑器分组构建、内容发布、客户端下载校验、磁盘快照选择，到 Lua 虚拟机切换和业务调用](../images/hot-update-architecture.png)](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html)
-
 **磁盘版本和运行中的 Lua 虚拟机分别切换。** [UpdateClient](https://github.com/gonglei007/GGFramework-GGResource/blob/main/HotUpdate/Runtime/UpdateClient.cs) 校验暂存文件后按组选择快照。[LuaPatchSession](https://github.com/gonglei007/GGFramework-GGResource/blob/main/Lua/Runtime/LuaPatches.cs) 在候选虚拟机成功加载补丁并通过函数检查后才替换旧实例。
 
 Demo 的 [ReleaseExercise](https://github.com/gonglei007/GGFramework-Demo/blob/main/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.cs) 用两种故障验证这条边界。v3 的摘要错误会阻止文件安装。语法错误用例单独加载本地候选脚本，原虚拟机仍能执行 v2，`Grant(7)` 返回 14。若项目要求语法错误也阻止磁盘切换，可在 `UpdateOptions.ValidateContent` 中预检暂存脚本。虚拟机加载失败不会自动回滚已选中的文件快照。
@@ -250,7 +289,9 @@ graph LR
 
 ## 5. 图表格式与维护约定
 
-每张图只维护一份源文件。交互式架构图以 GitHub Pages 页面为准，[热更新架构图](hot-update-architecture.html) 的 Markdown 预览从页面的「架构总览」视图导出，更新页面时同步截图。其余图表按下表选择载体。
+每张图只维护一份源文件。交互式架构图以 GitHub Pages 页面为准，[preview.4 热更新交互图](hot-update-architecture.html) 的 Markdown 预览从页面的「架构总览」视图导出，更新页面时同步截图。
+
+竖版总体架构图和 preview.4 的两张热更新图以 `images/` 下的 SVG 为源文件，修改后同步导出同名 PNG。竖图使用 720 × 1248 画布，按 3 倍导出为 2160 × 3744。README 和本文共用同一张 PNG。其余图表按下表选择载体。
 
 | 载体 | 适用场景 | 位置约定 | 现状 |
 |---|---|---|---|

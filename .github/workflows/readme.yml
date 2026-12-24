@@ -32,5 +32,7 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/browser" --no-save --ignore-scripts playwright@1.65.1
           "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Test interactive hot update scenarios
+        run: NODE_PATH="$RUNNER_TEMP/browser/node_modules" node tools/test-hot-update-architecture.cjs
       - name: Verify the rendered GitHub README
         run: NODE_PATH="$RUNNER_TEMP/browser/node_modules" node tools/check-readme.cjs
