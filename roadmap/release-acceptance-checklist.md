@@ -1,5 +1,7 @@
 # GGFramework 正式版验收清单
 
+[模块交接与依赖图](../architecture/runtime-paths.md#模块之间如何交接资源) · [本轮升级与验收](../roadmap/module-boundaries-verification.md)
+
 本清单可按包复制为候选发布记录。首发范围和现有证据见[发布路线图](stable-release-roadmap.md)。勾选项表示已有可定位证据；正式放行以**同一候选的记录和发布组合**为准。记录超出承诺范围的平台或功能时，填写「不适用」并说明原因。
 
 ## 四项 P0 修复复验

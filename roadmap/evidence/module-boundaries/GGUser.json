@@ -1,0 +1,525 @@
+{
+  "schemaVersion": 1,
+  "repository": "gonglei007/GGFramework-GGUser",
+  "commit": "a5af63f08d8e0991881077d2596774a21e53c51e",
+  "unityVersion": "6000.7.0f1",
+  "result": "Passed",
+  "stages": [
+    {
+      "name": "user-editmode",
+      "startedUtc": "2026-12-25T22:22:34.8786949+00:00",
+      "finishedUtc": "2026-12-25T22:28:03.0994523+00:00",
+      "exitCode": 0,
+      "mode": "nunit",
+      "graphicsEnabled": false,
+      "testPlatform": "EditMode",
+      "reports": [
+        {
+          "kind": "nunit",
+          "total": 102,
+          "passed": 102,
+          "failed": 0,
+          "skipped": 0,
+          "inconclusive": 0,
+          "cases": [
+            {
+              "name": "GGFramework.GGUser.Channels.Tests.ChannelSdkSessionTests.EachPaymentOutcomePublishesOnce(Succeeded,PaymentSucceeded)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Channels.Tests.ChannelSdkSessionTests.EachPaymentOutcomePublishesOnce(Failed,PaymentFailed)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Channels.Tests.ChannelSdkSessionTests.EachPaymentOutcomePublishesOnce(Canceled,PaymentCanceled)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Channels.Tests.ChannelSdkSessionTests.FailedInitializationCanBeRetriedThroughLogin",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Channels.Tests.ChannelSdkSessionTests.FailedLoginCanRetryAndIgnoresThePreviousCompletion",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Channels.Tests.ChannelSdkSessionTests.LoginRequestedByInitializationSubscriberIsNotDispatchedTwice",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Channels.Tests.ChannelSdkSessionTests.LogoutClearsIdentityAndClosedSessionCannotAffectAReopenedOwner",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.ChannelRegistryTests.CapabilityCast_ReturnsNullWhenNotImplemented",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.ChannelRegistryTests.Contains_ReflectsRegistration",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.ChannelRegistryTests.Get_CreatesLazilyAndCachesInstance",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.ChannelRegistryTests.Get_UnknownId_ReturnsNull",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.ChannelRegistryTests.Register_NullArgs_Ignored",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.ChannelRouterTests.AndroidCN_UsesPriorityWithoutHardConstraint",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.ChannelRouterTests.AndroidOversea_PrependsGooglePlay",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.ChannelRouterTests.Duplicates_AreRemoved",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.ChannelRouterTests.Editor_UsesConfiguredPayChannels",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.ChannelRouterTests.IOS_PrependsAppleStoreBeforePriority",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.ChannelRouterTests.NullContext_DoesNotThrow",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.ChannelRouterTests.RouteHint_ForcesSingleChannel",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.ChannelRouterTests.RouteHint_UnregisteredChannel_ReturnsEmpty",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.ChannelRouterTests.UnregisteredChannels_AreSkipped",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GameServerSessionTests.ConcurrentProtectedRequestsReuseTheRefresh",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GameServerSessionTests.FailedRefreshClearsCredentialsAndAllowsFreshLogin(401,\"{}\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GameServerSessionTests.FailedRefreshClearsCredentialsAndAllowsFreshLogin(200,\"{\\\"platformUid\\\":\\\"other\\\",\\\"platformToken\\\":\\\"a\\\",\\\"refreshToken\\\":\\\"b\\\"}\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GameServerSessionTests.FailedRefreshClearsCredentialsAndAllowsFreshLogin(200,\"{\\\"platformUid\\\":\\\"player\\\"}\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GameServerSessionTests.FailedRefreshClearsCredentialsAndAllowsFreshLogin(200,\"{\\\"platformUid\\\":123,\\\"platformToken\\\":\\\"token\\\",\\\"refreshToken\\\":\\\"refresh\\\"}\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GameServerSessionTests.FailedRefreshClearsCredentialsAndAllowsFreshLogin(200,\"{malformed\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GameServerSessionTests.FreshLoginInvalidatesEarlierRequestsEvenForSamePlayer(\"other\",401)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GameServerSessionTests.FreshLoginInvalidatesEarlierRequestsEvenForSamePlayer(\"player\",401)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GameServerSessionTests.FreshLoginInvalidatesEarlierRequestsEvenForSamePlayer(\"other\",200)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GameServerSessionTests.FreshLoginInvalidatesEarlierRequestsEvenForSamePlayer(\"player\",200)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GameServerSessionTests.LogoutClearsStateBeforeCompletionAndIgnoresLateRefresh",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GameServerSessionTests.RefusesCrossOriginRoutesBeforeCallingTheTransport",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GameServerSessionTests.RejectedRetryDoesNotRefreshAgain",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GameServerSessionTests.UnauthorizedRequestRefreshesOnceAndRetriesWithRotatedToken",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGGatewayClientTests.ExchangeToken_FailedLogin_ReturnsUnchangedWithoutCallingGateway",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGGatewayClientTests.ExchangeToken_NoOnPost_SimulatesPlatformCredentials",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGGatewayClientTests.ExchangeToken_NullLogin_ReturnsFailureNotNull",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGGatewayClientTests.ExchangeToken_WithOnPost_ParsesPlatformUidAndToken",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGGatewayClientTests.Verify_NoOnPost_SimulatesDeliveredForPurchased",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGGatewayClientTests.Verify_NoOnPost_SimulatesNotDeliveredForFailed",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGGatewayClientTests.Verify_NullPurchase_ReturnsNotDelivered",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGGatewayClientTests.Verify_WithOnPost_PostsToConfiguredUrlAndParsesResponse",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGPlatformEditModeTests.CreatePayContext_PopulatesFields",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGPlatformEditModeTests.CurrentPlatform_InEditor_IsEditor",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGPlatformEditModeTests.Init_Default_RegistersSimulationChannel",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGPlatformEditModeTests.Login_NoAvailableChannel_ReturnsFailure",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGPlatformEditModeTests.Login_Simulation_ExchangesPlatformToken",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGPlatformEditModeTests.Login_SpecificChannel_UsesThatChannel",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGPlatformEditModeTests.Pay_AllChannelsUnavailable_ReturnsFailure",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGPlatformEditModeTests.Pay_FallsBack_WhenFirstChannelConnectFails",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGPlatformEditModeTests.Pay_FallsBack_WhenProductUnavailable",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGPlatformEditModeTests.Pay_NoCandidates_ReturnsFailure",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGPlatformEditModeTests.Pay_NullRequest_ReturnsFailure",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGPlatformEditModeTests.Pay_PurchaseFailed_FinishesWithoutVerify",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGPlatformEditModeTests.Pay_PurchasePending_DoesNotFinish",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGPlatformEditModeTests.Pay_Simulation_WithSimulatedGateway_Succeeds",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGPlatformEditModeTests.Pay_VerifyFailed_KeepsTransactionUnfinished",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGPlatformEditModeTests.Pay_VerifySuccess_FinishesTransaction",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGPlatformEditModeTests.Pay_WithInjectedGateway_Succeeds",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGPlatformEditModeTests.ProcessUnfinished_EmptyList_FiresOnAllDone",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGPlatformEditModeTests.ProcessUnfinished_MultipleTransactions_FiresOnAllDoneOnce",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGPlatformEditModeTests.ProcessUnfinished_UnknownChannel_DoesNotThrow",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGPlatformEditModeTests.ProcessUnfinished_UnknownChannel_FiresOnAllDone",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGPlatformEditModeTests.ProcessUnfinished_VerifiesAndFinishes",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGPlatformEditModeTests.Restore_ReturnsChannelList",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.GGPlatformEditModeTests.Restore_UnknownChannel_ReturnsNull",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.PayModelsTests.PayRequest_GetJsonString_ContainsCoreFields",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.PayModelsTests.PurchaseResult_GetJsonString_SerializesStateAsInt",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.PayModelsTests.PurchaseState_HasExpectedNumericOrder",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.PlatformConfigTests.Default_ContainsSimulationChannel",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.PlatformConfigTests.FromJson_NullOrEmpty_FallsBackToDefault",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.PlatformConfigTests.FromJson_ParsesChannelsGatewayPriorityAndProductMap",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.PlatformConfigTests.GetChannelProductId_Mapped_ReturnsChannelId",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.PlatformConfigTests.GetChannelProductId_Unmapped_FallsBackToUnifiedId",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.PlatformConfigTests.GetPriority_UnknownKey_ReturnsEmptyNotNull",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.SDKInjectionTests.ConfigureSDK_ReplacesFactoryDefault_AndRejectsNull",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.SDKInjectionTests.SDKInit_ReportsInitializationBeforeAnyLoginTransition_ExactlyOnce",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.SDKInjectionTests.SDKPay_InjectedCancellation_DoesNotAlsoEmitEditorSuccess",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.SessionLifecycleTests.Completion_IsSingleClaim_AndDoesNotMeanAuthentication",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.SessionLifecycleTests.Dispose_ClosesBeforeCallbacks_AndReleasesEvenWhenCallbackThrows",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.SessionLifecycleTests.HostingHasOneOwnerAndNoChannelDependency",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.SessionLifecycleTests.OwnerInvalidation_CancelsExactlyOnce",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.SessionLifecycleTests.ReentrantCancellation_PreservesTheNewestOperation",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.SessionLifecycleTests.RepeatedScopes_DrainExactly_AndBadInputDoesNotSupersede",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.SessionLifecycleTests.Supersession_CancelsOnlyPrevious_AndStaleDisposeCannotCancelLatest",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.SessionLifecycleTests.ThrowingOwnerPredicate_CancelsBeforePropagating",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.SessionLifecycleTests.Transitions_KeepCoreOrderAndSuppressSameState",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.SessionLifecycleTests.WrongThreadCannotMutateOwnership",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.SimulationChannelTests.Connect_ReturnsTrue",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.SimulationChannelTests.FinishTransaction_DoesNotThrow",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.SimulationChannelTests.Implements_BothLoginAndPayCapabilities",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.SimulationChannelTests.Login_ReturnsSuccessWithChannelCredentials",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.SimulationChannelTests.Purchase_ReturnsPurchasedWithTransactionId",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.SimulationChannelTests.QueryProducts_ReturnsOneProductPerRequestedId",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.SimulationChannelTests.Restore_And_QueryUnfinished_ReturnEmptyNotNull",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.UIAdaptorTests.LogAdaptor_NoHooks_DoesNotThrow",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.UIAdaptorTests.LogAdaptor_PostError_InvokesHook",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.UIAdaptorTests.ShowDialog_NoOnDialog_NullCallback_DoesNotThrow",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.UIAdaptorTests.ShowDialog_NoOnDialog_WithCallback_InvokesWithTrue",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.UIAdaptorTests.ShowDialog_WithOnDialog_PassesLocalizedTexts",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.UIAdaptorTests.ShowWaiting_NoOnWaiting_DoesNotThrow",
+              "result": "Passed"
+            }
+          ],
+          "rawReportSha256": "8c0b428872e70217b529dafdddf5c7953bd10659913a97d810b478acd0beae7f"
+        }
+      ],
+      "producedFiles": []
+    },
+    {
+      "name": "user-playmode",
+      "startedUtc": "2026-12-25T22:28:03.8593822+00:00",
+      "finishedUtc": "2026-12-25T22:28:27.6737312+00:00",
+      "exitCode": 0,
+      "mode": "nunit",
+      "graphicsEnabled": true,
+      "testPlatform": "PlayMode",
+      "reports": [
+        {
+          "kind": "nunit",
+          "total": 14,
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0,
+          "inconclusive": 0,
+          "cases": [
+            {
+              "name": "GGFramework.GGUser.Tests.GGNetworkGameServerTransportTests.LoopbackPreserves401RotatesBearerAndRevokesSession",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.SessionLifecyclePlayModeTests.DestroyManager_DetachesCapturedOwnerAndDisposesLifecycle",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.SessionLifecyclePlayModeTests.DestroySDKOwner_DetachesNativeCallbackAndSkipsDelayedState",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.UserManagerPlayModeTests.AdvancesToLogined_OnSDKLoginSuccessEvent",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.UserManagerPlayModeTests.Init_DoesNotThrow",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.UserManagerPlayModeTests.Pay_DelegatesToUserSystem_RaisesPaySuccess",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.UserManagerPlayModeTests.RepeatedInit_DoesNotDoubleSubscribe",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.UserSystemPlayModeTests.CallSDKLoginFailed_RaisesLoginFailedEvent",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.UserSystemPlayModeTests.CallSDKLoginSuccess_SetsUserAndReachesLogined",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.UserSystemPlayModeTests.Init_StoresChannel",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.UserSystemPlayModeTests.SDKLogin_InEditor_DoesNotThrow",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.UserSystemPlayModeTests.SDKPay_InEditor_BroadcastsExactlyOnce",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.UserSystemPlayModeTests.SDKPay_InEditor_RaisesPaySuccessEvent",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Tests.UserSystemPlayModeTests.TriggerEvent_InvokesSubscriber",
+              "result": "Passed"
+            }
+          ],
+          "rawReportSha256": "c4e7cb9cec4ad3a4a9448b0cb708d298915da47bb1354d51ebfbc02617adb3a8"
+        }
+      ],
+      "producedFiles": []
+    }
+  ],
+  "environment": {
+    "architecture": "X64",
+    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf",
+    "batchmode": true,
+    "os": "Microsoft Windows 10.0.26300"
+  }
+}

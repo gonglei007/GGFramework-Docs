@@ -1,5 +1,7 @@
 # GGFramework 架构图
 
+[模块交接与依赖图](../architecture/runtime-paths.md#模块之间如何交接资源) · [本轮升级与验收](../roadmap/module-boundaries-verification.md)
+
 > 本文用可视化图呈现 GGFramework 的**分层架构**、**Phase 2 接线进度（已完成）**与 **Core 单一源引用约束**。
 > 现状 / 目标的**逐仓库依赖图**与版本矩阵见 [模块依赖图与版本矩阵](dependency-graph.md)；文字方案见 [整体技术方案](technical-solution.md)。
 

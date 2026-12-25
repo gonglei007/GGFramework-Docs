@@ -5,7 +5,7 @@
   },
   {
     "repo": "GGResource",
-    "sha": "a7ff7c0b4bde756c85f065773a21b909b5128368",
+    "sha": "cbb13b0075c82875791f8caee5030547a80f8483",
     "host": "GGResource/Packages/manifest.json",
     "asm": "GGResource/Assets/Scripts/GGResource/GGFramework.GGResource.asmdef",
     "exports": [
@@ -29,7 +29,7 @@
   },
   {
     "repo": "GGNetwork",
-    "sha": "f4d6a4f0d26e77d4a8e1508ea1c363fe71b2027c",
+    "sha": "9bd8b3ccbe5a6b1b901fa89c4a6cc3ee3d70eb55",
     "host": "GGNetwork/Packages/manifest.json",
     "asm": "GGNetwork/Assets/Scripts/GGNetwork/GGFramework.GGNetwork.asmdef",
     "exports": [
@@ -39,15 +39,15 @@
         "path": "Transport/package.json"
       },
       {
-        "tag": "httpdns-v0.1.0-preview.2",
-        "sha": "35d90b2221ff6f0fc2bf077672cc417347040cf1",
+        "tag": "httpdns-v0.1.0-preview.3",
+        "sha": "ed9f389e242d3e37dd4d2ecb4e4f65d6dc7d622d",
         "path": "HttpDNS/package.json"
       }
     ]
   },
   {
     "repo": "GGUI",
-    "sha": "8337ab8d66e2a807f560fa1ec322450d9e9be29f",
+    "sha": "f686e9a04d81126b785fbacb1fa3323b67a22e8e",
     "host": "GGUI/Packages/manifest.json",
     "asm": "GGUI/Assets/Scripts/Dependency/Dependency.asmdef",
     "exports": [
@@ -60,16 +60,9 @@
   },
   {
     "repo": "GGUser",
-    "sha": "321aed85709d788043d6324077f35f09edd545f6",
+    "sha": "a5af63f08d8e0991881077d2596774a21e53c51e",
     "host": "GGUser/Packages/manifest.json",
-    "asm": "GGUser/Assets/Scripts/GGFramework.GGUser.asmdef",
-    "exports": [
-      {
-        "path": "Packaging/session-package.json",
-        "sourceFolder": "GGUser/Packages/com.gonglei.ggframework.gguser.channels/Runtime/Hosting/",
-        "assemblyPath": "Packaging/GGFramework.GGUser.Hosting.asmdef"
-      }
-    ]
+    "asm": "GGUser/Assets/Scripts/GGFramework.GGUser.asmdef"
   },
   {
     "repo": "GGRendering",
@@ -79,7 +72,7 @@
   },
   {
     "repo": "GGClient",
-    "sha": "703faac42bb6dea53b04bdcd24c55c6c9a899054"
+    "sha": "22f449fab20a59c8c44c1c653dff9074980e396d"
   },
   {
     "repo": "GGAudio",

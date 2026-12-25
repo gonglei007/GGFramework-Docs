@@ -2,6 +2,40 @@
 
 运行关系按框架仓库的实现、场景和测试记录梳理。包清单与程序集引用见[框架依赖与部署边界](framework-inventory.md)。下表区分源码路径、已有回归和仍需采集的证据。Demo 可以提供消费端回归证据。
 
+## 模块之间如何交接资源
+
+下图实线表示包依赖，虚线表示宿主调用。版本、具体提交和回退组合见[模块边界验收](../roadmap/module-boundaries-verification.md)。
+
+```mermaid
+flowchart TB
+    subgraph ClientBoundary["GGClient"]
+      Flow["Flow · FlowStage.Context"] --> Runtime["Runtime · IClientContext"]
+      Recovery["Recovery"] --> Runtime
+    end
+    subgraph UserBoundary["GGUser"]
+      Channels["Channels"] --> Session["Session · SessionLifecycle"]
+      Adapter["认证传输"] --> Auth["Auth · GameServerSession"]
+      Startup["启动适配器"] --> Auth
+    end
+    subgraph ResourceBoundary["GGResource"]
+      Loading["Loading · Unbind"] --> Groups["Groups · FindAsset / ListenAsset / EntryCount"]
+    end
+    subgraph NetworkBoundary["GGNetwork"]
+      DNS["HttpDNS"] --> Transport["Transport · HTTP"]
+    end
+    Adapter --> Transport
+    Host["宿主"] -.->|"登记清理"| Runtime
+    Host -.->|"切换场景"| Flow
+    Host -.->|"登录渠道"| Channels
+    Host -.->|"领取会话"| Startup
+    Host -.->|"AcquireAsset"| Groups
+```
+
+- **作用域**　GameClient 管理模块、根和会话。调用方借用上下文登记清理。Flow 在旧场景退出后复核会话，若换号导致新场景失效，切换任务返回取消。
+- **身份**　Session 管理操作的有效期。Channels 负责渠道行为，Auth 负责游戏服会话。两者不共享登录状态。
+- **加载**　Loading 解绑目标时撤销自己的监听。其他目标仍可使用同一次加载。缓存与底层资源由 Groups 管理。
+- **解析**　HttpDNS 复用 Transport 发送请求。时钟异常或解析器关闭时，共用一次查询的调用方也应结束等待。
+
 ## 谁能结束一次操作
 
 下图展示四个模块各自的调用和清理路径。实线表示正常调用，虚线表示迟到、异常或越权时的处理。版本与用例见[四项 P0 验收](../roadmap/p0-lifecycle-verification.md)。
@@ -33,7 +67,7 @@ flowchart TB
 | 范围 | 触发、交接与终止 | 证据与适用范围 |
 | --- | --- | --- |
 | Core 事件与主线程 | 消费者通过 `EventBus.Subscribe<T>` 注册。发布者调用 `Publish<T>`，事件总线按类型取得订阅列表快照，再调用该次的处理器。消费者撤销订阅。需要主线程执行的工作经 `MainThreadDispatcher.Post` 入队，由 Unity 的 `Update` 执行。需要拒绝旧结果的宿主用 `GenerationScope.Advance` 或 `Dispose` 使上代令牌失效。 | 同步派发、订阅顺序及派发中解除订阅有框架单测。实际宿主的订阅者与线程仍由接入路径决定。 [EventBus](https://github.com/gonglei007/GGFramework-Core/blob/ede03316a3316bc916570475d5e72da8ed61d74f/Runtime/EventBus.cs#L59) · [EventBus 测试](https://github.com/gonglei007/GGFramework-Core/blob/ede03316a3316bc916570475d5e72da8ed61d74f/Tests/EventBusTests.cs#L80) · [主线程派发](https://github.com/gonglei007/GGFramework-Core/blob/ede03316a3316bc916570475d5e72da8ed61d74f/Runtime/MainThreadDispatcher.cs#L78) · [Core 候选回归](../roadmap/core-rc2-verification.md) |
-| GGResource 加载与释放 | 宿主为资源组提供加载后端与资源释放策略。借用查询走 `FindAsset`，需要跨回调持有的消费者用 `AcquireAsset` 取得可释放订阅。该入口调用 `Listen(..., retain: true)`，消费者释放句柄，资源组负责引用和底层资源清理。AssetBundle 装载和版本选择分别由独立包处理。 | [Groups preview.2](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/groups-v0.1.0-preview.2) 提供 `AcquireAsset`。[Demo 四处调用](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/resource-groups-showcase.md)已切换到同一标签，另测旧订阅与按名计数兼容。 [资源组入口](https://github.com/gonglei007/GGFramework-GGResource/blob/0050ea65f884653c3aaff5157ebef7075a422f11/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/Runtime/ResourceGroups.cs) · [框架组测试](https://github.com/gonglei007/GGFramework-GGResource/blob/0050ea65f884653c3aaff5157ebef7075a422f11/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/Tests/Editor/ResourceGroupsTests.cs) |
+| GGResource 加载与释放 | 宿主为资源组提供加载后端与资源释放策略。借用查询走 `FindAsset`，需要跨回调持有的消费者用 `AcquireAsset` 取得可释放订阅。该入口调用 `Listen(..., retain: true)`，消费者释放句柄，资源组负责引用和底层资源清理。AssetBundle 装载和版本选择分别由独立包处理。 | [Groups preview.2](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/groups-v0.1.0-preview.2) 提供 `AcquireAsset`。[Demo 四处调用](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/resource-groups-showcase.md)当时使用该标签，现已升级到 preview.3，另测旧订阅与按名计数兼容。 [资源组入口](https://github.com/gonglei007/GGFramework-GGResource/blob/0050ea65f884653c3aaff5157ebef7075a422f11/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/Runtime/ResourceGroups.cs) · [框架组测试](https://github.com/gonglei007/GGFramework-GGResource/blob/0050ea65f884653c3aaff5157ebef7075a422f11/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/Tests/Editor/ResourceGroupsTests.cs) |
 | GGNetwork HTTP、下载与 HttpDNS | `RawHttpClient` 创建请求交换对象，`RawHttpExchange.SendAsync` 经主线程驱动操作 UnityWebRequest。取消或宿主释放会终止在途交换和请求。下载器维护同路径占用、进度及临时文件，成功才提交目标文件。热更新由 [RangeTransport](https://github.com/gonglei007/GGFramework-GGNetwork/blob/transport-v0.1.0-preview.6/Transport/Runtime/Raw/RangeTransport.cs) 执行分段传输，[GGHotUpdate](https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.4/documents/hot-update.md) 统一调度、缓存、校验及切换各组。HttpDNS 通过其 Transport 适配发送解析请求，旧版工程通过 `HTTPDNSSystem` 进入。HTTP 后端可由宿主注入，BestHTTP 路径受条件编译控制。 | 候选证据覆盖默认 HTTPS、取消、目录回退及异常清理。真实 BestHTTP/EagleEye 服务仍单独验收。 [请求交换](https://github.com/gonglei007/GGFramework-GGNetwork/blob/c9883069717586a478aa5c21b57b15553da566f1/Transport/Runtime/Raw/RawHttpExchange.cs#L27) · [下载释放](https://github.com/gonglei007/GGFramework-GGNetwork/blob/c9883069717586a478aa5c21b57b15553da566f1/Transport/Runtime/Raw/FileDownloadClient.cs#L303) · [完整工程的后端选择](https://github.com/gonglei007/GGFramework-GGNetwork/blob/3a52be41e602b9bebba48d378085d03e1f6cbc2f/GGNetwork/Assets/Scripts/GGNetwork/Systems/HttpNetworkSystem.cs#L111) · [Transport 候选验收](../roadmap/transport-rc1-verification.md) |
 | GGNetwork WebSocket | `WebSocketPomeloClient` 在装配传输实例时订阅数据事件，回调经 `WithTransport` 判断当前实例，再进入协议分发。替换实例后，旧连接回调不能当成新会话事件。断开时清理待完成的请求，保留推送订阅。调用方负责连接会话的开始和结束。 | 源码能定位订阅及回调门禁，生产服务端推送、弱网重连和退场顺序需要实际宿主日志。 [Pomelo 接线](https://github.com/gonglei007/GGFramework-GGNetwork/blob/f4d6a4f0d26e77d4a8e1508ea1c363fe71b2027c/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket/Runtime/WebSocketPomeloClient.cs) |
 | GGUI 窗口、Prefab 与 EventSystem | 独立 UGUI 通过 `UIHost` 的窗口租约判断当前视图，关闭或替换时退役旧实例，宿主销毁时释放自有后端。`ModalFocusScope` 读取按键并控制当前 EventSystem 选中对象，关闭时恢复原选中项。完整工程的 `IUIPrefabSource` 提供另一条宿主边界，默认适配器借用资源对象并订阅 `ObjectPublished`，完成或取消时撤销订阅。 | 候选验证载入已有场景和 Prefab、多宿主隔离及自动焦点循环。实体键鼠仍待确认。 [UIHost](https://github.com/gonglei007/GGFramework-GGUI/blob/8ca1383823b0522ab19b1502cdda74c74010faa7/UGUI/Runtime/Hosting/UIHost.cs#L54) · [焦点控制](https://github.com/gonglei007/GGFramework-GGUI/blob/8ca1383823b0522ab19b1502cdda74c74010faa7/UGUI/Runtime/Implementation/UGUI/ModalFocusScope.cs#L61) · [完整工程的资源接线](https://github.com/gonglei007/GGFramework-GGUI/blob/144092e3893b85f1574a3b31d180743634275a5e/GGUI/Assets/Scripts/GGUI/Bridge/LegacyUIPrefabSource.cs#L49) · [Prefab 与独立宿主证据](../roadmap/ugui-rc1-verification.md) · [实体输入状态](../roadmap/ggui-physical-keyboard-mouse-verification.md) |
@@ -44,7 +78,7 @@ flowchart TB
 | 已订阅但补拉未应用 | 延迟的回复保留原连接代次。会话结束时撤销订阅和等待，按持有范围释放资源。换号后的本地会话保持离线并保留应用级徽标，关闭大厅才释放最后一份引用。 | [三种交接时序](https://github.com/gonglei007/GGFramework-Demo/blob/1f1cebaad8d26ae00b20ff2c9ea97376d111b9bf/documents/cross-module-regression.md#i3-03-重连中结束会话) · [验证代码](https://github.com/gonglei007/GGFramework-Demo/blob/1f1cebaad8d26ae00b20ff2c9ea97376d111b9bf/unity_project/Assets/FrameworkShowcase/WebSocket/FrameworkShowcase.RecoveryBoundaries.cs) · [7da04fa 各 8/8](https://github.com/gonglei007/GGFramework-Demo/blob/c3eb8f48a61caed139932073ba51cc1b4c7201d2/documents/showcase-verification.md#补拉交接-8-项) · [c3eb8f4 各 8/8](https://github.com/gonglei007/GGFramework-Demo/blob/ab1a1791ede179f01b1f2b8a57ed0b873512b978/documents/showcase-verification.md#c3eb8f4-补拉交接-8-项) · [ab1a179 各 8/8](https://github.com/gonglei007/GGFramework-Demo/blob/2e3f848863102d3d4c0c1054935abf6bbf57cb8a/documents/showcase-verification.md#ab1a179-补拉交接-8-项) |
 | 联机故障注入 | GGUser 合并并发 401 的刷新。ClientRecovery 限制 503 和重复断线的恢复次数。GGNetwork 重建连接后先订阅再补拉。登录和模拟支付不自动重发。 | [操作步骤](https://github.com/gonglei007/GGFramework-Demo/blob/2e358e6d9c459e89c8763ac56dadbce2eab36f44/documents/client-startup-showcase.md#联机故障注入) · [允许重放的请求](https://github.com/gonglei007/GGFramework-Demo/blob/2e358e6d9c459e89c8763ac56dadbce2eab36f44/unity_project/Assets/FrameworkShowcase/Auth/ShowcaseRecoveryRequests.cs) · [双端 10 项断言](https://github.com/gonglei007/GGFramework-Demo/blob/a79ec0435f904d2efe5d4a5fd3552c06486593c1/documents/showcase-verification.md#i3-02-联机故障注入) |
 | 联机恢复 | Demo 在账号子作用域里使用独立的 ClientRecovery。系统前台与长连接断开事件合并。GGUser 验证会话，GGNetwork 按需重连。订阅确认后按序号同步积分，历史不足时读取快照。 | [协调器](https://github.com/gonglei007/GGFramework-Demo/blob/47296372546d7825a0252a8b9f8ba48a555a7d85/unity_project/Assets/FrameworkShowcase/WebSocket/FrameworkShowcase.OnlineRecovery.cs) · [回环服务](https://github.com/gonglei007/GGFramework-Demo/blob/47296372546d7825a0252a8b9f8ba48a555a7d85/unity_project/Assets/FrameworkShowcase/WebSocket/ShowcaseWebSocketServer.cs) · [操作步骤](https://github.com/gonglei007/GGFramework-Demo/blob/47296372546d7825a0252a8b9f8ba48a555a7d85/documents/client-startup-showcase.md#联机恢复) · [12 项恢复断言](https://github.com/gonglei007/GGFramework-Demo/blob/31760b04bfd52ba7d05302396c042c6f93fb1766/documents/showcase-verification.md#i3-01-联机恢复) |
-| GGClient 运行期 | 依次注册资源、大厅和网络模块，成功后由 `SessionContext.Own` 接管启动资源。ClientFlow 准备失败保留旧场景，ClientRecovery 合并同类恢复任务。换账号结束会话，停止时逆序清理。 | [三个运行期包](https://github.com/gonglei007/GGFramework-GGClient/blob/runtime-v0.1.0-preview.1/Validation/README.md) 按各自的 `0.1.0-preview.1` 标签安装，空工程只加 Core 时通过 27 项 Edit Mode 和两端各 12 项运行检查。[开发提交 `38de9aa`](https://github.com/gonglei007/GGFramework-GGClient/tree/38de9aae6c758f72dc243c2dc6d501c01f3a95d4) 的历史结果为 14 项和两端各 8 项。Demo [`b3b91c9` 标签切换回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49210889709)与此前 `797f11c` 的[远端回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49197932375) 均通过 11/11 阶段，Editor 与 Windows Player 启动和运行期各 33/33。[接线和体验](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md#运行切场与恢复) |
+| GGClient 运行期 | 依次注册资源、大厅和网络模块，成功后由 `SessionContext.Own` 接管启动资源。ClientFlow 准备失败保留旧场景，ClientRecovery 合并同类恢复任务。换账号结束会话，停止时逆序清理。 | [本轮四包组合](../roadmap/module-boundaries-verification.md) 通过 49 项 EditMode，Editor 与 Player 各 15 项。历史对照中，[三个运行期包](https://github.com/gonglei007/GGFramework-GGClient/blob/runtime-v0.1.0-preview.1/Validation/README.md) 按各自的 `0.1.0-preview.1` 标签安装，空工程只加 Core 时通过 27 项 Edit Mode 和两端各 12 项运行检查。[开发提交 `38de9aa`](https://github.com/gonglei007/GGFramework-GGClient/tree/38de9aae6c758f72dc243c2dc6d501c01f3a95d4) 的历史结果为 14 项和两端各 8 项。Demo [`b3b91c9` 标签切换回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49210889709)与此前 `797f11c` 的[远端回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49197932375) 均通过 11/11 阶段，Editor 与 Windows Player 启动和运行期各 33/33。[接线和体验](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md#运行切场与恢复) |
 | GGClient ClientStartup | 宿主创建 `StartupFlow`，注入有序阶段并调用 `RunAsync`。取消时流程先使 Core 的旧代次失效，再通知阶段取消。`0.1.0-preview.2` 的阶段用 `TryOwn` 登记资源。流程结束时释放临时资源，过期阶段提交的资源立即释放。标记 `transferOnSuccess` 的资源仅由最新成功结果通过 `TryTakeHandoff` 领取一次。开始新尝试或流程释放时会回收未领取的交接。领取后由调用方处理场景加载失败时的释放，成功后由大厅接管。 | 空宿主 5 项包测试通过。Demo 接入提交 `ce49fa0` 在远端通过 11 个阶段，Editor 与 Windows x64 Player 各通过 7 条启动断言。 开发快照的独立克隆另通过 Editor 和 Windows x64 Mono Player 各 12 条启动断言。 [开发快照 API](https://github.com/gonglei007/GGFramework-GGClient/blob/7c3f47e9ca44938930c9030b869ed7c4409cc77c/ClientStartup/README.md) · [独立克隆验收](https://github.com/gonglei007/GGFramework-Demo/blob/f0976a2c0d220f5c6095c0fc60de59d6104e5840/documents/showcase-verification.md#clientstartup-资源交接独立克隆验收) · [preview.2 发布](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.2) · [preview.1 历史 API](https://github.com/gonglei007/GGFramework-GGClient/tree/v0.1.0-preview.1/ClientStartup) · [Demo 当前接线](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md) · [接入验收](https://github.com/gonglei007/GGFramework-Demo/actions/runs/48974536330) |
 
 ## 宿主与框架的资源交接

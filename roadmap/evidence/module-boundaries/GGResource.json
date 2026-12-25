@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "repository": "gonglei007/GGFramework-GGResource",
+  "commit": "cbb13b0075c82875791f8caee5030547a80f8483",
+  "unityVersion": "6000.7.0f1",
+  "result": "Passed",
+  "stages": [
+    {
+      "name": "resource-editmode",
+      "startedUtc": "2026-12-25T22:28:28.3629605+00:00",
+      "finishedUtc": "2026-12-25T22:35:58.9120053+00:00",
+      "exitCode": 0,
+      "mode": "nunit",
+      "graphicsEnabled": false,
+      "testPlatform": "EditMode",
+      "reports": [
+        {
+          "kind": "nunit",
+          "total": 53,
+          "passed": 53,
+          "failed": 0,
+          "skipped": 0,
+          "inconclusive": 0,
+          "cases": [
+            {
+              "name": "GroupLifetimeTests.AssetOnlyObserverCanCancelAndNeverTakesOwnership",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.BorrowDoesNotRetainAndCachedDeliveryIsInline",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.CancellingInsideDeliverySkipsNextCallbackAndReleasesItsHold",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.CancellingOneConsumerDoesNotCancelTheReadOrItsPeer",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.ClearInsideDeliveryInvalidatesHandlesBeforeReturnAndAllowsReuse",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.DiscardedOwnedResultsAreCollectedButLiveSharesSurvive",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.DisposedManagerCannotPublishOrStartNewWork",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.EmptyOrFailedReadAllowsExplicitCancellationAndRetry(False)",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.EmptyOrFailedReadAllowsExplicitCancellationAndRetry(True)",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.LateCompletionCannotChangeLoadingOfReusedRequest(False)",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.LateCompletionCannotChangeLoadingOfReusedRequest(True)",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.ThrowingConsumerReturnsOnlyItsOwnHold",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.TwoHandlesSurviveNameReleaseAndRetireIndependently",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceGroupsTests.ClearingOneGroupIgnoresLateAndDuplicateCompletion",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceGroupsTests.EmptyBatchesCompleteAndFailuresReachBothCallbacks",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceGroupsTests.ReplacementRetainsOldAssetUntilTheLastHandleIsReleased",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceGroupsTests.RetainingByNameKeepsAReplacedAssetUntilGroupClear",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Loading.Tests.GroupedAssetLoaderTests.FailurePumpsQueueAndReleasesRejectedResult",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Loading.Tests.GroupedAssetLoaderTests.InlineCompletionDisposesReturnedHandle",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Loading.Tests.GroupedAssetLoaderTests.LateAssetReleasedWithoutClearingReplacement",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Loading.Tests.GroupedAssetLoaderTests.SharedReadCannotOverwriteNewTarget",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Loading.Tests.GroupedAssetLoaderTests.UnbindingOneTargetKeepsOtherReadersAndTheBorrowedEntry",
+              "result": "Passed"
+            },
+            {
+              "name": "NativeBundleLoaderTests.LoadsLocalAndRemoteBundlesAndUnloadsBoth",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.BundleVersionStoreTests.CommitFailureAfterPromotionLeavesTheOldSelectionUsable",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.BundleVersionStoreTests.MissingFileDoesNotChangeTheSelectedVersion",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.BundleVersionStoreTests.NoActivatedSnapshotDoesNotUseStaging",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.BundleVersionStoreTests.RestartFallsBackToTheEntirePreviousVersionAndKeepsItForTheNextUpdate",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.BundleVersionStoreTests.RestartIgnoresIncompleteStageAndInterruptedSelectionWrite",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.BundleVersionStoreTests.SameSizeCorruptionDoesNotActivate",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.ResourceSystemTests.AcquireObject_CancelsPendingPageAndDoesNotReleaseReplacement",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.ResourceSystemTests.AcquireObject_KeepsSharedAtlasAliveUntilTheLastPageCloses",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.ResourceSystemTests.AcquireObject_SurvivesReplacementAndReleaseFromAnotherGroup",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.ResourceSystemTests.ClearObjects_DestroysGroupAssetsAndEmptiesTable",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.ResourceSystemTests.ClearObjects_MultiKeySnapshot_NoIterationException",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.ResourceSystemTests.ClearResources_ClearsCurrentGroup",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.ResourceSystemTests.ClearResources_DropsOldWaitersWithoutDroppingNewWaiters",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.ResourceSystemTests.DestroyObject_Retained_NotDestroyedUntilAllReleased",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.ResourceSystemTests.DestroyObject_Unretained_RemovesAndDestroys",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.ResourceSystemTests.GetAssets_FiltersByAssetType",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.ResourceSystemTests.GetAssets_UnknownBundle_ReturnsNull",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.ResourceSystemTests.GetKeyByGroupTag_FormatsGroupDashTag",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.ResourceSystemTests.GetObject_Unknown_ReturnsNull",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.ResourceSystemTests.GetResourceTable_CachesSameInstancePerGroupTag",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.ResourceSystemTests.ListenObject_DeliversOnceToEachWaitingPage",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.ResourceSystemTests.ListenObject_WhenAlreadyLoaded_InvokesImmediately",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.ResourceSystemTests.ListenObject_WhenNotLoaded_DefersUntilSetObject",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.ResourceSystemTests.NamedLoadsAndReloadUseRecoveredRealAssetBundle",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.ResourceSystemTests.Retain_Unknown_NoThrow",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.ResourceSystemTests.SetObject_GetObject_Roundtrip",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.ResourceSystemTests.SetObject_Null_IsIgnored",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Versioning.Tests.SelectionRecoveryTests.InterruptedFirstActivationLeavesNoSelectedVersionAndCanBeRetried",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Versioning.Tests.SelectionRecoveryTests.InterruptedReplacementPreservesActiveAndPreviousVersions(False)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Versioning.Tests.SelectionRecoveryTests.InterruptedReplacementPreservesActiveAndPreviousVersions(True)",
+              "result": "Passed"
+            }
+          ],
+          "rawReportSha256": "1fce9c5da3502081cfca079a90b24b262f9bcd26477d53770ff0cd80c1aa05f0"
+        }
+      ],
+      "producedFiles": []
+    },
+    {
+      "name": "resource-playmode",
+      "startedUtc": "2026-12-25T22:36:09.3137744+00:00",
+      "finishedUtc": "2026-12-25T22:36:47.4904737+00:00",
+      "exitCode": 0,
+      "mode": "nunit",
+      "graphicsEnabled": true,
+      "testPlatform": "PlayMode",
+      "reports": [
+        {
+          "kind": "nunit",
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "inconclusive": 0,
+          "cases": [
+            {
+              "name": "GGFramework.GGResource.Tests.ResourceReleasePlayModeTests.ClearingOneGroupLeavesTheOtherGroupAndSharedAssetAlive",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.ResourceReleasePlayModeTests.ExplicitOwnerTeardownClearsCacheAndNativeObjects",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Tests.ResourceReleasePlayModeTests.LastReleaseDestroysNativeAssetAfterOtherOwnerReleases",
+              "result": "Passed"
+            }
+          ],
+          "rawReportSha256": "47a2c9cc94726bfc55a641fa879548ad0674164a1eab5740e620ba418d29bdf3"
+        }
+      ],
+      "producedFiles": []
+    }
+  ],
+  "environment": {
+    "architecture": "X64",
+    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf",
+    "batchmode": true,
+    "os": "Microsoft Windows 10.0.26300"
+  }
+}

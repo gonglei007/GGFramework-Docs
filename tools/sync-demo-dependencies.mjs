@@ -14,7 +14,7 @@ const packageLabels = {
   'core.audio': ['GGAudio', 'AudioChannels'],
   'core.persistence': ['GGData Persistence', 'CompareExchangeTextFile'],
   'ggdata.config': ['GGData Config', 'ConfigTable'],
-  'ggresource.groups': ['GGResource Groups', 'FindAsset · AcquireAsset'],
+  'ggresource.groups': ['GGResource Groups', 'FindAsset · AcquireAsset · ListenAsset'],
   'ggresource.nativebundles': ['GGResource Native AssetBundles', 'NativeBundleLoader'],
   'ggresource.versioning': ['GGResource Version Store', 'BundleVersionStore'],
   gghotupdate: ['GGHotUpdate', 'HotUpdateManager · UpdateClient'],
@@ -31,6 +31,7 @@ const packageLabels = {
   'ggnetwork.websocket': ['GGNetwork WebSocket', 'WebSocketPomeloClient'],
   'gguser.auth': ['GGUser Auth', 'GameServerSession · IGameServerTransport'],
   'gguser.auth.ggnetwork': ['GGUser GGNetwork 认证适配', 'GGNetworkGameServerTransport'],
+  'gguser.session': ['GGUser Session', 'SessionLifecycle · SessionOperation'],
   'gguser.channels': ['GGUser Channels', 'ChannelSdkSession'],
   'gguser.startup': ['GGUser 可选启动适配', 'GameServerStartup'],
 };

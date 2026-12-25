@@ -1,0 +1,46 @@
+{
+  "unity": "6000.3.13f1",
+  "combination": "Runtime",
+  "phase": "RuntimeRelease",
+  "hashes": {
+    "com.gonglei.ggframework.core": "7bb636fafc54521676da4e7ac08a7d98e4ad9876",
+    "com.gonglei.ggframework.ggclient.runtime": "22f449fab20a59c8c44c1c653dff9074980e396d"
+  },
+  "tests": 16,
+  "editor": 6,
+  "windows": 6,
+  "passedTests": [
+    "GGFramework.GGClient.Runtime.Tests.ClientTaskTests.CancelStillRestoresFocusAfterReleaseFailure",
+    "GGFramework.GGClient.Runtime.Tests.ClientTaskTests.FailedCleanupDoesNotOrphanTheReplacement",
+    "GGFramework.GGClient.Runtime.Tests.ClientTaskTests.LateClipCannotReplaceNewVoiceOrTakeFocus",
+    "GGFramework.GGClient.Runtime.Tests.ClientTaskTests.ReentrantCleanupLeavesNewestChildCurrent",
+    "GGFramework.GGClient.Runtime.Tests.GameClientTests.DuplicateAndLateOwnershipAreSafe",
+    "GGFramework.GGClient.Runtime.Tests.GameClientTests.FailingModuleRollsBackPartialResourcesAndKeepsBothErrors",
+    "GGFramework.GGClient.Runtime.Tests.GameClientTests.GuardsRegistrationAndNotificationReentry",
+    "GGFramework.GGClient.Runtime.Tests.GameClientTests.InvalidatesEntireTreeBeforeAnyCallbackAndContinuesAfterErrors",
+    "GGFramework.GGClient.Runtime.Tests.GameClientTests.LifecycleOrdersModulesAndRecreatesScopes",
+    "GGFramework.GGClient.Runtime.Tests.GameClientTests.SessionSwitchKeepsGlobalServicesAndReleasesOldSceneOnce",
+    "GGFramework.GGClient.Runtime.Tests.GameClientTests.StopWhileStartingDoesNotPublishIntoRestart",
+    "GGFramework.GGClient.Runtime.Tests.RuntimeBoundaryTests.BorrowersCannotEndClientLifetimes",
+    "GGFramework.GGClient.Runtime.Tests.RuntimeBoundaryTests.ModuleCannotEndItsOwnLifetimeWhileClientKeepsRunning",
+    "GGFramework.GGClient.Runtime.Tests.RuntimeBoundaryTests.MultipleStopFailuresDoNotSkipOtherModulesOrRetryTheirCleanup",
+    "GGFramework.GGClient.Runtime.Tests.RuntimeBoundaryTests.ReentrantRootDisposalCannotStrandSessionReplacement",
+    "GGFramework.GGClient.Runtime.Tests.RuntimeBoundaryTests.ReplacementIsUsableEvenWhenOldSessionCleanupThrows"
+  ],
+  "editorChecks": [
+    "PASS start",
+    "PASS suspend",
+    "PASS resume",
+    "PASS account switch",
+    "PASS restart",
+    "PASS idempotent shutdown"
+  ],
+  "playerChecks": [
+    "PASS start",
+    "PASS suspend",
+    "PASS resume",
+    "PASS account switch",
+    "PASS restart",
+    "PASS idempotent shutdown"
+  ]
+}
