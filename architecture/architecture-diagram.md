@@ -102,7 +102,7 @@ graph TD
 
 #### preview.5 候选安装与回滚持久化
 
-preview.5 沿用下方 preview.4 的版本集和跨组提交模型。当线上版本集确认回退时，框架会补写选择记录，启动时回收未提交的候选目录，并区分下载停滞与持续传输。静态图和交互演示仍以 preview.4 为基线。
+preview.5 沿用下方 preview.4 的版本集和跨组提交模型。当线上版本集确认回退时，框架会补写选择记录，启动时回收未提交的候选目录，并区分下载停滞与持续传输。下方竖图和交互演示对应 preview.5，保留 preview.4 的发布架构图与升级原理图供对照。
 
 ```mermaid
 flowchart TD
@@ -113,8 +113,9 @@ flowchart TD
     E --> F{线上版本集与内存回退完全匹配吗}
     F -->|是| G[复用运行时并复查文件和授权]
     G --> H{主选择记录提交成功吗}
-    H -->|是| I[清除只读状态并刷新备份]
-    H -->|否| J[保留只读状态并向宿主报错]
+    H -->|是| I[清除仅内存状态并刷新备份]
+    H -->|否| J[保留内存回退并向宿主报错]
+    F -->|同一 ID 的清单不符| N[拒绝更新并保留内存回退]
     F -->|更新到其他版本| K[先写所有权和待提交标记]
     D -->|需要换版| K
     K --> L[统一下载并验证三组候选内容]
@@ -125,10 +126,12 @@ flowchart TD
 - **下载调度**　同摘要文件可以使用不同组的来源。401/403 终止本次更新并等待在途任务退出。载荷连续收到数据时刷新无进展计时，整次下载仍有独立期限。
 - **验证入口**　[运行时与上传器规则](https://github.com/gonglei007/GGFramework-GGResource/blob/0bdfa6a34eec211c335ad8d1f3a677c0b143608b/documents/hot-update.md) · [Demo 可靠性用例](https://github.com/gonglei007/GGFramework-Demo/blob/0bb1825a8d1ba0c82c3640e1e9f337f88bf84945/documents/hot-release.md)
 
-#### preview.4 热更新交互演示
+<a id="preview4-热更新交互演示"></a>
+
+#### preview.5 热更新交互演示
 
 <p align="center">
-  <a href="https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html"><img src="../images/hot-update-mobile.png" width="540" alt="GGHotUpdate preview.4 竖版架构图，计划下载 129 KiB，主记录提交后配置、Bundle 和 Lua 同时切换到 v2，可离线回滚到 v1"></a>
+  <a href="https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html"><img src="../images/hot-update-mobile.png" width="540" alt="GGHotUpdate preview.5 启动恢复。临时回退时运行 v1、磁盘首选 v2，确认并提交后两者都为 v1"></a>
 </p>
 
 [查看高清竖图](../images/hot-update-mobile.png) · [SVG 源文件](../images/hot-update-mobile.svg)
@@ -136,6 +139,18 @@ flowchart TD
 [打开架构总览](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html) · [统一下载](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#download) · [跨组激活](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#upgrade) · [整体回滚](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#rollback)
 
 点击竖图打开在线演示，再选择节点跳到对应步骤，或开启自动播放。页面在浏览器内模拟 Demo 的版本变化，下载量用于说明计算方式，不会请求真实资源。
+
+**启动恢复**　从主记录选择 v2、上一套为 v1 开始。每个场景都能单独打开。点击「切换条件」下的选项可复现不同结果，深色区域显示业务实际读数。
+
+| 演示 | 正常路径 | 改变条件后观察 |
+|---|---|---|
+| [候选目录清理](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#cleanup) | 写入载荷前先创建 `.gg-owned` 和 `.gg-pending`。冷启动取得写租约后，在下载空间预检前回收双标记都匹配目录 ID 且无引用的候选。 | 保护主记录、备份和内存中当前及上一套的引用，跳过重解析点与标记异常目录。[备份不可读](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#defer)时推迟清理，检查 `LastCleanupError`。 |
+| [临时回退](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#fallback) | v2 暂不可读，复验 v1 后仅在内存运行。`IsMemoryOnly` 为真，主记录仍指向 v2。 | [未确认就重启](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#restart)时仍优先复验 v2，若故障解除则运行 v2。 |
+| [回滚持久化](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#persist) | 线上版本集 ID、分组版本和清单摘要与 v1 匹配。复用 v1 运行时，复验文件和授权，原子替换主记录后返回 `Current`。随后两次离线启动都选择 v1。 | [同一 ID 的摘要不符](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#mismatch)会拒绝更新。[主记录失败](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#persist-write)会抛错并保留内存回退，可恢复存储后重试。[仅备份失败](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#mirror)记录 `PersistenceError`，不撤销主提交。 |
+
+**手动回滚与在线确认的区别**　手动调用 `RollbackAsync` 会离线重建上一套并交换选择。临时回退只改变当前会话，后续由 `UpdateAsync` 在确认线上版本集后补写选择记录。
+
+**下载、激活与手动回滚**
 
 1. **统一下载**　配置命中缓存，两个路径共用一份 1 KiB 脚本。256 KiB 的 Bundle 已下载一半，三组只需一次确认，计划传输 129 KiB。脚本重试时复用已校验的 Bundle。
 2. **跨组激活**　下载完成后，业务仍读到 10、Bundle v1、7。三组候选检查通过、主记录替换成功后，读数一起变为 20、Bundle v2、14。
@@ -146,7 +161,7 @@ flowchart TD
 <details>
 <summary>查看交互页面的桌面版截图</summary>
 
-[![GGHotUpdate preview.4 交互图。三组候选内容准备切到 v2，当前运行时仍使用 v1。](../images/hot-update-architecture.png)](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html)
+[![GGHotUpdate preview.5 交互总览。上方是启动恢复入口，下方展示三组候选内容和当前运行时。](../images/hot-update-architecture.png)](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html)
 
 </details>
 
@@ -325,7 +340,7 @@ graph LR
 
 ## 5. 图表格式与维护约定
 
-每张图只维护一份源文件。交互式架构图以 GitHub Pages 页面为准。[preview.4 热更新交互图](hot-update-architecture.html) 的桌面版截图从页面的「架构总览」视图导出，更新页面时同步截图。
+每张图只维护一份源文件。交互式架构图以 GitHub Pages 页面为准。[preview.5 热更新交互图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html) 的桌面版截图从页面的「架构总览」视图导出，更新页面时同步截图。
 
 竖版图和 preview.4 的热更新架构图、原理图以 `images/` 下的 SVG 为源文件，修改后同步导出同名 PNG。README 和本文共用以下两张竖图，均按 3 倍导出。
 

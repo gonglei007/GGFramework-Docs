@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>统一热更新架构 · GGHotUpdate preview.4 · GGFramework</title>
+<title>统一热更新架构 · GGHotUpdate preview.5 · GGFramework</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#142846;--muted:#536784;--line:#d6e0ed;--blue:#195bda;--soft:#edf4ff;--red:#b8303d}
@@ -159,6 +159,37 @@ footer a{color:#2557a5}
  .controls button{padding:6px}.description p{font-size:13px}.description h3{font-size:15px}
  footer .spacer{display:none}footer span:first-child{width:100%}footer{gap:10px}
 }
+
+.recovery-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.recovery-nav a{padding:13px 16px;background:white;border:1px solid #c8d9ef;border-radius:12px;display:flex;gap:12px;align-items:center}
+.recovery-nav strong,.recovery-nav small{display:block}
+.recovery-nav small{color:var(--muted);font-size:13px}
+.recovery-nav b{font-size:18px;color:#185dc7;background:#eaf3ff;border-radius:9px;padding:5px 9px}
+.recovery-nav a:hover,.recovery-nav a[aria-current]{border-color:var(--blue);text-decoration:none;background:#eef5ff;color:var(--blue)}
+.recovery-nav a[aria-current] b{background:var(--blue);color:white}
+#recoveryMap{display:grid;gap:12px;margin-bottom:22px}
+#recoveryMap button{width:100%;display:grid;grid-template-columns:140px 1fr auto;align-items:center;gap:12px;padding:20px 16px}
+#recoveryMap b{background:#e9f7f5;color:#006d60;border-radius:7px;padding:5px 10px}
+#recoveryMap .failed b{background:#ffe7e6;color:var(--red)}
+#recoveryMap small{font-size:14px;color:var(--muted)}
+#recoveryMap p{padding:11px 16px;background:#e6f1ff;border-radius:9px;color:#1d508c;font-weight:600}
+#variants{margin:0;border:0;padding:0;flex-wrap:wrap}
+#recoveryMap button:disabled,.record:disabled{opacity:1;cursor:default}
+#variants a[aria-current]{background:#eaf3ff;color:var(--blue)}
+#diskSummary{display:block;color:#e1ecff}
+@media(max-width:990px){
+ .recovery-nav{gap:6px;margin-bottom:12px}.recovery-nav a{padding:10px;gap:7px}
+ .recovery-nav small{display:none}
+}
+@media(max-width:660px){
+ .recovery-nav a{display:block;text-align:center;padding:9px 1px;font-size:13px}
+ .recovery-nav b{display:none}
+ #recoveryMap button{grid-template-columns:1fr auto;padding:12px;gap:6px}
+ #recoveryMap small{grid-area:2/1/3/-1;font-size:13px}
+ #recoveryMap b{font-size:12px;padding:4px 6px}
+ #recoveryMap p{font-size:13px;padding:9px}
+ #recoveryMap{gap:9px;margin-bottom:13px}
+}
 </style>
 </head>
 <body>
@@ -184,12 +215,12 @@ footer a{color:#2557a5}
   <strong class="brand flex"><svg aria-hidden="true"><use href="#layers"/></svg>GGFramework</strong>
   <span class="spacer"></span>
   <a href="https://github.com/gonglei007/GGFramework-Docs/blob/main/architecture/architecture-diagram.md#热更新与-lua-补丁">架构文档<svg><use href="#out"/></svg></a>
-  <a href="https://github.com/gonglei007/GGFramework-Demo/blob/e7fef8baf6a0f25255ecd531ffb6dcc46b26ed59/documents/hot-release.md">Demo 验证<svg><use href="#out"/></svg></a>
+  <a href="https://github.com/gonglei007/GGFramework-Demo/blob/0bb1825a8d1ba0c82c3640e1e9f337f88bf84945/documents/hot-release.md">Demo 验证<svg><use href="#out"/></svg></a>
 </div></header>
 <main class="wrap" id="gg-hu-map">
   <div class="heading">
     <div>
-      <div class="flex"><h1>统一热更新架构</h1><span class="tag">preview.4</span></div>
+      <div class="flex"><h1>统一热更新架构</h1><span class="tag">preview.5</span></div>
       <p>配置、资源和 Lua 分组构建，由同一份版本集清单决定哪些版本一起生效。</p>
     </div>
     <nav aria-label="选择演示场景">
@@ -199,46 +230,59 @@ footer a{color:#2557a5}
       <a href="#rollback"><svg><use href="#undo"/></svg>整体回滚</a>
     </nav>
   </div>
+  <div class="recovery-nav" role="navigation" aria-label="preview.5 启动恢复">
+    <a href="#cleanup"><b>01</b><span><strong>候选目录清理</strong><small>中断后哪些文件可以删除？</small></span></a>
+    <a href="#fallback"><b>02</b><span><strong>临时回退</strong><small>运行 v1，为什么磁盘仍选 v2？</small></span></a>
+    <a href="#persist"><b>03</b><span><strong>回滚持久化</strong><small>线上确认后，离线重启会用哪套？</small></span></a>
+  </div>
   <div class="layout">
     <figure>
       <figcaption><svg><use href="#layers"/></svg><h2 id="mapTitle">版本集更新路径</h2><span class="spacer"></span><span class="small" id="network"></span></figcaption>
       <div class="map">
-        <div class="row top">
-          <button class="node" data-part="build">
-            <span class="flex"><svg><use href="#box"/></svg><strong>分组构建</strong></span>
-            <small>ReleasePublisher</small><small>清单 · 文件 · 全量与增量包</small>
-          </button>
-          <button class="node" data-part="cdn">
-            <span class="flex"><svg><use href="#net"/></svg><strong>发布到 CDN</strong></span>
-            <small>release-sets/current.json</small><small>回读校验后切换总入口</small>
-          </button>
-          <button class="node" data-part="plan">
-            <span class="flex"><svg><use href="#get"/></svg><strong id="planTitle"></strong></span>
-            <small>HotUpdateManager&lt;T&gt;</small><small id="planText"></small>
-          </button>
+        <div id="releaseMap">
+          <div class="row top">
+            <button class="node" data-part="build">
+              <span class="flex"><svg><use href="#box"/></svg><strong>分组构建</strong></span>
+              <small>ReleasePublisher</small><small>清单 · 文件 · 全量与增量包</small>
+            </button>
+            <button class="node" data-part="cdn">
+              <span class="flex"><svg><use href="#net"/></svg><strong>发布到 CDN</strong></span>
+              <small>release-sets/current.json</small><small>回读校验后切换总入口</small>
+            </button>
+            <button class="node" data-part="plan">
+              <span class="flex"><svg><use href="#get"/></svg><strong id="planTitle"></strong></span>
+              <small>HotUpdateManager&lt;T&gt;</small><small id="planText"></small>
+            </button>
+          </div>
+          <svg class="split" viewBox="0 0 600 46" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M508 0V21H92V44M300 21V44M508 21V44M87 38l5 6 5-6M295 38l5 6 5-6M503 38l5 6 5-6"/>
+          </svg>
+          <div class="mobile-link"></div>
+          <div class="row groups">
+            <button class="node group table" data-part="table">
+              <span class="flex"><svg><use href="#table"/></svg><strong>配置表</strong><span class="badge">table</span></span>
+              <small>读取 CSV · 检查字段</small><b></b>
+            </button>
+            <button class="node group bundle" data-part="bundle">
+              <span class="flex"><svg><use href="#box"/></svg><strong>二进制资源</strong><span class="badge">bundle</span></span>
+              <small>加载 AssetBundle</small><b></b>
+            </button>
+            <button class="node group asset" data-part="asset">
+              <span class="flex"><svg><use href="#lua"/></svg><strong>Lua 逻辑</strong><span class="badge">asset</span></span>
+              <small>隔离 VM · 检查 Grant</small><b></b>
+            </button>
+          </div>
+          <div class="mobile-link"></div>
+          <svg class="split" viewBox="0 0 600 46" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M92 0V21H508V0M300 0V44M295 38l5 6 5-6"/>
+          </svg>
         </div>
-        <svg class="split" viewBox="0 0 600 46" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M508 0V21H92V44M300 21V44M508 21V44M87 38l5 6 5-6M295 38l5 6 5-6M503 38l5 6 5-6"/>
-        </svg>
-        <div class="mobile-link"></div>
-        <div class="row groups">
-          <button class="node group table" data-part="table">
-            <span class="flex"><svg><use href="#table"/></svg><strong>配置表</strong><span class="badge">table</span></span>
-            <small>读取 CSV · 检查字段</small><b></b>
-          </button>
-          <button class="node group bundle" data-part="bundle">
-            <span class="flex"><svg><use href="#box"/></svg><strong>二进制资源</strong><span class="badge">bundle</span></span>
-            <small>加载 AssetBundle</small><b></b>
-          </button>
-          <button class="node group asset" data-part="asset">
-            <span class="flex"><svg><use href="#lua"/></svg><strong>Lua 逻辑</strong><span class="badge">asset</span></span>
-            <small>隔离 VM · 检查 Grant</small><b></b>
-          </button>
+        <div id="recoveryMap" hidden>
+          <p></p>
+          <button class="node" data-part="r0"><strong></strong><small></small><b></b></button>
+          <button class="node" data-part="r1"><strong></strong><small></small><b></b></button>
+          <button class="node" data-part="r2"><strong></strong><small></small><b></b></button>
         </div>
-        <div class="mobile-link"></div>
-        <svg class="split" viewBox="0 0 600 46" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M92 0V21H508V0M300 0V44M295 38l5 6 5-6"/>
-        </svg>
         <button class="record" data-part="record">
           <svg><use href="#file"/></svg>
           <span><strong id="recordTitle"></strong><small>release-selection.json</small></span>
@@ -256,16 +300,17 @@ footer a{color:#2557a5}
     <aside>
       <div class="side-head"><svg><use href="#play"/></svg><h2 id="sideTitle">交互演示</h2><span class="spacer"></span><span class="small" id="counter">Demo 模拟</span></div>
       <div class="panel" id="intro">
-        <p>选择一条流程，逐步查看候选内容、磁盘记录和运行时读数的变化。</p>
+        <p>上方可演示启动恢复，下方可体验更新与回滚。对照磁盘选择和实际读数。</p>
         <a class="choice table" href="#download"><svg><use href="#get"/></svg><span><strong>统一下载</strong><small>合并请求，续传剩余的 128 KiB</small></span><svg><use href="#right"/></svg></a>
         <a class="choice bundle" href="#upgrade"><svg><use href="#join"/></svg><span><strong>跨组激活</strong><small>观察三组何时从 v1 一起切到 v2</small></span><svg><use href="#right"/></svg></a>
         <a class="choice asset" href="#rollback"><svg><use href="#undo"/></svg><span><strong>整体回滚</strong><small>离线复验 v1，交换两套版本</small></span><svg><use href="#right"/></svg></a>
         <p class="hint">点击图中节点可跳到对应步骤。深色区域显示业务当前读到的值。</p>
       </div>
       <div class="panel" id="demo" hidden>
+        <div id="variants" class="faults" hidden><strong>切换条件</strong><div class="flex"></div></div>
         <div class="track" role="group" aria-label="跳到指定步骤"></div>
         <div class="description" aria-live="polite" aria-atomic="true"><h3></h3><p></p></div>
-        <div class="compact"><strong></strong> · <span></span></div>
+        <div class="compact"><strong></strong> · <span></span><small id="diskSummary"></small></div>
         <div class="controls">
           <button id="prev">上一步</button>
           <button id="playback"></button>
@@ -273,18 +318,18 @@ footer a{color:#2557a5}
         </div>
         <a class="continue" hidden></a>
       </div>
-      <div class="faults">
+      <div class="faults" id="legacyFaults">
         <strong>故障演示</strong>
         <div class="flex"><a href="#digest">摘要错误</a><a href="#syntax">Lua 语法错误</a><a href="#write">写盘失败</a></div>
       </div>
     </aside>
   </div>
   <footer>
-    <span>GGHotUpdate &amp; Editor 0.1.0-preview.4 · Transport 0.1.0-preview.6</span>
+    <span>GGHotUpdate &amp; Editor 0.1.0-preview.5 · Transport 0.1.0-preview.6</span>
     <span class="spacer"></span>
-    <a href="https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.4/documents/hot-update.md">安装与发布指南</a>
-    <a href="https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.4/HotUpdate/Runtime/ReleaseDownload.Plan.cs">下载计划</a>
-    <a href="https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.4/HotUpdate/Runtime/HotUpdateManager.cs">激活与回滚</a>
+    <a href="https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.5/documents/hot-update.md">安装与发布指南</a>
+    <a href="https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.5/HotUpdate/Runtime/ReleaseDownload.Plan.cs">下载计划</a>
+    <a href="https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.5/HotUpdate/Runtime/HotUpdateManager.cs">激活与回滚</a>
   </footer>
 </main>
 <script>
@@ -376,7 +421,97 @@ const faults = {
       {groups:['放弃候选表','释放候选资源','释放候选 VM'],record:'主记录替换失败',failed:true})
   ]}
 };
-const scenes = {download,upgrade,rollback,return:activation(1,2,true),...faults};
+// Recovery starts at cold launch. Disk and Active are deliberately independent:
+// a memory-only fallback must not imply that either durable pointer changed.
+const pending = {disk:2, active:null};
+const temporary = {disk:2, active:1, memoryOnly:true};
+const durable = {disk:1, active:1};
+function recoveryStep(label, focus, title, text, state, statuses, record, failed=false) {
+  return step(label, focus, title, text, {...state, statuses, record, failed});
+}
+const cleanup = {
+  title:'候选目录清理', family:'cleanup', next:'fallback', note:'冷启动 · 清理发生在下载空间预检之前',
+  rows:[
+    ['中断的候选目录','双标记匹配，所有指针均未引用'],
+    ['已选目录','主记录、备份或内存仍引用'],
+    ['其他目录','缺标记、标记不符或是重解析点']
+  ],
+  steps:[
+    recoveryStep('模拟中断','r0','候选内容写到一半，进程退出',
+      '安装器先写 .gg-owned 和 .gg-pending，内容均为目录 ID，再写载荷。中断时主记录仍选 v2，上一套是 v1。',pending,['未提交','受保护','归属未确认'],'下次启动读取磁盘选择'),
+    recoveryStep('核对引用','r1','取得写租约，先查哪些目录仍在使用',
+      'RecoverPending 汇总主记录、备份和内存中当前与上一套的指针。即使目录带有两个标记，只要还被任一指针引用就保留。',pending,['无引用','保留','跳过'],'主记录与备份可读'),
+    recoveryStep('清理残留','r0','只回收未引用的双标记候选',
+      '只检查符合目录 ID 格式的真实目录。两枚标记必须分别与目录 ID 一致。重解析点、旧目录和标记异常的目录不动。此时尚未加载运行时。',pending,['已删除','保留','跳过'],'选择记录不变')
+  ]
+};
+const defer = {...cleanup, next:'cleanup',steps:[cleanup.steps[0],
+  recoveryStep('备份不可读','r1','引用清单不完整，推迟清理',
+    '读取备份出现 I/O 故障，LastCleanupError 记录异常。本轮不删除候选，仍可尝试从可读的主记录恢复。',pending,['暂留','保留','跳过'],'主记录可读 · 暂不清理',true)
+]};
+const fallback = {
+  title:'临时回退',family:'fallback',next:'persist',note:'离线恢复 · 仅改变本次运行的版本',
+  rows:[
+    ['首选 v2','主记录指向的当前版本'],
+    ['上一套 v1','重新验证摘要、兼容性和授权'],
+    ['本次运行','内存选择与主记录分别显示']
+  ],
+  steps:[
+    recoveryStep('复验 v2','r0','临时读不到 v2',
+      '主记录可读，但读取 v2 文件出现临时 I/O 错误。宿主暂时拒绝授权也可能触发这条路径。没有证据表明文件已损坏。',pending,['暂不可用','待复验','未启动'],'磁盘仍首选 v2',true),
+    recoveryStep('复验 v1','r1','验证上一套并构建运行时',
+      '独立检查 v1 的全部内容和授权，重新加载配置、Bundle 和 Lua。候选通过之前，不向业务暴露任何一组。',pending,['暂不可用','复验通过','准备中'],'主记录保持不变'),
+    recoveryStep('临时运行','r2 active','业务使用 v1，磁盘仍是 v2',
+      'IsMemoryOnly 为真。业务读到金币 10、Bundle v1 和 Grant(7) = 7。可以继续等待线上确认，也可以对照未确认就重启的结果。',temporary,['下次优先','已加载','仅内存 v1'],'未写入磁盘')
+  ]
+};
+const restart = {...fallback,next:'fallback',steps:[fallback.steps[2],
+  recoveryStep('离线重启','r0 active','故障解除后又读到 v2',
+    '尚未收到线上确认就退出，临时选择随进程结束。下次启动仍先复验 v2。本例读盘恢复正常，整套 v2 重新生效。',{active:2,disk:2},['复验通过','保留','运行 v2'],'磁盘选择从未改变')
+]};
+const persist = {
+  title:'回滚持久化',family:'persist',next:'overview',note:'在线确认 · 复用已加载的 v1 运行时',
+  rows:[
+    ['线上版本集','比较版本集 ID、分组版本和清单摘要'],
+    ['本地复验','核对文件并在提交前复查授权'],
+    ['写入选择','原子替换主记录，再刷新 .bak']
+  ],
+  steps:[
+    recoveryStep('比对版本集','r0','服务器已将总入口切回 v1',
+      'UpdateAsync 收到 v1。已加载的 v1 只在内存中生效，不能直接返回 Current。先核对版本集 ID 和每组的版本、清单摘要。',temporary,['完全匹配','等待复验','未提交'],'磁盘仍首选 v2'),
+    recoveryStep('复查授权','r1','复用 v1，提交前再验证',
+      '文件与授权复查通过，复用现有运行时，无需新建 Lua 虚拟机。此时没有替换主记录，IsMemoryOnly 仍为真。',temporary,['完全匹配','通过','准备提交'],'主记录尚未替换'),
+    recoveryStep('提交主记录','r2 record','主记录已把 v1 设为当前版本',
+      '原子替换成功，清除 IsMemoryOnly，再刷新备份。UpdateAsync 返回 Current。Active 一直是 v1，变化的是磁盘上的选择。',durable,['完全匹配','通过','已镜像'],'当前 v1 已持久化'),
+    recoveryStep('首次重启','active','离线启动先读主记录中的 v1',
+      '无需联系服务器，重新验证磁盘首选的 v1。加载后整套读数保持为 10、Bundle v1、7。',durable,['无需联网','v1 通过','已持久化'],'磁盘首选 v1'),
+    recoveryStep('再次重启','active','连续两次重启都选择 v1',
+      '第一次和第二次离线启动都从主记录复验 v1。金币仍是 10，Bundle v1，Grant(7) 仍返回 7。v2 是上一套。',durable,['无需联网','v1 通过','已持久化'],'磁盘首选 v1')
+  ]
+};
+const mismatch = {...persist, next:'persist',steps:[
+  recoveryStep('核对 ID','r0','线上与本地都标为 v1',
+    '版本集 ID 相同仍需检查各组，本例让其中一组的清单摘要与本地不同。',temporary,['ID 相同','等待比对','未提交'],'尚未补写主记录'),
+  recoveryStep('摘要不符','r0','版本集 ID 相同，但清单摘要不同',
+    '同一个已发布 ID 不能指向不同内容。本次更新被拒绝，既不补写主记录，也不把内存回退当作持久化成功。',temporary,['摘要不符','未继续','未提交'],'磁盘选择不变',true)
+]};
+const persistWrite = {...persist,next:'persist',steps:[...persist.steps.slice(0,2),
+  recoveryStep('写入失败','r2 record','主记录替换失败，可恢复后重试',
+    '写入发生 I/O 异常，UpdateAsync 抛错，PersistenceError 记录原因。v1 继续在内存中运行。存储恢复后再走在线确认。',temporary,['完全匹配','通过','主记录失败'],'未提交 · 磁盘仍选 v2',true)
+]};
+const mirror = {...persist,steps:[...persist.steps.slice(0,2),
+  recoveryStep('备份失败','r2','主记录已生效，备份未刷新',
+    '仅 .bak 写入失败，PersistenceError 记录错误。主提交不撤销，IsMemoryOnly 已清除，返回 Current。暂不回收过期目录。',durable,['完全匹配','通过','备份失败'],'主记录已提交 · 备份异常',true),
+  recoveryStep('离线重启','active','主记录可读，仍选择 v1',
+    '本次重启从已提交的主记录恢复 v1，不需要读取旧备份。',durable,['无需联网','v1 通过','主记录可用'],'磁盘首选 v1')
+]};
+const variants = {
+  cleanup:{cleanup:'正常清理',defer:'备份不可读'},
+  fallback:{fallback:'临时运行',restart:'未确认就重启'},
+  persist:{persist:'正常提交',mismatch:'摘要不符','persist-write':'主记录失败',mirror:'备份失败'}
+};
+const scenes = {download,upgrade,rollback,return:activation(1,2,true),...faults,
+  cleanup,defer,fallback,restart,persist,mismatch,'persist-write':persistWrite,mirror};
 let key, scene, index, timer;
 const controls = $('#playback');
 const track = $('.track');
@@ -396,12 +531,14 @@ function render(position) {
   const end = scene && index === scene.steps.length-1;
   if (end) playback(false);
   const from = scene?.from || 1;
-  const current = s.committed ? scene.to : from;
-  const previous = s.committed ? from : scene?.previous;
+  const recovery = !!scene?.family;
+  const disk = recovery ? s.disk : s.committed ? scene.to : from;
+  const current = recovery ? s.active : disk;
+  const previous = recovery ? (disk === 2 ? 1 : 2) : (s.committed ? from : scene?.previous);
   const offline = !!scene?.offline;
   const target = 'v' + (scene?.to || 2);
-  const pending = offline ? '等待本地复验' : '等待准备';
-  const groups = s.groups || [pending,pending,pending];
+  const waiting = offline ? '等待本地复验' : '等待准备';
+  const groups = s.groups || [waiting,waiting,waiting];
   const parts = (s.part || '').split(' ');
   $('.map').classList.toggle('offline',offline);
   all('.top button:not(:last-child)').forEach(el => { el.disabled = offline; });
@@ -410,18 +547,31 @@ function render(position) {
     el.classList.toggle('focus',focused);
     el.classList.toggle('failed',focused && !!s.failed);
   });
-  set('#mapTitle',scene ? '版本集 v' + from + ' → ' + target : '版本集更新路径');
-  set('#network',offline ? '离线 · 仅使用本地快照' : 'GGHotUpdate.Editor → GGHotUpdate');
-  set('#planTitle',offline ? '本地回滚' : '统一下载');
-  set('#planText',s.plan || (offline ? 'RollbackAsync' : scene === download ? '核对版本集清单' : 'UpdateAsync'));
-  all('.group b').forEach((el,i) => { el.textContent = groups[i]; });
+  if (!recovery) {
+    set('#mapTitle',scene ? '版本集 v' + from + ' → ' + target : '版本集更新路径');
+    set('#network',offline ? '离线 · 仅使用本地快照' : 'GGHotUpdate.Editor → GGHotUpdate');
+    set('#planTitle',offline ? '本地回滚' : '统一下载');
+    set('#planText',s.plan || (offline ? 'RollbackAsync' : scene === download ? '核对版本集清单' : 'UpdateAsync'));
+    all('.group b').forEach((el,i) => { el.textContent = groups[i]; });
+  } else {
+    set('#mapTitle',scene.title);
+    set('#network',s.memoryOnly ? 'IsMemoryOnly = true' : current ? 'IsMemoryOnly = false' : '尚未启动');
+    set('#recoveryMap p',s.part === 'active' ? '离线启动 · 重新读取磁盘选择' : scene.note);
+    all('#recoveryMap button').forEach((el,i) => {
+      el.querySelector('strong').textContent = scene.rows[i][0];
+      el.querySelector('small').textContent = scene.rows[i][1];
+      el.querySelector('b').textContent = s.statuses[i];
+      el.disabled = !scene.steps.some(item => item.part.split(' ').includes(el.dataset.part));
+    });
+  }
   set('#recordTitle',s.record || '主记录保持不变');
-  set('#pointers','当前 v' + current + '　上一套 ' + (previous ? 'v'+previous : '—'));
-  const readings = ['v'+current,current*10,'Bundle v'+current,current*7];
+  set('#pointers','当前 v' + disk + '　上一套 ' + (previous ? 'v'+previous : '—'));
+  const readings = current ? ['v'+current,current*10,'Bundle v'+current,current*7] : ['—','—','—','—'];
   all('.active strong').forEach((el,i) => { el.textContent = readings[i]; });
   if (!scene) return;
   set('.compact strong','Active ' + readings[0]);
   set('.compact span','金币 ' + readings[1] + ' · ' + readings[2] + ' · Grant(7) = ' + readings[3]);
+  set('#diskSummary',recovery ? '磁盘 v' + disk + ' · ' + $('#network').textContent : '');
   set('#counter','第 ' + (index+1) + ' / ' + scene.steps.length + ' 步');
   [...track.children].forEach((el,i) => {
     mark(el,i === index);
@@ -436,7 +586,9 @@ function render(position) {
   const link = $('.continue');
   link.hidden = !end;
   link.href = '#' + (scene.next || 'overview');
-  link.textContent = scene.next === 'return' ? '再次回滚到 v2 →' : scene.next ? '继续演示' + scenes[scene.next].title + ' →' : '返回架构总览';
+  link.textContent = scene.next === 'return' ? '再次回滚到 v2 →' :
+    key === 'persist-write' ? '恢复存储，重试提交 →' :
+    scenes[scene.next] ? '继续演示' + scenes[scene.next].title + ' →' : '返回架构总览';
 }
 function select(name,position=0) {
   playback(false);
@@ -445,7 +597,23 @@ function select(name,position=0) {
   document.body.classList.toggle('demo',!!scene);
   $('#demo').hidden = !scene;
   $('#intro').hidden = !!scene;
-  (scene ? $('#demo') : $('#intro')).append($('.faults'));
+  const family = scene?.family;
+  $('#releaseMap').hidden = !!family;
+  $('#recoveryMap').hidden = !family;
+  $('.record').disabled = !!family && !scene.steps.some(item => item.part.split(' ').includes('record'));
+  $('#legacyFaults').hidden = !!family;
+  (scene ? $('#demo') : $('#intro')).append($('#legacyFaults'));
+  $('#variants').hidden = !family;
+  const options = $('#variants .flex');
+  options.replaceChildren();
+  for (const [id,label] of Object.entries(variants[family] || {})) {
+    const link = document.createElement('a');
+    link.href = '#' + id;
+    link.textContent = label;
+    link.onclick = follow;
+    options.append(link);
+  }
+  all('.recovery-nav a').forEach(el => mark(el,el.hash === '#' + family));
   all('nav a,.faults a').forEach(el => mark(el,el.hash === '#' + (key === 'return' ? 'rollback' : key)));
   set('#sideTitle',scene?.title || '交互演示');
   set('#counter','Demo 模拟');
@@ -464,15 +632,17 @@ function navigate(name,position=0) {
   select(name,position);
   if (matchMedia('(max-width:990px)').matches) $('nav').scrollIntoView({block:'start'});
 }
-all('a[href^="#"],.continue').forEach(el => el.onclick = e => {
+function follow(e) {
   if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
-  navigate(el.hash.slice(1));
-});
+  navigate(e.currentTarget.hash.slice(1));
+}
+all('a[href^="#"],.continue').forEach(el => el.onclick = follow);
 all('[data-part]').forEach(el => el.onclick = () => {
   const part = el.dataset.part;
   const local = scene?.steps.findIndex(s => s.part.split(' ').includes(part));
   if (local >= 0) { navigate(key,local); return; }
+  if (scene?.family) return;
   if (scene === download && part === 'table') { navigate(key,2); return; }
   const dest = ['build','cdn','plan'].includes(part) ? 'download' : 'upgrade';
   navigate(dest,scenes[dest].steps.findIndex(s => s.part.split(' ').includes(part)));
