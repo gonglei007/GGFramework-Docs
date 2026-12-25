@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1656" viewBox="0 0 1120 1656" font-family="Arial, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">GGHotUpdate 0.1.0-preview.5 · 统一热更新架构图</title>
+<desc id="desc">从分组发布、冷启动清理到跨组提交，三组内容共享一份版本集。</desc>
+<rect x="0" y="0" width="1120" height="1656" rx="0" fill="#f3f7fc" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1120" height="180" rx="0" fill="#112c49" stroke="none" stroke-width="2"/>
+<path d="M48 43l21 -10 21 10 -21 10Z M48 54l21 10 21 -10 M48 65l21 10 21 -10" fill="none" stroke="#69e3cb" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="111" y="63" text-anchor="start" font-size="29" font-weight="700" fill="#fff">GGFramework   /   GGHotUpdate</text>
+<rect x="770" y="27" width="218" height="48" rx="24" fill="#204b70" stroke="none" stroke-width="2"/>
+<text x="879" y="60" text-anchor="middle" font-size="25" font-weight="700" fill="#adf3e4">0.1.0-preview.5</text>
+<text x="1075" y="60" text-anchor="end" font-size="24" font-weight="700" fill="#cbe1f7">1 / 2</text>
+<text x="44" y="137" text-anchor="start" font-size="51" font-weight="700" fill="#fff">统一热更新架构图</text>
+<text x="1075" y="135" text-anchor="end" font-size="27" font-weight="500" fill="#bbe0ff">分组构建，整套生效</text>
+<!-- 发布与分发 -->
+<rect x="44" y="210" width="55" height="45" rx="11" fill="#185ac2" stroke="none" stroke-width="2"/>
+<text x="71" y="242" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">01</text>
+<text x="116" y="244" text-anchor="start" font-size="33" font-weight="700" fill="#112c49">发布版本集</text>
+<text x="1076" y="243" text-anchor="end" font-size="23" font-weight="500" fill="#405b76">GGHotUpdate.Editor</text>
+<rect x="44" y="270" width="488" height="145" rx="17" fill="#fff" stroke="#c8d9eb" stroke-width="2"/>
+<text x="68" y="313" text-anchor="start" font-size="28" font-weight="700" fill="#185ac2">ReleasePublisher</text>
+<text x="68" y="354" text-anchor="start" font-size="24" font-weight="400" fill="#152f4b">配置表、AssetBundle 和 Lua 分组构建。</text>
+<text x="68" y="389" text-anchor="start" font-size="24" font-weight="400" fill="#152f4b">新旧分组可由同一份版本集清单组合。</text>
+<rect x="588" y="270" width="488" height="145" rx="17" fill="#fff" stroke="#c8d9eb" stroke-width="2"/>
+<text x="612" y="313" text-anchor="start" font-size="28" font-weight="700" fill="#185ac2">源站与 CDN 镜像</text>
+<text x="612" y="354" text-anchor="start" font-size="24" font-weight="400" fill="#152f4b">先上传并核验文件，最后切换总入口。</text>
+<text x="612" y="389" text-anchor="start" font-size="24" font-weight="400" fill="#152f4b">release-sets/current.json</text>
+<path d="M534 342H581m-11 -9 11 9 -11 9" fill="none" stroke="#7593b4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="44" y="443" width="55" height="45" rx="11" fill="#185ac2" stroke="none" stroke-width="2"/>
+<text x="71" y="475" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">02</text>
+<text x="116" y="477" text-anchor="start" font-size="33" font-weight="700" fill="#112c49">客户端恢复与更新</text>
+<text x="1076" y="476" text-anchor="end" font-size="23" font-weight="500" fill="#405b76">HotUpdateManager&lt;T&gt;</text>
+<rect x="44" y="505" width="1032" height="208" rx="18" fill="#fff" stroke="#c8d9eb" stroke-width="2"/>
+<text x="70" y="549" text-anchor="start" font-size="30" font-weight="700" fill="#185ac2">冷启动先检查中断的候选目录</text>
+<text x="1050" y="548" text-anchor="end" font-size="24" font-weight="600" fill="#185ac2">RecoverPending</text>
+<text x="70" y="591" text-anchor="start" font-size="24" font-weight="400" fill="#152f4b">取得写租约，核对主记录、备份与内存中当前和上一套的引用。记录不可读时推迟清理。</text>
+<rect x="68" y="614" width="984" height="76" rx="12" fill="#e4efff" stroke="none" stroke-width="2"/>
+<text x="88" y="647" text-anchor="start" font-size="24" font-weight="600" fill="#185ac2">只删除无引用且目录 ID 同时匹配 .gg-owned 和 .gg-pending 的候选目录。</text>
+<text x="88" y="677" text-anchor="start" font-size="23" font-weight="400" fill="#152f4b">跳过重解析点和标记不完整的目录，再尝试恢复本地版本。</text>
+<path d="M560 715V748m-9 -10 9 10 9 -10" fill="none" stroke="#7593b4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="44" y="754" width="1032" height="198" rx="18" fill="#fff" stroke="#c8d9eb" stroke-width="2"/>
+<text x="70" y="798" text-anchor="start" font-size="30" font-weight="700" fill="#185ac2">核对线上版本集、兼容性与授权</text>
+<text x="1050" y="796" text-anchor="end" font-size="24" font-weight="600" fill="#185ac2">UpdateAsync</text>
+<text x="70" y="838" text-anchor="start" font-size="24" font-weight="400" fill="#152f4b">需要换版时，先写候选目录的双标记，再准备载荷。已匹配的内存回退见原理图。</text>
+<path d="M69 859H1051" fill="none" stroke="#c8d9eb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="70" y="897" text-anchor="start" font-size="25" font-weight="700" fill="#185ac2">ReleaseDownload</text>
+<text x="320" y="897" text-anchor="start" font-size="24" font-weight="400" fill="#152f4b">按摘要去重，跨组复用来源，比较散文件、增量包和完整包。</text>
+<text x="70" y="931" text-anchor="start" font-size="25" font-weight="700" fill="#185ac2">RangeTransport</text>
+<text x="320" y="931" text-anchor="start" font-size="24" font-weight="400" fill="#152f4b">断点续传，持续收到数据时刷新停滞计时，保留整次下载期限。</text>
+<path d="M560 954V986m-9 -10 9 10 9 -10" fill="none" stroke="#7593b4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="44" y="1002" width="55" height="45" rx="11" fill="#185ac2" stroke="none" stroke-width="2"/>
+<text x="71" y="1034" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">03</text>
+<text x="116" y="1036" text-anchor="start" font-size="33" font-weight="700" fill="#112c49">隔离验证与统一提交</text>
+<text x="1076" y="1035" text-anchor="end" font-size="23" font-weight="500" fill="#405b76">当前运行时继续提供服务</text>
+<rect x="44" y="1064" width="326" height="115" rx="15" fill="#e4efff" stroke="#bed6fc" stroke-width="2"/>
+<text x="207" y="1111" text-anchor="middle" font-size="29" font-weight="700" fill="#185ac2">配置表</text>
+<text x="207" y="1153" text-anchor="middle" font-size="24" font-weight="400" fill="#152f4b">检查字段与表结构</text>
+<rect x="397" y="1064" width="326" height="115" rx="15" fill="#dff7ee" stroke="#a2dfcf" stroke-width="2"/>
+<text x="560" y="1111" text-anchor="middle" font-size="29" font-weight="700" fill="#006d60">AssetBundle</text>
+<text x="560" y="1153" text-anchor="middle" font-size="24" font-weight="400" fill="#152f4b">加载并验证资源</text>
+<rect x="750" y="1064" width="326" height="115" rx="15" fill="#f1ebff" stroke="#d8c8f7" stroke-width="2"/>
+<text x="913" y="1111" text-anchor="middle" font-size="29" font-weight="700" fill="#6940b5">Lua 脚本</text>
+<text x="913" y="1153" text-anchor="middle" font-size="24" font-weight="400" fill="#152f4b">独立虚拟机验证函数</text>
+<path d="M207 1181V1204H913V1181 M560 1181V1204" fill="none" stroke="#7593b4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M560 1204V1230m-9 -10 9 10 9 -10" fill="none" stroke="#7593b4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="44" y="1236" width="1032" height="151" rx="17" fill="#112c49" stroke="none" stroke-width="2"/>
+<text x="70" y="1283" text-anchor="start" font-size="31" font-weight="700" fill="#fff">主记录是提交点</text>
+<text x="1050" y="1281" text-anchor="end" font-size="26" font-weight="600" fill="#69e3cb">release-selection.json</text>
+<text x="70" y="1326" text-anchor="start" font-size="25" font-weight="400" fill="#fff">三组校验完成后复查授权，原子替换主记录，再切换 Active 并刷新 .bak。</text>
+<text x="70" y="1362" text-anchor="start" font-size="24" font-weight="400" fill="#cee1f7">本次升级在提交前失败，业务继续使用原版本。仅备份失败不撤销主提交。</text>
+<path d="M560 1389V1416m-9 -10 9 10 9 -10" fill="none" stroke="#7593b4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="44" y="1422" width="1032" height="137" rx="17" fill="#dff7ee" stroke="#b4dfd1" stroke-width="2"/>
+<text x="68" y="1465" text-anchor="start" font-size="28" font-weight="700" fill="#006d60">备份刷新成功后再回收过期版本</text>
+<text x="68" y="1506" text-anchor="start" font-size="24" font-weight="400" fill="#152f4b">移除已提交目录的 .gg-pending，保留当前和上一套，只回收已过期的受管版本。</text>
+<text x="68" y="1541" text-anchor="start" font-size="24" font-weight="400" fill="#152f4b">手动回滚可离线复验上一套，重建运行时并交换两套选择。</text>
+<path d="M44 1593H1076" fill="none" stroke="#c8d9eb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44" y="1632" text-anchor="start" font-size="22" font-weight="500" fill="#405b76">GGResource  ·  0bdfa6a</text>
+<text x="1076" y="1632" text-anchor="end" font-size="22" font-weight="500" fill="#405b76">GGNetwork Transport  ·  preview.6</text>
+</svg>

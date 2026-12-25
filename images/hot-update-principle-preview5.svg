@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1620" viewBox="0 0 1120 1620" font-family="Arial, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">GGHotUpdate 0.1.0-preview.5 · 热更新原理图</title>
+<desc id="desc">以 Demo 从 v1 升到 v2 为例，区分运行时选择、磁盘记录和在线确认。</desc>
+<rect x="0" y="0" width="1120" height="1620" rx="0" fill="#f3f7fc" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1120" height="180" rx="0" fill="#112c49" stroke="none" stroke-width="2"/>
+<path d="M48 43l21 -10 21 10 -21 10Z M48 54l21 10 21 -10 M48 65l21 10 21 -10" fill="none" stroke="#69e3cb" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="111" y="63" text-anchor="start" font-size="29" font-weight="700" fill="#fff">GGFramework   /   GGHotUpdate</text>
+<rect x="770" y="27" width="218" height="48" rx="24" fill="#204b70" stroke="none" stroke-width="2"/>
+<text x="879" y="60" text-anchor="middle" font-size="25" font-weight="700" fill="#adf3e4">0.1.0-preview.5</text>
+<text x="1075" y="60" text-anchor="end" font-size="24" font-weight="700" fill="#cbe1f7">2 / 2</text>
+<text x="44" y="137" text-anchor="start" font-size="51" font-weight="700" fill="#fff">热更新原理图</text>
+<text x="1075" y="135" text-anchor="end" font-size="27" font-weight="500" fill="#bbe0ff">业务在读哪一套？重启会选择哪一套？</text>
+<!-- 升级提交 -->
+<rect x="44" y="210" width="55" height="45" rx="11" fill="#185ac2" stroke="none" stroke-width="2"/>
+<text x="71" y="242" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">01</text>
+<text x="116" y="244" text-anchor="start" font-size="33" font-weight="700" fill="#112c49">从 v1 升级到 v2</text>
+<text x="1076" y="243" text-anchor="end" font-size="23" font-weight="500" fill="#405b76">先准备候选，再切换业务读数</text>
+<rect x="44" y="270" width="1032" height="125" rx="17" fill="#fff" stroke="#c8d9eb" stroke-width="2"/>
+<text x="70" y="315" text-anchor="start" font-size="29" font-weight="700" fill="#185ac2">统一下载与候选校验</text>
+<text x="1050" y="314" text-anchor="end" font-size="24" font-weight="600" fill="#185ac2">示例计划下载 129 KiB</text>
+<text x="70" y="359" text-anchor="start" font-size="25" font-weight="400" fill="#152f4b">配置命中缓存，Bundle 续传 128 KiB，脚本去重后下载 1 KiB。三组分别验证。</text>
+<path d="M560 397V424m-9 -10 9 10 9 -10" fill="none" stroke="#7593b4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="198" y="430" width="724" height="71" rx="17" fill="#e4efff" stroke="#bbd2f6" stroke-width="2"/>
+<text x="560" y="476" text-anchor="middle" font-size="29" font-weight="700" fill="#185ac2">校验和授权通过，且主记录替换成功？</text>
+<path d="M440 502V523H293V548m-9 -10 9 10 9 -10" fill="none" stroke="#006d60" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M680 502V523H827V548m-9 -10 9 10 9 -10" fill="none" stroke="#9d401b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="44" y="554" width="498" height="140" rx="17" fill="#dff7ee" stroke="#b4dfd1" stroke-width="2"/>
+<text x="68" y="597" text-anchor="start" font-size="28" font-weight="700" fill="#006d60">成功  ·  三组切到 v2</text>
+<text x="68" y="638" text-anchor="start" font-size="24" font-weight="400" fill="#152f4b">金币 20   /   Bundle v2   /   Grant(7) = 14</text>
+<text x="68" y="673" text-anchor="start" font-size="24" font-weight="400" fill="#152f4b">保留上一套 v1，供离线回滚。</text>
+<rect x="578" y="554" width="498" height="140" rx="17" fill="#fff0e6" stroke="#eed0be" stroke-width="2"/>
+<text x="602" y="597" text-anchor="start" font-size="28" font-weight="700" fill="#9d401b">失败  ·  仍运行 v1</text>
+<text x="602" y="638" text-anchor="start" font-size="24" font-weight="400" fill="#152f4b">金币 10   /   Bundle v1   /   Grant(7) = 7</text>
+<text x="602" y="673" text-anchor="start" font-size="24" font-weight="400" fill="#152f4b">丢弃候选，不切换任何一组。</text>
+<!-- 临时回退 -->
+<rect x="44" y="726" width="55" height="45" rx="11" fill="#185ac2" stroke="none" stroke-width="2"/>
+<text x="71" y="758" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">02</text>
+<text x="116" y="760" text-anchor="start" font-size="33" font-weight="700" fill="#112c49">升级成功后，v2 暂时不可用</text>
+<text x="1076" y="759" text-anchor="end" font-size="23" font-weight="500" fill="#405b76">主记录可读，上一套 v1 通过复验</text>
+<rect x="44" y="790" width="1032" height="164" rx="18" fill="#112c49" stroke="none" stroke-width="2"/>
+<text x="74" y="837" text-anchor="start" font-size="31" font-weight="700" fill="#69e3cb">临时回退</text>
+<text x="1048" y="834" text-anchor="end" font-size="27" font-weight="600" fill="#69e3cb">IsMemoryOnly = true</text>
+<text x="74" y="881" text-anchor="start" font-size="26" font-weight="400" fill="#fff">临时 I/O 故障或授权被拒时，本次运行 v1，磁盘仍首选 v2。</text>
+<text x="74" y="923" text-anchor="start" font-size="24" font-weight="400" fill="#cfe3fa">此时直接离线重启会先复验 v2。若故障已解除，业务重新使用 v2。</text>
+<!-- 在线确认并持久化 -->
+<rect x="44" y="988" width="55" height="45" rx="11" fill="#185ac2" stroke="none" stroke-width="2"/>
+<text x="71" y="1020" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">03</text>
+<text x="116" y="1022" text-anchor="start" font-size="33" font-weight="700" fill="#112c49">服务器确认回到 v1</text>
+<text x="1076" y="1021" text-anchor="end" font-size="23" font-weight="500" fill="#405b76">UpdateAsync 复用当前 v1 运行时</text>
+<rect x="44" y="1051" width="1032" height="112" rx="16" fill="#fff" stroke="#c8d9eb" stroke-width="2"/>
+<text x="70" y="1094" text-anchor="start" font-size="25" font-weight="400" fill="#152f4b">比对版本集 ID、分组版本和清单摘要。相同 ID 对应不同清单时拒绝更新。</text>
+<text x="70" y="1135" text-anchor="start" font-size="25" font-weight="400" fill="#152f4b">完全匹配后复验文件与授权，原子替换主记录。提交成功后才返回 Current。</text>
+<path d="M560 1165V1193m-9 -10 9 10 9 -10" fill="none" stroke="#7593b4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="44" y="1200" width="1032" height="238" rx="17" fill="#fff" stroke="#c8d9eb" stroke-width="2"/>
+<rect x="45" y="1201" width="1030" height="58" rx="15" fill="#e4efff" stroke="none" stroke-width="2"/>
+<text x="70" y="1240" text-anchor="start" font-size="24" font-weight="700" fill="#185ac2">确认结果</text>
+<text x="368" y="1240" text-anchor="start" font-size="24" font-weight="700" fill="#185ac2">运行时</text>
+<text x="506" y="1240" text-anchor="start" font-size="24" font-weight="700" fill="#185ac2">磁盘首选</text>
+<text x="678" y="1240" text-anchor="start" font-size="24" font-weight="700" fill="#185ac2">后续行为</text>
+<text x="70" y="1298" text-anchor="start" font-size="25" font-weight="700" fill="#9d401b">主记录写入失败</text>
+<text x="391" y="1298" text-anchor="start" font-size="25" font-weight="700" fill="#9d401b">v1</text>
+<text x="539" y="1298" text-anchor="start" font-size="25" font-weight="700" fill="#9d401b">v2</text>
+<text x="678" y="1298" text-anchor="start" font-size="23" font-weight="400" fill="#152f4b">保留内存回退，报错后可重试</text>
+<path d="M68 1318h984" fill="none" stroke="#c8d9eb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="70" y="1357" text-anchor="start" font-size="25" font-weight="700" fill="#006d60">主记录与备份成功</text>
+<text x="391" y="1357" text-anchor="start" font-size="25" font-weight="700" fill="#006d60">v1</text>
+<text x="539" y="1357" text-anchor="start" font-size="25" font-weight="700" fill="#006d60">v1</text>
+<text x="678" y="1357" text-anchor="start" font-size="23" font-weight="400" fill="#152f4b">两次离线重启都选择 v1</text>
+<path d="M68 1377h984" fill="none" stroke="#c8d9eb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="70" y="1416" text-anchor="start" font-size="25" font-weight="700" fill="#006d60">仅备份写入失败</text>
+<text x="391" y="1416" text-anchor="start" font-size="25" font-weight="700" fill="#006d60">v1</text>
+<text x="539" y="1416" text-anchor="start" font-size="25" font-weight="700" fill="#006d60">v1</text>
+<text x="678" y="1416" text-anchor="start" font-size="23" font-weight="400" fill="#152f4b">保留主提交，记录备份错误</text>
+<rect x="44" y="1460" width="1032" height="78" rx="15" fill="#dff7ee" stroke="none" stroke-width="2"/>
+<text x="67" y="1508" text-anchor="start" font-size="26" font-weight="700" fill="#006d60">手动回滚</text>
+<text x="213" y="1508" text-anchor="start" font-size="25" font-weight="400" fill="#152f4b">RollbackAsync 离线重建上一套，主记录提交后才交换选择。</text>
+<path d="M44 1557H1076" fill="none" stroke="#c8d9eb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44" y="1596" text-anchor="start" font-size="22" font-weight="500" fill="#405b76">GGResource  ·  0bdfa6a</text>
+<text x="1076" y="1596" text-anchor="end" font-size="22" font-weight="500" fill="#405b76">GGFramework-Demo  ·  0bb1825</text>
+</svg>

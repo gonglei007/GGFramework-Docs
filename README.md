@@ -247,7 +247,7 @@ flowchart TB
 
 [在线框架依赖图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html#framework-graph-title) · [包与程序集清单](architecture/framework-inventory.md) · [运行时路径与证据](architecture/runtime-paths.md)
 
-**[统一热更新与整体回滚](architecture/architecture-diagram.md#热更新与-lua-补丁)**　[preview.5 恢复流程](architecture/architecture-diagram.md#preview5-候选安装与回滚持久化)说明如何回收未提交的候选目录，以及何时将临时回退写入磁盘。preview.4 的[架构图](architecture/architecture-diagram.md#统一热更新架构图)展示配置、AssetBundle 和 Lua 如何统一发布与激活，[原理图](architecture/architecture-diagram.md#热更新原理图)用 Demo 的 v1 → v2 升级说明何时切换、何时保留旧版本。
+**[统一热更新与整体回滚](architecture/architecture-diagram.md#热更新与-lua-补丁)**　GGHotUpdate preview.5 的[统一热更新架构图](architecture/architecture-diagram.md#统一热更新架构图)展示分组发布、候选目录清理和跨组提交。[热更新原理图](architecture/architecture-diagram.md#热更新原理图)以 v1 → v2 升级为例，解释[临时回退](architecture/architecture-diagram.md#preview5-候选安装与回滚持久化)后，为什么业务运行 v1，重启却可能回到 v2。
 
 <p align="center">
   <a href="https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html"><img src="images/hot-update-mobile.png" width="440" alt="GGHotUpdate preview.5 启动恢复，比较临时回退和持久化后的运行时与磁盘选择。点击进入交互演示"></a>
