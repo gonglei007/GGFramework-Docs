@@ -249,7 +249,13 @@ flowchart TB
 
 **[统一热更新与整体回滚](architecture/architecture-diagram.md#热更新与-lua-补丁)**　[preview.5 恢复流程](architecture/architecture-diagram.md#preview5-候选安装与回滚持久化)说明如何回收未提交的候选目录，以及何时将临时回退写入磁盘。preview.4 的[架构图](architecture/architecture-diagram.md#统一热更新架构图)展示配置、AssetBundle 和 Lua 如何统一发布与激活，[原理图](architecture/architecture-diagram.md#热更新原理图)用 Demo 的 v1 → v2 升级说明何时切换、何时保留旧版本。
 
-**[preview.4 热更新交互图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html)**　从[统一下载](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#download)开始，逐步查看[跨组激活](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#upgrade)和[整体回滚](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#rollback)时金币、Bundle 和 Lua 返回值的变化。也可以模拟摘要错误、Lua 语法错误和主记录写入失败。
+<p align="center">
+  <a href="https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html"><img src="images/hot-update-mobile.png" width="440" alt="GGHotUpdate preview.4 竖版架构图，展示统一下载、跨组激活和离线整体回滚。点击进入交互演示"></a>
+</p>
+
+**[在线体验 preview.4 热更新](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html)** · [高清竖图](images/hot-update-mobile.png) · [SVG 源文件](images/hot-update-mobile.svg)
+
+从[统一下载](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#download)开始，逐步查看[跨组激活](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#upgrade)和[整体回滚](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#rollback)时金币、Bundle 和 Lua 返回值的变化。也可以模拟摘要错误、Lua 语法错误和主记录写入失败。
 
 ### 模块如何协作
 

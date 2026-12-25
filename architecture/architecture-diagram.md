@@ -127,9 +127,15 @@ flowchart TD
 
 #### preview.4 热更新交互演示
 
+<p align="center">
+  <a href="https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html"><img src="../images/hot-update-mobile.png" width="540" alt="GGHotUpdate preview.4 竖版架构图，计划下载 129 KiB，主记录提交后配置、Bundle 和 Lua 同时切换到 v2，可离线回滚到 v1"></a>
+</p>
+
+[查看高清竖图](../images/hot-update-mobile.png) · [SVG 源文件](../images/hot-update-mobile.svg)
+
 [打开架构总览](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html) · [统一下载](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#download) · [跨组激活](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#upgrade) · [整体回滚](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#rollback)
 
-点击图中节点可以跳到对应步骤，也可以自动播放。页面在浏览器内模拟 Demo 的版本变化，下载量用于说明计算方式，不会请求真实资源。
+点击竖图打开在线演示，再选择节点跳到对应步骤，或开启自动播放。页面在浏览器内模拟 Demo 的版本变化，下载量用于说明计算方式，不会请求真实资源。
 
 1. **统一下载**　配置命中缓存，两个路径共用一份 1 KiB 脚本。256 KiB 的 Bundle 已下载一半，三组只需一次确认，计划传输 129 KiB。脚本重试时复用已校验的 Bundle。
 2. **跨组激活**　下载完成后，业务仍读到 10、Bundle v1、7。三组候选检查通过、主记录替换成功后，读数一起变为 20、Bundle v2、14。
@@ -137,7 +143,12 @@ flowchart TD
 
 试试[摘要错误](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#digest)、[Lua 语法错误](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#syntax)和[写盘失败](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#write)，比较各自在哪一步停止。三个场景都保留原来的整套版本。
 
+<details>
+<summary>查看交互页面的桌面版截图</summary>
+
 [![GGHotUpdate preview.4 交互图。三组候选内容准备切到 v2，当前运行时仍使用 v1。](../images/hot-update-architecture.png)](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html)
+
+</details>
 
 #### 统一热更新架构图
 
@@ -314,9 +325,16 @@ graph LR
 
 ## 5. 图表格式与维护约定
 
-每张图只维护一份源文件。交互式架构图以 GitHub Pages 页面为准，[preview.4 热更新交互图](hot-update-architecture.html) 的 Markdown 预览从页面的「架构总览」视图导出，更新页面时同步截图。
+每张图只维护一份源文件。交互式架构图以 GitHub Pages 页面为准。[preview.4 热更新交互图](hot-update-architecture.html) 的桌面版截图从页面的「架构总览」视图导出，更新页面时同步截图。
 
-竖版总体架构图和 preview.4 的两张热更新图以 `images/` 下的 SVG 为源文件，修改后同步导出同名 PNG。竖图使用 720 × 1248 画布，按 3 倍导出为 2160 × 3744。README 和本文共用同一张 PNG。其余图表按下表选择载体。
+竖版图和 preview.4 的热更新架构图、原理图以 `images/` 下的 SVG 为源文件，修改后同步导出同名 PNG。README 和本文共用以下两张竖图，均按 3 倍导出。
+
+| 竖版图 | SVG 画布 | PNG 尺寸 |
+|---|---|---|
+| [总体架构](../images/ggframework-architecture-mobile.svg) | 720 × 1248 | 2160 × 3744 |
+| [统一热更新](../images/hot-update-mobile.svg) | 720 × 1240 | 2160 × 3720 |
+
+其余图表按下表选择载体。
 
 | 载体 | 适用场景 | 位置约定 | 现状 |
 |---|---|---|---|
