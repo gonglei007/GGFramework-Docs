@@ -100,6 +100,31 @@ graph TD
 
 ### 热更新与 Lua 补丁
 
+#### preview.5 候选安装与回滚持久化
+
+preview.5 沿用下方 preview.4 的版本集和跨组提交模型。当线上版本集确认回退时，框架会补写选择记录，启动时回收未提交的候选目录，并区分下载停滞与持续传输。静态图和交互演示仍以 preview.4 为基线。
+
+```mermaid
+flowchart TD
+    A[取得写租约并读取主记录和备份] --> B[回收未被引用的双标记候选目录]
+    B --> C{当前版本可用吗}
+    C -->|可用| D[运行当前版本]
+    C -->|临时故障或拒绝授权| E[复验并临时运行上一套]
+    E --> F{线上版本集与内存回退完全匹配吗}
+    F -->|是| G[复用运行时并复查文件和授权]
+    G --> H{主选择记录提交成功吗}
+    H -->|是| I[清除只读状态并刷新备份]
+    H -->|否| J[保留只读状态并向宿主报错]
+    F -->|更新到其他版本| K[先写所有权和待提交标记]
+    D -->|需要换版| K
+    K --> L[统一下载并验证三组候选内容]
+    L --> M[原子提交后切换整套运行时]
+```
+
+- **离线恢复**　暂时不能读取 v2 时，运行已复验的 v1。未收到线上确认前不覆盖原有选择。确定性内容损坏和无可用缓存的处理见下方启动恢复章节。
+- **下载调度**　同摘要文件可以使用不同组的来源。401/403 终止本次更新并等待在途任务退出。载荷连续收到数据时刷新无进展计时，整次下载仍有独立期限。
+- **验证入口**　[运行时与上传器规则](https://github.com/gonglei007/GGFramework-GGResource/blob/0bdfa6a34eec211c335ad8d1f3a677c0b143608b/documents/hot-update.md) · [Demo 可靠性用例](https://github.com/gonglei007/GGFramework-Demo/blob/0bb1825a8d1ba0c82c3640e1e9f337f88bf84945/documents/hot-release.md)
+
 #### preview.4 热更新交互演示
 
 [打开架构总览](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html) · [统一下载](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#download) · [跨组激活](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#upgrade) · [整体回滚](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#rollback)

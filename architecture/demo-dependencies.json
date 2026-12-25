@@ -1,7 +1,7 @@
 {
-  "revision": "e7fef8baf6a0f25255ecd531ffb6dcc46b26ed59",
-  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/e7fef8baf6a0f25255ecd531ffb6dcc46b26ed59/unity_project/Packages/packages-lock.json",
-  "lockSha256": "86c95f892de0d0e5f6dbb62dd8a0ecfcf1857e86b0371cd6013626fc51082923",
+  "revision": "0bb1825a8d1ba0c82c3640e1e9f337f88bf84945",
+  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/0bb1825a8d1ba0c82c3640e1e9f337f88bf84945/unity_project/Packages/packages-lock.json",
+  "lockSha256": "4512b7b9ac1620c43a5b72874685e7eeb96a5620b2d27bc0cb141915df7d304e",
   "packages": [
     {
       "id": "com.gonglei.ggframework.core",
@@ -103,25 +103,25 @@
       "id": "com.gonglei.ggframework.gghotupdate",
       "label": "GGHotUpdate",
       "api": "HotUpdateManager · UpdateClient",
-      "version": "https://github.com/gonglei007/GGFramework-GGResource.git?path=/HotUpdate#hotupdate-v0.1.0-preview.4",
-      "pin": "hotupdate-v0.1.0-preview.4",
-      "revision": "fa3d84e15a7e73b4feae09644a33c80b7956eb86",
+      "version": "https://github.com/gonglei007/GGFramework-GGResource.git?path=/HotUpdate#hotupdate-v0.1.0-preview.5",
+      "pin": "hotupdate-v0.1.0-preview.5",
+      "revision": "0bdfa6a34eec211c335ad8d1f3a677c0b143608b",
       "direct": true,
-      "packageVersion": "0.1.0-preview.4",
-      "commitUrl": "https://github.com/gonglei007/GGFramework-GGResource/commit/fa3d84e15a7e73b4feae09644a33c80b7956eb86",
-      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGResource/blob/fa3d84e15a7e73b4feae09644a33c80b7956eb86/HotUpdate/package.json"
+      "packageVersion": "0.1.0-preview.5",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGResource/commit/0bdfa6a34eec211c335ad8d1f3a677c0b143608b",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGResource/blob/0bdfa6a34eec211c335ad8d1f3a677c0b143608b/HotUpdate/package.json"
     },
     {
       "id": "com.gonglei.ggframework.gghotupdate.editor",
       "label": "GGHotUpdate.Editor",
       "api": "ReleasePublisher",
-      "version": "https://github.com/gonglei007/GGFramework-GGResource.git?path=/HotUpdate.Editor#hotupdate-editor-v0.1.0-preview.4",
-      "pin": "hotupdate-editor-v0.1.0-preview.4",
-      "revision": "fa3d84e15a7e73b4feae09644a33c80b7956eb86",
+      "version": "https://github.com/gonglei007/GGFramework-GGResource.git?path=/HotUpdate.Editor#hotupdate-editor-v0.1.0-preview.5",
+      "pin": "hotupdate-editor-v0.1.0-preview.5",
+      "revision": "0bdfa6a34eec211c335ad8d1f3a677c0b143608b",
       "direct": true,
-      "packageVersion": "0.1.0-preview.4",
-      "commitUrl": "https://github.com/gonglei007/GGFramework-GGResource/commit/fa3d84e15a7e73b4feae09644a33c80b7956eb86",
-      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGResource/blob/fa3d84e15a7e73b4feae09644a33c80b7956eb86/HotUpdate.Editor/package.json"
+      "packageVersion": "0.1.0-preview.5",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGResource/commit/0bdfa6a34eec211c335ad8d1f3a677c0b143608b",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGResource/blob/0bdfa6a34eec211c335ad8d1f3a677c0b143608b/HotUpdate.Editor/package.json"
     },
     {
       "id": "com.gonglei.ggframework.gglua",
@@ -371,7 +371,7 @@
       "from": "com.gonglei.ggframework.gghotupdate.editor",
       "to": "com.gonglei.ggframework.gghotupdate",
       "kind": "package",
-      "version": "0.1.0-preview.4"
+      "version": "0.1.0-preview.5"
     },
     {
       "from": "demo",

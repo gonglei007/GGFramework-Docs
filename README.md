@@ -247,7 +247,7 @@ flowchart TB
 
 [在线框架依赖图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html#framework-graph-title) · [包与程序集清单](architecture/framework-inventory.md) · [运行时路径与证据](architecture/runtime-paths.md)
 
-**[统一热更新与整体回滚](architecture/architecture-diagram.md#热更新与-lua-补丁)**　GGHotUpdate preview.4 的[架构图](architecture/architecture-diagram.md#统一热更新架构图)展示配置、AssetBundle 和 Lua 如何统一发布与激活，[原理图](architecture/architecture-diagram.md#热更新原理图)用 Demo 的 v1 → v2 升级说明何时切换、何时保留旧版本。
+**[统一热更新与整体回滚](architecture/architecture-diagram.md#热更新与-lua-补丁)**　[preview.5 恢复流程](architecture/architecture-diagram.md#preview5-候选安装与回滚持久化)说明如何回收未提交的候选目录，以及何时将临时回退写入磁盘。preview.4 的[架构图](architecture/architecture-diagram.md#统一热更新架构图)展示配置、AssetBundle 和 Lua 如何统一发布与激活，[原理图](architecture/architecture-diagram.md#热更新原理图)用 Demo 的 v1 → v2 升级说明何时切换、何时保留旧版本。
 
 **[preview.4 热更新交互图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html)**　从[统一下载](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#download)开始，逐步查看[跨组激活](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#upgrade)和[整体回滚](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#rollback)时金币、Bundle 和 Lua 返回值的变化。也可以模拟摘要错误、Lua 语法错误和主记录写入失败。
 
@@ -267,7 +267,7 @@ flowchart TB
 下图按来源仓库分组。**深蓝色**是 Demo 宿主，**浅青色**是框架包。**实线**指向包依赖并标出声明版本，**虚线**指向 Demo 直接安装的包。节点显示实际解析版本、Git 锁定提交和关键接口。Unity 内置包和第三方依赖可在锁文件中查看。
 
 <!-- demo-dependencies:start -->
-锁文件快照 [`e7fef8b`](https://github.com/gonglei007/GGFramework-Demo/blob/e7fef8baf6a0f25255ecd531ffb6dcc46b26ed59/unity_project/Packages/packages-lock.json)
+锁文件快照 [`0bb1825`](https://github.com/gonglei007/GGFramework-Demo/blob/0bb1825a8d1ba0c82c3640e1e9f337f88bf84945/unity_project/Packages/packages-lock.json)
 
 ```mermaid
 ---
@@ -297,8 +297,8 @@ flowchart TB
         P6["ClientStartup<br/>0.1.0-preview.2 · 7c3f47e<br/>StartupFlow"]:::frameworkPackage
     end
     subgraph Repo4["GGFramework-GGResource"]
-        P8["GGHotUpdate<br/>0.1.0-preview.4 · fa3d84e<br/>HotUpdateManager<br/>UpdateClient"]:::frameworkPackage
-        P9["GGHotUpdate.Editor<br/>0.1.0-preview.4 · fa3d84e<br/>ReleasePublisher"]:::frameworkPackage
+        P8["GGHotUpdate<br/>0.1.0-preview.5 · 0bdfa6a<br/>HotUpdateManager<br/>UpdateClient"]:::frameworkPackage
+        P9["GGHotUpdate.Editor<br/>0.1.0-preview.5 · 0bdfa6a<br/>ReleasePublisher"]:::frameworkPackage
         P10["GGLua<br/>0.1.0-preview.1 · d97ea7c<br/>LuaPatches<br/>LuaPatchSession"]:::frameworkPackage
         P15["Groups<br/>0.1.0-preview.2 · 0050ea6<br/>FindAsset<br/>AcquireAsset"]:::frameworkPackage
         P16["Native AssetBundles<br/>0.1.0-preview.1 · 6668567<br/>NativeBundleLoader"]:::frameworkPackage
@@ -338,7 +338,7 @@ flowchart TB
     P8 -->|"0.1.0-preview.6"| P12
     P8 -->|"0.1.0-preview.1"| P17
     Demo -.-> P9
-    P9 -->|"0.1.0-preview.4"| P8
+    P9 -->|"0.1.0-preview.5"| P8
     Demo -.-> P10
     Demo -.-> P11
     P11 -->|"0.1.0-preview.5"| P12
