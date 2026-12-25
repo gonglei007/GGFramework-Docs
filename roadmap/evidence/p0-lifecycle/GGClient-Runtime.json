@@ -1,0 +1,105 @@
+{
+  "commit": "703faac42bb6dea53b04bdcd24c55c6c9a899054",
+  "unityVersion": "6000.3.13f1",
+  "summary": {
+    "combination": "Runtime",
+    "phase": "RuntimeRelease",
+    "hashes": {
+      "com.gonglei.ggframework.core": "7bb636fafc54521676da4e7ac08a7d98e4ad9876",
+      "com.gonglei.ggframework.ggclient.runtime": "703faac42bb6dea53b04bdcd24c55c6c9a899054"
+    },
+    "tests": 15.0,
+    "editor": 6,
+    "windows": 6
+  },
+  "installedPackages": [
+    "com.gonglei.ggframework.core 0.4.0-preview.3 Git",
+    "com.gonglei.ggframework.ggclient.runtime 0.1.1 Git"
+  ],
+  "nunit": {
+    "result": "Passed",
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "start": "2026-12-25 13:30:38Z",
+    "end": "2026-12-25 13:30:38Z"
+  },
+  "cases": [
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.ClientTaskTests.CancelStillRestoresFocusAfterReleaseFailure",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.ClientTaskTests.FailedCleanupDoesNotOrphanTheReplacement",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.ClientTaskTests.LateClipCannotReplaceNewVoiceOrTakeFocus",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.ClientTaskTests.ReentrantCleanupLeavesNewestChildCurrent",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.GameClientTests.DuplicateAndLateOwnershipAreSafe",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.GameClientTests.FailingModuleRollsBackPartialResourcesAndKeepsBothErrors",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.GameClientTests.GuardsRegistrationAndNotificationReentry",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.GameClientTests.InvalidatesEntireTreeBeforeAnyCallbackAndContinuesAfterErrors",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.GameClientTests.LifecycleOrdersModulesAndRecreatesScopes",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.GameClientTests.SessionSwitchKeepsGlobalServicesAndReleasesOldSceneOnce",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.GameClientTests.StopWhileStartingDoesNotPublishIntoRestart",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.RuntimeBoundaryTests.BorrowersCannotEndClientLifetimes",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.RuntimeBoundaryTests.MultipleStopFailuresDoNotSkipOtherModulesOrRetryTheirCleanup",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.RuntimeBoundaryTests.ReentrantRootDisposalCannotStrandSessionReplacement",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.RuntimeBoundaryTests.ReplacementIsUsableEvenWhenOldSessionCleanupThrows",
+      "result": "Passed"
+    }
+  ],
+  "editor": [
+    "PASS start",
+    "PASS suspend",
+    "PASS resume",
+    "PASS account switch",
+    "PASS restart",
+    "PASS idempotent shutdown"
+  ],
+  "windows": [
+    "PASS start",
+    "PASS suspend",
+    "PASS resume",
+    "PASS account switch",
+    "PASS restart",
+    "PASS idempotent shutdown"
+  ]
+}

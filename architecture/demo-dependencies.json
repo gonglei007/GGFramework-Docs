@@ -1,7 +1,7 @@
 {
-  "revision": "622c3666e7114c8f70765b2f5fccaa81176c8724",
-  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/622c3666e7114c8f70765b2f5fccaa81176c8724/unity_project/Packages/packages-lock.json",
-  "lockSha256": "bdb90f34d47e672d8bd80f0b26a3ed16b7799cfd0aa0f07f81616ff1482bf6c0",
+  "revision": "9ed3ff284cf311eac4abd31bdf920e2989ef0c22",
+  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/9ed3ff284cf311eac4abd31bdf920e2989ef0c22/unity_project/Packages/packages-lock.json",
+  "lockSha256": "47dd44fa90f514335a7d4ecc5afd69b06e365c9ae3c90a3d5b7009e156ef5431",
   "packages": [
     {
       "id": "com.gonglei.ggframework.core",
@@ -66,14 +66,14 @@
     {
       "id": "com.gonglei.ggframework.ggclient.runtime",
       "label": "GGClient ClientRuntime",
-      "api": "GameClient · ClientScope",
-      "version": "https://github.com/gonglei007/GGFramework-GGClient.git?path=/ClientRuntime#runtime-v0.1.0-preview.1",
-      "pin": "runtime-v0.1.0-preview.1",
-      "revision": "655730ce3577d6776933671047d7cf565349e41f",
+      "api": "GameClient · IClientContext · ClientScope",
+      "version": "https://github.com/gonglei007/GGFramework-GGClient.git?path=/ClientRuntime#runtime-v0.1.1",
+      "pin": "runtime-v0.1.1",
+      "revision": "703faac42bb6dea53b04bdcd24c55c6c9a899054",
       "direct": true,
-      "packageVersion": "0.1.0-preview.1",
-      "commitUrl": "https://github.com/gonglei007/GGFramework-GGClient/commit/655730ce3577d6776933671047d7cf565349e41f",
-      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientRuntime/package.json"
+      "packageVersion": "0.1.1",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGClient/commit/703faac42bb6dea53b04bdcd24c55c6c9a899054",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGClient/blob/703faac42bb6dea53b04bdcd24c55c6c9a899054/ClientRuntime/package.json"
     },
     {
       "id": "com.gonglei.ggframework.ggclient.startup",
@@ -163,13 +163,13 @@
       "id": "com.gonglei.ggframework.ggnetwork.websocket",
       "label": "GGNetwork WebSocket",
       "api": "WebSocketPomeloClient",
-      "version": "https://github.com/gonglei007/GGFramework-GGNetwork.git?path=/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket#faaf563ac508046e2b88c02e8c33be65392bfa4e",
-      "pin": "faaf563",
-      "revision": "faaf563ac508046e2b88c02e8c33be65392bfa4e",
+      "version": "https://github.com/gonglei007/GGFramework-GGNetwork.git?path=/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket#websocket-v0.1.0-preview.2",
+      "pin": "websocket-v0.1.0-preview.2",
+      "revision": "f4d6a4f0d26e77d4a8e1508ea1c363fe71b2027c",
       "direct": true,
-      "packageVersion": "0.1.0-preview.1",
-      "commitUrl": "https://github.com/gonglei007/GGFramework-GGNetwork/commit/faaf563ac508046e2b88c02e8c33be65392bfa4e",
-      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/faaf563ac508046e2b88c02e8c33be65392bfa4e/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket/package.json"
+      "packageVersion": "0.1.0-preview.2",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGNetwork/commit/f4d6a4f0d26e77d4a8e1508ea1c363fe71b2027c",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/f4d6a4f0d26e77d4a8e1508ea1c363fe71b2027c/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket/package.json"
     },
     {
       "id": "com.gonglei.ggframework.ggrendering.effects",
@@ -223,25 +223,25 @@
       "id": "com.gonglei.ggframework.ggui.ugui",
       "label": "GGUI UGUI/TMP",
       "api": "UIHost · UISystem",
-      "version": "https://github.com/gonglei007/GGFramework-GGUI.git?path=/UGUI#e9fd344bde99ac684ffe63c7fc21e8a278a23066",
-      "pin": "e9fd344",
-      "revision": "e9fd344bde99ac684ffe63c7fc21e8a278a23066",
+      "version": "https://github.com/gonglei007/GGFramework-GGUI.git?path=/UGUI#ugui-v0.1.0-preview.5",
+      "pin": "ugui-v0.1.0-preview.5",
+      "revision": "8ca1383823b0522ab19b1502cdda74c74010faa7",
       "direct": true,
-      "packageVersion": "0.1.0-preview.4",
-      "commitUrl": "https://github.com/gonglei007/GGFramework-GGUI/commit/e9fd344bde99ac684ffe63c7fc21e8a278a23066",
-      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGUI/blob/e9fd344bde99ac684ffe63c7fc21e8a278a23066/UGUI/package.json"
+      "packageVersion": "0.1.0-preview.5",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGUI/commit/8ca1383823b0522ab19b1502cdda74c74010faa7",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGUI/blob/8ca1383823b0522ab19b1502cdda74c74010faa7/UGUI/package.json"
     },
     {
       "id": "com.gonglei.ggframework.gguser.auth",
       "label": "GGUser Auth",
       "api": "GameServerSession · IGameServerTransport",
-      "version": "https://github.com/gonglei007/GGFramework-GGUser.git?path=/GGUser/Packages/com.gonglei.ggframework.gguser.auth#26f93c5918e0f31f1af9fa39984c61cb039e7f1f",
-      "pin": "26f93c5",
-      "revision": "26f93c5918e0f31f1af9fa39984c61cb039e7f1f",
+      "version": "https://github.com/gonglei007/GGFramework-GGUser.git?path=/GGUser/Packages/com.gonglei.ggframework.gguser.auth#auth-v0.1.0-preview.2",
+      "pin": "auth-v0.1.0-preview.2",
+      "revision": "4df2197c328b332e8284fe81cc05e97a19dd44b5",
       "direct": true,
-      "packageVersion": "0.1.0-preview.1",
-      "commitUrl": "https://github.com/gonglei007/GGFramework-GGUser/commit/26f93c5918e0f31f1af9fa39984c61cb039e7f1f",
-      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGUser/blob/26f93c5918e0f31f1af9fa39984c61cb039e7f1f/GGUser/Packages/com.gonglei.ggframework.gguser.auth/package.json"
+      "packageVersion": "0.1.0-preview.2",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGUser/commit/4df2197c328b332e8284fe81cc05e97a19dd44b5",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGUser/blob/4df2197c328b332e8284fe81cc05e97a19dd44b5/GGUser/Packages/com.gonglei.ggframework.gguser.auth/package.json"
     },
     {
       "id": "com.gonglei.ggframework.gguser.auth.ggnetwork",

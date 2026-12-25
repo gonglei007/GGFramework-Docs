@@ -5,13 +5,13 @@
   },
   {
     "repo": "GGResource",
-    "sha": "3091cf224bcad650d037f66b597d26902e54a070",
+    "sha": "a7ff7c0b4bde756c85f065773a21b909b5128368",
     "host": "GGResource/Packages/manifest.json",
     "asm": "GGResource/Assets/Scripts/GGResource/GGFramework.GGResource.asmdef",
     "exports": [
       {
-        "tag": "hotupdate-v0.1.0-preview.6",
-        "sha": "3091cf224bcad650d037f66b597d26902e54a070",
+        "tag": "hotupdate-v0.1.0-preview.7",
+        "sha": "a7ff7c0b4bde756c85f065773a21b909b5128368",
         "path": "HotUpdate/package.json"
       },
       {
@@ -20,8 +20,8 @@
         "path": "Lua/package.json"
       },
       {
-        "tag": "hotupdate-editor-v0.1.0-preview.6",
-        "sha": "3091cf224bcad650d037f66b597d26902e54a070",
+        "tag": "hotupdate-editor-v0.1.0-preview.7",
+        "sha": "a7ff7c0b4bde756c85f065773a21b909b5128368",
         "path": "HotUpdate.Editor/package.json",
         "assemblyFolder": "Editor"
       }
@@ -29,7 +29,7 @@
   },
   {
     "repo": "GGNetwork",
-    "sha": "87163ff9eb97c70a093a98b4c0cb11ab33586a00",
+    "sha": "f4d6a4f0d26e77d4a8e1508ea1c363fe71b2027c",
     "host": "GGNetwork/Packages/manifest.json",
     "asm": "GGNetwork/Assets/Scripts/GGNetwork/GGFramework.GGNetwork.asmdef",
     "exports": [
@@ -47,20 +47,20 @@
   },
   {
     "repo": "GGUI",
-    "sha": "20e6d0543f90f3a8bcdc23f9e58a7a2278067869",
+    "sha": "8337ab8d66e2a807f560fa1ec322450d9e9be29f",
     "host": "GGUI/Packages/manifest.json",
     "asm": "GGUI/Assets/Scripts/Dependency/Dependency.asmdef",
     "exports": [
       {
-        "tag": "ugui-v0.1.0-preview.4",
-        "sha": "e9fd344bde99ac684ffe63c7fc21e8a278a23066",
+        "tag": "ugui-v0.1.0-preview.5",
+        "sha": "8ca1383823b0522ab19b1502cdda74c74010faa7",
         "path": "UGUI/package.json"
       }
     ]
   },
   {
     "repo": "GGUser",
-    "sha": "e7678b749f37479d78172bd025e80ad78e015bf7",
+    "sha": "321aed85709d788043d6324077f35f09edd545f6",
     "host": "GGUser/Packages/manifest.json",
     "asm": "GGUser/Assets/Scripts/GGFramework.GGUser.asmdef",
     "exports": [
@@ -79,7 +79,7 @@
   },
   {
     "repo": "GGClient",
-    "sha": "c5062c0c3db747e3c236b3f1ca73eba2f70c8fcd"
+    "sha": "703faac42bb6dea53b04bdcd24c55c6c9a899054"
   },
   {
     "repo": "GGAudio",

@@ -2,6 +2,15 @@
 
 本清单可按包复制为候选发布记录。首发范围和现有证据见[发布路线图](stable-release-roadmap.md)。勾选项表示已有可定位证据；正式放行以**同一候选的记录和发布组合**为准。记录超出承诺范围的平台或功能时，填写「不适用」并说明原因。
 
+## 四项 P0 修复复验
+
+[2026-12-25 测试记录、版本和回退基线](p0-lifecycle-verification.md) · [原始断言与测试明细](evidence/p0-lifecycle/)
+
+- [x] GGClient Runtime `0.1.1` 保护根与会话，清理异常后仍能停止和重启。最低版本单包、四包组合、Demo 旧依赖组合均通过。
+- [x] Auth preview.2 隔离旧登录请求，WebSocket preview.2 隔离旧连接并清理待回复请求，UGUI preview.5 弹窗异常按取消收尾。三项均已同步到独立标签和 Demo。
+- [x] Demo `9ed3ff2` 的 11 阶段全部通过。Edit Mode 294/294，Play Mode 15/15，Windows Player 的 UGUI 专项通过 14 项自动检查。
+- [ ] GGUI 实体键鼠仍待人工操作。首批 1.0.0 旧候选未纳入本轮 GGUI 修复，须重建、同候选复验并完成 R4 签核。
+
 ## 首批基线已核实
 
 - [x] Core 的 `v0.3.0` 稳定标签和 `v0.4.0-preview.3` 预览标签可解析。已有 2021.3.45f1 与 6000.3.13f1 的早期空宿主 Edit Mode 记录。

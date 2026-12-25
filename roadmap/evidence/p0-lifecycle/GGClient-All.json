@@ -1,0 +1,253 @@
+{
+  "commit": "703faac42bb6dea53b04bdcd24c55c6c9a899054",
+  "unityVersion": "6000.7.0f1",
+  "summary": {
+    "combination": "All",
+    "phase": "Candidate",
+    "hashes": {
+      "com.gonglei.ggframework.core": "7bb636fafc54521676da4e7ac08a7d98e4ad9876",
+      "com.gonglei.ggframework.ggclient.recovery": "703faac42bb6dea53b04bdcd24c55c6c9a899054",
+      "com.gonglei.ggframework.ggclient.runtime": "703faac42bb6dea53b04bdcd24c55c6c9a899054",
+      "com.gonglei.ggframework.ggclient.flow": "703faac42bb6dea53b04bdcd24c55c6c9a899054",
+      "com.gonglei.ggframework.ggclient.startup": "74628d0aa0b03358f5da8c00f579762f3ce4746e"
+    },
+    "tests": 46.0,
+    "editor": 15,
+    "windows": 15
+  },
+  "installedPackages": [
+    "com.gonglei.ggframework.core 0.4.0-preview.3 Git",
+    "com.gonglei.ggframework.ggclient.flow 0.1.0-preview.1 Git",
+    "com.gonglei.ggframework.ggclient.recovery 0.1.0-preview.1 Git",
+    "com.gonglei.ggframework.ggclient.runtime 0.1.1 Git",
+    "com.gonglei.ggframework.ggclient.startup 0.1.0-preview.2 Git"
+  ],
+  "nunit": {
+    "result": "Passed",
+    "passed": 46,
+    "failed": 0,
+    "skipped": 0,
+    "start": "2026-12-25 13:32:15Z",
+    "end": "2026-12-25 13:32:15Z"
+  },
+  "cases": [
+    {
+      "name": "ClientIntegrationTests.AccountSwitchCancelsSceneAndRecoveryTogether",
+      "result": "Passed"
+    },
+    {
+      "name": "ClientIntegrationTests.DisposingStartupKeepsTransferredLeaseUntilAccountExit",
+      "result": "Passed"
+    },
+    {
+      "name": "ClientIntegrationTests.InlineResultsDuringParentCleanupCannotPublish",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Flow.Tests.ClientFlowTests.CancelThenRetryDiscardsLateResultAndProgress",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Flow.Tests.ClientFlowTests.CommitReportsExitFailureWithoutRestoringDisposedStage",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Flow.Tests.ClientFlowTests.PreparationFailureKeepsPreviousStage",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Flow.Tests.FlowBoundaryTests.InlineLoaderCompletionDuringParentReleaseCannotCommit",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Flow.Tests.FlowBoundaryTests.ProgressIsMonotonicBoundedAndStartsOverForEachCandidate",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Flow.Tests.FlowBoundaryTests.RollbackKeepsCurrentStageAndBothPreparationAndCleanupErrors",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Flow.Tests.FlowBoundaryTests.SwitchingAccountRejectsPendingSceneEvenWhenLoaderIgnoresCancellation",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Recovery.Tests.ClientRecoveryTests.ConcurrentSignalsShareOneRestoration",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Recovery.Tests.ClientRecoveryTests.EndingSessionCancelsWaitAndIgnoresLateSuccess(True)",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Recovery.Tests.ClientRecoveryTests.EndingSessionCancelsWaitAndIgnoresLateSuccess(False)",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Recovery.Tests.ClientRecoveryTests.RetriesOnlyTransientErrorsAndStopsAtLimit",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Recovery.Tests.RecoveryBoundaryTests.FailureDoesNotPoisonNextRecovery(True)",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Recovery.Tests.RecoveryBoundaryTests.FailureDoesNotPoisonNextRecovery(False)",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Recovery.Tests.RecoveryBoundaryTests.NextRecoveryAfterSuccessHasAnIndependentBudget",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Recovery.Tests.RecoveryBoundaryTests.ParentCleanupCannotCompleteOldRecoveryWithSuccess",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Recovery.Tests.RecoveryBoundaryTests.ZeroBudgetMakesExactlyOneAttemptAndPolicyRejectsNegativeArguments",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.ClientTaskTests.CancelStillRestoresFocusAfterReleaseFailure",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.ClientTaskTests.FailedCleanupDoesNotOrphanTheReplacement",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.ClientTaskTests.LateClipCannotReplaceNewVoiceOrTakeFocus",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.ClientTaskTests.ReentrantCleanupLeavesNewestChildCurrent",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.GameClientTests.DuplicateAndLateOwnershipAreSafe",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.GameClientTests.FailingModuleRollsBackPartialResourcesAndKeepsBothErrors",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.GameClientTests.GuardsRegistrationAndNotificationReentry",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.GameClientTests.InvalidatesEntireTreeBeforeAnyCallbackAndContinuesAfterErrors",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.GameClientTests.LifecycleOrdersModulesAndRecreatesScopes",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.GameClientTests.SessionSwitchKeepsGlobalServicesAndReleasesOldSceneOnce",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.GameClientTests.StopWhileStartingDoesNotPublishIntoRestart",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.RuntimeBoundaryTests.BorrowersCannotEndClientLifetimes",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.RuntimeBoundaryTests.MultipleStopFailuresDoNotSkipOtherModulesOrRetryTheirCleanup",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.RuntimeBoundaryTests.ReentrantRootDisposalCannotStrandSessionReplacement",
+      "result": "Passed"
+    },
+    {
+      "name": "GGFramework.GGClient.Runtime.Tests.RuntimeBoundaryTests.ReplacementIsUsableEvenWhenOldSessionCleanupThrows",
+      "result": "Passed"
+    },
+    {
+      "name": "StartupFlowTests.CancelledAttemptCannotPublishSuccessOrFailureOverRetry(False)",
+      "result": "Passed"
+    },
+    {
+      "name": "StartupFlowTests.CancelledAttemptCannotPublishSuccessOrFailureOverRetry(True)",
+      "result": "Passed"
+    },
+    {
+      "name": "StartupFlowTests.DisposeInvalidatesPendingAttempt",
+      "result": "Passed"
+    },
+    {
+      "name": "StartupFlowTests.RunsStagesInOrderAndReportsProgress",
+      "result": "Passed"
+    },
+    {
+      "name": "StartupFlowTests.StageFailureStopsExecutionAndAllowsFullRetry",
+      "result": "Passed"
+    },
+    {
+      "name": "StartupHandoffTests.CancelReleasesImmediatelyAndDisposesFreshLateResourceWithoutTouchingRetry",
+      "result": "Passed"
+    },
+    {
+      "name": "StartupHandoffTests.CleanupErrorsReleaseOtherResourcesAndPreventHandoff",
+      "result": "Passed"
+    },
+    {
+      "name": "StartupHandoffTests.DuplicateRegistrationDoesNotReleaseTheSameResourceTwice",
+      "result": "Passed"
+    },
+    {
+      "name": "StartupHandoffTests.InitializationFailureReleasesAllInReverseOrderAndKeepsOriginalError",
+      "result": "Passed"
+    },
+    {
+      "name": "StartupHandoffTests.NewAttemptOrFlowDisposalReleasesUnclaimedHandoff",
+      "result": "Passed"
+    },
+    {
+      "name": "StartupHandoffTests.SuccessReleasesTemporaryResourcesAndAllowsOneClaim",
+      "result": "Passed"
+    },
+    {
+      "name": "StartupHandoffTests.SynchronousCancellationCallbackStillWaitsForCleanup",
+      "result": "Passed"
+    }
+  ],
+  "editor": [
+    "PASS start",
+    "PASS suspend",
+    "PASS resume",
+    "PASS one-time handoff",
+    "PASS handoff survives startup disposal",
+    "PASS failed scene rollback",
+    "PASS scene commit",
+    "PASS transient retry",
+    "PASS login without retry",
+    "PASS account switch",
+    "PASS session releases handoff once",
+    "PASS old scene retired",
+    "PASS old recovery rejected",
+    "PASS restart",
+    "PASS idempotent shutdown"
+  ],
+  "windows": [
+    "PASS start",
+    "PASS suspend",
+    "PASS resume",
+    "PASS one-time handoff",
+    "PASS handoff survives startup disposal",
+    "PASS failed scene rollback",
+    "PASS scene commit",
+    "PASS transient retry",
+    "PASS login without retry",
+    "PASS account switch",
+    "PASS session releases handoff once",
+    "PASS old scene retired",
+    "PASS old recovery rejected",
+    "PASS restart",
+    "PASS idempotent shutdown"
+  ]
+}

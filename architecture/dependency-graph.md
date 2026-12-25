@@ -78,7 +78,7 @@ flowchart LR
     Demo -->|"直接固定到 35d90b2"| Dns
     Demo -->|"直接固定到 87067bb"| Transport
     Dns -->|"声明 preview.5 · 发送解析请求"| Transport
-    Hot["GGHotUpdate preview.6"] -->|"声明 preview.6 · 断点续传"| Transport
+    Hot["GGHotUpdate preview.7"] -->|"声明 preview.6 · 断点续传"| Transport
     Legacy -.->|"复用解析器源码"| Dns
 ```
 
@@ -113,7 +113,7 @@ flowchart LR
     Host -->|"校验、选版与加载"| Resource["GGResource Version Store / Native Bundle Loader"]
     Startup -->|"当前成功结果可领取交接"| Host
     Host -->|"传递大厅数据与释放责任"| Lobby["Demo 体验大厅"]
-    Lobby -->|"会话持有交接"| Runtime["ClientRuntime<br/>runtime-v0.1.0-preview.1"]
+    Lobby -->|"SessionContext.Own 交接"| Runtime["ClientRuntime<br/>runtime-v0.1.1"]
     Runtime -->|"代次令牌"| Core
     Lobby -->|"管理持有期"| Scopes["Demo · 资源作用域"]
     Scopes -->|"借用与持有"| Groups["GGResource Groups preview.2"]
@@ -134,7 +134,7 @@ ClientStartup 依赖 Core，负责编排阶段、报告进度、取消和隔离�
 
 框架的 [ClientRuntime 0.1.0](https://github.com/gonglei007/GGFramework-GGClient/tree/c5062c0c3db747e3c236b3f1ca73eba2f70c8fcd/ClientRuntime) 已增加任务与播放作用域。上图展示 Demo 的预览版接线。
 
-Demo 分别使用 [`runtime-v0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/runtime-v0.1.0-preview.1)、[`flow-v0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/flow-v0.1.0-preview.1)、[`recovery-v0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/recovery-v0.1.0-preview.1)，三个标签均解析到 [`655730c`](https://github.com/gonglei007/GGFramework-GGClient/commit/655730ce3577d6776933671047d7cf565349e41f)。ClientRuntime 只依赖 Core，按需加入 ClientFlow 和 ClientRecovery。宿主在运行时连接 Startup 与 Runtime，两个包彼此独立。[安装指南](https://github.com/gonglei007/GGFramework-GGClient/blob/runtime-v0.1.0-preview.1/Validation/README.md) · [大厅体验](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md#运行切场与恢复)
+Demo 直接固定 [ClientRuntime 0.1.1](https://github.com/gonglei007/GGFramework-GGClient/tree/runtime-v0.1.1)（`703faac`），Flow 与 Recovery 保留 preview.1（`655730c`）。Runtime 仅依赖 Core。Startup 由宿主接线，交接资源归当前会话所有。[安装指南](https://github.com/gonglei007/GGFramework-GGClient/blob/runtime-v0.1.1/Validation/README.md) · [四项回归](../roadmap/p0-lifecycle-verification.md)
 
 2026-12-14，Demo `main` 提交 [`b3b91c9`](https://github.com/gonglei007/GGFramework-Demo/commit/b3b91c9ea3863b1fd7286ac7bb6f7012560945e4) 在 Unity `6000.7.0f1` 上完成标签切换后的远端回归，**11/11 阶段通过**，Editor 和 Windows x64 Mono Player 的启动与运行期断言各 **33/33**。[GitHub Actions](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49210889709) · [实际 Unity 作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49210889709/job/151409379436) · [Demo 验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/7313db09d2b115728aa680d85155b3d200ab0004/documents/showcase-verification.md#ggclient-运行期标签切换远端-unity-regression)
 
@@ -175,6 +175,8 @@ Demo `3bd235c` 将同一启动场景设为默认入口。远端 Unity `6000.7.0f
 
 ## 本批源码与验收更新
 
+[运行时所有权与迟到回调](runtime-paths.md#谁能结束一次操作)覆盖 ClientRuntime、Auth、WebSocket、UGUI 的四条调用路径。[四项 P0 验收记录](../roadmap/p0-lifecycle-verification.md)列出独立标签、Demo 锁与复验结果。
+
 | 模块 | 更新范围 |
 | --- | --- |
 | Core | 代次令牌判断结果是否仍有效，启动资源的登记和释放由 ClientStartup 管理。 [代次令牌指南](https://github.com/gonglei007/GGFramework-Core/blob/255b2c64a3d678739b6957f2fe43ab3dba87e7af/Documentation~/generation-token.md) |
@@ -197,7 +199,7 @@ Demo `3bd235c` 将同一启动场景设为默认入口。远端 Unity `6000.7.0f
 | GGFramework-GGRendering | Effects 包声明 6000.3，空项目验证 6000.3.13f1 与 6000.7.0f1 | main | Effects 依赖 Core `0.4.0-preview.3` · [`v0.1.0-preview.2` 发布](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.2) · [`v0.1.0-preview.1` 发布](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.1) |
 | GGFramework-GGAudio | 包声明 2021.3+，独立宿主验证 6000.7.0f1 | main | [`v0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGAudio/releases/tag/v0.1.0-preview.2) 仅依赖 Unity Audio 模块，保留原包 ID 和程序集 |
 | GGFramework-GGData | 三包声明 2021.3+，Windows 回归 6000.7.0f1 | main | [`config-v0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGData/releases/tag/config-v0.1.0-preview.1)、[`persistence-v0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGData/releases/tag/persistence-v0.1.0-preview.2)，SecureStorage 仅提供实验性源码 |
-| GGFramework-GGClient | 四个包声明 6000.7，验证使用 6000.7.0f1 | main | [ClientStartup preview.2](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.2) 和 [ClientRuntime](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/runtime-v0.1.0-preview.1) 依赖 Core `0.4.0-preview.3`，[ClientFlow](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/flow-v0.1.0-preview.1) 和 [ClientRecovery](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/recovery-v0.1.0-preview.1) 依赖 Runtime。三个运行期包均为 `0.1.0-preview.1` · [ClientStartup preview.1](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.1) |
+| GGFramework-GGClient | Runtime 从 6000.3.13f1 起，组合验证使用 6000.7.0f1 | main | [ClientStartup preview.2](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.2) 和 [ClientRuntime](https://github.com/gonglei007/GGFramework-GGClient/tree/runtime-v0.1.1) 依赖 Core `0.4.0-preview.3`，[ClientFlow](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/flow-v0.1.0-preview.1) 和 [ClientRecovery](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/recovery-v0.1.0-preview.1) 依赖 Runtime。Runtime 为 `0.1.1`，Flow 与 Recovery 为 `0.1.0-preview.1` · [ClientStartup preview.1](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.1) |
 | GGFramework-Demo | 6000.7.0f1 | main | [查看 Demo 实际解析版本和锁定提交](#demo-独立包与兼容代码) |
 
 消费方以各工程的 manifest 与锁文件为准。Phase 2 当时统一采用 `v0.1.1`，后续各工程独立升级。
@@ -209,7 +211,7 @@ Demo 的 [manifest](https://github.com/gonglei007/GGFramework-Demo/blob/main/uni
 Git 包的解析版本取自锁定提交中的 `package.json`。版本链接指向该包清单，提交链接指向锁记录的 SHA。按版本标签安装的包会在“安装方式”列同时显示标签，便于区分版本号相同的开发提交和发布版本。注册表包的解析版本取自锁文件。
 
 <!-- demo-dependencies:start -->
-锁文件快照 [`622c366`](https://github.com/gonglei007/GGFramework-Demo/blob/622c3666e7114c8f70765b2f5fccaa81176c8724/unity_project/Packages/packages-lock.json)
+锁文件快照 [`9ed3ff2`](https://github.com/gonglei007/GGFramework-Demo/blob/9ed3ff284cf311eac4abd31bdf920e2989ef0c22/unity_project/Packages/packages-lock.json)
 
 | 包 | UPM 包 ID | 解析版本 | 锁定提交 | 安装方式 |
 | --- | --- | --- | --- | --- |
@@ -218,7 +220,7 @@ Git 包的解析版本取自锁定提交中的 `package.json`。版本链接指�
 | GGData Persistence | `com.gonglei.ggframework.core.persistence` | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGData/blob/612b956ad348851c8afccf3b1899fc3fa4f208ae/Persistence/package.json) | [`612b956`](https://github.com/gonglei007/GGFramework-GGData/commit/612b956ad348851c8afccf3b1899fc3fa4f208ae) | 直接安装 · `persistence-v0.1.0-preview.2` |
 | GGClient ClientFlow | `com.gonglei.ggframework.ggclient.flow` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientFlow/package.json) | [`655730c`](https://github.com/gonglei007/GGFramework-GGClient/commit/655730ce3577d6776933671047d7cf565349e41f) | 直接安装 · `flow-v0.1.0-preview.1` |
 | GGClient ClientRecovery | `com.gonglei.ggframework.ggclient.recovery` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientRecovery/package.json) | [`655730c`](https://github.com/gonglei007/GGFramework-GGClient/commit/655730ce3577d6776933671047d7cf565349e41f) | 直接安装 · `recovery-v0.1.0-preview.1` |
-| GGClient ClientRuntime | `com.gonglei.ggframework.ggclient.runtime` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGClient/blob/655730ce3577d6776933671047d7cf565349e41f/ClientRuntime/package.json) | [`655730c`](https://github.com/gonglei007/GGFramework-GGClient/commit/655730ce3577d6776933671047d7cf565349e41f) | 直接安装 · `runtime-v0.1.0-preview.1` |
+| GGClient ClientRuntime | `com.gonglei.ggframework.ggclient.runtime` | [`0.1.1`](https://github.com/gonglei007/GGFramework-GGClient/blob/703faac42bb6dea53b04bdcd24c55c6c9a899054/ClientRuntime/package.json) | [`703faac`](https://github.com/gonglei007/GGFramework-GGClient/commit/703faac42bb6dea53b04bdcd24c55c6c9a899054) | 直接安装 · `runtime-v0.1.1` |
 | GGClient ClientStartup | `com.gonglei.ggframework.ggclient.startup` | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGClient/blob/7c3f47e9ca44938930c9030b869ed7c4409cc77c/ClientStartup/package.json) | [`7c3f47e`](https://github.com/gonglei007/GGFramework-GGClient/commit/7c3f47e9ca44938930c9030b869ed7c4409cc77c) | 直接安装 |
 | GGData Config | `com.gonglei.ggframework.ggdata.config` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGData/blob/594e914e028749bb8a80cf11234a88ebeee1644b/Config/package.json) | [`594e914`](https://github.com/gonglei007/GGFramework-GGData/commit/594e914e028749bb8a80cf11234a88ebeee1644b) | 直接安装 · `config-v0.1.0-preview.1` |
 | GGHotUpdate | `com.gonglei.ggframework.gghotupdate` | [`0.1.0-preview.7`](https://github.com/gonglei007/GGFramework-GGResource/blob/a7ff7c0b4bde756c85f065773a21b909b5128368/HotUpdate/package.json) | [`a7ff7c0`](https://github.com/gonglei007/GGFramework-GGResource/commit/a7ff7c0b4bde756c85f065773a21b909b5128368) | 直接安装 · `hotupdate-v0.1.0-preview.7` |
@@ -226,13 +228,13 @@ Git 包的解析版本取自锁定提交中的 `package.json`。版本链接指�
 | GGLua | `com.gonglei.ggframework.gglua` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGResource/blob/d97ea7c9b07ff9c4986b860cd9be0573340a65f5/Lua/package.json) | [`d97ea7c`](https://github.com/gonglei007/GGFramework-GGResource/commit/d97ea7c9b07ff9c4986b860cd9be0573340a65f5) | 直接安装 · `lua-v0.1.0-preview.1` |
 | GGNetwork HttpDNS | `com.gonglei.ggframework.ggnetwork.httpdns` | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGNetwork/blob/35d90b2221ff6f0fc2bf077672cc417347040cf1/HttpDNS/package.json) | [`35d90b2`](https://github.com/gonglei007/GGFramework-GGNetwork/commit/35d90b2221ff6f0fc2bf077672cc417347040cf1) | 直接安装 |
 | GGNetwork Transport | `com.gonglei.ggframework.ggnetwork.transport` | [`0.1.0-preview.6`](https://github.com/gonglei007/GGFramework-GGNetwork/blob/87067bb990c117f3ac656421df4d5353e82c03c8/Transport/package.json) | [`87067bb`](https://github.com/gonglei007/GGFramework-GGNetwork/commit/87067bb990c117f3ac656421df4d5353e82c03c8) | 直接安装 · `transport-v0.1.0-preview.6` |
-| GGNetwork WebSocket | `com.gonglei.ggframework.ggnetwork.websocket` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGNetwork/blob/faaf563ac508046e2b88c02e8c33be65392bfa4e/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket/package.json) | [`faaf563`](https://github.com/gonglei007/GGFramework-GGNetwork/commit/faaf563ac508046e2b88c02e8c33be65392bfa4e) | 直接安装 |
+| GGNetwork WebSocket | `com.gonglei.ggframework.ggnetwork.websocket` | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGNetwork/blob/f4d6a4f0d26e77d4a8e1508ea1c363fe71b2027c/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket/package.json) | [`f4d6a4f`](https://github.com/gonglei007/GGFramework-GGNetwork/commit/f4d6a4f0d26e77d4a8e1508ea1c363fe71b2027c) | 直接安装 · `websocket-v0.1.0-preview.2` |
 | GGRendering Effects | `com.gonglei.ggframework.ggrendering.effects` | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGRendering/blob/1d0365a98800b71782f2237b720e64a0d61dd93b/Effects/package.json) | [`1d0365a`](https://github.com/gonglei007/GGFramework-GGRendering/commit/1d0365a98800b71782f2237b720e64a0d61dd93b) | 直接安装 |
 | GGResource Groups | `com.gonglei.ggframework.ggresource.groups` | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGResource/blob/0050ea65f884653c3aaff5157ebef7075a422f11/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/package.json) | [`0050ea6`](https://github.com/gonglei007/GGFramework-GGResource/commit/0050ea65f884653c3aaff5157ebef7075a422f11) | 直接安装 · `groups-v0.1.0-preview.2` |
 | GGResource Native AssetBundles | `com.gonglei.ggframework.ggresource.nativebundles` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGResource/blob/666856737c5a4653ebd8dcea181aae4edcd69c79/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles/package.json) | [`6668567`](https://github.com/gonglei007/GGFramework-GGResource/commit/666856737c5a4653ebd8dcea181aae4edcd69c79) | 直接安装 |
 | GGResource Version Store | `com.gonglei.ggframework.ggresource.versioning` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGResource/blob/fb82f48dd87934ad800cc98716f3bf1b920df46a/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning/package.json) | [`fb82f48`](https://github.com/gonglei007/GGFramework-GGResource/commit/fb82f48dd87934ad800cc98716f3bf1b920df46a) | 直接安装 |
-| GGUI UGUI/TMP | `com.gonglei.ggframework.ggui.ugui` | [`0.1.0-preview.4`](https://github.com/gonglei007/GGFramework-GGUI/blob/e9fd344bde99ac684ffe63c7fc21e8a278a23066/UGUI/package.json) | [`e9fd344`](https://github.com/gonglei007/GGFramework-GGUI/commit/e9fd344bde99ac684ffe63c7fc21e8a278a23066) | 直接安装 |
-| GGUser Auth | `com.gonglei.ggframework.gguser.auth` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGUser/blob/26f93c5918e0f31f1af9fa39984c61cb039e7f1f/GGUser/Packages/com.gonglei.ggframework.gguser.auth/package.json) | [`26f93c5`](https://github.com/gonglei007/GGFramework-GGUser/commit/26f93c5918e0f31f1af9fa39984c61cb039e7f1f) | 直接安装 |
+| GGUI UGUI/TMP | `com.gonglei.ggframework.ggui.ugui` | [`0.1.0-preview.5`](https://github.com/gonglei007/GGFramework-GGUI/blob/8ca1383823b0522ab19b1502cdda74c74010faa7/UGUI/package.json) | [`8ca1383`](https://github.com/gonglei007/GGFramework-GGUI/commit/8ca1383823b0522ab19b1502cdda74c74010faa7) | 直接安装 · `ugui-v0.1.0-preview.5` |
+| GGUser Auth | `com.gonglei.ggframework.gguser.auth` | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGUser/blob/4df2197c328b332e8284fe81cc05e97a19dd44b5/GGUser/Packages/com.gonglei.ggframework.gguser.auth/package.json) | [`4df2197`](https://github.com/gonglei007/GGFramework-GGUser/commit/4df2197c328b332e8284fe81cc05e97a19dd44b5) | 直接安装 · `auth-v0.1.0-preview.2` |
 | GGUser GGNetwork 认证适配 | `com.gonglei.ggframework.gguser.auth.ggnetwork` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGUser/blob/26f93c5918e0f31f1af9fa39984c61cb039e7f1f/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork/package.json) | [`26f93c5`](https://github.com/gonglei007/GGFramework-GGUser/commit/26f93c5918e0f31f1af9fa39984c61cb039e7f1f) | 直接安装 |
 | GGUser Channels | `com.gonglei.ggframework.gguser.channels` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGUser/blob/f30d0c8ce2b3c7e17995469e65a0a0c2ee6957b7/GGUser/Packages/com.gonglei.ggframework.gguser.channels/package.json) | [`f30d0c8`](https://github.com/gonglei007/GGFramework-GGUser/commit/f30d0c8ce2b3c7e17995469e65a0a0c2ee6957b7) | 直接安装 |
 | GGUser 可选启动适配 | `com.gonglei.ggframework.gguser.startup` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGUser/blob/a6ace652db0fbdc1a70ddab696833a858312f079/Startup/package.json) | [`a6ace65`](https://github.com/gonglei007/GGFramework-GGUser/commit/a6ace652db0fbdc1a70ddab696833a858312f079) | 直接安装 |
@@ -240,7 +242,7 @@ Git 包的解析版本取自锁定提交中的 `package.json`。版本链接指�
 
 ### I1 资源生命周期验收
 
-[Demo 4416f0b](https://github.com/gonglei007/GGFramework-Demo/blob/4416f0baf4b4e90646ffb2f69621fdee83a5c409/documents/showcase-verification.md#i1-06-资源生命周期验收) 在 Unity 6000.7.0f1 通过全部 7 项条件。[实际 Unity 作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50647533782/job/156281596144)与独立克隆的测试名和断言一致。上表记录最后修改锁文件的提交 `48d57f3`，后续接线与补测沿用这一份锁。下表只列出本轮直接参与资源管理的包。
+[Demo 4416f0b](https://github.com/gonglei007/GGFramework-Demo/blob/4416f0baf4b4e90646ffb2f69621fdee83a5c409/documents/showcase-verification.md#i1-06-资源生命周期验收) 在 Unity 6000.7.0f1 通过全部 7 项条件。[实际 Unity 作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50647533782/job/156281596144)与独立克隆的测试名和断言一致。下表保留当时的资源管理验收快照（依赖锁 `48d57f3`）。当前 Demo 版本见上方自动生成的矩阵。
 
 | 运行时职责 | Demo 实际解析 | 验收结果 |
 | --- | --- | --- |

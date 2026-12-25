@@ -23,7 +23,7 @@ const packageLabels = {
   'ggui.ugui': ['GGUI UGUI/TMP', 'UIHost · UISystem'],
   'ggrendering.effects': ['GGRendering Effects', 'EffectPrefabLease'],
   'ggclient.startup': ['GGClient ClientStartup', 'StartupFlow'],
-  'ggclient.runtime': ['GGClient ClientRuntime', 'GameClient · ClientScope'],
+  'ggclient.runtime': ['GGClient ClientRuntime', 'GameClient · IClientContext · ClientScope'],
   'ggclient.flow': ['GGClient ClientFlow', 'ClientFlow'],
   'ggclient.recovery': ['GGClient ClientRecovery', 'ClientRecovery · RetryPolicy'],
   'ggnetwork.transport': ['GGNetwork Transport', 'RawHttpClient · FileDownloadClient · RangeTransport'],

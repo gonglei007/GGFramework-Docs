@@ -3,6 +3,8 @@
 > 本文用可视化图呈现 GGFramework 的**分层架构**、**Phase 2 接线进度（已完成）**与 **Core 单一源引用约束**。
 > 现状 / 目标的**逐仓库依赖图**与版本矩阵见 [模块依赖图与版本矩阵](dependency-graph.md)；文字方案见 [整体技术方案](technical-solution.md)。
 
+> [运行时所有权与迟到回调](runtime-paths.md#谁能结束一次操作) · [四项 P0 验收](../roadmap/p0-lifecycle-verification.md)
+
 ---
 
 ## 1. 分层架构总览（目标态）

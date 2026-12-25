@@ -84,7 +84,7 @@ Demo 的 **Play Showcase** 和 Windows Player 默认入口都打开 `ClientStart
 
 阶段用 `TryOwn` 登记资源。当前尝试成功后，宿主用 `TryTakeHandoff` 领取一次性交接，加载大厅并转交数据与释放责任。场景加载失败由宿主释放交接，大厅接管后在卸载时释放。联机大厅复用会话读取受保护资料。取消或失败会释放本次尝试的资源，旧代次的异步结果无法推进重试。[启动依赖与分支图](dependency-graph.md#clientstartup-的依赖与启动流程)
 
-大厅在 ClientRuntime 中依次注册资源、界面与网络模块。交接对象登记在 `GameClient.Session`。换账号先尝试登出，再释放旧会话与场景。重启和退出还会逆序清理客户端模块。ClientFlow 在新场景准备成功前保留旧场景。ClientRecovery 合并同类恢复请求，资料读取遇到 503 可有限重试，认证失效时由 GGUser 和宿主处理重新登录。[运行期接入](https://github.com/gonglei007/GGFramework-GGClient/blob/runtime-v0.1.0-preview.1/Validation/README.md) · [Demo 操作步骤](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md#运行切场与恢复)
+大厅在 ClientRuntime 中依次注册资源、界面与网络模块。交接对象通过 `GameClient.SessionContext.Own` 登记。根与会话由 GameClient 统一释放，调用者可独立释放自己创建的子作用域。换账号先尝试登出，再释放旧会话与场景。重启和退出还会逆序清理客户端模块。ClientFlow 在新场景准备成功前保留旧场景。ClientRecovery 合并同类恢复请求，资料读取遇到 503 可有限重试，认证失效时由 GGUser 和宿主处理重新登录。[运行期接入](https://github.com/gonglei007/GGFramework-GGClient/blob/runtime-v0.1.0-preview.1/Validation/README.md) · [Demo 操作步骤](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md#运行切场与恢复)
 
 在[四类资源作用域](https://github.com/gonglei007/GGFramework-Demo/blob/f5d3a9b5ee4392d4401a6b55e33e6184e1395d17/documents/client-startup-showcase.md#四类资源作用域)中，`ClientScope.Own` 持有 Groups 句柄。资源模块与客户端一起退出，`GameClient.Session` 在换账号时替换。GGUI 可见页使用会话子作用域，场景使用 `ClientFlow` 提供的候选作用域。准备成功后候选成为当前场景，失败或取消时原场景保持可用。当前页、当前会话和全局模块共用一枚徽标。进入训练场后徽标持有数为 4，准备下一场景时为 5，失败后恢复到 4，退出账号并留在大厅后为 3。[操作和测试记录](https://github.com/gonglei007/GGFramework-Demo/blob/f5d3a9b5ee4392d4401a6b55e33e6184e1395d17/documents/showcase-verification.md#i1-05-四类资源作用域)
 

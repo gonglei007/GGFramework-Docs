@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "repository": "gonglei007/GGFramework-GGUI",
+  "commit": "8337ab8d66e2a807f560fa1ec322450d9e9be29f",
+  "unityVersion": "6000.7.0f1",
+  "result": "Passed",
+  "stages": [
+    {
+      "name": "ui-editmode",
+      "startedUtc": "2026-12-25T13:02:19.7951251+00:00",
+      "finishedUtc": "2026-12-25T13:11:24.1713318+00:00",
+      "exitCode": 0,
+      "mode": "nunit",
+      "graphicsEnabled": false,
+      "testPlatform": "EditMode",
+      "reports": [
+        {
+          "kind": "nunit",
+          "total": 33,
+          "passed": 33,
+          "failed": 0,
+          "skipped": 0,
+          "inconclusive": 0,
+          "cases": [
+            {
+              "name": "GGUI.Tests.EditMode.GMappingPathInfoParserTests.Parse_IsCaseInsensitive_OnQuery",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.GMappingPathInfoParserTests.Parse_MultiplePublishedBundles_MapsEachAssetToItsOwnBundle",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.GMappingPathInfoParserTests.Parse_PreservesQueriedPathCasingInAssetName",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.GMappingPathInfoParserTests.Parse_PublishedAsset_ReturnsBundleNameAndQueriedPath",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.GMappingPathInfoParserTests.Parse_UnknownPath_ReturnsNull",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.GMappingPathInfoParserTests.Parse_UnpublishedBundleAsset_ReturnsNull",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.LocalPackagesCompilationTests.VendoredEditorScriptsAreCompiledOnlyInEditor",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.ResourceModelTests.ResourceItem_Ctor_AssignsFieldsAndDefaults",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.ResourceModelTests.ResourceItem_PrioritySemantics_ArePreserved",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.ResourceModelTests.ResourceObject_Ctor_AllowsNullAsset",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.ResourceModelTests.ResourceObject_Ctor_AssignsFields",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.ResourceModelTests.ResourceSystemTag_EnumMembers_AreStable",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.UguiDemoTests.DemoSceneRunsTheFrameworkFlowInPlayMode",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.UguiDemoTests.NamedAnimationTemplateIsCopiedToTheTarget",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.UguiDemoTests.SingleDialogButtonCentersWithoutLosingItsWidth",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.UILayerManagementTests.DeferredWindowUsesThePrefabSourceAndReturnsViewLeaseOnDestroy",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.UILayerManagementTests.EqualCanvasOrderUsesSiblingOrderAndRespondsToReordering",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.UILayerManagementTests.ExistingLayerGroupsAndNewPanelsAreNormalizedOnCreate",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.UILayerManagementTests.FailedDialogLayoutCancelsOnceAndNextDialogStillAcceptsInput",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.UILayerManagementTests.KeepingPreviousPageVisibleKeepsItsWindowsUntilDismissed",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.UILayerManagementTests.LargeWidgetDepthsKeepRaycastOrderAlignedWithPanelOrder",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.UILayerManagementTests.MissingDialogCancelsEvenWhenOnlyYesWasRequested",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.UILayerManagementTests.ModalFocusFollowsCanvasOrderAndReturnsToLowerScopeAfterClose",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.UILayerManagementTests.MoreThanOneHundredInactivePanelsDoNotCrossTheNextLayer",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.UILayerManagementTests.NonOverrideCanvasInheritsParentSortingOrder",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.UILayerManagementTests.PrefabPanelsStayWithinTheirLayerAndKeepRelativeDepth",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.UILayerManagementTests.PresentingCurrentPageIsIdempotent(True)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.UILayerManagementTests.PresentingCurrentPageIsIdempotent(False)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.UILayerManagementTests.PresentingPageAlreadyInStackUnwindsAndCleansIntermediateWindows",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.UILayerManagementTests.SeparateRootCanvasesRespectCameraDepthOrOverlayPriority(False)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.UILayerManagementTests.SeparateRootCanvasesRespectCameraDepthOrOverlayPriority(True)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.UILayerManagementTests.SwitchingPagesClosesOwnedOverlaysAndKeepsGlobalWindows",
+              "result": "Passed"
+            },
+            {
+              "name": "GGUI.Tests.EditMode.UILayerManagementTests.TabCyclesOnlyInsideTheVisuallyTopCanvas",
+              "result": "Passed"
+            }
+          ],
+          "rawReportSha256": "0175b8cf383b2515761ebc65d3933886e79c3fb2fd7b3ee48e80484f73cf1cc0"
+        }
+      ],
+      "producedFiles": []
+    }
+  ],
+  "environment": {
+    "batchmode": true,
+    "architecture": "X64",
+    "os": "Microsoft Windows 10.0.26300",
+    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf"
+  }
+}

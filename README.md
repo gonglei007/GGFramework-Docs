@@ -160,25 +160,25 @@ flowchart TB
         F2["ggresource.loading<br/>0.1.0<br/>GroupedAssetLoader"]:::packageNode
         F3["ggresource.nativebundles<br/>0.1.0-preview.1<br/>NativeBundleLoader"]:::packageNode
         F4["ggresource.versioning<br/>0.1.0-preview.1<br/>BundleVersionStore"]:::packageNode
-        F5["gghotupdate.editor<br/>0.1.0-preview.6<br/>ReleasePublisher"]:::packageNode
-        F6["gghotupdate<br/>0.1.0-preview.6<br/>HotUpdateManager"]:::packageNode
+        F5["gghotupdate.editor<br/>0.1.0-preview.7<br/>ReleasePublisher"]:::packageNode
+        F6["gghotupdate<br/>0.1.0-preview.7<br/>HotUpdateManager"]:::packageNode
         F7["gglua<br/>0.1.0-preview.1<br/>LuaPatches"]:::packageNode
         F27["GGResource 完整工程"]:::hostNode
     end
     subgraph Repo2["GGFramework-GGNetwork"]
         F8["ggnetwork.outbox<br/>0.1.0-preview.1<br/>DurableOutbox"]:::packageNode
-        F9["ggnetwork.websocket<br/>0.1.0-preview.1<br/>WebSocketPomeloClient"]:::packageNode
+        F9["ggnetwork.websocket<br/>0.1.0-preview.2<br/>WebSocketPomeloClient"]:::packageNode
         F10["ggnetwork.transport<br/>0.1.0-preview.6<br/>RawHttpClient"]:::packageNode
         F11["ggnetwork.httpdns<br/>0.1.0-preview.2<br/>HttpDnsResolver"]:::packageNode
         F28["GGNetwork 完整工程"]:::hostNode
     end
     subgraph Repo3["GGFramework-GGUI"]
-        F12["ggui.ugui<br/>0.1.0-preview.4<br/>UIHost"]:::packageNode
+        F12["ggui.ugui<br/>0.1.0-preview.5<br/>UIHost"]:::packageNode
         F29["GGUI 完整工程"]:::hostNode
     end
     subgraph Repo4["GGFramework-GGUser"]
         F13["gguser.auth.ggnetwork<br/>0.1.0-preview.1<br/>GGNetworkGameServerTransport"]:::packageNode
-        F14["gguser.auth<br/>0.1.0-preview.1<br/>GameServerSession"]:::packageNode
+        F14["gguser.auth<br/>0.1.0-preview.2<br/>GameServerSession"]:::packageNode
         F15["gguser.channels<br/>0.1.0-preview.1<br/>ChannelSdkSession"]:::packageNode
         F16["gguser.startup<br/>0.1.0-preview.1<br/>GameServerStartup"]:::packageNode
         F17["gguser.session<br/>0.1.0-preview.1<br/>SessionLifecycle"]:::packageNode
@@ -191,7 +191,7 @@ flowchart TB
     subgraph Repo6["GGFramework-GGClient"]
         F19["ggclient.flow<br/>0.1.0-preview.1<br/>ClientFlow"]:::packageNode
         F20["ggclient.recovery<br/>0.1.0-preview.1<br/>ClientRecovery"]:::packageNode
-        F21["ggclient.runtime<br/>0.1.0<br/>GameClient"]:::packageNode
+        F21["ggclient.runtime<br/>0.1.1<br/>GameClient"]:::packageNode
         F22["ggclient.startup<br/>0.1.0-preview.2<br/>StartupFlow"]:::packageNode
     end
     subgraph Repo7["GGFramework-GGAudio"]
@@ -209,11 +209,11 @@ flowchart TB
     F6 --> F4
     F6 --> F10
     F11 -->|"声明 0.1.0-preview.5"| F10
-    F13 --> F14
+    F13 -->|"声明 0.1.0-preview.1"| F14
     F13 -->|"声明 0.1.0-preview.3"| F10
     F15 -->|"声明 0.2.0"| F0
     F16 --> F22
-    F16 --> F14
+    F16 -->|"声明 0.1.0-preview.1"| F14
     F17 -->|"声明 0.4.0-preview.1"| F0
     F18 --> F0
     F19 -->|"声明 0.1.0-preview.1"| F21
@@ -248,7 +248,7 @@ flowchart TB
 
 </details>
 
-ClientRuntime 源码已到 `0.1.0`，ClientFlow、ClientRecovery 的包清单和 Demo 仍使用 `0.1.0-preview.1`。GGHotUpdate、GGHotUpdate.Editor 与 Transport 均已接入 `0.1.0-preview.6`。[版本差异](architecture/framework-inventory.md)
+Demo 已锁定 ClientRuntime `0.1.1`、Auth 和 WebSocket `0.1.0-preview.2`、UGUI/TMP `0.1.0-preview.5`。[四项修复与回归记录](roadmap/p0-lifecycle-verification.md) · [框架声明与实际解析](architecture/framework-inventory.md)
 
 [在线框架依赖图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html#framework-graph-title) · [包与程序集清单](architecture/framework-inventory.md) · [运行时路径与证据](architecture/runtime-paths.md)
 
@@ -280,7 +280,7 @@ ClientRuntime 源码已到 `0.1.0`，ClientFlow、ClientRecovery 的包清单和
 下图按来源仓库分组。**深蓝色**是 Demo 宿主，**浅青色**是框架包。**实线**指向包依赖并标出声明版本，**虚线**指向 Demo 直接安装的包。节点显示实际解析版本、Git 锁定提交和关键接口。Unity 内置包和第三方依赖可在锁文件中查看。
 
 <!-- demo-dependencies:start -->
-锁文件快照 [`622c366`](https://github.com/gonglei007/GGFramework-Demo/blob/622c3666e7114c8f70765b2f5fccaa81176c8724/unity_project/Packages/packages-lock.json)
+锁文件快照 [`9ed3ff2`](https://github.com/gonglei007/GGFramework-Demo/blob/9ed3ff284cf311eac4abd31bdf920e2989ef0c22/unity_project/Packages/packages-lock.json)
 
 ```mermaid
 ---
@@ -306,7 +306,7 @@ flowchart TB
     subgraph Repo3["GGFramework-GGClient"]
         P3["ClientFlow<br/>0.1.0-preview.1 · 655730c<br/>ClientFlow"]:::frameworkPackage
         P4["ClientRecovery<br/>0.1.0-preview.1 · 655730c<br/>ClientRecovery<br/>RetryPolicy"]:::frameworkPackage
-        P5["ClientRuntime<br/>0.1.0-preview.1 · 655730c<br/>GameClient<br/>ClientScope"]:::frameworkPackage
+        P5["ClientRuntime<br/>0.1.1 · 703faac<br/>GameClient<br/>IClientContext<br/>ClientScope"]:::frameworkPackage
         P6["ClientStartup<br/>0.1.0-preview.2 · 7c3f47e<br/>StartupFlow"]:::frameworkPackage
     end
     subgraph Repo4["GGFramework-GGResource"]
@@ -320,16 +320,16 @@ flowchart TB
     subgraph Repo5["GGFramework-GGNetwork"]
         P11["HttpDNS<br/>0.1.0-preview.2 · 35d90b2<br/>HttpDnsResolver"]:::frameworkPackage
         P12["Transport<br/>0.1.0-preview.6 · 87067bb<br/>RawHttpClient<br/>FileDownloadClient<br/>RangeTransport"]:::frameworkPackage
-        P13["WebSocket<br/>0.1.0-preview.1 · faaf563<br/>WebSocketPomeloClient"]:::frameworkPackage
+        P13["WebSocket<br/>0.1.0-preview.2 · f4d6a4f<br/>WebSocketPomeloClient"]:::frameworkPackage
     end
     subgraph Repo6["GGFramework-GGRendering"]
         P14["Effects<br/>0.1.0-preview.2 · 1d0365a<br/>EffectPrefabLease"]:::frameworkPackage
     end
     subgraph Repo7["GGFramework-GGUI"]
-        P18["UGUI/TMP<br/>0.1.0-preview.4 · e9fd344<br/>UIHost<br/>UISystem"]:::frameworkPackage
+        P18["UGUI/TMP<br/>0.1.0-preview.5 · 8ca1383<br/>UIHost<br/>UISystem"]:::frameworkPackage
     end
     subgraph Repo8["GGFramework-GGUser"]
-        P19["Auth<br/>0.1.0-preview.1 · 26f93c5<br/>GameServerSession<br/>IGameServerTransport"]:::frameworkPackage
+        P19["Auth<br/>0.1.0-preview.2 · 4df2197<br/>GameServerSession<br/>IGameServerTransport"]:::frameworkPackage
         P20["GGNetwork 认证适配<br/>0.1.0-preview.1 · 26f93c5<br/>GGNetworkGameServerTransport"]:::frameworkPackage
         P21["Channels<br/>0.1.0-preview.1 · f30d0c8<br/>ChannelSdkSession"]:::frameworkPackage
         P22["可选启动适配<br/>0.1.0-preview.1 · a6ace65<br/>GameServerStartup"]:::frameworkPackage
