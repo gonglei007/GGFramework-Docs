@@ -100,6 +100,36 @@ graph TD
 
 ### 热更新与 Lua 补丁
 
+#### preview.6 受保护发布、撤回与启动确认
+
+[preview.6](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-v0.1.0-preview.6) 在统一激活流程外增加发布授权和启动保护。原有构造函数继续支持普通双向回滚。生产接入使用带 ReleaseProtection 的构造函数、独立持久根目录和 protected.json。下方 preview.5 双图仍描述基础提交过程。详见[接入与值班手册](https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.6/documents/protected-release.md)和 [Demo 验收步骤](https://github.com/gonglei007/GGFramework-Demo/blob/ad572f9acc187cb2e098aae39096bf29c6e44512/documents/hot-release.md#preview6-生产保护验证)。
+
+```mermaid
+flowchart TD
+    A[校验目标客户端与完整分组] --> B[签发绑定平台和渠道的授权]
+    B --> C[按条件切换 protected.json]
+    C --> D{签名、期限和序号有效吗}
+    D -->|否| E[拒绝入口并上报]
+    D -->|是| F[持久保存序号和累计撤回名单]
+    F --> G[关闭已撤回运行时并复核本地授权]
+    G --> H{命中灰度且版本可用吗}
+    H -->|否| I[保留获准的健康内容或进入修复]
+    H -->|是| J[统一下载与候选内容校验]
+    J --> K[记录本次未确认启动]
+    K --> L[构建隔离运行时并提交选择记录]
+    L --> M{关键业务是否就绪}
+    M -->|是| N[ConfirmHealthy 确认健康]
+    M -->|异常退出| O{下次启动是否达到失败阈值}
+    O -->|是| P[隔离该套并复验上一套]
+    O -->|否| K
+    P --> I
+```
+
+- **普通回滚**　允许切回仍受信任的上一套。线上回滚也应提高发布序号。
+- **紧急撤回**　在新的授权中列出受影响的版本集 ID。已收到撤回的客户端在离线、旧备份和手动回滚路径中都拒绝这些版本。断网期间从未收到撤回的设备仍受已缓存授权的有效期约束。
+- **连续启动失败**　默认两次未确认后，在下一次打开时隔离该套。业务明确正常中止时可调用 AbandonStartup。若无法找到健康内容，由宿主提供安全基础版本或修复页面。
+- **验收**　检查回环签名、弱网和进程退出回归，再用可信作业输出的入口摘要逐镜像核验预发 CDN。在 Android 真机确认强杀重启、切网、低磁盘和 Lua 业务结果。APK 构建仅提供静态证据。
+
 #### preview.5 候选安装与回滚持久化
 
 preview.5 沿用 preview.4 的版本集和跨组提交模型。当线上版本集确认回退时，框架会补写选择记录，启动时回收未提交的候选目录，并区分下载停滞与持续传输。下方的[架构图](#统一热更新架构图)、[原理图](#热更新原理图)和[交互演示](#preview5-热更新交互演示)均对应 preview.5，旧图收在原理图后的历史对照中。
