@@ -252,7 +252,7 @@ ClientRuntime 源码已到 `0.1.0`，ClientFlow、ClientRecovery 的包清单和
 
 [在线框架依赖图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html#framework-graph-title) · [包与程序集清单](architecture/framework-inventory.md) · [运行时路径与证据](architecture/runtime-paths.md)
 
-**[统一热更新与整体回滚](architecture/architecture-diagram.md#热更新与-lua-补丁)**　[preview.6 生产保护流程](architecture/architecture-diagram.md#preview6-受保护发布撤回与启动确认)说明签名验证、紧急撤回和连续启动失败隔离。GGHotUpdate preview.5 的[统一热更新架构图](architecture/architecture-diagram.md#统一热更新架构图)展示分组发布、候选目录清理和跨组提交。[热更新原理图](architecture/architecture-diagram.md#热更新原理图)以 v1 → v2 升级为例，解释[临时回退](architecture/architecture-diagram.md#preview5-候选安装与回滚持久化)后，为什么业务运行 v1，重启却可能回到 v2。
+**[统一热更新与整体回滚](architecture/architecture-diagram.md#热更新与-lua-补丁)**　[preview.7 启动恢复](architecture/architecture-diagram.md#preview7-启动恢复)展示按版本隔离、撤回重放与健康回退目标。[preview.6 生产保护流程](architecture/architecture-diagram.md#preview6-受保护发布撤回与启动确认)说明签名验证、紧急撤回和连续启动失败隔离。GGHotUpdate preview.5 的[统一热更新架构图](architecture/architecture-diagram.md#统一热更新架构图)展示分组发布、候选目录清理和跨组提交。[热更新原理图](architecture/architecture-diagram.md#热更新原理图)以 v1 → v2 升级为例，解释[临时回退](architecture/architecture-diagram.md#preview5-候选安装与回滚持久化)后，为什么业务运行 v1，重启却可能回到 v2。
 
 <p align="center">
   <a href="https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html"><img src="images/hot-update-mobile.png" width="440" alt="GGHotUpdate preview.5 启动恢复，比较临时回退和持久化后的运行时与磁盘选择。点击进入交互演示"></a>
@@ -280,7 +280,7 @@ ClientRuntime 源码已到 `0.1.0`，ClientFlow、ClientRecovery 的包清单和
 下图按来源仓库分组。**深蓝色**是 Demo 宿主，**浅青色**是框架包。**实线**指向包依赖并标出声明版本，**虚线**指向 Demo 直接安装的包。节点显示实际解析版本、Git 锁定提交和关键接口。Unity 内置包和第三方依赖可在锁文件中查看。
 
 <!-- demo-dependencies:start -->
-锁文件快照 [`ad572f9`](https://github.com/gonglei007/GGFramework-Demo/blob/ad572f9acc187cb2e098aae39096bf29c6e44512/unity_project/Packages/packages-lock.json)
+锁文件快照 [`622c366`](https://github.com/gonglei007/GGFramework-Demo/blob/622c3666e7114c8f70765b2f5fccaa81176c8724/unity_project/Packages/packages-lock.json)
 
 ```mermaid
 ---
@@ -310,8 +310,8 @@ flowchart TB
         P6["ClientStartup<br/>0.1.0-preview.2 · 7c3f47e<br/>StartupFlow"]:::frameworkPackage
     end
     subgraph Repo4["GGFramework-GGResource"]
-        P8["GGHotUpdate<br/>0.1.0-preview.6 · 3091cf2<br/>HotUpdateManager<br/>UpdateClient"]:::frameworkPackage
-        P9["GGHotUpdate.Editor<br/>0.1.0-preview.6 · 3091cf2<br/>ReleasePublisher"]:::frameworkPackage
+        P8["GGHotUpdate<br/>0.1.0-preview.7 · a7ff7c0<br/>HotUpdateManager<br/>UpdateClient"]:::frameworkPackage
+        P9["GGHotUpdate.Editor<br/>0.1.0-preview.7 · a7ff7c0<br/>ReleasePublisher"]:::frameworkPackage
         P10["GGLua<br/>0.1.0-preview.1 · d97ea7c<br/>LuaPatches<br/>LuaPatchSession"]:::frameworkPackage
         P15["Groups<br/>0.1.0-preview.2 · 0050ea6<br/>FindAsset<br/>AcquireAsset"]:::frameworkPackage
         P16["Native AssetBundles<br/>0.1.0-preview.1 · 6668567<br/>NativeBundleLoader"]:::frameworkPackage
@@ -351,7 +351,7 @@ flowchart TB
     P8 -->|"0.1.0-preview.6"| P12
     P8 -->|"0.1.0-preview.1"| P17
     Demo -.-> P9
-    P9 -->|"0.1.0-preview.6"| P8
+    P9 -->|"0.1.0-preview.7"| P8
     Demo -.-> P10
     Demo -.-> P11
     P11 -->|"0.1.0-preview.5"| P12

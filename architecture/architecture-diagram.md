@@ -108,6 +108,43 @@ graph TD
 
 ### 热更新与 Lua 补丁
 
+#### preview.7 启动恢复
+
+[GGHotUpdate](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-v0.1.0-preview.7) 与 [GGHotUpdate.Editor](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-editor-v0.1.0-preview.7) 0.1.0-preview.7 已发布。[Demo 验收指南](https://github.com/gonglei007/GGFramework-Demo/blob/622c3666e7114c8f70765b2f5fccaa81176c8724/documents/hot-release.md#preview7-生产保护验证)使用两个 Git 标签，均锁定到 `a7ff7c0`。[升级与撤回手册](https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.7/documents/protected-release.md#preview7-启动与恢复)说明 preview.6 安全日志迁移和离线边界。安装目录由选择记录引用，健康标识不代替内容完整性、授权和兼容性检查。
+
+```mermaid
+flowchart TD
+    A["打开受保护根目录"] --> B{"有未提交的撤回决定吗"}
+    B -->|有| C["校验并重放撤回，提交主日志"]
+    C -->|失败| X["停止受保护启动，进入包内修复"]
+    B -->|无| D["按版本累计上次未确认尝试"]
+    C -->|成功| D
+    D --> E["隔离达到阈值的版本，校验远端授权"]
+    E -->|新增撤回| F["禁用版本，先写撤回意图再写主日志"]
+    F -->|写入失败| X
+    F -->|成功| G["复验本地选择和允许回退的副本"]
+    E -->|可信授权| G
+    E -->|传输超时或允许离线时命中过时边缘| G
+    E -->|签名错误或序号冲突| X
+    G --> H{"选择可执行的内容"}
+    H -->|没有合规内容| X
+    H -->|同一内容续签| I["原子替换授权，保留现有运行时"]
+    H -->|新候选| J["记录候选的启动尝试，保留最近健康副本"]
+    H -->|离线缓存| K["启动已复验的本地副本"]
+    J --> L["初始化配置、Bundle、Lua 并提交"]
+    L --> M{"业务启动结果"}
+    K --> M
+    I --> M
+    M -->|就绪| N["ConfirmHealthy 只清除本版本失败记录"]
+    M -->|用户取消或认证拒绝| O["AbandonStartup 放弃本次尝试"]
+    M -->|未确认退出| A
+```
+
+- **提交前退出**　若 v2 工厂崩溃，下次先恢复 v1 不会重置 v2 失败记录。按默认阈值连续失败两次后，第三次禁止进入 v2 工厂。
+- **连续换版**　v1 和 v2 依次确认。撤回 v2 时先复验 v1，再安装 v3。若 v3 也被隔离，仍可恢复未过期且未被撤回的 v1。若没有合规副本，宿主应提供修复页或包内安全版本。
+- **离线边界**　旧边缘授权不能降低已见序号。仅在允许离线的业务里配置 RestoreOnStaleGrant。设备无法写入任何状态又断电时，应要求重新联网确认。撤回无法通知始终断网的设备。
+- **验证分工**　GGResource 的跨进程测试覆盖工厂中断和 preview.6 日志迁移。Demo 在 Editor 和 Windows Player 分别要求 85 条 Release 断言。Android APK 静态检查、真机运行和真实 CDN 演练分别记录。
+
 #### preview.6 受保护发布、撤回与启动确认
 
 [preview.6](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-v0.1.0-preview.6) 在统一激活流程外增加发布授权和启动保护。原有构造函数继续支持普通双向回滚。生产接入使用带 ReleaseProtection 的构造函数、独立持久根目录和 protected.json。下方 preview.5 双图仍描述基础提交过程。详见[接入与值班手册](https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.6/documents/protected-release.md)和 [Demo 验收步骤](https://github.com/gonglei007/GGFramework-Demo/blob/ad572f9acc187cb2e098aae39096bf29c6e44512/documents/hot-release.md#preview6-生产保护验证)。
