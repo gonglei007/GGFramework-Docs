@@ -73,11 +73,12 @@ Core 主包的引用示例。选用目标工程在下表声明的版本：
 flowchart LR
     Demo["Demo · HTTP 网络回环体验"]
     Dns["HttpDNS UPM 0.1.0-preview.2"]
-    Transport["Transport UPM 0.1.0-preview.5<br/>RawHttpClient"]
+    Transport["Transport UPM 0.1.0-preview.6<br/>RawHttpClient / RangeTransport"]
     Legacy["完整 GGNetwork 工程<br/>HTTPDNSSystem 兼容入口"]
     Demo -->|"直接固定到 35d90b2"| Dns
-    Demo -->|"直接固定到 c988306"| Transport
-    Dns -->|"包依赖 · 发送解析请求"| Transport
+    Demo -->|"直接固定到 87067bb"| Transport
+    Dns -->|"声明 preview.5 · 发送解析请求"| Transport
+    Hot["GGHotUpdate preview.6"] -->|"声明 preview.6 · 断点续传"| Transport
     Legacy -.->|"复用解析器源码"| Dns
 ```
 
@@ -130,6 +131,8 @@ flowchart LR
 ClientStartup 依赖 Core，负责编排阶段、报告进度、取消和隔离旧尝试。Demo 的启动场景读取 JSON 配置，通过适配器调用 GGNetwork 和 GGResource。每次尝试使用独立的临时版本目录。默认使用回环服务，正常启动读取 v2，启用回退时可在 v3 校验失败后读取本次已安装的 v1。[GGClient 启动流程](https://github.com/gonglei007/GGFramework-GGClient) · [ClientStartup 发布](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.2) · [Demo 配置说明](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md#配置启动体验)
 
 当前 Demo 锁定 ClientStartup `0.1.0-preview.2` 开发提交 `7c3f47e`。调用方领取启动资源后把数据和释放责任交给大厅。公开安装可选 [preview.2](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.2)，保留 [preview.1 回退基线](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.1)。 [开发快照 API](https://github.com/gonglei007/GGFramework-GGClient/blob/7c3f47e9ca44938930c9030b869ed7c4409cc77c/ClientStartup/README.md)
+
+框架的 [ClientRuntime 0.1.0](https://github.com/gonglei007/GGFramework-GGClient/tree/c5062c0c3db747e3c236b3f1ca73eba2f70c8fcd/ClientRuntime) 已增加任务与播放作用域。上图展示 Demo 的预览版接线。
 
 Demo 分别使用 [`runtime-v0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/runtime-v0.1.0-preview.1)、[`flow-v0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/flow-v0.1.0-preview.1)、[`recovery-v0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/recovery-v0.1.0-preview.1)，三个标签均解析到 [`655730c`](https://github.com/gonglei007/GGFramework-GGClient/commit/655730ce3577d6776933671047d7cf565349e41f)。ClientRuntime 只依赖 Core，按需加入 ClientFlow 和 ClientRecovery。宿主在运行时连接 Startup 与 Runtime，两个包彼此独立。[安装指南](https://github.com/gonglei007/GGFramework-GGClient/blob/runtime-v0.1.0-preview.1/Validation/README.md) · [大厅体验](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md#运行切场与恢复)
 

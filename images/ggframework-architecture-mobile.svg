@@ -1,1 +1,102 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1248" viewBox="0 0 720 1248" font-family="Arial, Microsoft YaHei, sans-serif"><title>GGFramework 总体架构 · 分层总览</title><rect x="0" y="0" width="720" height="1248" rx="0" fill="#f2f6fb" stroke="none" stroke-width="1.5"/><rect x="0" y="0" width="720" height="108" rx="0" fill="#112c49" stroke="none" stroke-width="1.5"/><path d="M33 55l31 16 31 -16M33 68l31 16 31 -16" fill="none" stroke="#57d7be" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 41l31 -16 31 16 -31 16Z" fill="#97ccff" stroke="#97ccff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="120" y="70" font-size="47" fill="white" font-weight="700" text-anchor="start">GGFramework</text><text x="685" y="69" font-size="42" fill="white" font-weight="700" text-anchor="end">总体架构</text><text x="32" y="155" font-size="26" fill="#1455c4" font-weight="700" text-anchor="start">01</text><text x="78" y="155" font-size="28" fill="#112c49" font-weight="700" text-anchor="start">应用层</text><text x="688" y="155" font-size="22" fill="#38526b" font-weight="400" text-anchor="end">由宿主选择并组合模块</text><rect x="32" y="174" width="656" height="102" rx="16" fill="white" stroke="#c9d8eb" stroke-width="1.5"/><path d="M360 194v62" fill="none" stroke="#d1dfee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="196" y="215" font-size="27" fill="#112c49" font-weight="700" text-anchor="middle">GGFramework-Demo</text><text x="196" y="253" font-size="22" fill="#38526b" font-weight="400" text-anchor="middle">默认从 ClientStartup 启动</text><text x="524" y="215" font-size="27" fill="#112c49" font-weight="700" text-anchor="middle">游戏项目</text><text x="524" y="253" font-size="22" fill="#38526b" font-weight="400" text-anchor="middle">按需接入独立 UPM 包</text><path d="M360 283v29m-10 -10l10 10 10 -10" fill="none" stroke="#5b83af" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="346" font-size="26" fill="#007567" font-weight="700" text-anchor="start">02</text><text x="78" y="346" font-size="28" fill="#112c49" font-weight="700" text-anchor="start">功能模块层</text><text x="688" y="346" font-size="22" fill="#38526b" font-weight="400" text-anchor="end">跨模块调用由宿主或适配包连接</text><rect x="32" y="367" width="656" height="126" rx="16" fill="#dcf4ef" stroke="#9dcfc7" stroke-width="1.5"/><text x="53" y="405" font-size="31" fill="#007567" font-weight="700" text-anchor="start">GGClient</text><text x="667" y="403" font-size="23" fill="#112c49" font-weight="500" text-anchor="end">启动、运行期、流程切换与恢复</text><path d="M54 420H666" fill="none" stroke="#acd8cf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="54" y="450" font-size="23" fill="#007567" font-weight="700" text-anchor="start">离线</text><text x="122" y="450" font-size="23" fill="#112c49" font-weight="400" text-anchor="start">Core + ClientStartup 即可启动</text><text x="54" y="480" font-size="23" fill="#007567" font-weight="700" text-anchor="start">联机</text><text x="122" y="480" font-size="23" fill="#112c49" font-weight="400" text-anchor="start">挂载 GGUser，登录成功后将会话交给大厅</text><rect x="32" y="507" width="320" height="98" rx="14" fill="white" stroke="#c9d8eb" stroke-width="1.5"/><g transform="translate(50 522) scale(.92)"><path d="M3 6l14 -5 14 5 -14 6Z M3 6v18l14 7 14 -7V6M17 12v19" fill="none" stroke="#1455c4" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/></g><text x="96" y="548" font-size="29" fill="#112c49" font-weight="700" text-anchor="start">GGResource</text><text x="50" y="585" font-size="22" fill="#38526b" font-weight="400" text-anchor="start">资源分组、加载与热更新</text><rect x="368" y="507" width="320" height="98" rx="14" fill="white" stroke="#c9d8eb" stroke-width="1.5"/><g transform="translate(386 522) scale(.92)"><path d="M3 4h28v26H3Z M3 12h28 M11 12v18" fill="none" stroke="#1455c4" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/></g><text x="432" y="548" font-size="29" fill="#112c49" font-weight="700" text-anchor="start">GGUI</text><text x="386" y="585" font-size="22" fill="#38526b" font-weight="400" text-anchor="start">页面栈、弹窗与过渡动效</text><rect x="32" y="618" width="320" height="98" rx="14" fill="white" stroke="#c9d8eb" stroke-width="1.5"/><g transform="translate(50 633) scale(.92)"><path d="M1 12q16 -16 32 0M6 18q11 -11 22 0M11 24q6 -6 12 0M17 29v1" fill="none" stroke="#1455c4" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/></g><text x="96" y="659" font-size="29" fill="#112c49" font-weight="700" text-anchor="start">GGNetwork</text><text x="50" y="696" font-size="22" fill="#38526b" font-weight="400" text-anchor="start">HTTP、长连接、HttpDNS</text><rect x="368" y="618" width="320" height="98" rx="14" fill="white" stroke="#c9d8eb" stroke-width="1.5"/><g transform="translate(386 633) scale(.92)"><path d="M17 2a7 7 0 1 0 0.01 0 M4 31v-3q0 -7 13 -7t13 7v3" fill="none" stroke="#1455c4" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/></g><text x="432" y="659" font-size="29" fill="#112c49" font-weight="700" text-anchor="start">GGUser</text><text x="386" y="696" font-size="22" fill="#38526b" font-weight="400" text-anchor="start">渠道登录、认证与会话刷新</text><rect x="32" y="729" width="320" height="98" rx="14" fill="white" stroke="#c9d8eb" stroke-width="1.5"/><g transform="translate(50 744) scale(.92)"><path d="M13 3q0 14 12 14q-12 0 -12 14q0 -14 -12 -14q12 0 12 -14M27 1v10m-5 -5h10" fill="none" stroke="#1455c4" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/></g><text x="96" y="770" font-size="29" fill="#112c49" font-weight="700" text-anchor="start">GGRendering</text><text x="50" y="807" font-size="22" fill="#38526b" font-weight="400" text-anchor="start">2D、相机与全屏特效</text><rect x="368" y="729" width="320" height="98" rx="14" fill="white" stroke="#c9d8eb" stroke-width="1.5"/><g transform="translate(386 744) scale(.92)"><path d="M2 14h6l9 -8v23l-9 -8H2Z M23 12q5 5 0 11 M28 7q9 10 0 21" fill="none" stroke="#1455c4" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/></g><text x="432" y="770" font-size="29" fill="#112c49" font-weight="700" text-anchor="start">GGAudio</text><text x="386" y="807" font-size="22" fill="#38526b" font-weight="400" text-anchor="start">音效复用、音乐暂停与续播</text><rect x="32" y="840" width="656" height="102" rx="14" fill="white" stroke="#c9d8eb" stroke-width="1.5"/><path d="M51 865a14 5 0 1 0 28 0a14 5 0 1 0 -28 0v19a14 5 0 0 0 28 0v-19M51 875a14 5 0 0 0 28 0" fill="none" stroke="#1455c4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="96" y="882" font-size="29" fill="#112c49" font-weight="700" text-anchor="start">GGData</text><text x="669" y="880" font-size="23" fill="#38526b" font-weight="400" text-anchor="end">配置校验、存档冲突与备份</text><text x="51" y="920" font-size="23" fill="#38526b" font-weight="400" text-anchor="start">Config   /   Persistence   /   SecureStorage（实验性）</text><path d="M360 949v29m-10 -10l10 10 10 -10" fill="none" stroke="#5b83af" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="1012" font-size="26" fill="#1455c4" font-weight="700" text-anchor="start">03</text><text x="78" y="1012" font-size="28" fill="#112c49" font-weight="700" text-anchor="start">基础设施层</text><text x="688" y="1012" font-size="22" fill="#38526b" font-weight="400" text-anchor="end">使用统一的 Core 版本</text><rect x="32" y="1031" width="656" height="107" rx="16" fill="#112c49" stroke="none" stroke-width="1.5"/><text x="54" y="1075" font-size="32" fill="white" font-weight="700" text-anchor="start">GGFramework-Core</text><text x="54" y="1115" font-size="23" fill="#d8ebff" font-weight="400" text-anchor="start">单例   ·   协程   ·   任务调度   ·   对象池   ·   代次令牌</text><text x="34" y="1182" font-size="23" fill="#007567" font-weight="700" text-anchor="start">依赖边界</text><text x="148" y="1182" font-size="23" fill="#38526b" font-weight="400" text-anchor="start">各模块自行封装 Unity 与第三方依赖。</text><text x="148" y="1218" font-size="23" fill="#38526b" font-weight="400" text-anchor="start">独立包是否依赖 Core，以包清单为准。</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1500" viewBox="0 0 720 1500" font-family="Arial, Microsoft YaHei, sans-serif">
+<title>GGFramework 总体架构 · 分层总览</title>
+<rect x="0" y="0" width="720" height="1500" rx="0" fill="#f2f6fb" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="720" height="108" rx="0" fill="#112c49" stroke="none" stroke-width="1.5"/>
+<path d="M33 55l31 16 31 -16M33 68l31 16 31 -16" fill="none" stroke="#57d7be" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M33 41l31 -16 31 16 -31 16Z" fill="#97ccff" stroke="#97ccff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="120" y="70" font-size="47" fill="white" font-weight="700" text-anchor="start">GGFramework</text>
+<text x="685" y="69" font-size="42" fill="white" font-weight="700" text-anchor="end">总体架构</text>
+<text x="32" y="155" font-size="26" fill="#1455c4" font-weight="700" text-anchor="start">01</text>
+<text x="78" y="155" font-size="28" fill="#112c49" font-weight="700" text-anchor="start">应用层</text>
+<text x="688" y="155" font-size="22" fill="#38526b" font-weight="400" text-anchor="end">宿主按需选择模块</text>
+<rect x="32" y="174" width="656" height="102" rx="16" fill="white" stroke="#c9d8eb" stroke-width="1.5"/>
+<path d="M360 194v62" fill="none" stroke="#d1dfee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="196" y="215" font-size="27" fill="#112c49" font-weight="700" text-anchor="middle">游戏项目</text>
+<text x="196" y="253" font-size="22" fill="#38526b" font-weight="400" text-anchor="middle">按需接入独立 UPM 包</text>
+<text x="524" y="215" font-size="27" fill="#112c49" font-weight="700" text-anchor="middle">GGFramework-Demo</text>
+<text x="524" y="253" font-size="22" fill="#38526b" font-weight="400" text-anchor="middle">集成验证 · 23 个包</text>
+<path d="M360 283v29m-10 -10l10 10 10 -10" fill="none" stroke="#5b83af" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="346" font-size="26" fill="#007567" font-weight="700" text-anchor="start">02</text>
+<text x="78" y="346" font-size="28" fill="#112c49" font-weight="700" text-anchor="start">功能模块层</text>
+<text x="688" y="346" font-size="22" fill="#38526b" font-weight="400" text-anchor="end">9 个仓库 · 27 个包或导出方案</text>
+<rect x="32" y="367" width="656" height="126" rx="16" fill="#dcf4ef" stroke="#9dcfc7" stroke-width="1.5"/>
+<text x="53" y="405" font-size="31" fill="#007567" font-weight="700" text-anchor="start">GGClient</text>
+<text x="667" y="403" font-size="23" fill="#112c49" font-weight="500" text-anchor="end">启动、任务作用域、切场与恢复</text>
+<path d="M54 420H666" fill="none" stroke="#acd8cf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="450" font-size="23" fill="#007567" font-weight="700" text-anchor="start">离线</text>
+<text x="122" y="450" font-size="23" fill="#112c49" font-weight="400" text-anchor="start">Core + ClientStartup 即可启动</text>
+<text x="54" y="480" font-size="23" fill="#007567" font-weight="700" text-anchor="start">联机</text>
+<text x="122" y="480" font-size="23" fill="#112c49" font-weight="400" text-anchor="start">挂载 GGUser，登录成功后将会话交给大厅</text>
+<rect x="32" y="507" width="320" height="98" rx="14" fill="white" stroke="#c9d8eb" stroke-width="1.5"/>
+<g transform="translate(50 522) scale(.92)">
+<path d="M3 6l14 -5 14 5 -14 6Z M3 6v18l14 7 14 -7V6M17 12v19" fill="none" stroke="#1455c4" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="96" y="548" font-size="29" fill="#112c49" font-weight="700" text-anchor="start">GGResource</text>
+<text x="50" y="585" font-size="22" fill="#38526b" font-weight="400" text-anchor="start">资源加载、热更新与 Lua</text>
+<rect x="368" y="507" width="320" height="98" rx="14" fill="white" stroke="#c9d8eb" stroke-width="1.5"/>
+<g transform="translate(386 522) scale(.92)">
+<path d="M3 4h28v26H3Z M3 12h28 M11 12v18" fill="none" stroke="#1455c4" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="432" y="548" font-size="29" fill="#112c49" font-weight="700" text-anchor="start">GGUI</text>
+<text x="386" y="585" font-size="22" fill="#38526b" font-weight="400" text-anchor="start">页面栈、弹窗与过渡动效</text>
+<rect x="32" y="618" width="320" height="98" rx="14" fill="white" stroke="#c9d8eb" stroke-width="1.5"/>
+<g transform="translate(50 633) scale(.92)">
+<path d="M1 12q16 -16 32 0M6 18q11 -11 22 0M11 24q6 -6 12 0M17 29v1" fill="none" stroke="#1455c4" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="96" y="659" font-size="29" fill="#112c49" font-weight="700" text-anchor="start">GGNetwork</text>
+<text x="50" y="696" font-size="22" fill="#38526b" font-weight="400" text-anchor="start">断点续传、长连接、HttpDNS</text>
+<rect x="368" y="618" width="320" height="98" rx="14" fill="white" stroke="#c9d8eb" stroke-width="1.5"/>
+<g transform="translate(386 633) scale(.92)">
+<path d="M17 2a7 7 0 1 0 0.01 0 M4 31v-3q0 -7 13 -7t13 7v3" fill="none" stroke="#1455c4" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="432" y="659" font-size="29" fill="#112c49" font-weight="700" text-anchor="start">GGUser</text>
+<text x="386" y="696" font-size="22" fill="#38526b" font-weight="400" text-anchor="start">登录、游戏服认证与会话</text>
+<rect x="32" y="729" width="320" height="98" rx="14" fill="white" stroke="#c9d8eb" stroke-width="1.5"/>
+<g transform="translate(50 744) scale(.92)">
+<path d="M13 3q0 14 12 14q-12 0 -12 14q0 -14 -12 -14q12 0 12 -14M27 1v10m-5 -5h10" fill="none" stroke="#1455c4" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="96" y="770" font-size="29" fill="#112c49" font-weight="700" text-anchor="start">GGRendering</text>
+<text x="50" y="807" font-size="22" fill="#38526b" font-weight="400" text-anchor="start">2D、相机与全屏特效</text>
+<rect x="368" y="729" width="320" height="98" rx="14" fill="white" stroke="#c9d8eb" stroke-width="1.5"/>
+<g transform="translate(386 744) scale(.92)">
+<path d="M2 14h6l9 -8v23l-9 -8H2Z M23 12q5 5 0 11 M28 7q9 10 0 21" fill="none" stroke="#1455c4" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="432" y="770" font-size="29" fill="#112c49" font-weight="700" text-anchor="start">GGAudio</text>
+<text x="386" y="807" font-size="22" fill="#38526b" font-weight="400" text-anchor="start">音效复用、音乐暂停与续播</text>
+<rect x="32" y="840" width="656" height="102" rx="14" fill="white" stroke="#c9d8eb" stroke-width="1.5"/>
+<path d="M51 865a14 5 0 1 0 28 0a14 5 0 1 0 -28 0v19a14 5 0 0 0 28 0v-19M51 875a14 5 0 0 0 28 0" fill="none" stroke="#1455c4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="96" y="882" font-size="29" fill="#112c49" font-weight="700" text-anchor="start">GGData</text>
+<text x="669" y="880" font-size="23" fill="#38526b" font-weight="400" text-anchor="end">配置校验、存档冲突与备份</text>
+<text x="51" y="920" font-size="23" fill="#38526b" font-weight="400" text-anchor="start">Config   /   Persistence   /   SecureStorage（实验性）</text>
+<path d="M360 949v29m-10 -10l10 10 10 -10" fill="none" stroke="#5b83af" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="1012" font-size="26" fill="#1455c4" font-weight="700" text-anchor="start">03</text>
+<text x="78" y="1012" font-size="28" fill="#112c49" font-weight="700" text-anchor="start">基础设施层</text>
+<text x="688" y="1012" font-size="22" fill="#38526b" font-weight="400" text-anchor="end">按包清单复用公共能力</text>
+<rect x="32" y="1031" width="656" height="107" rx="16" fill="#112c49" stroke="none" stroke-width="1.5"/>
+<text x="54" y="1075" font-size="32" fill="white" font-weight="700" text-anchor="start">GGFramework-Core</text>
+<text x="54" y="1115" font-size="23" fill="#d8ebff" font-weight="400" text-anchor="start">单例   ·   协程   ·   任务调度   ·   对象池   ·   代次令牌</text>
+<text x="32" y="1186" font-size="28" fill="#112c49" font-weight="700" text-anchor="start">关键包依赖</text>
+<text x="688" y="1185" font-size="21" fill="#38526b" font-weight="400" text-anchor="end">箭头指向被依赖的包</text>
+<rect x="32" y="1205" width="656" height="224" rx="16" fill="white" stroke="#c9d8eb" stroke-width="1.5"/>
+<text x="52" y="1238" font-size="22" fill="#112c49" font-weight="600" text-anchor="start">GGUser Startup</text>
+<path d="M305 1231h38m-9 -8l9 8 -9 8" fill="none" stroke="#008475" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="367" y="1238" font-size="22" fill="#007567" font-weight="600" text-anchor="start">ClientStartup + Auth</text>
+<path d="M53 1252h614" stroke="#e1eaf3"/>
+<text x="52" y="1281" font-size="22" fill="#112c49" font-weight="600" text-anchor="start">ClientFlow / Recovery</text>
+<path d="M305 1274h38m-9 -8l9 8 -9 8" fill="none" stroke="#008475" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="367" y="1281" font-size="22" fill="#007567" font-weight="600" text-anchor="start">ClientRuntime</text>
+<path d="M53 1295h614" stroke="#e1eaf3"/>
+<text x="52" y="1324" font-size="22" fill="#112c49" font-weight="600" text-anchor="start">GGHotUpdate.Editor</text>
+<path d="M305 1317h38m-9 -8l9 8 -9 8" fill="none" stroke="#008475" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="367" y="1324" font-size="22" fill="#007567" font-weight="600" text-anchor="start">GGHotUpdate</text>
+<path d="M53 1338h614" stroke="#e1eaf3"/>
+<text x="52" y="1367" font-size="22" fill="#112c49" font-weight="600" text-anchor="start">GGHotUpdate</text>
+<path d="M305 1360h38m-9 -8l9 8 -9 8" fill="none" stroke="#008475" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="367" y="1367" font-size="22" fill="#007567" font-weight="600" text-anchor="start">Transport + Version Store</text>
+<path d="M53 1381h614" stroke="#e1eaf3"/>
+<text x="52" y="1410" font-size="22" fill="#112c49" font-weight="600" text-anchor="start">SecureStorage</text>
+<path d="M305 1403h38m-9 -8l9 8 -9 8" fill="none" stroke="#008475" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="367" y="1410" font-size="22" fill="#007567" font-weight="600" text-anchor="start">Persistence</text>
+<text x="35" y="1471" font-size="21" fill="#8b4e0a" font-weight="700" text-anchor="start">实验性</text>
+<text x="124" y="1471" font-size="21" fill="#38526b" font-weight="400" text-anchor="start">Outbox  ·  Hosted Session  ·  SecureStorage</text>
+</svg>

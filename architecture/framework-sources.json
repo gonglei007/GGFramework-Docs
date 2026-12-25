@@ -5,13 +5,13 @@
   },
   {
     "repo": "GGResource",
-    "sha": "0050ea65f884653c3aaff5157ebef7075a422f11",
+    "sha": "3091cf224bcad650d037f66b597d26902e54a070",
     "host": "GGResource/Packages/manifest.json",
     "asm": "GGResource/Assets/Scripts/GGResource/GGFramework.GGResource.asmdef",
     "exports": [
       {
-        "tag": "hotupdate-v0.1.0-preview.2",
-        "sha": "9c9706162f67120bb43974de5874d8323a509e0d",
+        "tag": "hotupdate-v0.1.0-preview.6",
+        "sha": "3091cf224bcad650d037f66b597d26902e54a070",
         "path": "HotUpdate/package.json"
       },
       {
@@ -20,8 +20,8 @@
         "path": "Lua/package.json"
       },
       {
-        "tag": "hotupdate-editor-v0.1.0-preview.2",
-        "sha": "9c9706162f67120bb43974de5874d8323a509e0d",
+        "tag": "hotupdate-editor-v0.1.0-preview.6",
+        "sha": "3091cf224bcad650d037f66b597d26902e54a070",
         "path": "HotUpdate.Editor/package.json",
         "assemblyFolder": "Editor"
       }
@@ -29,13 +29,13 @@
   },
   {
     "repo": "GGNetwork",
-    "sha": "e67aff6fbb8210e334d6668004c9bd4305db85ce",
+    "sha": "87163ff9eb97c70a093a98b4c0cb11ab33586a00",
     "host": "GGNetwork/Packages/manifest.json",
     "asm": "GGNetwork/Assets/Scripts/GGNetwork/GGFramework.GGNetwork.asmdef",
     "exports": [
       {
-        "tag": "transport-v0.1.0-preview.5",
-        "sha": "c9883069717586a478aa5c21b57b15553da566f1",
+        "tag": "transport-v0.1.0-preview.6",
+        "sha": "87067bb990c117f3ac656421df4d5353e82c03c8",
         "path": "Transport/package.json"
       },
       {
@@ -47,7 +47,7 @@
   },
   {
     "repo": "GGUI",
-    "sha": "782b841a7422fd8fac23e12b1945ca87104d4f84",
+    "sha": "20e6d0543f90f3a8bcdc23f9e58a7a2278067869",
     "host": "GGUI/Packages/manifest.json",
     "asm": "GGUI/Assets/Scripts/Dependency/Dependency.asmdef",
     "exports": [
@@ -60,19 +60,26 @@
   },
   {
     "repo": "GGUser",
-    "sha": "a6ace652db0fbdc1a70ddab696833a858312f079",
+    "sha": "e7678b749f37479d78172bd025e80ad78e015bf7",
     "host": "GGUser/Packages/manifest.json",
-    "asm": "GGUser/Assets/Scripts/GGFramework.GGUser.asmdef"
+    "asm": "GGUser/Assets/Scripts/GGFramework.GGUser.asmdef",
+    "exports": [
+      {
+        "path": "Packaging/session-package.json",
+        "sourceFolder": "GGUser/Packages/com.gonglei.ggframework.gguser.channels/Runtime/Hosting/",
+        "assemblyPath": "Packaging/GGFramework.GGUser.Hosting.asmdef"
+      }
+    ]
   },
   {
     "repo": "GGRendering",
-    "sha": "a52f17896dc6a0750c6c2d39d86d0100b2ce6b1c",
+    "sha": "8ff4633987af61246d7bf88c4bab05da9c8b25a3",
     "host": "ci/EffectsHost/Packages/manifest.json",
     "testHost": true
   },
   {
     "repo": "GGClient",
-    "sha": "655730ce3577d6776933671047d7cf565349e41f"
+    "sha": "c5062c0c3db747e3c236b3f1ca73eba2f70c8fcd"
   },
   {
     "repo": "GGAudio",

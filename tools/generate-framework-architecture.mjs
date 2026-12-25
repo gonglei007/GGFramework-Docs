@@ -27,11 +27,13 @@ const entryPoints = {
   'ggnetwork.transport': 'RawHttpClient',
   'ggnetwork.httpdns': 'HttpDnsResolver',
   'ggnetwork.websocket': 'WebSocketPomeloClient',
+  'ggnetwork.outbox': 'DurableOutbox',
   'ggui.ugui': 'UIHost',
   'gguser.auth': 'GameServerSession',
   'gguser.auth.ggnetwork': 'GGNetworkGameServerTransport',
   'gguser.channels': 'ChannelSdkSession',
   'gguser.startup': 'GameServerStartup',
+  'gguser.session': 'SessionLifecycle',
   'ggrendering.effects': 'EffectPlayer',
   'ggclient.startup': 'StartupFlow',
   'ggclient.runtime': 'GameClient',
@@ -53,14 +55,17 @@ for (const { repo, sha, exports = [], host, asm, testHost } of sources) {
   };
   const files = tree(sha);
   repositories.push({ repo, sha });
-  const manifests = [...files.filter(path => path === 'package.json' || path.endsWith('/package.json'))
-    .map(path => ({ path, sha, tag: '' })), ...exports];
-  for (const entry of manifests) {
+  // A release export can also be present on main. Keep its tagged revision and assembly layout.
+  const manifests = new Map(files.filter(path => path === 'package.json' || path.endsWith('/package.json'))
+    .map(path => [path, { path, sha }]));
+  for (const entry of exports) manifests.set(entry.path, { sha, ...entry });
+  for (const entry of manifests.values()) {
     const manifest = parse(entry.sha, entry.path);
     if (!manifest.name.startsWith(family)) continue;
     const base = dirname(entry.path) === '.' ? '' : dirname(entry.path).replaceAll('\\', '/') + '/';
-    const folder = base + (entry.assemblyFolder ?? 'Runtime') + '/';
-    const assemblyFiles = (entry.sha === sha ? files : tree(entry.sha)).filter(path => path.startsWith(folder) && path.endsWith('.asmdef'));
+    const folder = entry.sourceFolder ?? base + (entry.assemblyFolder ?? 'Runtime') + '/';
+    const assemblyFiles = entry.assemblyPath ? [entry.assemblyPath] :
+      (entry.sha === sha ? files : tree(entry.sha)).filter(path => path.startsWith(folder) && path.endsWith('.asmdef'));
     const api = entryPoints[manifest.name.slice(family.length)];
     const declaration = `(class|struct|interface|enum) ${api}([[:space:]<:{]|$)|[[:space:]]public .* ${api}\\(`;
     const apiPath = api && git('grep', '-l', '-E', '-e', declaration, entry.sha, '--', folder)
@@ -110,6 +115,14 @@ for (const unit of [...packages, ...hosts]) {
 const graph = { repositories, packages, hosts, relations };
 const json = JSON.stringify(graph, null, 2);
 const ids = new Map([...packages, ...hosts].map(({id}, i) => [id, 'F'+i]));
+function mermaidEdge(edge) {
+  let arrow = '-.->';
+  if (edge.kind === 'package') {
+    const declared = edge.declaration;
+    arrow = declared === byId.get(edge.to).version ? '-->' : `-->|"声明 ${declared}"|`;
+  }
+  return `    ${ids.get(edge.from)} ${arrow} ${ids.get(edge.to)}`;
+}
 const layout = [
   '\x60\x60\x60mermaid', '---', 'config:', '  flowchart:', '    diagramPadding: 8', '---', 'flowchart TB',
   ...repositories.flatMap(({repo}, index) => {
@@ -120,8 +133,7 @@ const layout = [
         return `        ${ids.get(unit.id)}["${label}"]:::${unit.version ? 'packageNode' : 'hostNode'}`;
       }), '    end'];
   }),
-  ...relations.filter(edge => edge.kind !== 'assembly' && ids.has(edge.to)).map(edge =>
-    `    ${ids.get(edge.from)} ${edge.kind === 'host' ? '-.->' : '-->'} ${ids.get(edge.to)}`),
+  ...relations.filter(edge => edge.kind !== 'assembly' && ids.has(edge.to)).map(mermaidEdge),
   '    classDef packageNode fill:#e5f5f0,stroke:#28746c,color:#172f38',
   '    classDef hostNode fill:#194a76,stroke:#102f4c,color:#fff',
   ...repositories.map((_, index) => `    style Repo${index} fill:#f3f6fb,stroke:#7b8da3,color:#273954`),

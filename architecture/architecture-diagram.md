@@ -7,7 +7,7 @@
 
 ## 1. 分层架构总览（目标态）
 
-竖图中的箭头表示分层方向。应用层的 Demo 或游戏项目按需组合功能模块，由宿主或专用适配包连接各模块。模块按需复用 Core，例如 GGClient 使用代次令牌，GGRendering Effects 使用对象池。GGAudio 和 GGData 的独立包可脱离 Core 使用。
+竖图上半部分按层展示职责，底部箭头从使用方指向依赖包。应用层的 Demo 或游戏项目按需组合功能模块，由宿主或专用适配包连接各模块。模块按需复用 Core，例如 GGClient 使用代次令牌，GGRendering Effects 使用对象池。GGAudio 和 GGData 的独立包可脱离 Core 使用。
 
 <p align="center">
   <a href="../images/ggframework-architecture-mobile.png"><img src="../images/ggframework-architecture-mobile.png" width="540" alt="GGFramework 竖版总体架构图，离线用 Core 和 ClientStartup 启动，联机挂载 GGUser 后将会话交给大厅"></a>
@@ -29,7 +29,11 @@ graph TD
 
     subgraph L3["功能模块层（可插拔）"]
         GGResource["GGResource<br/>资源 / AssetBundle"]
+        HotEditor["GGHotUpdate.Editor<br/>ReleasePublisher"]
+        Hot["GGHotUpdate<br/>HotUpdateManager"]
+        Store["GGResource Version Store"]
         GGNetwork["GGNetwork<br/>HTTP / WS / Download / HttpDNS"]
+        Transport["GGNetwork Transport<br/>RangeTransport"]
         GGUI["GGUI<br/>UI 框架"]
         GGUser["GGUser<br/>用户系统"]
         Effects["GGRendering<br/>Effects 场景特效"]
@@ -75,6 +79,10 @@ graph TD
     Game -.按需安装.-> Secure
     Game --> Client
 
+    Demo --> Hot
+    HotEditor --> Hot
+    Hot -->|"续传"| Transport
+    Hot -->|"版本存储"| Store
     GGResource --> Core
     GGNetwork --> Core
     GGUI --> Core
@@ -401,7 +409,7 @@ graph LR
 
 | 竖版图 | SVG 画布 | PNG 尺寸 |
 |---|---|---|
-| [总体架构](../images/ggframework-architecture-mobile.svg) | 720 × 1248 | 2160 × 3744 |
+| [总体架构](../images/ggframework-architecture-mobile.svg) | 720 × 1500 | 2160 × 4500 |
 | [统一热更新](../images/hot-update-mobile.svg) | 720 × 1240 | 2160 × 3720 |
 
 preview.5 的统一热更新架构图和原理图分别使用 1120 × 1656、1120 × 1620 画布，均按 2 倍导出。更新时同步核对发布标签与 Demo 固定提交，保留历史版本的图片和源码链接。
