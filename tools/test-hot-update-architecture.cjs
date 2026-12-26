@@ -38,9 +38,16 @@ async function check(page, width) {
       '当前 v' + version + ' 上一套 ' + (previous ? 'v' + previous : '—'));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
-  assert.equal(await text('.tag'), 'preview.8');
+  assert.equal(await text('.tag'), 'preview.9');
   await verify(1);
-  for (const [id, state] of [['standby',1],['checkpoint',2],['withdrawal',1]]) {
+  await click('.recovery-nav a[href="#stable"]');
+  assert.match(await text('#pointers'), /当前 —/);
+  await click('.track button:last-child');
+  await verify(1, null);
+  await click('#variants a[href="#canary"]');
+  await click('.track button:last-child');
+  await verify(2, null);
+  for (const [id, state] of [['rescue',1],['business',1],['standby',1],['checkpoint',2],['withdrawal',1]]) {
     await click('.recovery-nav a[href="#'+id+'"]');
     await click('.track button:last-child');
     await verify(state, id === 'checkpoint' ? 1 : null);

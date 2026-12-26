@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>统一热更新架构 · GGHotUpdate preview.8 · GGFramework</title>
+<title>统一热更新架构 · GGHotUpdate preview.9 · GGFramework</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#142846;--muted:#536784;--line:#d6e0ed;--blue:#195bda;--soft:#edf4ff;--red:#b8303d}
@@ -220,7 +220,7 @@ footer a{color:#2557a5}
 <main class="wrap" id="gg-hu-map">
   <div class="heading">
     <div>
-      <div class="flex"><h1>统一热更新架构</h1><span class="tag">preview.8</span></div>
+      <div class="flex"><h1>统一热更新架构</h1><span class="tag">preview.9</span></div>
       <p>配置、资源和 Lua 分组构建，由同一份版本集清单决定哪些版本一起生效。</p>
     </div>
     <nav aria-label="选择演示场景">
@@ -230,13 +230,16 @@ footer a{color:#2557a5}
       <a href="#rollback"><svg><use href="#undo"/></svg>整体回滚</a>
     </nav>
   </div>
-  <div class="recovery-nav" role="navigation" aria-label="preview.8 启动恢复">
+  <div class="recovery-nav" role="navigation" aria-label="preview.9 启动恢复">
     <a href="#cleanup"><b>01</b><span><strong>候选目录清理</strong><small>中断后哪些文件可以删除？</small></span></a>
     <a href="#fallback"><b>02</b><span><strong>临时回退</strong><small>运行 v1，为什么磁盘仍选 v2？</small></span></a>
     <a href="#persist"><b>03</b><span><strong>回滚持久化</strong><small>线上确认后，离线重启会用哪套？</small></span></a>
     <a href="#checkpoint"><b>04</b><span><strong>发布检查点</strong><small>入口丢失后能否继续放量？</small></span></a>
     <a href="#standby"><b>05</b><span><strong>下载与启动</strong><small>等待新版本会误伤旧版吗？</small></span></a>
     <a href="#withdrawal"><b>06</b><span><strong>紧急撤回</strong><small>意图文件无法写入怎么办？</small></span></a>
+    <a href="#stable"><b>07</b><span><strong>首次安装</strong><small>没有命中灰度时安装哪套？</small></span></a>
+    <a href="#rescue"><b>08</b><span><strong>健康版本保留</strong><small>读取失败后还能回滚吗？</small></span></a>
+    <a href="#business"><b>09</b><span><strong>Lua 业务预检</strong><small>能加载就能正确执行吗？</small></span></a>
   </div>
   <div class="layout">
     <figure>
@@ -328,7 +331,7 @@ footer a{color:#2557a5}
     </aside>
   </div>
   <footer>
-    <span>GGHotUpdate &amp; Editor 0.1.0-preview.8 预发布版 · Transport 0.1.0-preview.6</span>
+    <span>GGHotUpdate &amp; Editor 0.1.0-preview.9 预发布版 · Transport 0.1.0-preview.6</span>
     <span class="spacer"></span>
     <a href="https://github.com/gonglei007/GGFramework-GGResource/blob/main/documents/hot-update.md">安装与发布指南</a>
     <a href="https://github.com/gonglei007/GGFramework-GGResource/blob/main/HotUpdate/Runtime/ReleaseDownload.Plan.cs">下载计划</a>
@@ -541,13 +544,47 @@ const withdrawal = {
 const blocked = {...withdrawal,steps:[...withdrawal.steps.slice(0,2),
   recoveryStep('双写失败','r2','停用旧内容，等待存储恢复','当前进程无法恢复 v2。若此时断电，本地无法记住新决定。高风险业务须预先配置每次启动联网验签。',pending,['禁止 v2','不可写','不可写'],'停止加载，等待补写',true)
 ]};
+const emptyInstall = {disk:null, active:null, previous:null};
+const stable = {
+  title:'首次安装', family:'stable', next:'rescue', note:'同一份签名 · 稳定 v1 与灰度 v2',
+  rows:[['签名授权','同一有效期与撤回集合'],['安装分桶','桶号 40，放量 10%'],['版本选择','无本地内容']],
+  steps:[
+    recoveryStep('验证授权','r0','空目录也有稳定版可选','两套描述共享同一授权序号。先验证签名、平台、渠道与撤回决定。',emptyInstall,['可信','待计算','未安装'],'没有历史选择'),
+    recoveryStep('分桶','r1','桶号 40 未命中 10% 灰度','空目录选择稳定版。若已有可信运行时，则继续使用。暂停放量同样保留稳定入口。',emptyInstall,['通过','未命中','准备 v1'],'按稳定版清单下载'),
+    recoveryStep('提交 v1','r2','三组一起启用稳定 v1','表、Bundle 和 Lua 均准备就绪。进入大厅后确认健康，离线重开仍能对照稳定版授权。',{...durable,previous:null},['通过','稳定版','v1 就绪'],'磁盘首选 v1')
+  ]
+};
+const canary = {...stable,rows:[stable.rows[0],['安装分桶','桶号 40，放量 41%'],stable.rows[2]],steps:[
+  stable.steps[0],
+  recoveryStep('分桶','r1','桶号 40 命中 41% 灰度','桶号小于放量百分比，进入候选安装流程。',emptyInstall,['通过','命中','准备 v2'],'准备灰度版'),
+  recoveryStep('提交 v2','r2','首次安装灰度 v2','Lua 试算成功后整套提交，首页就绪再确认。尚未安装 v1，磁盘没有回滚副本。',{disk:2,active:2,previous:null},['通过','灰度版','v2 就绪'],'磁盘首选 v2')
+]};
+const rescue = {
+  title:'健康版本保留', family:'rescue', next:'business', note:'暂时读不到旧版时保留持久化指针',
+  rows:[['健康记录','上次已确认 v1'],['候选 v2','连续两次未确认'],['恢复选择','重新验证签名和文件']],
+  steps:[
+    recoveryStep('临时故障','r0','v1 工厂暂时无法读取文件','旧 VM 未创建，仍能核对已提交目录与健康版本标识。保留 v1。',{disk:1,active:null,previous:null},['已保留','下载中','未加载'],'保留唯一救援副本',true),
+    recoveryStep('候选退出','r1','v2 启动两次都未确认','保留 v1 为上一套，下一次启动隔离 v2，不再创建其运行时。',pending,['v1','隔离','复验 v1'],'磁盘仍有 v1',true),
+    recoveryStep('恢复','r2','恢复 v1 的配置、资源与代码','存储恢复后检验 v1 的授权、撤回状态、文件和业务规则。全部通过，才允许恢复。',{...durable,previous:null},['有效','已隔离','v1 就绪'],'恢复并确认 v1')
+  ]
+};
+const business = {
+  title:'Lua 业务预检', family:'business', next:'stable', note:'隔离候选 VM · 计算 Grant(7)',
+  rows:[['加载候选','语法、补丁与函数入口'],['规则试算','使用无副作用的测试输入'],['提交边界','三组共同切换']],
+  steps:[
+    recoveryStep('加载','r0','函数存在，但尚未执行','v2 的配置和 Bundle 已准备。脚本能够加载，旧版仍承接业务。',{...durable,previous:null},['可加载','未调用','等待验证'],'保持 v1'),
+    recoveryStep('试算','r1','调用返回 nil','测试输入 7 没有得到合法数值。候选工厂拒绝交付，释放候选 VM。',{...durable,previous:null},['已加载','失败','拒绝提交'],'磁盘选择不变',true),
+    recoveryStep('保留 v1','r2','旧规则仍然可用','旧版的表、Bundle 和 Lua 同时保留，Grant(7) 仍为 7。',{...durable,previous:null},['旧版可用','返回 7','v1 保留'],'未发生版本切换')
+  ]
+};
 const variants = {
+  stable:{stable:'未命中',canary:'命中灰度'},rescue:{rescue:'临时读取失败'},business:{business:'业务结果无效'},
   checkpoint:{checkpoint:'入口恢复'},standby:{standby:'下载中断'},withdrawal:{withdrawal:'主日志可写',blocked:'两处均不可写'},
   cleanup:{cleanup:'正常清理',defer:'备份不可读'},
   fallback:{fallback:'临时运行',restart:'未确认就重启'},
   persist:{persist:'正常提交',mismatch:'摘要不符','persist-write':'主记录失败',mirror:'备份失败'}
 };
-const scenes = {checkpoint,standby,withdrawal,blocked,download,upgrade,rollback,return:activation(1,2,true),...faults,
+const scenes = {stable,canary,rescue,business,checkpoint,standby,withdrawal,blocked,download,upgrade,rollback,return:activation(1,2,true),...faults,
   cleanup,defer,fallback,restart,persist,mismatch,'persist-write':persistWrite,mirror};
 let key, scene, index, timer;
 const controls = $('#playback');
@@ -602,13 +639,13 @@ function render(position) {
     });
   }
   set('#recordTitle',s.record || '主记录保持不变');
-  set('#pointers','当前 v' + disk + '　上一套 ' + (previous ? 'v'+previous : '—'));
+  set('#pointers','当前 ' + (disk ? 'v'+disk : '—') + '　上一套 ' + (previous ? 'v'+previous : '—'));
   const readings = current ? ['v'+current,current*10,'Bundle v'+current,current*7] : ['—','—','—','—'];
   all('.active strong').forEach((el,i) => { el.textContent = readings[i]; });
   if (!scene) return;
   set('.compact strong','Active ' + readings[0]);
   set('.compact span','金币 ' + readings[1] + ' · ' + readings[2] + ' · Grant(7) = ' + readings[3]);
-  set('#diskSummary',recovery ? '磁盘 v' + disk + ' · ' + $('#network').textContent : '');
+  set('#diskSummary',recovery ? (disk ? '磁盘 v'+disk : '未安装') + ' · ' + $('#network').textContent : '');
   set('#counter','第 ' + (index+1) + ' / ' + scene.steps.length + ' 步');
   [...track.children].forEach((el,i) => {
     mark(el,i === index);

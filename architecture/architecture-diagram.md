@@ -112,6 +112,16 @@ graph TD
 
 ### 热更新与 Lua 补丁
 
+#### preview.9 稳定版与故障恢复
+
+[GGHotUpdate](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-v0.1.0-preview.9) 和 [GGHotUpdate.Editor](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-editor-v0.1.0-preview.9) 均为 0.1.0-preview.9。[Demo](https://github.com/gonglei007/GGFramework-Demo/blob/695c62ea921f2a618f9636416bdd3b90eace88d0/documents/hot-release.md#upm-安装来源) 通过 UPM 直接引用两个标签。
+
+稳定版和灰度版放在同一份签名授权中。未命中的新用户安装稳定版，已安装用户保留通过验证的运行时。临时读取失败时，从已提交的指针和健康记录识别回滚目标。Lua 候选虚拟机在提交选择记录前试算关键规则。
+
+[灰度未命中](hot-update-architecture.html#stable) · [灰度命中](hot-update-architecture.html#canary) · [临时 I/O 后自救](hot-update-architecture.html#rescue) · [Lua 返回异常](hot-update-architecture.html#business)
+
+若启用离线救援，宿主还可提供全量签名及对应包内内容。强制在线模式仍需通过在线检查。发布作业先上传内容，复核有效期后切换检查点与入口。客户端遇到同一镜像不同文件连续缺件时，将该镜像降级并保留探测机会。
+
 #### preview.8 撤回与启动确认
 
 [GGHotUpdate](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-v0.1.0-preview.8) 与 [GGHotUpdate.Editor](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-editor-v0.1.0-preview.8) 已发布 0.1.0-preview.8。[Demo 验收指南](https://github.com/gonglei007/GGFramework-Demo/blob/undefined/documents/hot-release.md#preview8-验收)使用两个 Git 标签，均锁定到 `91a73f2`。升级前请按[生产保护手册](https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.8/documents/protected-release.md#preview8-上线与故障恢复)核对历史发布记录。
@@ -241,7 +251,7 @@ flowchart TD
 
 <a id="preview5-热更新交互演示"></a>
 
-#### preview.8 热更新交互演示
+#### preview.9 热更新交互演示
 
 [发布入口丢失](hot-update-architecture.html#checkpoint) · [镜像故障与下载中断](hot-update-architecture.html#standby) · [撤回意图写入失败](hot-update-architecture.html#withdrawal) · [两条写入路径都不可用](hot-update-architecture.html#blocked)
 
@@ -482,7 +492,7 @@ graph LR
 
 ## 5. 图表格式与维护约定
 
-每张图只维护一份源文件。交互式架构图以 GitHub Pages 页面为准。[preview.8 热更新交互图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html) 的桌面版截图从页面的「架构总览」视图导出，更新页面时同步截图。
+每张图只维护一份源文件。交互式架构图以 GitHub Pages 页面为准。[preview.9 热更新交互图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html) 的桌面版截图从页面的「架构总览」视图导出，更新页面时同步截图。
 
 竖版图和各版本的热更新架构图、原理图以 `images/` 下的 SVG 为源文件，修改后同步导出同名 PNG。README 和本文共用以下两张竖图，均按 3 倍导出。
 
