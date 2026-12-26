@@ -213,7 +213,7 @@ Demo 的 [manifest](https://github.com/gonglei007/GGFramework-Demo/blob/main/uni
 Git 包的解析版本取自锁定提交中的 `package.json`。版本链接指向该包清单，提交链接指向锁记录的 SHA。按版本标签安装的包会在“安装方式”列同时显示标签，便于区分版本号相同的开发提交和发布版本。注册表包的解析版本取自锁文件。
 
 <!-- demo-dependencies:start -->
-锁文件快照 [`0bd0476`](https://github.com/gonglei007/GGFramework-Demo/blob/0bd04764f1eca8a49668400ed35e84ac1d365475/unity_project/Packages/packages-lock.json)
+锁文件快照 [`cf9151e`](https://github.com/gonglei007/GGFramework-Demo/blob/cf9151e6cb5761037f717d3224b36649a8970a26/unity_project/Packages/packages-lock.json)
 
 | 包 | UPM 包 ID | 解析版本 | 锁定提交 | 安装方式 |
 | --- | --- | --- | --- | --- |
@@ -226,7 +226,7 @@ Git 包的解析版本取自锁定提交中的 `package.json`。版本链接指�
 | GGClient ClientStartup | `com.gonglei.ggframework.ggclient.startup` | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGClient/blob/7c3f47e9ca44938930c9030b869ed7c4409cc77c/ClientStartup/package.json) | [`7c3f47e`](https://github.com/gonglei007/GGFramework-GGClient/commit/7c3f47e9ca44938930c9030b869ed7c4409cc77c) | 直接安装 |
 | GGData Config | `com.gonglei.ggframework.ggdata.config` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGData/blob/594e914e028749bb8a80cf11234a88ebeee1644b/Config/package.json) | [`594e914`](https://github.com/gonglei007/GGFramework-GGData/commit/594e914e028749bb8a80cf11234a88ebeee1644b) | 直接安装 · `config-v0.1.0-preview.1` |
 | GGHotUpdate | `com.gonglei.ggframework.gghotupdate` | [`0.1.0-preview.8`](https://github.com/gonglei007/GGFramework-GGResource/blob/91a73f2018767203aa2a4f7c19806d921ebb4505/HotUpdate/package.json) | [`91a73f2`](https://github.com/gonglei007/GGFramework-GGResource/commit/91a73f2018767203aa2a4f7c19806d921ebb4505) | 直接安装 · `hotupdate-v0.1.0-preview.8` |
-| GGHotUpdate.Editor | `com.gonglei.ggframework.gghotupdate.editor` | [`0.1.0-preview.8`](https://github.com/gonglei007/GGFramework-GGResource/blob/91a73f2018767203aa2a4f7c19806d921ebb4505/HotUpdate.Editor/package.json) | [`91a73f2`](https://github.com/gonglei007/GGFramework-GGResource/commit/91a73f2018767203aa2a4f7c19806d921ebb4505) | 直接安装 · `hotupdate-editor-v0.1.0-preview.8` |
+| GGHotUpdate.Editor | `com.gonglei.ggframework.gghotupdate.editor` | [`0.1.0-preview.8`](https://github.com/gonglei007/GGFramework-GGResource/blob/d869c8f184febe2f8f091a21d5a2dda0acb7cc30/HotUpdate.Editor/package.json) | [`d869c8f`](https://github.com/gonglei007/GGFramework-GGResource/commit/d869c8f184febe2f8f091a21d5a2dda0acb7cc30) | 直接安装 |
 | GGLua | `com.gonglei.ggframework.gglua` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGResource/blob/d97ea7c9b07ff9c4986b860cd9be0573340a65f5/Lua/package.json) | [`d97ea7c`](https://github.com/gonglei007/GGFramework-GGResource/commit/d97ea7c9b07ff9c4986b860cd9be0573340a65f5) | 直接安装 · `lua-v0.1.0-preview.1` |
 | GGNetwork HttpDNS | `com.gonglei.ggframework.ggnetwork.httpdns` | [`0.1.0-preview.3`](https://github.com/gonglei007/GGFramework-GGNetwork/blob/ed9f389e242d3e37dd4d2ecb4e4f65d6dc7d622d/HttpDNS/package.json) | [`ed9f389`](https://github.com/gonglei007/GGFramework-GGNetwork/commit/ed9f389e242d3e37dd4d2ecb4e4f65d6dc7d622d) | 直接安装 · `httpdns-v0.1.0-preview.3` |
 | GGNetwork Transport | `com.gonglei.ggframework.ggnetwork.transport` | [`0.1.0-preview.6`](https://github.com/gonglei007/GGFramework-GGNetwork/blob/87067bb990c117f3ac656421df4d5353e82c03c8/Transport/package.json) | [`87067bb`](https://github.com/gonglei007/GGFramework-GGNetwork/commit/87067bb990c117f3ac656421df4d5353e82c03c8) | 直接安装 · `transport-v0.1.0-preview.6` |

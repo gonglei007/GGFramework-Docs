@@ -280,7 +280,7 @@ Demo 使用 ClientRuntime `0.1.2` 和 Flow、Recovery `0.1.0-preview.2`。模块
 下图按来源仓库分组。**深蓝色**是 Demo 宿主，**浅青色**是框架包。**实线**指向包依赖并标出声明版本，**虚线**指向 Demo 直接安装的包。节点显示实际解析版本、Git 锁定提交和关键接口。Unity 内置包和第三方依赖可在锁文件中查看。
 
 <!-- demo-dependencies:start -->
-锁文件快照 [`0bd0476`](https://github.com/gonglei007/GGFramework-Demo/blob/0bd04764f1eca8a49668400ed35e84ac1d365475/unity_project/Packages/packages-lock.json)
+锁文件快照 [`cf9151e`](https://github.com/gonglei007/GGFramework-Demo/blob/cf9151e6cb5761037f717d3224b36649a8970a26/unity_project/Packages/packages-lock.json)
 
 ```mermaid
 ---
@@ -311,7 +311,7 @@ flowchart TB
     end
     subgraph Repo4["GGFramework-GGResource"]
         P8["GGHotUpdate<br/>0.1.0-preview.8 · 91a73f2<br/>HotUpdateManager<br/>UpdateClient"]:::frameworkPackage
-        P9["GGHotUpdate.Editor<br/>0.1.0-preview.8 · 91a73f2<br/>ReleasePublisher"]:::frameworkPackage
+        P9["GGHotUpdate.Editor<br/>0.1.0-preview.8 · d869c8f<br/>ReleasePublisher"]:::frameworkPackage
         P10["GGLua<br/>0.1.0-preview.1 · d97ea7c<br/>LuaPatches<br/>LuaPatchSession"]:::frameworkPackage
         P15["Groups<br/>0.1.0-preview.3 · cbb13b0<br/>FindAsset<br/>AcquireAsset<br/>ListenAsset"]:::frameworkPackage
         P16["Native AssetBundles<br/>0.1.0-preview.1 · 6668567<br/>NativeBundleLoader"]:::frameworkPackage
