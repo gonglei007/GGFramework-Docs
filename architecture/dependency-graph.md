@@ -113,15 +113,15 @@ flowchart LR
     Host -->|"校验、选版与加载"| Resource["GGResource Version Store / Native Bundle Loader"]
     Startup -->|"当前成功结果可领取交接"| Host
     Host -->|"传递大厅数据与释放责任"| Lobby["Demo 体验大厅"]
-    Lobby -->|"SessionContext.Own 交接"| Runtime["ClientRuntime<br/>runtime-v0.1.2"]
+    Lobby -->|"SessionContext.Own 交接"| Runtime["ClientRuntime<br/>runtime-v0.1.3"]
     Runtime -->|"代次令牌"| Core
     Lobby -->|"管理持有期"| Scopes["Demo · 资源作用域"]
     Scopes -->|"借用与持有"| Groups["GGResource Groups preview.3"]
     Scopes -->|"全局与账号"| Runtime
     Scopes -->|"候选与当前场景"| Flow
     Scopes -->|"可见页切换"| Navigation["GGUI 页面栈"]
-    Lobby -->|"练习场景切换"| Flow["ClientFlow<br/>flow-v0.1.0-preview.2"]
-    Lobby -->|"资料重试与联机恢复分别协调"| Recovery["ClientRecovery<br/>recovery-v0.1.0-preview.2"]
+    Lobby -->|"练习场景切换"| Flow["ClientFlow<br/>flow-v0.1.0-preview.3"]
+    Lobby -->|"资料重试与联机恢复分别协调"| Recovery["ClientRecovery<br/>recovery-v0.1.0-preview.3"]
     Flow --> Runtime
     Recovery --> Runtime
 ```
@@ -134,7 +134,7 @@ ClientStartup 依赖 Core，负责编排阶段、报告进度、取消和隔离�
 
 框架的 [ClientRuntime 0.1.0](https://github.com/gonglei007/GGFramework-GGClient/tree/c5062c0c3db747e3c236b3f1ca73eba2f70c8fcd/ClientRuntime) 已增加任务与播放作用域。上图展示 Demo 的预览版接线。
 
-Demo 固定 [Runtime 0.1.2](https://github.com/gonglei007/GGFramework-GGClient/tree/runtime-v0.1.2)，Flow 和 Recovery 均为 preview.2，三个标签解析到 `22f449f`。大厅通过 `SessionContext` 交接资源，切换场景时通过 `FlowStage.Context` 登记清理。旧场景退出期间换号会取消本次切换。[验收与回退](../roadmap/module-boundaries-verification.md)
+Demo 固定 [Runtime 0.1.3](https://github.com/gonglei007/GGFramework-GGClient/tree/runtime-v0.1.3)，Flow 和 Recovery 均为 preview.3，三个标签解析到 `284b9b1`。大厅通过 `SessionContext` 交接资源，切换场景时通过 `FlowStage.Context` 登记清理。旧场景退出期间换号会取消本次切换。[验收与回退](../roadmap/ownership-verification.md)
 
 2026-12-14，Demo `main` 提交 [`b3b91c9`](https://github.com/gonglei007/GGFramework-Demo/commit/b3b91c9ea3863b1fd7286ac7bb6f7012560945e4) 在 Unity `6000.7.0f1` 上完成标签切换后的远端回归，**11/11 阶段通过**，Editor 和 Windows x64 Mono Player 的启动与运行期断言各 **33/33**。[GitHub Actions](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49210889709) · [实际 Unity 作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49210889709/job/151409379436) · [Demo 验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/7313db09d2b115728aa680d85155b3d200ab0004/documents/showcase-verification.md#ggclient-运行期标签切换远端-unity-regression)
 
@@ -201,7 +201,7 @@ Demo `3bd235c` 将同一启动场景设为默认入口。远端 Unity `6000.7.0f
 | GGFramework-GGRendering | Effects 包声明 6000.3，空项目验证 6000.3.13f1 与 6000.7.0f1 | main | Effects 依赖 Core `0.4.0-preview.3` · [`v0.1.0-preview.2` 发布](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.2) · [`v0.1.0-preview.1` 发布](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.1) |
 | GGFramework-GGAudio | 包声明 2021.3+，独立宿主验证 6000.7.0f1 | main | [`v0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGAudio/releases/tag/v0.1.0-preview.2) 仅依赖 Unity Audio 模块，保留原包 ID 和程序集 |
 | GGFramework-GGData | 三包声明 2021.3+，Windows 回归 6000.7.0f1 | main | [`config-v0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGData/releases/tag/config-v0.1.0-preview.1)、[`persistence-v0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGData/releases/tag/persistence-v0.1.0-preview.2)，SecureStorage 仅提供实验性源码 |
-| GGFramework-GGClient | Runtime 从 6000.3.13f1 起，组合验证使用 6000.7.0f1 | main | [ClientStartup preview.2](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.2) 和 [ClientRuntime](https://github.com/gonglei007/GGFramework-GGClient/tree/runtime-v0.1.2) 依赖 Core `0.4.0-preview.3`，[ClientFlow](https://github.com/gonglei007/GGFramework-GGClient/tree/flow-v0.1.0-preview.2) 和 [ClientRecovery](https://github.com/gonglei007/GGFramework-GGClient/tree/recovery-v0.1.0-preview.2) 依赖 Runtime。Runtime 为 `0.1.2`，Flow 与 Recovery 为 `0.1.0-preview.2` · [ClientStartup preview.1](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.1) |
+| GGFramework-GGClient | Runtime 从 6000.3.13f1 起，组合验证使用 6000.7.0f1 | main | [ClientStartup preview.2](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.2) 和 [ClientRuntime](https://github.com/gonglei007/GGFramework-GGClient/tree/runtime-v0.1.3) 依赖 Core `0.4.0-preview.3`，[ClientFlow](https://github.com/gonglei007/GGFramework-GGClient/tree/flow-v0.1.0-preview.3) 和 [ClientRecovery](https://github.com/gonglei007/GGFramework-GGClient/tree/recovery-v0.1.0-preview.3) 依赖 Runtime。Runtime 为 `0.1.3`，Flow 与 Recovery 为 `0.1.0-preview.3` · [ClientStartup preview.1](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.1) |
 | GGFramework-Demo | 6000.7.0f1 | main | [查看 Demo 实际解析版本和锁定提交](#demo-独立包与兼容代码) |
 
 消费方以各工程的 manifest 与锁文件为准。Phase 2 当时统一采用 `v0.1.1`，后续各工程独立升级。

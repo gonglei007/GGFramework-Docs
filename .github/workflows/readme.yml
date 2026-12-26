@@ -28,6 +28,11 @@ jobs:
           [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
           curl -fsSL --retry 2 "https://raw.githubusercontent.com/gonglei007/GGFramework-Demo/$revision/unity_project/Packages/packages-lock.json" -o "$RUNNER_TEMP/demo-lock.json"
           node tools/sync-demo-dependencies.mjs --check "$RUNNER_TEMP/demo-lock.json" "$revision"
+      - name: Check pinned framework sources and cross-package versions
+        run: |
+          node tools/fetch-framework-sources.mjs "$RUNNER_TEMP/framework"
+          node tools/generate-framework-architecture.mjs --check "$RUNNER_TEMP/framework"
+          node tools/check-package-boundaries.mjs
       - name: Install Chromium
         run: |
           npm install --prefix "$RUNNER_TEMP/browser" --no-save --ignore-scripts playwright@1.65.1

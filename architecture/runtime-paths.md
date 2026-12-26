@@ -4,7 +4,7 @@
 
 ## 模块之间如何交接资源
 
-下图实线表示包依赖，虚线表示宿主调用。版本、具体提交和回退组合见[模块边界验收](../roadmap/module-boundaries-verification.md)。
+下图实线表示包依赖，虚线表示宿主调用。[本轮所有权与回退验收](../roadmap/ownership-verification.md) · [上一轮模块边界验收](../roadmap/module-boundaries-verification.md)
 
 ```mermaid
 flowchart TB
@@ -29,9 +29,12 @@ flowchart TB
     Host -.->|"登录渠道"| Channels
     Host -.->|"领取会话"| Startup
     Host -.->|"AcquireAsset"| Groups
+    Groups -.->|"返回实例句柄"| Lease["IDisposable · 释放本次持有"]
+    Host -.->|"Subscribe / SubscribeJson"| Socket["WebSocketPomeloClient"]
+    Socket -.->|"返回订阅句柄"| Subscription["IDisposable · 解绑本次监听"]
 ```
 
-- **作用域**　GameClient 管理模块、根和会话。调用方借用上下文登记清理。Flow 在旧场景退出后复核会话，若换号导致新场景失效，切换任务返回取消。
+- **作用域**　GameClient 管理模块、根和会话。ClientFlow 管理场景。调用方借用上下文登记清理，只有自己创建的子作用域可以主动释放。Flow 在旧场景退出后复核会话，若换号导致新场景失效，切换任务返回取消。
 - **身份**　Session 管理操作的有效期。Channels 负责渠道行为，Auth 负责游戏服会话。两者不共享登录状态。
 - **加载**　Loading 解绑目标时撤销自己的监听。其他目标仍可使用同一次加载。缓存与底层资源由 Groups 管理。
 - **解析**　HttpDNS 复用 Transport 发送请求。时钟异常或解析器关闭时，共用一次查询的调用方也应结束等待。
@@ -46,7 +49,9 @@ flowchart TB
         Owner["GameClient"] -->|"RootContext / SessionContext"| Borrow["IClientContext"]
         Owner -->|"ReplaceSession / Stop"| Retire["旧作用域失效并清理"]
         Borrow -->|"CreateChild"| Child["调用者可释放的子作用域"]
-        Borrow -.->|"直接释放活动根或会话"| Reject["拒绝释放"]
+        Stage["ClientFlow"] -->|"FlowStage.Context"| Borrow
+        Stage -->|"切换、取消或退出"| Retire
+        Borrow -.->|"直接释放活动根、会话或场景"| Reject["拒绝释放"]
     end
     subgraph Login["GGUser · Auth"]
         User["GameServerSession"] -->|"重新登录"| Epoch["更新登录代次"]
@@ -54,6 +59,8 @@ flowchart TB
     end
     subgraph Socket["GGNetwork · WebSocket"]
         Pomelo["WebSocketPomeloClient"] -->|"断开"| Pending["清理待回复请求，保留推送订阅"]
+        Pomelo -->|"逐个检查连接代次和订阅"| Notify["执行仍有效的推送回调"]
+        Notify -.->|"回调中断开或销毁"| StopPush["终止本次剩余分发"]
         Late["旧连接事件"] -.->|"来源不符"| Drop["忽略，保留新连接"]
     end
     subgraph UI["GGUI · UGUI/TMP"]

@@ -1,5 +1,6 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { join } from 'node:path';
 import { previewRelease } from './read-preview.mjs';
 import { readDemoLock } from './read-demo-lock.mjs';
 import { createHash } from 'node:crypto';
@@ -24,11 +25,11 @@ const packageLabels = {
   'ggrendering.effects': ['GGRendering Effects', 'EffectPrefabLease'],
   'ggclient.startup': ['GGClient ClientStartup', 'StartupFlow'],
   'ggclient.runtime': ['GGClient ClientRuntime', 'GameClient · IClientContext · ClientScope'],
-  'ggclient.flow': ['GGClient ClientFlow', 'ClientFlow'],
+  'ggclient.flow': ['GGClient ClientFlow', 'ClientFlow · FlowStage.Context'],
   'ggclient.recovery': ['GGClient ClientRecovery', 'ClientRecovery · RetryPolicy'],
   'ggnetwork.transport': ['GGNetwork Transport', 'RawHttpClient · FileDownloadClient · RangeTransport'],
   'ggnetwork.httpdns': ['GGNetwork HttpDNS', 'HttpDnsResolver'],
-  'ggnetwork.websocket': ['GGNetwork WebSocket', 'WebSocketPomeloClient'],
+  'ggnetwork.websocket': ['GGNetwork WebSocket', 'WebSocketPomeloClient · SubscribeJson'],
   'gguser.auth': ['GGUser Auth', 'GameServerSession · IGameServerTransport'],
   'gguser.auth.ggnetwork': ['GGUser GGNetwork 认证适配', 'GGNetworkGameServerTransport'],
   'gguser.session': ['GGUser Session', 'SessionLifecycle · SessionOperation'],
@@ -97,7 +98,13 @@ async function packageRelease(id, entry) {
   if (!check && cached?.manifestUrl === manifestUrl && semver.test(cached.packageVersion)) {
     return { packageVersion: cached.packageVersion, commitUrl, manifestUrl };
   }
-  const manifest = JSON.parse(await fetchContent(rawUrl));
+  // Before publication, verify the exact candidate objects from isolated checkouts.
+  const root = process.env.GGFRAMEWORK_CHECKOUTS;
+  if (root && !/^gonglei007\/GGFramework-[A-Za-z]+$/.test(repo)) throw new Error('Unexpected repo ' + repo);
+  const manifest = JSON.parse(root
+    ? (await execute('git', ['-C', join(root, repo.split('/')[1]), 'show',
+      entry.hash + ':' + [...parts, 'package.json'].join('/')])).stdout
+    : await fetchContent(rawUrl));
   if (manifest.name !== id || typeof manifest.version !== 'string' || !semver.test(manifest.version)) {
     throw new Error(`Invalid pinned manifest for ${id}: ${manifestUrl}`);
   }

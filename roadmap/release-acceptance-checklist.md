@@ -1,8 +1,16 @@
 # GGFramework 正式版验收清单
 
-[模块交接与依赖图](../architecture/runtime-paths.md#模块之间如何交接资源) · [本轮升级与验收](../roadmap/module-boundaries-verification.md)
+[模块交接与依赖图](../architecture/runtime-paths.md#模块之间如何交接资源) · [本轮升级与验收](ownership-verification.md)
 
 本清单可按包复制为候选发布记录。首发范围和现有证据见[发布路线图](stable-release-roadmap.md)。勾选项表示已有可定位证据；正式放行以**同一候选的记录和发布组合**为准。记录超出承诺范围的平台或功能时，填写「不适用」并说明原因。
+
+## 场景、资源和推送所有权
+
+[四项 P0 的范围、独立宿主与同工程升级回退](ownership-verification.md) · [框架锁与 Demo 锁](../architecture/framework-inventory.md)
+
+- [x] 场景释放保护、同名资源替换与推送中销毁已在独立工程和 Demo 验证。
+- [x] `cf9151e → 5a9d83a → cf9151e → 5a9d83a` 共 44 个回归阶段、4 次 D3D11 验证通过。同版本的安装快照一致。
+- [x] 依赖版本、包间依赖与固定导出提交不匹配时，检查均能阻止错误快照。
 
 ## 模块边界与回退复验
 

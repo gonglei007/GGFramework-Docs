@@ -154,9 +154,17 @@ flowchart TD
 
 撤回意图或主日志至少一份写入成功才能跨进程记住撤回。两份都不可写时，要求每次启动联网的业务需事先设置 requireOnline。详见 [GGResource 生产保护手册](https://github.com/gonglei007/GGFramework-GGResource/blob/main/documents/protected-release.md)。
 
+#### 发布配置与组合验收
+
+[运行时与 Editor preview.9](https://github.com/gonglei007/GGFramework-GGResource/commit/79dbcf79ed9ba4ed2408f26563937f18264c497d) 已由 [Demo 合并提交](https://github.com/gonglei007/GGFramework-Demo/commit/695c62ea921f2a618f9636416bdd3b90eace88d0) 接入。场景、资源、推送的调用边界见[运行时交接图](runtime-paths.md)。[本轮验收](../roadmap/ownership-verification.md)分别给出升级回退和合并复验的版本。
+
+#### preview.8 启动恢复与撤回
+
+[HotUpdate 与 Editor](https://github.com/gonglei007/GGFramework-GGResource/tree/91a73f2018767203aa2a4f7c19806d921ebb4505) 同步为 preview.8。Demo 的 [Editor 发布配置](https://github.com/gonglei007/GGFramework-GGResource/blob/d869c8f184febe2f8f091a21d5a2dda0acb7cc30/documents/release-manager.md) 固定到 `d869c8f`。运行时处理撤回持久化、签名检查点与镜像切换，宿主在启动成功后确认健康。[Demo 接入与验收](https://github.com/gonglei007/GGFramework-Demo/blob/5a9d83aa5654d0bc0da3f8dcfacd8d9a9db61ccd/documents/hot-release.md) · [保护与故障恢复](https://github.com/gonglei007/GGFramework-GGResource/blob/91a73f2018767203aa2a4f7c19806d921ebb4505/documents/protected-release.md)
+
 #### preview.7 启动恢复
 
-[GGHotUpdate](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-v0.1.0-preview.7) 与 [GGHotUpdate.Editor](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-editor-v0.1.0-preview.7) 0.1.0-preview.7 已发布。[Demo 验收指南](https://github.com/gonglei007/GGFramework-Demo/blob/622c3666e7114c8f70765b2f5fccaa81176c8724/documents/hot-release.md#preview7-生产保护验证)使用两个 Git 标签，均锁定到 `a7ff7c0`。[升级与撤回手册](https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.7/documents/protected-release.md#preview7-启动与恢复)说明 preview.6 安全日志迁移和离线边界。安装目录由选择记录引用，健康标识不代替内容完整性、授权和兼容性检查。
+历史记录中，[GGHotUpdate](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-v0.1.0-preview.7) 与 [GGHotUpdate.Editor](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-editor-v0.1.0-preview.7) 0.1.0-preview.7 已发布。[Demo 验收指南](https://github.com/gonglei007/GGFramework-Demo/blob/622c3666e7114c8f70765b2f5fccaa81176c8724/documents/hot-release.md#preview7-生产保护验证)使用两个 Git 标签，均锁定到 `a7ff7c0`。[升级与撤回手册](https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.7/documents/protected-release.md#preview7-启动与恢复)说明 preview.6 安全日志迁移和离线边界。安装目录由选择记录引用，健康标识不代替内容完整性、授权和兼容性检查。
 
 ```mermaid
 flowchart TD

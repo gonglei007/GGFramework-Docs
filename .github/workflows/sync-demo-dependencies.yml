@@ -39,6 +39,7 @@ jobs:
           PAGES_URL: https://gonglei007.github.io/GGFramework-Docs
         run: |
           node tools/sync-demo-dependencies.mjs
+          node tools/check-package-boundaries.mjs
           git add -- README.md architecture/dependency-graph.md architecture/ggframework-architecture.html architecture/demo-dependencies.json
           publish=true
           if ! git diff --cached --quiet; then

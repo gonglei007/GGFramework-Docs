@@ -42,7 +42,7 @@
     {
       "id": "com.gonglei.ggframework.ggclient.flow",
       "label": "GGClient ClientFlow",
-      "api": "ClientFlow",
+      "api": "ClientFlow · FlowStage.Context",
       "version": "https://github.com/gonglei007/GGFramework-GGClient.git?path=/ClientFlow#flow-v0.1.0-preview.3",
       "pin": "flow-v0.1.0-preview.3",
       "revision": "284b9b17d03226c0cd9bedf2b5a51b06eb379ca0",
@@ -162,7 +162,7 @@
     {
       "id": "com.gonglei.ggframework.ggnetwork.websocket",
       "label": "GGNetwork WebSocket",
-      "api": "WebSocketPomeloClient",
+      "api": "WebSocketPomeloClient · SubscribeJson",
       "version": "https://github.com/gonglei007/GGFramework-GGNetwork.git?path=/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket#websocket-v0.1.0-preview.3",
       "pin": "websocket-v0.1.0-preview.3",
       "revision": "66fe494ebebf26177af9da286a8ec76da3b13292",

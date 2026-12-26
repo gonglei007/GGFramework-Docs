@@ -156,18 +156,18 @@ flowchart TB
         F0["core<br/>0.4.0-preview.3<br/>GenerationScope"]:::packageNode
     end
     subgraph Repo1["GGFramework-GGResource"]
-        F1["ggresource.groups<br/>0.1.0-preview.3<br/>AcquireAsset"]:::packageNode
-        F2["ggresource.loading<br/>0.1.1<br/>GroupedAssetLoader"]:::packageNode
+        F1["ggresource.groups<br/>0.1.0-preview.4<br/>AcquireAsset"]:::packageNode
+        F2["ggresource.loading<br/>0.1.2<br/>GroupedAssetLoader"]:::packageNode
         F3["ggresource.nativebundles<br/>0.1.0-preview.1<br/>NativeBundleLoader"]:::packageNode
         F4["ggresource.versioning<br/>0.1.0-preview.1<br/>BundleVersionStore"]:::packageNode
-        F5["gghotupdate.editor<br/>0.1.0-preview.7<br/>ReleasePublisher"]:::packageNode
-        F6["gghotupdate<br/>0.1.0-preview.7<br/>HotUpdateManager"]:::packageNode
+        F5["gghotupdate.editor<br/>0.1.0-preview.9<br/>ReleasePublisher"]:::packageNode
+        F6["gghotupdate<br/>0.1.0-preview.9<br/>HotUpdateManager"]:::packageNode
         F7["gglua<br/>0.1.0-preview.1<br/>LuaPatches"]:::packageNode
         F27["GGResource 完整工程"]:::hostNode
     end
     subgraph Repo2["GGFramework-GGNetwork"]
         F8["ggnetwork.outbox<br/>0.1.0-preview.1<br/>DurableOutbox"]:::packageNode
-        F9["ggnetwork.websocket<br/>0.1.0-preview.2<br/>WebSocketPomeloClient"]:::packageNode
+        F9["ggnetwork.websocket<br/>0.1.0-preview.3<br/>WebSocketPomeloClient · SubscribeJson"]:::packageNode
         F10["ggnetwork.transport<br/>0.1.0-preview.6<br/>RawHttpClient"]:::packageNode
         F11["ggnetwork.httpdns<br/>0.1.0-preview.3<br/>HttpDnsResolver"]:::packageNode
         F28["GGNetwork 完整工程"]:::hostNode
@@ -189,9 +189,9 @@ flowchart TB
         F31["GGRendering 回归宿主"]:::hostNode
     end
     subgraph Repo6["GGFramework-GGClient"]
-        F19["ggclient.flow<br/>0.1.0-preview.2<br/>ClientFlow"]:::packageNode
-        F20["ggclient.recovery<br/>0.1.0-preview.2<br/>ClientRecovery"]:::packageNode
-        F21["ggclient.runtime<br/>0.1.2<br/>GameClient"]:::packageNode
+        F19["ggclient.flow<br/>0.1.0-preview.3<br/>ClientFlow · FlowStage.Context"]:::packageNode
+        F20["ggclient.recovery<br/>0.1.0-preview.3<br/>ClientRecovery"]:::packageNode
+        F21["ggclient.runtime<br/>0.1.3<br/>GameClient"]:::packageNode
         F22["ggclient.startup<br/>0.1.0-preview.2<br/>StartupFlow"]:::packageNode
     end
     subgraph Repo7["GGFramework-GGAudio"]
@@ -248,7 +248,7 @@ flowchart TB
 
 </details>
 
-Demo 使用 ClientRuntime `0.1.2` 和 Flow、Recovery `0.1.0-preview.2`。模块、根与会话由 GameClient 释放。渠道 SDK 与游戏服认证分开接入。[模块边界与回归记录](roadmap/module-boundaries-verification.md) · [上一轮四项修复](roadmap/p0-lifecycle-verification.md)
+Demo 使用 ClientRuntime `0.1.3` 和 Flow、Recovery `0.1.0-preview.3`。GameClient 释放模块、根与会话，ClientFlow 释放场景。收回资源时按实例释放，断线后停止旧推送。[本轮验收](roadmap/ownership-verification.md) · 渠道 SDK 与游戏服认证分开接入。[模块边界与回归记录](roadmap/module-boundaries-verification.md) · [上一轮四项修复](roadmap/p0-lifecycle-verification.md)
 
 [在线框架依赖图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html#framework-graph-title) · [包与程序集清单](architecture/framework-inventory.md) · [运行时路径与证据](architecture/runtime-paths.md)
 
@@ -304,7 +304,7 @@ flowchart TB
         P7["Config<br/>0.1.0-preview.1 · 594e914<br/>ConfigTable"]:::frameworkPackage
     end
     subgraph Repo3["GGFramework-GGClient"]
-        P3["ClientFlow<br/>0.1.0-preview.3 · 284b9b1<br/>ClientFlow"]:::frameworkPackage
+        P3["ClientFlow<br/>0.1.0-preview.3 · 284b9b1<br/>ClientFlow<br/>FlowStage.Context"]:::frameworkPackage
         P4["ClientRecovery<br/>0.1.0-preview.3 · 284b9b1<br/>ClientRecovery<br/>RetryPolicy"]:::frameworkPackage
         P5["ClientRuntime<br/>0.1.3 · 284b9b1<br/>GameClient<br/>IClientContext<br/>ClientScope"]:::frameworkPackage
         P6["ClientStartup<br/>0.1.0-preview.2 · 7c3f47e<br/>StartupFlow"]:::frameworkPackage
@@ -320,7 +320,7 @@ flowchart TB
     subgraph Repo5["GGFramework-GGNetwork"]
         P11["HttpDNS<br/>0.1.0-preview.3 · ed9f389<br/>HttpDnsResolver"]:::frameworkPackage
         P12["Transport<br/>0.1.0-preview.6 · 87067bb<br/>RawHttpClient<br/>FileDownloadClient<br/>RangeTransport"]:::frameworkPackage
-        P13["WebSocket<br/>0.1.0-preview.3 · 66fe494<br/>WebSocketPomeloClient"]:::frameworkPackage
+        P13["WebSocket<br/>0.1.0-preview.3 · 66fe494<br/>WebSocketPomeloClient<br/>SubscribeJson"]:::frameworkPackage
     end
     subgraph Repo6["GGFramework-GGRendering"]
         P14["Effects<br/>0.1.0-preview.2 · 1d0365a<br/>EffectPrefabLease"]:::frameworkPackage

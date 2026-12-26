@@ -1,0 +1,130 @@
+{
+  "manifestSha256": "c7d3996fe707bc5a8ce445e63a9bcda195f614a47ad7ad05cf82475061ef0b92",
+  "lockSha256": "31834d1f3acf349a878af723d869f4a34fe3d675d1f5ffe21d481d0d07de95aa",
+  "packages": {
+    "com.gonglei.ggframework.core": {
+      "version": "0.4.0-preview.3",
+      "commit": "7bb636fafc54521676da4e7ac08a7d98e4ad9876",
+      "files": 45
+    },
+    "com.gonglei.ggframework.core.audio": {
+      "version": "0.1.0-preview.2",
+      "commit": "b9d35f696c182fa3a6f1f41c163b35527d47e766",
+      "files": 8
+    },
+    "com.gonglei.ggframework.core.persistence": {
+      "version": "0.1.0-preview.2",
+      "commit": "612b956ad348851c8afccf3b1899fc3fa4f208ae",
+      "files": 9
+    },
+    "com.gonglei.ggframework.ggclient.flow": {
+      "version": "0.1.0-preview.3",
+      "commit": "284b9b17d03226c0cd9bedf2b5a51b06eb379ca0",
+      "files": 6
+    },
+    "com.gonglei.ggframework.ggclient.recovery": {
+      "version": "0.1.0-preview.3",
+      "commit": "284b9b17d03226c0cd9bedf2b5a51b06eb379ca0",
+      "files": 6
+    },
+    "com.gonglei.ggframework.ggclient.runtime": {
+      "version": "0.1.3",
+      "commit": "284b9b17d03226c0cd9bedf2b5a51b06eb379ca0",
+      "files": 10
+    },
+    "com.gonglei.ggframework.ggclient.startup": {
+      "version": "0.1.0-preview.2",
+      "commit": "7c3f47e9ca44938930c9030b869ed7c4409cc77c",
+      "files": 7
+    },
+    "com.gonglei.ggframework.ggdata.config": {
+      "version": "0.1.0-preview.1",
+      "commit": "594e914e028749bb8a80cf11234a88ebeee1644b",
+      "files": 5
+    },
+    "com.gonglei.ggframework.gghotupdate": {
+      "version": "0.1.0-preview.8",
+      "commit": "91a73f2018767203aa2a4f7c19806d921ebb4505",
+      "files": 11
+    },
+    "com.gonglei.ggframework.gghotupdate.editor": {
+      "version": "0.1.0-preview.8",
+      "commit": "d869c8f184febe2f8f091a21d5a2dda0acb7cc30",
+      "files": 8
+    },
+    "com.gonglei.ggframework.gglua": {
+      "version": "0.1.0-preview.1",
+      "commit": "d97ea7c9b07ff9c4986b860cd9be0573340a65f5",
+      "files": 3
+    },
+    "com.gonglei.ggframework.ggnetwork.httpdns": {
+      "version": "0.1.0-preview.3",
+      "commit": "ed9f389e242d3e37dd4d2ecb4e4f65d6dc7d622d",
+      "files": 4
+    },
+    "com.gonglei.ggframework.ggnetwork.transport": {
+      "version": "0.1.0-preview.6",
+      "commit": "87067bb990c117f3ac656421df4d5353e82c03c8",
+      "files": 9
+    },
+    "com.gonglei.ggframework.ggnetwork.websocket": {
+      "version": "0.1.0-preview.3",
+      "commit": "66fe494ebebf26177af9da286a8ec76da3b13292",
+      "files": 19
+    },
+    "com.gonglei.ggframework.ggrendering.effects": {
+      "version": "0.1.0-preview.2",
+      "commit": "1d0365a98800b71782f2237b720e64a0d61dd93b",
+      "files": 9
+    },
+    "com.gonglei.ggframework.ggresource.groups": {
+      "version": "0.1.0-preview.4",
+      "commit": "23666d35260333ef1fb18737ce052e4328cac673",
+      "files": 7
+    },
+    "com.gonglei.ggframework.ggresource.nativebundles": {
+      "version": "0.1.0-preview.1",
+      "commit": "666856737c5a4653ebd8dcea181aae4edcd69c79",
+      "files": 5
+    },
+    "com.gonglei.ggframework.ggresource.versioning": {
+      "version": "0.1.0-preview.1",
+      "commit": "fb82f48dd87934ad800cc98716f3bf1b920df46a",
+      "files": 6
+    },
+    "com.gonglei.ggframework.ggui.ugui": {
+      "version": "0.1.0-preview.5",
+      "commit": "8ca1383823b0522ab19b1502cdda74c74010faa7",
+      "files": 33
+    },
+    "com.gonglei.ggframework.gguser.auth": {
+      "version": "0.1.0-preview.2",
+      "commit": "4df2197c328b332e8284fe81cc05e97a19dd44b5",
+      "files": 4
+    },
+    "com.gonglei.ggframework.gguser.auth.ggnetwork": {
+      "version": "0.1.0-preview.2",
+      "commit": "a5af63f08d8e0991881077d2596774a21e53c51e",
+      "files": 3
+    },
+    "com.gonglei.ggframework.gguser.channels": {
+      "version": "0.1.0-preview.2",
+      "commit": "a5af63f08d8e0991881077d2596774a21e53c51e",
+      "files": 6
+    },
+    "com.gonglei.ggframework.gguser.session": {
+      "version": "0.1.0-preview.2",
+      "commit": "a5af63f08d8e0991881077d2596774a21e53c51e",
+      "files": 4
+    },
+    "com.gonglei.ggframework.gguser.startup": {
+      "version": "0.1.0-preview.2",
+      "commit": "a5af63f08d8e0991881077d2596774a21e53c51e",
+      "files": 5
+    }
+  },
+  "internalEdges": 15,
+  "differences": [],
+  "files": 232,
+  "hostingDll": true
+}

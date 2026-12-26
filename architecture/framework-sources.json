@@ -5,13 +5,13 @@
   },
   {
     "repo": "GGResource",
-    "sha": "cbb13b0075c82875791f8caee5030547a80f8483",
+    "sha": "3c2baf7d9d39110a008a3a615db5d29a36a9990a",
     "host": "GGResource/Packages/manifest.json",
     "asm": "GGResource/Assets/Scripts/GGResource/GGFramework.GGResource.asmdef",
     "exports": [
       {
-        "tag": "hotupdate-v0.1.0-preview.7",
-        "sha": "a7ff7c0b4bde756c85f065773a21b909b5128368",
+        "tag": "hotupdate-v0.1.0-preview.9",
+        "sha": "79dbcf79ed9ba4ed2408f26563937f18264c497d",
         "path": "HotUpdate/package.json"
       },
       {
@@ -20,16 +20,26 @@
         "path": "Lua/package.json"
       },
       {
-        "tag": "hotupdate-editor-v0.1.0-preview.7",
-        "sha": "a7ff7c0b4bde756c85f065773a21b909b5128368",
+        "sha": "79dbcf79ed9ba4ed2408f26563937f18264c497d",
         "path": "HotUpdate.Editor/package.json",
-        "assemblyFolder": "Editor"
+        "assemblyFolder": "Editor",
+        "tag": "hotupdate-editor-v0.1.0-preview.9"
+      },
+      {
+        "path": "GGResource/Packages/com.gonglei.ggframework.ggresource.groups/package.json",
+        "sha": "23666d35260333ef1fb18737ce052e4328cac673",
+        "tag": "groups-v0.1.0-preview.4"
+      },
+      {
+        "path": "GGResource/Packages/com.gonglei.ggframework.ggresource.loading/package.json",
+        "sha": "23666d35260333ef1fb18737ce052e4328cac673",
+        "tag": "loading-v0.1.2"
       }
     ]
   },
   {
     "repo": "GGNetwork",
-    "sha": "9bd8b3ccbe5a6b1b901fa89c4a6cc3ee3d70eb55",
+    "sha": "66fe494ebebf26177af9da286a8ec76da3b13292",
     "host": "GGNetwork/Packages/manifest.json",
     "asm": "GGNetwork/Assets/Scripts/GGNetwork/GGFramework.GGNetwork.asmdef",
     "exports": [
@@ -42,6 +52,11 @@
         "tag": "httpdns-v0.1.0-preview.3",
         "sha": "ed9f389e242d3e37dd4d2ecb4e4f65d6dc7d622d",
         "path": "HttpDNS/package.json"
+      },
+      {
+        "path": "GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket/package.json",
+        "sha": "66fe494ebebf26177af9da286a8ec76da3b13292",
+        "tag": "websocket-v0.1.0-preview.3"
       }
     ]
   },
@@ -72,7 +87,24 @@
   },
   {
     "repo": "GGClient",
-    "sha": "22f449fab20a59c8c44c1c653dff9074980e396d"
+    "sha": "284b9b17d03226c0cd9bedf2b5a51b06eb379ca0",
+    "exports": [
+      {
+        "path": "ClientRuntime/package.json",
+        "sha": "284b9b17d03226c0cd9bedf2b5a51b06eb379ca0",
+        "tag": "runtime-v0.1.3"
+      },
+      {
+        "path": "ClientFlow/package.json",
+        "sha": "284b9b17d03226c0cd9bedf2b5a51b06eb379ca0",
+        "tag": "flow-v0.1.0-preview.3"
+      },
+      {
+        "path": "ClientRecovery/package.json",
+        "sha": "284b9b17d03226c0cd9bedf2b5a51b06eb379ca0",
+        "tag": "recovery-v0.1.0-preview.3"
+      }
+    ]
   },
   {
     "repo": "GGAudio",

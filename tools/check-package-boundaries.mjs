@@ -40,7 +40,14 @@ for (const { id, dependencies, assemblies } of packages.values()) {
 }
 const installed = new Set(demo.packages.map(p => p.id));
 for (const { id, packageVersion } of demo.packages) {
-  assert.equal(packages.get(id)?.version, packageVersion, id);
+  const pkg = packages.get(id);
+  assert.equal(pkg?.version, packageVersion, id);
+  // A release tag or explicit export fixes more than a version string.
+  const source = framework.repositories.find(r => r.repo === pkg.repo);
+  if (pkg.tag || pkg.revision !== source.sha) {
+    const installedPackage = demo.packages.find(p => p.id === id);
+    assert.equal(installedPackage.revision, pkg.revision, id + ' export');
+  }
 }
 const expected = edges.filter(e => installed.has(e.from));
 const actual = demo.edges.filter(e => e.kind === 'package').map(({ from, to, version }) => ({ from, to, version }));
