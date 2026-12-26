@@ -1,8 +1,16 @@
 # GGFramework 正式版验收清单
 
-[模块交接与依赖图](../architecture/runtime-paths.md#模块之间如何交接资源) · [本轮升级与验收](ownership-verification.md)
+[模块交接与依赖图](../architecture/runtime-paths.md#模块之间如何交接资源) · [本轮升级与验收](p1-verification.md) · [上一轮所有权验收](ownership-verification.md)
 
 本清单可按包复制为候选发布记录。首发范围和现有证据见[发布路线图](stable-release-roadmap.md)。勾选项表示已有可定位证据；正式放行以**同一候选的记录和发布组合**为准。记录超出承诺范围的平台或功能时，填写「不适用」并说明原因。
+
+## 五项 P1 架构复验
+
+2026-12-26 · [分项结果、接口迁移与故障复跑](p1-verification.md) · [实装锁及报告摘要](evidence/p1-regression.json)
+
+- [x] WebSocket 单次取消与超时、资源计数只读、GGUI 初始化重试、GGUser 旧 DLL 和热更新跨版本持久化均已验证。
+- [x] 历史和本轮两组往返通过 88 个回归阶段及 8 次 D3D11 检查。另验 Windows 结算恢复和 Android ARM64 开发包。
+- [ ] 实体键鼠、Android 真机、真实渠道 SDK 和 R4 正式发布签核仍待验收。
 
 ## 场景、资源和推送所有权
 

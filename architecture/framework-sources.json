@@ -5,7 +5,7 @@
   },
   {
     "repo": "GGResource",
-    "sha": "3c2baf7d9d39110a008a3a615db5d29a36a9990a",
+    "sha": "0265c13c0452558528062a124bb1bd9d6a4c137c",
     "host": "GGResource/Packages/manifest.json",
     "asm": "GGResource/Assets/Scripts/GGResource/GGFramework.GGResource.asmdef",
     "exports": [
@@ -27,19 +27,19 @@
       },
       {
         "path": "GGResource/Packages/com.gonglei.ggframework.ggresource.groups/package.json",
-        "sha": "23666d35260333ef1fb18737ce052e4328cac673",
-        "tag": "groups-v0.1.0-preview.4"
+        "sha": "0265c13c0452558528062a124bb1bd9d6a4c137c",
+        "tag": "groups-v0.1.0-preview.5"
       },
       {
         "path": "GGResource/Packages/com.gonglei.ggframework.ggresource.loading/package.json",
-        "sha": "23666d35260333ef1fb18737ce052e4328cac673",
-        "tag": "loading-v0.1.2"
+        "sha": "0265c13c0452558528062a124bb1bd9d6a4c137c",
+        "tag": "loading-v0.1.3"
       }
     ]
   },
   {
     "repo": "GGNetwork",
-    "sha": "66fe494ebebf26177af9da286a8ec76da3b13292",
+    "sha": "550c58821557a5f892f97ee2fffd343712902a2f",
     "host": "GGNetwork/Packages/manifest.json",
     "asm": "GGNetwork/Assets/Scripts/GGNetwork/GGFramework.GGNetwork.asmdef",
     "exports": [
@@ -55,27 +55,27 @@
       },
       {
         "path": "GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket/package.json",
-        "sha": "66fe494ebebf26177af9da286a8ec76da3b13292",
-        "tag": "websocket-v0.1.0-preview.3"
+        "sha": "550c58821557a5f892f97ee2fffd343712902a2f",
+        "tag": "websocket-v0.1.0-preview.4"
       }
     ]
   },
   {
     "repo": "GGUI",
-    "sha": "f686e9a04d81126b785fbacb1fa3323b67a22e8e",
+    "sha": "3f86e93b3a1b776688b35e0e25a3a4f783f2b5a3",
     "host": "GGUI/Packages/manifest.json",
     "asm": "GGUI/Assets/Scripts/Dependency/Dependency.asmdef",
     "exports": [
       {
-        "tag": "ugui-v0.1.0-preview.5",
-        "sha": "8ca1383823b0522ab19b1502cdda74c74010faa7",
+        "tag": "ugui-v0.1.0-preview.6",
+        "sha": "12fa7c74c398ea730664c0c75cd1fbb10953b403",
         "path": "UGUI/package.json"
       }
     ]
   },
   {
     "repo": "GGUser",
-    "sha": "a5af63f08d8e0991881077d2596774a21e53c51e",
+    "sha": "11f54c9868ec22b79da4397eb2da60d5f55f695b",
     "host": "GGUser/Packages/manifest.json",
     "asm": "GGUser/Assets/Scripts/GGFramework.GGUser.asmdef"
   },

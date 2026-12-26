@@ -1,0 +1,2018 @@
+{
+  "GGFramework-GGNetwork": {
+    "commit": "550c58821557a5f892f97ee2fffd343712902a2f",
+    "unity": "6000.7.0f1",
+    "reportSha256": "6edc4b2048334111c052c076b0a840106793e0c74c861c54d23504928194ab57",
+    "stages": [
+      {
+        "stage": "network-editmode",
+        "start": "2026-12-26T10:32:23.3701762+00:00",
+        "end": "2026-12-26T10:42:55.9784202+00:00",
+        "exit": 0,
+        "reports": [
+          {
+            "total": 192,
+            "passed": 192,
+            "rawReportSha256": "a434e2e7c82d7a0851d14f516a05f8720c833017e7c14555def10c02c999d2db"
+          }
+        ]
+      }
+    ]
+  },
+  "GGFramework-GGResource": {
+    "commit": "0265c13c0452558528062a124bb1bd9d6a4c137c",
+    "unity": "6000.7.0f1",
+    "reportSha256": "22b2a406d8ee95c60bdf770bc2289373e4c99afeb8b42f34a3ad084e64c7d84c",
+    "stages": [
+      {
+        "stage": "resource-editmode",
+        "start": "2026-12-26T10:43:17.8272192+00:00",
+        "end": "2026-12-26T10:45:43.5538974+00:00",
+        "exit": 0,
+        "reports": [
+          {
+            "total": 56,
+            "passed": 56,
+            "rawReportSha256": "180a5e27a4e7142ea31c65d998e95c7c65c08f5747c9c290c9a99f88ae9f74a7"
+          }
+        ]
+      },
+      {
+        "stage": "resource-playmode",
+        "start": "2026-12-26T10:45:53.9905038+00:00",
+        "end": "2026-12-26T10:46:33.7055480+00:00",
+        "exit": 0,
+        "reports": [
+          {
+            "total": 3,
+            "passed": 3,
+            "rawReportSha256": "e3dcf76548285cc2a2e45e03da2416c8527e1f89b3e782900811b6d1eb65bd6c"
+          }
+        ]
+      }
+    ]
+  },
+  "GGFramework-GGUI": {
+    "commit": "3f86e93b3a1b776688b35e0e25a3a4f783f2b5a3",
+    "unity": "6000.7.0f1",
+    "reportSha256": "9e9245c5f0518a12e54d5af3db504ac78623acd9d90e03fec9c599ea382c67b6",
+    "stages": [
+      {
+        "stage": "ui-editmode",
+        "start": "2026-12-26T10:48:54.9956579+00:00",
+        "end": "2026-12-26T10:49:21.3123881+00:00",
+        "exit": 0,
+        "reports": [
+          {
+            "total": 37,
+            "passed": 37,
+            "rawReportSha256": "4bb14c988cd757f66c7b31e13cee2656e163d29c6979947fd8ad8315f102aeed"
+          }
+        ]
+      }
+    ]
+  },
+  "GGFramework-GGUser": {
+    "commit": "11f54c9868ec22b79da4397eb2da60d5f55f695b",
+    "unity": "6000.7.0f1",
+    "reportSha256": "20a0050e2585c5180f0dfe7e21b8d1360f88f1fa5e1966a9f1d6e018f0521f70",
+    "stages": [
+      {
+        "stage": "user-editmode",
+        "start": "2026-12-26T10:49:33.3736542+00:00",
+        "end": "2026-12-26T10:50:01.8561107+00:00",
+        "exit": 0,
+        "reports": [
+          {
+            "total": 102,
+            "passed": 102,
+            "rawReportSha256": "1c11a30dc0b209146a7ff340037d0b516eec8609a5c854e9ddebe588ab22b754"
+          }
+        ]
+      },
+      {
+        "stage": "user-playmode",
+        "start": "2026-12-26T10:50:12.1909899+00:00",
+        "end": "2026-12-26T10:50:33.8672191+00:00",
+        "exit": 0,
+        "reports": [
+          {
+            "total": 14,
+            "passed": 14,
+            "rawReportSha256": "b8329f25c3d6e6740e8dd2d4702f3067ba851662c181fdbb087173187edf9e12"
+          }
+        ]
+      }
+    ]
+  },
+  "session": {
+    "legacy": "f30d0c8ce2b3c7e17995469e65a0a0c2ee6957b7",
+    "consumer": "b5773de694a6b7ea788777d060672579cd43c56961f7c968edb77368176428f1",
+    "phases": [
+      {
+        "stage": "baseline",
+        "owner": "GGFramework.GGUser.Channels",
+        "channels": "e6f663e1c07b145ef586109f38be3ef370d3d878374ff0fbffcad0e1da38ab54",
+        "hosting": null
+      },
+      {
+        "stage": "upgrade",
+        "owner": "GGFramework.GGUser.Hosting",
+        "channels": "ec3b24c4c2386e0be0a005a796151126677bf4ea49462e5c700e4fb5ab2068df",
+        "hosting": "e807814b78109d9431b5ea6ea8c853413c4d977f51d7bb5efdcd7ede67eb3b6c"
+      },
+      {
+        "stage": "rollback",
+        "owner": "GGFramework.GGUser.Channels",
+        "channels": "e6f663e1c07b145ef586109f38be3ef370d3d878374ff0fbffcad0e1da38ab54",
+        "hosting": null
+      },
+      {
+        "stage": "reupgrade",
+        "owner": "GGFramework.GGUser.Hosting",
+        "channels": "ec3b24c4c2386e0be0a005a796151126677bf4ea49462e5c700e4fb5ab2068df",
+        "hosting": "e807814b78109d9431b5ea6ea8c853413c4d977f51d7bb5efdcd7ede67eb3b6c"
+      }
+    ],
+    "migrated": true,
+    "rejectedPairs": 3
+  },
+  "persistentState": [
+    {
+      "stage": "baseline",
+      "revision": "1b265e7fcd4bd002af51fa4ddec47c1f2ae7c4f6",
+      "hotUpdate": "a7ff7c0b4bde756c85f065773a21b909b5128368",
+      "reportSha256": "086873eb111dd51f1770ac6e4f406f7fea37f31127feb66b7af14135c4dbd9b6",
+      "mirrors": [
+        "PASS: Release set recreates a missing primary from its committed mirror",
+        "PASS: Release set prunes retired installations after healing a stale mirror",
+        "PASS: Release download changes mirrors immediately on 404",
+        "PASS: Release download rejects an oversized response and uses a healthy mirror",
+        "PASS: Release download stops on authorization failure without trying another mirror"
+      ],
+      "trial": "unconfirmed v2",
+      "withdrawal": "not issued",
+      "transfer": "interrupted"
+    },
+    {
+      "stage": "upgrade",
+      "revision": "0bd04764f1eca8a49668400ed35e84ac1d365475",
+      "hotUpdate": "91a73f2018767203aa2a4f7c19806d921ebb4505",
+      "reportSha256": "d597ffb8cb672829b2b8a78928651abeb4e532d40cb88e3e0d721cc6715e4f91",
+      "mirrors": [
+        "PASS: Release set recreates a missing primary from its committed mirror",
+        "PASS: Release set prunes retired installations after healing a stale mirror",
+        "PASS: Release avoids a failed primary across fifty nested payloads with one mirror switch",
+        "PASS: Release download changes mirrors immediately on 404",
+        "PASS: Release download rejects an oversized response and uses a healthy mirror",
+        "PASS: Release download stops on authorization failure without trying another mirror"
+      ],
+      "trial": "v2 retry",
+      "withdrawal": "v2 withdrawn",
+      "transfer": "verified bytes=131072-"
+    },
+    {
+      "stage": "rollback",
+      "revision": "1b265e7fcd4bd002af51fa4ddec47c1f2ae7c4f6",
+      "hotUpdate": "a7ff7c0b4bde756c85f065773a21b909b5128368",
+      "reportSha256": "086873eb111dd51f1770ac6e4f406f7fea37f31127feb66b7af14135c4dbd9b6",
+      "mirrors": [
+        "PASS: Release set recreates a missing primary from its committed mirror",
+        "PASS: Release set prunes retired installations after healing a stale mirror",
+        "PASS: Release download changes mirrors immediately on 404",
+        "PASS: Release download rejects an oversized response and uses a healthy mirror",
+        "PASS: Release download stops on authorization failure without trying another mirror"
+      ],
+      "trial": "healthy v1",
+      "withdrawal": "v1 only",
+      "transfer": null
+    },
+    {
+      "stage": "reupgrade",
+      "revision": "0bd04764f1eca8a49668400ed35e84ac1d365475",
+      "hotUpdate": "91a73f2018767203aa2a4f7c19806d921ebb4505",
+      "reportSha256": "d597ffb8cb672829b2b8a78928651abeb4e532d40cb88e3e0d721cc6715e4f91",
+      "mirrors": [
+        "PASS: Release set recreates a missing primary from its committed mirror",
+        "PASS: Release set prunes retired installations after healing a stale mirror",
+        "PASS: Release avoids a failed primary across fifty nested payloads with one mirror switch",
+        "PASS: Release download changes mirrors immediately on 404",
+        "PASS: Release download rejects an oversized response and uses a healthy mirror",
+        "PASS: Release download stops on authorization failure without trying another mirror"
+      ],
+      "trial": "healthy v1",
+      "withdrawal": "v1 only",
+      "transfer": null
+    },
+    {
+      "stage": "current",
+      "revision": "695c62ea921f2a618f9636416bdd3b90eace88d0",
+      "hotUpdate": "79dbcf79ed9ba4ed2408f26563937f18264c497d",
+      "reportSha256": "e0066cfc7f8446dc5a8eae84afc07e04806f1e0bc5b9530e642bcd18369ad463",
+      "mirrors": [
+        "PASS: Release set recreates a missing primary from its committed mirror",
+        "PASS: Release set prunes retired installations after healing a stale mirror",
+        "PASS: Release avoids a failed primary across fifty nested payloads with one mirror switch",
+        "PASS: Release download changes mirrors immediately on 404",
+        "PASS: Release download rejects an oversized response and uses a healthy mirror",
+        "PASS: Release download stops on authorization failure without trying another mirror"
+      ],
+      "trial": "healthy v1",
+      "withdrawal": "v1 only",
+      "transfer": null
+    }
+  ],
+  "loading": [
+    {
+      "stage": "baseline",
+      "passed": 24,
+      "installed": {
+        "manifestSha256": "7698cb2ba6f3a32eef404b0fa8222ee10b534d4f9d6c3d5dd634209e71e0bd75",
+        "lockSha256": "015d5bafe3d8999363e053d7d1bfae1f8190e38d6c37a0c5b7d8626380ed3ec6",
+        "packages": {
+          "com.gonglei.ggframework.core": {
+            "version": "0.4.0-preview.3",
+            "commit": "7bb636fafc54521676da4e7ac08a7d98e4ad9876",
+            "files": 45
+          },
+          "com.gonglei.ggframework.ggresource.groups": {
+            "version": "0.1.0-preview.4",
+            "commit": "23666d35260333ef1fb18737ce052e4328cac673",
+            "files": 7
+          },
+          "com.gonglei.ggframework.ggresource.loading": {
+            "version": "0.1.2",
+            "commit": "23666d35260333ef1fb18737ce052e4328cac673",
+            "files": 6
+          }
+        },
+        "internalEdges": 2,
+        "differences": [],
+        "files": 58,
+        "hostingDll": false
+      },
+      "testsSha256": "fb9ffa037c9ec73a29439db35d780b775da2df708a936077d633fc7d78383603"
+    },
+    {
+      "stage": "upgrade",
+      "passed": 25,
+      "installed": {
+        "manifestSha256": "b128b01d1485018e3bbb69169fa878c400321e744c51d4d8987028b693c7608e",
+        "lockSha256": "ca434fc35df44c34764361445a8607273adba557c4bf125db15b4d4d8f5543dc",
+        "packages": {
+          "com.gonglei.ggframework.core": {
+            "version": "0.4.0-preview.3",
+            "commit": "7bb636fafc54521676da4e7ac08a7d98e4ad9876",
+            "files": 45
+          },
+          "com.gonglei.ggframework.ggresource.groups": {
+            "version": "0.1.0-preview.5",
+            "commit": "0265c13c0452558528062a124bb1bd9d6a4c137c",
+            "files": 7
+          },
+          "com.gonglei.ggframework.ggresource.loading": {
+            "version": "0.1.3",
+            "commit": "0265c13c0452558528062a124bb1bd9d6a4c137c",
+            "files": 6
+          }
+        },
+        "internalEdges": 2,
+        "differences": [],
+        "files": 58,
+        "hostingDll": false
+      },
+      "testsSha256": "55a97a671307225959694b3960b6563b916d16c36e8560e58a7a118f82b5e3cc"
+    },
+    {
+      "stage": "rollback",
+      "passed": 24,
+      "installed": {
+        "manifestSha256": "7698cb2ba6f3a32eef404b0fa8222ee10b534d4f9d6c3d5dd634209e71e0bd75",
+        "lockSha256": "015d5bafe3d8999363e053d7d1bfae1f8190e38d6c37a0c5b7d8626380ed3ec6",
+        "packages": {
+          "com.gonglei.ggframework.core": {
+            "version": "0.4.0-preview.3",
+            "commit": "7bb636fafc54521676da4e7ac08a7d98e4ad9876",
+            "files": 45
+          },
+          "com.gonglei.ggframework.ggresource.groups": {
+            "version": "0.1.0-preview.4",
+            "commit": "23666d35260333ef1fb18737ce052e4328cac673",
+            "files": 7
+          },
+          "com.gonglei.ggframework.ggresource.loading": {
+            "version": "0.1.2",
+            "commit": "23666d35260333ef1fb18737ce052e4328cac673",
+            "files": 6
+          }
+        },
+        "internalEdges": 2,
+        "differences": [],
+        "files": 58,
+        "hostingDll": false
+      },
+      "testsSha256": "7966604b7fcbe98800ca594eae2c19ddc2ab97ae9969fdc70b3c0e1318b35ec9"
+    },
+    {
+      "stage": "reupgrade",
+      "passed": 25,
+      "installed": {
+        "manifestSha256": "b128b01d1485018e3bbb69169fa878c400321e744c51d4d8987028b693c7608e",
+        "lockSha256": "ca434fc35df44c34764361445a8607273adba557c4bf125db15b4d4d8f5543dc",
+        "packages": {
+          "com.gonglei.ggframework.core": {
+            "version": "0.4.0-preview.3",
+            "commit": "7bb636fafc54521676da4e7ac08a7d98e4ad9876",
+            "files": 45
+          },
+          "com.gonglei.ggframework.ggresource.groups": {
+            "version": "0.1.0-preview.5",
+            "commit": "0265c13c0452558528062a124bb1bd9d6a4c137c",
+            "files": 7
+          },
+          "com.gonglei.ggframework.ggresource.loading": {
+            "version": "0.1.3",
+            "commit": "0265c13c0452558528062a124bb1bd9d6a4c137c",
+            "files": 6
+          }
+        },
+        "internalEdges": 2,
+        "differences": [],
+        "files": 58,
+        "hostingDll": false
+      },
+      "testsSha256": "5c5ce8b2c08cb8b14a93e7b56112b0a0d23e40ee49f254abd1169a698d225a18"
+    }
+  ],
+  "hist": [
+    {
+      "commit": "1b265e7fcd4bd002af51fa4ddec47c1f2ae7c4f6",
+      "unity": "6000.7.0f1",
+      "reportSha256": "7f2cf2390277b1cf4aea9b936774947f3efe622f8177247ba467b5256d8fc472",
+      "stages": [
+        {
+          "stage": "sample-bundles",
+          "start": "2026-12-26T10:24:33.4263524+00:00",
+          "end": "2026-12-26T10:28:46.8587831+00:00",
+          "exit": 0,
+          "reports": []
+        },
+        {
+          "stage": "core-editmode",
+          "start": "2026-12-26T10:28:57.7148389+00:00",
+          "end": "2026-12-26T10:29:50.8492215+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "total": 298,
+              "passed": 298,
+              "rawReportSha256": "40cb5a4cd4d03b52abf53c63f0b5f6d1c2d7d3e2946ed9b964e6cec2c65f9b03"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "214542cd97e01f6d8711fcd63e2843e830c0e65e36eb2d01cca4fa1f1a6a85c8"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "909680f8221ddac8894b600fce2fc05dd529483b45c9eade8e95bc32a5af0152"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "f4e6dd0aa3595ee93df96bbcbb7193253f1aad03ae84a0c621626177229b0fa3"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "603f33f5791b0d74bd47388791179344621d1fdb3de1514551c231b1e3292176"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "fbdb6802796e40f4e166c603f93a4f4c25fec657c909609ce0c99b9c1e6935dd"
+            }
+          ]
+        },
+        {
+          "stage": "optional-audio-playmode",
+          "start": "2026-12-26T10:30:01.1707947+00:00",
+          "end": "2026-12-26T10:30:31.6810365+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "total": 15,
+              "passed": 15,
+              "rawReportSha256": "45f9fd16a2c569b6574732117830d38e4f14b3e46331e211fbc79bcdeff90241"
+            }
+          ]
+        },
+        {
+          "stage": "editor-smoke",
+          "start": "2026-12-26T10:30:42.0226879+00:00",
+          "end": "2026-12-26T10:32:15.7488548+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 225,
+              "rawReportSha256": "086873eb111dd51f1770ac6e4f406f7fea37f31127feb66b7af14135c4dbd9b6"
+            }
+          ]
+        },
+        {
+          "stage": "editor-lifecycle",
+          "start": "2026-12-26T10:32:26.1485057+00:00",
+          "end": "2026-12-26T10:32:55.0653447+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+            },
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+            },
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "4bafc09b5a26c5c65190168cfe745703c74472c97967fce201cbe14fbcc60fa2"
+            },
+            {
+              "passedAssertions": 3,
+              "rawReportSha256": "126a83e9bee48cc3eefa416d30290afd6cd873f1ae1203ea20cdd3ca2aebe9d8"
+            }
+          ]
+        },
+        {
+          "stage": "editor-startup",
+          "start": "2026-12-26T10:33:05.4239922+00:00",
+          "end": "2026-12-26T10:34:18.4840474+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 90,
+              "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+            }
+          ]
+        },
+        {
+          "stage": "windows-player-build",
+          "start": "2026-12-26T10:34:28.8952950+00:00",
+          "end": "2026-12-26T10:39:04.0420578+00:00",
+          "exit": 0,
+          "reports": []
+        },
+        {
+          "stage": "player-smoke",
+          "start": "2026-12-26T10:39:14.8186535+00:00",
+          "end": "2026-12-26T10:40:16.3306900+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 224,
+              "rawReportSha256": "6b7a5953f72f89fa9a7e02120a5b7d951409751b4d82a3af11ecff4b322e8d84"
+            }
+          ]
+        },
+        {
+          "stage": "player-ugui",
+          "start": "2026-12-26T10:40:16.3366472+00:00",
+          "end": "2026-12-26T10:40:25.0594493+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 14,
+              "rawReportSha256": "d41a37b6577f00da2cb51c438d250e8b778f7d6e251f2ecc57c93e0d87489c35"
+            }
+          ]
+        },
+        {
+          "stage": "player-lifecycle",
+          "start": "2026-12-26T10:40:25.0809544+00:00",
+          "end": "2026-12-26T10:40:30.5589740+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "a17b89555088d61fa3ecb3cfceda1479a5bbdf7f134ab30e8ca807650975cf14"
+            }
+          ]
+        },
+        {
+          "stage": "player-startup",
+          "start": "2026-12-26T10:40:30.5648543+00:00",
+          "end": "2026-12-26T10:40:45.2747560+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 90,
+              "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+            }
+          ]
+        }
+      ],
+      "stage": "baseline",
+      "installedSha256": "8d05f3334326c43d4ad608ac52f669ba95df8665d8bad42e2e66ef6e1189f6ea",
+      "lockSha256": "394dca7a0d5214363ddb554169dbadc471133e7d50c75af3721eb4d4dbafece2",
+      "performanceSha256": "d358262d309d7d3fe32319594316016912687577d7a8a2d5374c12336907047c",
+      "graphics": "Direct3D 11.0 [level 11.1]"
+    },
+    {
+      "commit": "0bd04764f1eca8a49668400ed35e84ac1d365475",
+      "unity": "6000.7.0f1",
+      "reportSha256": "54d0e5f88ddd02096f1f905067e5412daa6f4c5e0889005b8a2f18e1766d5c0c",
+      "stages": [
+        {
+          "stage": "sample-bundles",
+          "start": "2026-12-26T10:42:04.1937148+00:00",
+          "end": "2026-12-26T10:43:42.7566854+00:00",
+          "exit": 0,
+          "reports": []
+        },
+        {
+          "stage": "core-editmode",
+          "start": "2026-12-26T10:43:53.4683733+00:00",
+          "end": "2026-12-26T10:44:47.9059953+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "total": 298,
+              "passed": 298,
+              "rawReportSha256": "e481e098ee55940dbae6b539e22d735e1925620484c62d79516e0ce1bbe5261d"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "214542cd97e01f6d8711fcd63e2843e830c0e65e36eb2d01cca4fa1f1a6a85c8"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "909680f8221ddac8894b600fce2fc05dd529483b45c9eade8e95bc32a5af0152"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "f4e6dd0aa3595ee93df96bbcbb7193253f1aad03ae84a0c621626177229b0fa3"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "603f33f5791b0d74bd47388791179344621d1fdb3de1514551c231b1e3292176"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "d4732c1b581a235f644df12c07d5c0e1f4c0dc3d116b593634682a84d6b19e3b"
+            }
+          ]
+        },
+        {
+          "stage": "optional-audio-playmode",
+          "start": "2026-12-26T10:44:58.2356546+00:00",
+          "end": "2026-12-26T10:45:33.0426932+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "total": 15,
+              "passed": 15,
+              "rawReportSha256": "67a6457f621a4785fd382850c9d1006c23fb69a5684c69e1dee8fcdd73f8daf6"
+            }
+          ]
+        },
+        {
+          "stage": "editor-smoke",
+          "start": "2026-12-26T10:45:43.4356662+00:00",
+          "end": "2026-12-26T10:47:30.3365562+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 230,
+              "rawReportSha256": "d597ffb8cb672829b2b8a78928651abeb4e532d40cb88e3e0d721cc6715e4f91"
+            }
+          ]
+        },
+        {
+          "stage": "editor-lifecycle",
+          "start": "2026-12-26T10:47:40.6668930+00:00",
+          "end": "2026-12-26T10:48:05.8118682+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+            },
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+            },
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "4bafc09b5a26c5c65190168cfe745703c74472c97967fce201cbe14fbcc60fa2"
+            },
+            {
+              "passedAssertions": 3,
+              "rawReportSha256": "126a83e9bee48cc3eefa416d30290afd6cd873f1ae1203ea20cdd3ca2aebe9d8"
+            }
+          ]
+        },
+        {
+          "stage": "editor-startup",
+          "start": "2026-12-26T10:48:16.1081129+00:00",
+          "end": "2026-12-26T10:48:52.1205945+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 90,
+              "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+            }
+          ]
+        },
+        {
+          "stage": "windows-player-build",
+          "start": "2026-12-26T10:49:02.4198308+00:00",
+          "end": "2026-12-26T10:49:46.9064999+00:00",
+          "exit": 0,
+          "reports": []
+        },
+        {
+          "stage": "player-smoke",
+          "start": "2026-12-26T10:49:57.7349296+00:00",
+          "end": "2026-12-26T10:50:45.4693562+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 229,
+              "rawReportSha256": "10a3ecbae4dcce83c9800d751782ea7da7b607e78a26fea45b9b98a128e1f75c"
+            }
+          ]
+        },
+        {
+          "stage": "player-ugui",
+          "start": "2026-12-26T10:50:45.4738099+00:00",
+          "end": "2026-12-26T10:50:50.3403854+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 14,
+              "rawReportSha256": "d41a37b6577f00da2cb51c438d250e8b778f7d6e251f2ecc57c93e0d87489c35"
+            }
+          ]
+        },
+        {
+          "stage": "player-lifecycle",
+          "start": "2026-12-26T10:50:50.3444607+00:00",
+          "end": "2026-12-26T10:50:54.8954573+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "a17b89555088d61fa3ecb3cfceda1479a5bbdf7f134ab30e8ca807650975cf14"
+            }
+          ]
+        },
+        {
+          "stage": "player-startup",
+          "start": "2026-12-26T10:50:54.8992643+00:00",
+          "end": "2026-12-26T10:51:07.6820547+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 90,
+              "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+            }
+          ]
+        }
+      ],
+      "stage": "upgrade",
+      "installedSha256": "b836bf4d15d85cfb7d030b2a72c5314d65c7aecaa85e98cf96fbb9d8c218abe6",
+      "lockSha256": "4f23b3c7541fd0be6a35292c6beb75636f359d1b3eb3b1a7ee3c28284e7816ce",
+      "performanceSha256": "fb60f521599eb2c963fd74016a814127df16835899a646d8e98f42c72ae05802",
+      "graphics": "Direct3D 11.0 [level 11.1]"
+    },
+    {
+      "commit": "1b265e7fcd4bd002af51fa4ddec47c1f2ae7c4f6",
+      "unity": "6000.7.0f1",
+      "reportSha256": "a12d0ef6a87e8854d48d782750ec10a427800c3b4c644ee152f6200b26c3daac",
+      "stages": [
+        {
+          "stage": "sample-bundles",
+          "start": "2026-12-26T10:52:13.4040980+00:00",
+          "end": "2026-12-26T10:55:21.3017074+00:00",
+          "exit": 0,
+          "reports": []
+        },
+        {
+          "stage": "core-editmode",
+          "start": "2026-12-26T10:55:32.0374539+00:00",
+          "end": "2026-12-26T10:56:32.1708768+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "total": 298,
+              "passed": 298,
+              "rawReportSha256": "80228200421f84a36ef95b1dfae4badf18e2dd3481b08ad9268e5b17fec60775"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "214542cd97e01f6d8711fcd63e2843e830c0e65e36eb2d01cca4fa1f1a6a85c8"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "909680f8221ddac8894b600fce2fc05dd529483b45c9eade8e95bc32a5af0152"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "f4e6dd0aa3595ee93df96bbcbb7193253f1aad03ae84a0c621626177229b0fa3"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "603f33f5791b0d74bd47388791179344621d1fdb3de1514551c231b1e3292176"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "9c846c3856ede1e72cfb73cf9e00cc33a315e941b7188f02b7aeb221b15fff64"
+            }
+          ]
+        },
+        {
+          "stage": "optional-audio-playmode",
+          "start": "2026-12-26T10:56:42.5295975+00:00",
+          "end": "2026-12-26T10:57:09.5341405+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "total": 15,
+              "passed": 15,
+              "rawReportSha256": "3b73470520f44a33b62b5571f4c720ea258ced259ba0101030f0ba7ddf7bba85"
+            }
+          ]
+        },
+        {
+          "stage": "editor-smoke",
+          "start": "2026-12-26T10:57:19.9206674+00:00",
+          "end": "2026-12-26T10:58:44.3050373+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 225,
+              "rawReportSha256": "086873eb111dd51f1770ac6e4f406f7fea37f31127feb66b7af14135c4dbd9b6"
+            }
+          ]
+        },
+        {
+          "stage": "editor-lifecycle",
+          "start": "2026-12-26T10:58:54.6559507+00:00",
+          "end": "2026-12-26T10:59:18.5207613+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+            },
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+            },
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "4bafc09b5a26c5c65190168cfe745703c74472c97967fce201cbe14fbcc60fa2"
+            },
+            {
+              "passedAssertions": 3,
+              "rawReportSha256": "126a83e9bee48cc3eefa416d30290afd6cd873f1ae1203ea20cdd3ca2aebe9d8"
+            }
+          ]
+        },
+        {
+          "stage": "editor-startup",
+          "start": "2026-12-26T10:59:28.8415521+00:00",
+          "end": "2026-12-26T11:00:08.1873679+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 90,
+              "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+            }
+          ]
+        },
+        {
+          "stage": "windows-player-build",
+          "start": "2026-12-26T11:00:18.5240110+00:00",
+          "end": "2026-12-26T11:01:31.5803009+00:00",
+          "exit": 0,
+          "reports": []
+        },
+        {
+          "stage": "player-smoke",
+          "start": "2026-12-26T11:01:42.4242315+00:00",
+          "end": "2026-12-26T11:02:39.5935142+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 224,
+              "rawReportSha256": "6b7a5953f72f89fa9a7e02120a5b7d951409751b4d82a3af11ecff4b322e8d84"
+            }
+          ]
+        },
+        {
+          "stage": "player-ugui",
+          "start": "2026-12-26T11:02:39.5991212+00:00",
+          "end": "2026-12-26T11:02:44.4645308+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 14,
+              "rawReportSha256": "d41a37b6577f00da2cb51c438d250e8b778f7d6e251f2ecc57c93e0d87489c35"
+            }
+          ]
+        },
+        {
+          "stage": "player-lifecycle",
+          "start": "2026-12-26T11:02:44.4687050+00:00",
+          "end": "2026-12-26T11:02:49.1130693+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "a17b89555088d61fa3ecb3cfceda1479a5bbdf7f134ab30e8ca807650975cf14"
+            }
+          ]
+        },
+        {
+          "stage": "player-startup",
+          "start": "2026-12-26T11:02:49.1469125+00:00",
+          "end": "2026-12-26T11:03:02.4811038+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 90,
+              "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+            }
+          ]
+        }
+      ],
+      "stage": "rollback",
+      "installedSha256": "8d05f3334326c43d4ad608ac52f669ba95df8665d8bad42e2e66ef6e1189f6ea",
+      "lockSha256": "394dca7a0d5214363ddb554169dbadc471133e7d50c75af3721eb4d4dbafece2",
+      "performanceSha256": "8b15b35b5a3da9fae8e5e57d9d19faebba88ec9ddbd7081a788eb967c09b80c6",
+      "graphics": "Direct3D 11.0 [level 11.1]"
+    },
+    {
+      "commit": "0bd04764f1eca8a49668400ed35e84ac1d365475",
+      "unity": "6000.7.0f1",
+      "reportSha256": "f231d20b6499ada748020632ea77092bdf2b68b311f5b915a3a6d3f5eefd8dfe",
+      "stages": [
+        {
+          "stage": "sample-bundles",
+          "start": "2026-12-26T11:03:45.1649338+00:00",
+          "end": "2026-12-26T11:04:58.5622042+00:00",
+          "exit": 0,
+          "reports": []
+        },
+        {
+          "stage": "core-editmode",
+          "start": "2026-12-26T11:05:08.9075323+00:00",
+          "end": "2026-12-26T11:06:03.3764990+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "total": 298,
+              "passed": 298,
+              "rawReportSha256": "317279ae8c014ee49d042f88645d20ea048a7d368375b74aa25277953ab30663"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "214542cd97e01f6d8711fcd63e2843e830c0e65e36eb2d01cca4fa1f1a6a85c8"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "909680f8221ddac8894b600fce2fc05dd529483b45c9eade8e95bc32a5af0152"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "f4e6dd0aa3595ee93df96bbcbb7193253f1aad03ae84a0c621626177229b0fa3"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "603f33f5791b0d74bd47388791179344621d1fdb3de1514551c231b1e3292176"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "fda36d44069aed23c193d1852d637687629133da933ad38cc033cabdceeffacb"
+            }
+          ]
+        },
+        {
+          "stage": "optional-audio-playmode",
+          "start": "2026-12-26T11:06:13.7269852+00:00",
+          "end": "2026-12-26T11:06:36.0822239+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "total": 15,
+              "passed": 15,
+              "rawReportSha256": "1ec330c2bb0b19c505add0b0574f46a8f0a033bc3190c5a84a01b740e1e4f489"
+            }
+          ]
+        },
+        {
+          "stage": "editor-smoke",
+          "start": "2026-12-26T11:06:46.4600258+00:00",
+          "end": "2026-12-26T11:08:07.4935628+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 230,
+              "rawReportSha256": "d597ffb8cb672829b2b8a78928651abeb4e532d40cb88e3e0d721cc6715e4f91"
+            }
+          ]
+        },
+        {
+          "stage": "editor-lifecycle",
+          "start": "2026-12-26T11:08:17.8780640+00:00",
+          "end": "2026-12-26T11:08:44.7012471+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+            },
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+            },
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "4bafc09b5a26c5c65190168cfe745703c74472c97967fce201cbe14fbcc60fa2"
+            },
+            {
+              "passedAssertions": 3,
+              "rawReportSha256": "126a83e9bee48cc3eefa416d30290afd6cd873f1ae1203ea20cdd3ca2aebe9d8"
+            }
+          ]
+        },
+        {
+          "stage": "editor-startup",
+          "start": "2026-12-26T11:08:55.0582513+00:00",
+          "end": "2026-12-26T11:09:36.4679125+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 90,
+              "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+            }
+          ]
+        },
+        {
+          "stage": "windows-player-build",
+          "start": "2026-12-26T11:09:46.8978867+00:00",
+          "end": "2026-12-26T11:10:34.6938024+00:00",
+          "exit": 0,
+          "reports": []
+        },
+        {
+          "stage": "player-smoke",
+          "start": "2026-12-26T11:10:45.5397708+00:00",
+          "end": "2026-12-26T11:11:36.0864524+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 229,
+              "rawReportSha256": "10a3ecbae4dcce83c9800d751782ea7da7b607e78a26fea45b9b98a128e1f75c"
+            }
+          ]
+        },
+        {
+          "stage": "player-ugui",
+          "start": "2026-12-26T11:11:36.0906243+00:00",
+          "end": "2026-12-26T11:11:40.6390644+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 14,
+              "rawReportSha256": "d41a37b6577f00da2cb51c438d250e8b778f7d6e251f2ecc57c93e0d87489c35"
+            }
+          ]
+        },
+        {
+          "stage": "player-lifecycle",
+          "start": "2026-12-26T11:11:40.6453515+00:00",
+          "end": "2026-12-26T11:11:45.2587386+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "a17b89555088d61fa3ecb3cfceda1479a5bbdf7f134ab30e8ca807650975cf14"
+            }
+          ]
+        },
+        {
+          "stage": "player-startup",
+          "start": "2026-12-26T11:11:45.2647024+00:00",
+          "end": "2026-12-26T11:11:57.8405325+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 90,
+              "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+            }
+          ]
+        }
+      ],
+      "stage": "reupgrade",
+      "installedSha256": "b836bf4d15d85cfb7d030b2a72c5314d65c7aecaa85e98cf96fbb9d8c218abe6",
+      "lockSha256": "4f23b3c7541fd0be6a35292c6beb75636f359d1b3eb3b1a7ee3c28284e7816ce",
+      "performanceSha256": "a36160cfeb8c91c12068c68a478c727c27e8d6062febb17264ec074c70e6fe40",
+      "graphics": "Direct3D 11.0 [level 11.1]"
+    }
+  ],
+  "cand2": [
+    {
+      "commit": "6183ce720e9c19ef7926127ceb4b4ef617ca53ca",
+      "unity": "6000.7.0f1",
+      "reportSha256": "795caaf2b55d4987e36bbf5d8397a467cfe53a61fa9256b2fd23a76486c0abb1",
+      "stages": [
+        {
+          "stage": "sample-bundles",
+          "start": "2026-12-26T11:24:46.4822714+00:00",
+          "end": "2026-12-26T11:25:21.5516154+00:00",
+          "exit": 0,
+          "reports": []
+        },
+        {
+          "stage": "core-editmode",
+          "start": "2026-12-26T11:25:32.3604624+00:00",
+          "end": "2026-12-26T11:26:23.2610789+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "total": 312,
+              "passed": 312,
+              "rawReportSha256": "dacab0931a4dbf196a5b372b051dadb134c89396c1d1f73acdd364a4e26f848a"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "214542cd97e01f6d8711fcd63e2843e830c0e65e36eb2d01cca4fa1f1a6a85c8"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "909680f8221ddac8894b600fce2fc05dd529483b45c9eade8e95bc32a5af0152"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "f4e6dd0aa3595ee93df96bbcbb7193253f1aad03ae84a0c621626177229b0fa3"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "603f33f5791b0d74bd47388791179344621d1fdb3de1514551c231b1e3292176"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "52f927377f4d5b645d261517f702563ef615e8367d42017aabe105f5b45df79e"
+            }
+          ]
+        },
+        {
+          "stage": "optional-audio-playmode",
+          "start": "2026-12-26T11:26:33.5667511+00:00",
+          "end": "2026-12-26T11:26:54.1993583+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "total": 15,
+              "passed": 15,
+              "rawReportSha256": "6457c49b6c427cd5856793bf4ceb977b7086c597d432901aa6502294426c17c5"
+            }
+          ]
+        },
+        {
+          "stage": "editor-smoke",
+          "start": "2026-12-26T11:27:04.5045101+00:00",
+          "end": "2026-12-26T11:28:23.6198023+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 239,
+              "rawReportSha256": "e0066cfc7f8446dc5a8eae84afc07e04806f1e0bc5b9530e642bcd18369ad463"
+            }
+          ]
+        },
+        {
+          "stage": "editor-lifecycle",
+          "start": "2026-12-26T11:28:33.9072492+00:00",
+          "end": "2026-12-26T11:28:57.5640212+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+            },
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+            },
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "4bafc09b5a26c5c65190168cfe745703c74472c97967fce201cbe14fbcc60fa2"
+            },
+            {
+              "passedAssertions": 3,
+              "rawReportSha256": "126a83e9bee48cc3eefa416d30290afd6cd873f1ae1203ea20cdd3ca2aebe9d8"
+            }
+          ]
+        },
+        {
+          "stage": "editor-startup",
+          "start": "2026-12-26T11:29:07.8872032+00:00",
+          "end": "2026-12-26T11:29:44.4536348+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 90,
+              "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+            }
+          ]
+        },
+        {
+          "stage": "windows-player-build",
+          "start": "2026-12-26T11:29:54.8098501+00:00",
+          "end": "2026-12-26T11:31:08.2960603+00:00",
+          "exit": 0,
+          "reports": []
+        },
+        {
+          "stage": "player-smoke",
+          "start": "2026-12-26T11:31:19.0949282+00:00",
+          "end": "2026-12-26T11:32:28.1768984+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 238,
+              "rawReportSha256": "2c74bdea495799602fdd9eb1d8f218b0de33636ee37bff505644b8b219360aa4"
+            }
+          ]
+        },
+        {
+          "stage": "player-ugui",
+          "start": "2026-12-26T11:32:28.1815838+00:00",
+          "end": "2026-12-26T11:32:32.9022530+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 14,
+              "rawReportSha256": "d41a37b6577f00da2cb51c438d250e8b778f7d6e251f2ecc57c93e0d87489c35"
+            }
+          ]
+        },
+        {
+          "stage": "player-lifecycle",
+          "start": "2026-12-26T11:32:32.9067614+00:00",
+          "end": "2026-12-26T11:32:37.5181622+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "a17b89555088d61fa3ecb3cfceda1479a5bbdf7f134ab30e8ca807650975cf14"
+            }
+          ]
+        },
+        {
+          "stage": "player-startup",
+          "start": "2026-12-26T11:32:37.5224857+00:00",
+          "end": "2026-12-26T11:32:49.4215846+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 90,
+              "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+            }
+          ]
+        }
+      ],
+      "stage": "baseline",
+      "installedSha256": "8af2921dc97e42ef9e5a5bcfc938e3156245286a792cf3b642caf34fa9d051ec",
+      "lockSha256": "124ebb49dba2f5b082c54460bf599359893c4d3dd4f4b439e5fd8d77ba025b74",
+      "performanceSha256": "d2267232ffae1c4d45473cbda0d4fbd0222a9592e09d14b2273d2b1a988f5e13",
+      "graphics": "Direct3D 11.0 [level 11.1]"
+    },
+    {
+      "commit": "1c1a5c49bb52d313718181fcaf5ff9fe6ea9df27",
+      "unity": "6000.7.0f1",
+      "reportSha256": "be932e9333892db77922f38e3739410d4a60cbaac52a62371116a61aa0ad61fb",
+      "stages": [
+        {
+          "stage": "sample-bundles",
+          "start": "2026-12-26T11:33:35.1632425+00:00",
+          "end": "2026-12-26T11:34:46.1638510+00:00",
+          "exit": 0,
+          "reports": []
+        },
+        {
+          "stage": "core-editmode",
+          "start": "2026-12-26T11:34:56.5221027+00:00",
+          "end": "2026-12-26T11:35:53.5512483+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "total": 313,
+              "passed": 313,
+              "rawReportSha256": "0f3557399f519b606912fef81261edb0a530808764c050f19ddb48c9972c899d"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "214542cd97e01f6d8711fcd63e2843e830c0e65e36eb2d01cca4fa1f1a6a85c8"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "909680f8221ddac8894b600fce2fc05dd529483b45c9eade8e95bc32a5af0152"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "f4e6dd0aa3595ee93df96bbcbb7193253f1aad03ae84a0c621626177229b0fa3"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "603f33f5791b0d74bd47388791179344621d1fdb3de1514551c231b1e3292176"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "a5b4539fb828a5c85f10b42cdf18b4822df4c02c0272a5f6868ea9b48f9a9c49"
+            }
+          ]
+        },
+        {
+          "stage": "optional-audio-playmode",
+          "start": "2026-12-26T11:36:03.8699556+00:00",
+          "end": "2026-12-26T11:36:24.8385216+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "total": 15,
+              "passed": 15,
+              "rawReportSha256": "1fdd8400c99fd08602d412743f22dfd56691801a15517c22c1d03f9778c8a2cc"
+            }
+          ]
+        },
+        {
+          "stage": "editor-smoke",
+          "start": "2026-12-26T11:36:35.1328680+00:00",
+          "end": "2026-12-26T11:37:52.2749188+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 241,
+              "rawReportSha256": "8423ef510ccdea37799f5c3e5e48d4c0ca2c9f81b9795636306ad3ab5f8c66f8"
+            }
+          ]
+        },
+        {
+          "stage": "editor-lifecycle",
+          "start": "2026-12-26T11:38:02.5988000+00:00",
+          "end": "2026-12-26T11:38:24.0907195+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+            },
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+            },
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "4bafc09b5a26c5c65190168cfe745703c74472c97967fce201cbe14fbcc60fa2"
+            },
+            {
+              "passedAssertions": 3,
+              "rawReportSha256": "126a83e9bee48cc3eefa416d30290afd6cd873f1ae1203ea20cdd3ca2aebe9d8"
+            }
+          ]
+        },
+        {
+          "stage": "editor-startup",
+          "start": "2026-12-26T11:38:34.4380310+00:00",
+          "end": "2026-12-26T11:39:10.1014359+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 90,
+              "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+            }
+          ]
+        },
+        {
+          "stage": "windows-player-build",
+          "start": "2026-12-26T11:39:20.4336751+00:00",
+          "end": "2026-12-26T11:40:02.8113749+00:00",
+          "exit": 0,
+          "reports": []
+        },
+        {
+          "stage": "player-smoke",
+          "start": "2026-12-26T11:40:13.1710593+00:00",
+          "end": "2026-12-26T11:41:00.3851958+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 240,
+              "rawReportSha256": "36e09c3db388833d42aa7aa7e4470463eecd01bf1ef4aa8ca18f3d57b6034411"
+            }
+          ]
+        },
+        {
+          "stage": "player-ugui",
+          "start": "2026-12-26T11:41:00.3895490+00:00",
+          "end": "2026-12-26T11:41:05.1160681+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 14,
+              "rawReportSha256": "d41a37b6577f00da2cb51c438d250e8b778f7d6e251f2ecc57c93e0d87489c35"
+            }
+          ]
+        },
+        {
+          "stage": "player-lifecycle",
+          "start": "2026-12-26T11:41:05.1202401+00:00",
+          "end": "2026-12-26T11:41:09.0883551+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "a17b89555088d61fa3ecb3cfceda1479a5bbdf7f134ab30e8ca807650975cf14"
+            }
+          ]
+        },
+        {
+          "stage": "player-startup",
+          "start": "2026-12-26T11:41:09.0924511+00:00",
+          "end": "2026-12-26T11:41:21.0669369+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 90,
+              "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+            }
+          ]
+        }
+      ],
+      "stage": "upgrade",
+      "installedSha256": "f26e97fb9f4d8bb02bf88628b74c65e4cdbe19a2b05d0fd604483e042f33704a",
+      "lockSha256": "7a7f9b280ee817404ada0ad2143c8a3e5cf693596c5a83ad2be4b9d7192bfe68",
+      "performanceSha256": "ac753729c024f8d6b65bfd7d986877984f59392cc7ee6bd5973918a0a2e20be3",
+      "graphics": "Direct3D 11.0 [level 11.1]"
+    },
+    {
+      "commit": "6183ce720e9c19ef7926127ceb4b4ef617ca53ca",
+      "unity": "6000.7.0f1",
+      "reportSha256": "21314b30387773ba602bf44c9c69f9bc033b0f3341de4cd7bf1c343c2f2124a2",
+      "stages": [
+        {
+          "stage": "sample-bundles",
+          "start": "2026-12-26T11:42:00.4022735+00:00",
+          "end": "2026-12-26T11:42:53.4022429+00:00",
+          "exit": 0,
+          "reports": []
+        },
+        {
+          "stage": "core-editmode",
+          "start": "2026-12-26T11:43:03.7562262+00:00",
+          "end": "2026-12-26T11:43:49.2765311+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "total": 312,
+              "passed": 312,
+              "rawReportSha256": "ebc6ca15b84d235e4f8ddfb2904a3008e535a45c28d05c75988845debd09dcc4"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "214542cd97e01f6d8711fcd63e2843e830c0e65e36eb2d01cca4fa1f1a6a85c8"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "909680f8221ddac8894b600fce2fc05dd529483b45c9eade8e95bc32a5af0152"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "f4e6dd0aa3595ee93df96bbcbb7193253f1aad03ae84a0c621626177229b0fa3"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "603f33f5791b0d74bd47388791179344621d1fdb3de1514551c231b1e3292176"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "4ab491c1f631ea53684c9a4a0441246341d5f191e3db57ff51f3e977d9db6333"
+            }
+          ]
+        },
+        {
+          "stage": "optional-audio-playmode",
+          "start": "2026-12-26T11:43:59.5901161+00:00",
+          "end": "2026-12-26T11:44:20.4616985+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "total": 15,
+              "passed": 15,
+              "rawReportSha256": "5d42c96483362983fc5b29297fffda7bd808200f0b0e26cc447fbaf6fa42a1fa"
+            }
+          ]
+        },
+        {
+          "stage": "editor-smoke",
+          "start": "2026-12-26T11:44:30.7621038+00:00",
+          "end": "2026-12-26T11:45:48.7737204+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 239,
+              "rawReportSha256": "e0066cfc7f8446dc5a8eae84afc07e04806f1e0bc5b9530e642bcd18369ad463"
+            }
+          ]
+        },
+        {
+          "stage": "editor-lifecycle",
+          "start": "2026-12-26T11:45:59.1175191+00:00",
+          "end": "2026-12-26T11:46:20.5956990+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+            },
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+            },
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "4bafc09b5a26c5c65190168cfe745703c74472c97967fce201cbe14fbcc60fa2"
+            },
+            {
+              "passedAssertions": 3,
+              "rawReportSha256": "126a83e9bee48cc3eefa416d30290afd6cd873f1ae1203ea20cdd3ca2aebe9d8"
+            }
+          ]
+        },
+        {
+          "stage": "editor-startup",
+          "start": "2026-12-26T11:46:30.9307914+00:00",
+          "end": "2026-12-26T11:47:14.5936305+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 90,
+              "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+            }
+          ]
+        },
+        {
+          "stage": "windows-player-build",
+          "start": "2026-12-26T11:47:24.9512707+00:00",
+          "end": "2026-12-26T11:48:11.8483095+00:00",
+          "exit": 0,
+          "reports": []
+        },
+        {
+          "stage": "player-smoke",
+          "start": "2026-12-26T11:48:22.5834579+00:00",
+          "end": "2026-12-26T11:49:12.8778487+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 238,
+              "rawReportSha256": "2c74bdea495799602fdd9eb1d8f218b0de33636ee37bff505644b8b219360aa4"
+            }
+          ]
+        },
+        {
+          "stage": "player-ugui",
+          "start": "2026-12-26T11:49:12.8861597+00:00",
+          "end": "2026-12-26T11:49:18.0168323+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 14,
+              "rawReportSha256": "d41a37b6577f00da2cb51c438d250e8b778f7d6e251f2ecc57c93e0d87489c35"
+            }
+          ]
+        },
+        {
+          "stage": "player-lifecycle",
+          "start": "2026-12-26T11:49:18.0235918+00:00",
+          "end": "2026-12-26T11:49:22.4110394+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "a17b89555088d61fa3ecb3cfceda1479a5bbdf7f134ab30e8ca807650975cf14"
+            }
+          ]
+        },
+        {
+          "stage": "player-startup",
+          "start": "2026-12-26T11:49:22.4151168+00:00",
+          "end": "2026-12-26T11:49:34.7628367+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 90,
+              "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+            }
+          ]
+        }
+      ],
+      "stage": "rollback",
+      "installedSha256": "8af2921dc97e42ef9e5a5bcfc938e3156245286a792cf3b642caf34fa9d051ec",
+      "lockSha256": "124ebb49dba2f5b082c54460bf599359893c4d3dd4f4b439e5fd8d77ba025b74",
+      "performanceSha256": "6f7fa7aca95c1219859344a9ac2f01f7896214b60b0b572755c19bd0013303db",
+      "graphics": "Direct3D 11.0 [level 11.1]"
+    },
+    {
+      "commit": "1c1a5c49bb52d313718181fcaf5ff9fe6ea9df27",
+      "unity": "6000.7.0f1",
+      "reportSha256": "5ddbc0a56ad80f7e024b829580f2b49d4a6744eb93322999a90c1c8be2d21618",
+      "stages": [
+        {
+          "stage": "sample-bundles",
+          "start": "2026-12-26T11:50:13.9425430+00:00",
+          "end": "2026-12-26T11:52:07.1213844+00:00",
+          "exit": 0,
+          "reports": []
+        },
+        {
+          "stage": "core-editmode",
+          "start": "2026-12-26T11:52:17.8487612+00:00",
+          "end": "2026-12-26T11:53:07.1410121+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "total": 313,
+              "passed": 313,
+              "rawReportSha256": "808bcc7553024832ced2f6db4724926195c043ac935da8dd4de4f663abf02f7b"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "214542cd97e01f6d8711fcd63e2843e830c0e65e36eb2d01cca4fa1f1a6a85c8"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "909680f8221ddac8894b600fce2fc05dd529483b45c9eade8e95bc32a5af0152"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "f4e6dd0aa3595ee93df96bbcbb7193253f1aad03ae84a0c621626177229b0fa3"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "603f33f5791b0d74bd47388791179344621d1fdb3de1514551c231b1e3292176"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "e77c657419d54990f36a7b25101ac20abd3d9b7c45030722508564fcea4bc485"
+            }
+          ]
+        },
+        {
+          "stage": "optional-audio-playmode",
+          "start": "2026-12-26T11:53:17.4688281+00:00",
+          "end": "2026-12-26T11:53:40.8695645+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "total": 15,
+              "passed": 15,
+              "rawReportSha256": "5a5110d3e07f5db78ee477a4300c82f410a44cc7730ede45b46c21964626ddd7"
+            }
+          ]
+        },
+        {
+          "stage": "editor-smoke",
+          "start": "2026-12-26T11:53:51.1781216+00:00",
+          "end": "2026-12-26T11:55:11.3320541+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 241,
+              "rawReportSha256": "8423ef510ccdea37799f5c3e5e48d4c0ca2c9f81b9795636306ad3ab5f8c66f8"
+            }
+          ]
+        },
+        {
+          "stage": "editor-lifecycle",
+          "start": "2026-12-26T11:55:21.6460092+00:00",
+          "end": "2026-12-26T11:55:44.1131749+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+            },
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+            },
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "4bafc09b5a26c5c65190168cfe745703c74472c97967fce201cbe14fbcc60fa2"
+            },
+            {
+              "passedAssertions": 3,
+              "rawReportSha256": "126a83e9bee48cc3eefa416d30290afd6cd873f1ae1203ea20cdd3ca2aebe9d8"
+            }
+          ]
+        },
+        {
+          "stage": "editor-startup",
+          "start": "2026-12-26T11:55:54.4965179+00:00",
+          "end": "2026-12-26T11:56:33.4535331+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 90,
+              "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+            }
+          ]
+        },
+        {
+          "stage": "windows-player-build",
+          "start": "2026-12-26T11:56:43.7466183+00:00",
+          "end": "2026-12-26T11:57:18.1919657+00:00",
+          "exit": 0,
+          "reports": []
+        },
+        {
+          "stage": "player-smoke",
+          "start": "2026-12-26T11:57:28.5252605+00:00",
+          "end": "2026-12-26T11:58:15.1776882+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 240,
+              "rawReportSha256": "36e09c3db388833d42aa7aa7e4470463eecd01bf1ef4aa8ca18f3d57b6034411"
+            }
+          ]
+        },
+        {
+          "stage": "player-ugui",
+          "start": "2026-12-26T11:58:15.1817035+00:00",
+          "end": "2026-12-26T11:58:19.9391598+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 14,
+              "rawReportSha256": "d41a37b6577f00da2cb51c438d250e8b778f7d6e251f2ecc57c93e0d87489c35"
+            }
+          ]
+        },
+        {
+          "stage": "player-lifecycle",
+          "start": "2026-12-26T11:58:19.9435292+00:00",
+          "end": "2026-12-26T11:58:24.5501252+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "a17b89555088d61fa3ecb3cfceda1479a5bbdf7f134ab30e8ca807650975cf14"
+            }
+          ]
+        },
+        {
+          "stage": "player-startup",
+          "start": "2026-12-26T11:58:24.5560454+00:00",
+          "end": "2026-12-26T11:58:38.5897830+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 90,
+              "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+            }
+          ]
+        }
+      ],
+      "stage": "reupgrade",
+      "installedSha256": "f26e97fb9f4d8bb02bf88628b74c65e4cdbe19a2b05d0fd604483e042f33704a",
+      "lockSha256": "7a7f9b280ee817404ada0ad2143c8a3e5cf693596c5a83ad2be4b9d7192bfe68",
+      "performanceSha256": "b4e48f3e0fa25b31c2501d05f81198ec4cf28d35d6ac44bddc18724499a6160b",
+      "graphics": "Direct3D 11.0 [level 11.1]"
+    }
+  ],
+  "candidatePackages": {
+    "manifestSha256": "02112d9a491c32ea2d508c85969532b8b6697b52bb250cde458b8d2d4fc255f0",
+    "lockSha256": "7a7f9b280ee817404ada0ad2143c8a3e5cf693596c5a83ad2be4b9d7192bfe68",
+    "packages": {
+      "com.gonglei.ggframework.core": {
+        "version": "0.4.0-preview.3",
+        "commit": "7bb636fafc54521676da4e7ac08a7d98e4ad9876",
+        "files": 45
+      },
+      "com.gonglei.ggframework.core.audio": {
+        "version": "0.1.0-preview.2",
+        "commit": "b9d35f696c182fa3a6f1f41c163b35527d47e766",
+        "files": 8
+      },
+      "com.gonglei.ggframework.core.persistence": {
+        "version": "0.1.0-preview.2",
+        "commit": "612b956ad348851c8afccf3b1899fc3fa4f208ae",
+        "files": 9
+      },
+      "com.gonglei.ggframework.ggclient.flow": {
+        "version": "0.1.0-preview.3",
+        "commit": "284b9b17d03226c0cd9bedf2b5a51b06eb379ca0",
+        "files": 6
+      },
+      "com.gonglei.ggframework.ggclient.recovery": {
+        "version": "0.1.0-preview.3",
+        "commit": "284b9b17d03226c0cd9bedf2b5a51b06eb379ca0",
+        "files": 6
+      },
+      "com.gonglei.ggframework.ggclient.runtime": {
+        "version": "0.1.3",
+        "commit": "284b9b17d03226c0cd9bedf2b5a51b06eb379ca0",
+        "files": 10
+      },
+      "com.gonglei.ggframework.ggclient.startup": {
+        "version": "0.1.0-preview.2",
+        "commit": "7c3f47e9ca44938930c9030b869ed7c4409cc77c",
+        "files": 7
+      },
+      "com.gonglei.ggframework.ggdata.config": {
+        "version": "0.1.0-preview.1",
+        "commit": "594e914e028749bb8a80cf11234a88ebeee1644b",
+        "files": 5
+      },
+      "com.gonglei.ggframework.gghotupdate": {
+        "version": "0.1.0-preview.9",
+        "commit": "79dbcf79ed9ba4ed2408f26563937f18264c497d",
+        "files": 11
+      },
+      "com.gonglei.ggframework.gghotupdate.editor": {
+        "version": "0.1.0-preview.9",
+        "commit": "79dbcf79ed9ba4ed2408f26563937f18264c497d",
+        "files": 8
+      },
+      "com.gonglei.ggframework.gglua": {
+        "version": "0.1.0-preview.1",
+        "commit": "d97ea7c9b07ff9c4986b860cd9be0573340a65f5",
+        "files": 3
+      },
+      "com.gonglei.ggframework.ggnetwork.httpdns": {
+        "version": "0.1.0-preview.3",
+        "commit": "ed9f389e242d3e37dd4d2ecb4e4f65d6dc7d622d",
+        "files": 4
+      },
+      "com.gonglei.ggframework.ggnetwork.transport": {
+        "version": "0.1.0-preview.6",
+        "commit": "87067bb990c117f3ac656421df4d5353e82c03c8",
+        "files": 9
+      },
+      "com.gonglei.ggframework.ggnetwork.websocket": {
+        "version": "0.1.0-preview.4",
+        "commit": "550c58821557a5f892f97ee2fffd343712902a2f",
+        "files": 19
+      },
+      "com.gonglei.ggframework.ggrendering.effects": {
+        "version": "0.1.0-preview.2",
+        "commit": "1d0365a98800b71782f2237b720e64a0d61dd93b",
+        "files": 9
+      },
+      "com.gonglei.ggframework.ggresource.groups": {
+        "version": "0.1.0-preview.5",
+        "commit": "0265c13c0452558528062a124bb1bd9d6a4c137c",
+        "files": 7
+      },
+      "com.gonglei.ggframework.ggresource.nativebundles": {
+        "version": "0.1.0-preview.1",
+        "commit": "666856737c5a4653ebd8dcea181aae4edcd69c79",
+        "files": 5
+      },
+      "com.gonglei.ggframework.ggresource.versioning": {
+        "version": "0.1.0-preview.1",
+        "commit": "fb82f48dd87934ad800cc98716f3bf1b920df46a",
+        "files": 6
+      },
+      "com.gonglei.ggframework.ggui.ugui": {
+        "version": "0.1.0-preview.6",
+        "commit": "12fa7c74c398ea730664c0c75cd1fbb10953b403",
+        "files": 33
+      },
+      "com.gonglei.ggframework.gguser.auth": {
+        "version": "0.1.0-preview.2",
+        "commit": "4df2197c328b332e8284fe81cc05e97a19dd44b5",
+        "files": 4
+      },
+      "com.gonglei.ggframework.gguser.auth.ggnetwork": {
+        "version": "0.1.0-preview.2",
+        "commit": "a5af63f08d8e0991881077d2596774a21e53c51e",
+        "files": 3
+      },
+      "com.gonglei.ggframework.gguser.channels": {
+        "version": "0.1.0-preview.2",
+        "commit": "a5af63f08d8e0991881077d2596774a21e53c51e",
+        "files": 6
+      },
+      "com.gonglei.ggframework.gguser.session": {
+        "version": "0.1.0-preview.2",
+        "commit": "a5af63f08d8e0991881077d2596774a21e53c51e",
+        "files": 4
+      },
+      "com.gonglei.ggframework.gguser.startup": {
+        "version": "0.1.0-preview.2",
+        "commit": "a5af63f08d8e0991881077d2596774a21e53c51e",
+        "files": 5
+      }
+    },
+    "internalEdges": 15,
+    "differences": [],
+    "files": 232,
+    "hostingDll": true
+  },
+  "android": {
+    "schemaVersion": 1,
+    "repository": "gonglei007/GGFramework-Demo",
+    "commit": "1c1a5c49bb52d313718181fcaf5ff9fe6ea9df27",
+    "unityVersion": "6000.7.0f1",
+    "build": {
+      "abi": "arm64-v8a",
+      "backend": "IL2CPP",
+      "metadata": "assets/bin/Data/Managed/Metadata/global-metadata.dat",
+      "fixtureCount": 96,
+      "package": "com.gonglei.ggframework.demo.regression",
+      "launcher": "com.unity3d.player.UnityPlayerActivity",
+      "toluaSha256": "1006b49397102183294ca0cb07f3f30c2ca9f1357062e707897e656e88861537",
+      "apkSha256": "54c45ded77d29831a5350b1ae3ec2d688a4b402f56d22da6a4ae48a31aa08013",
+      "bytes": 44082265,
+      "signatureVerified": true
+    },
+    "deviceRun": {
+      "result": "NotRun"
+    },
+    "finishedUtc": "2026-12-26T11:24:11.778469+00:00"
+  },
+  "settlementSha256": "9d255e7794e9ef9d3f9ed3d5d86413b46f156823f1a82813dc8dd73e70cc442a",
+  "integrated": {
+    "commit": "bc10873ea5cf67721b3bcff5521722cf03eae0c4",
+    "unity": "6000.7.0f1",
+    "reportSha256": "ca96eca383f24b476824eb760d5b77b6fc7b4b3673e3ef823f2f1eb15012c5d4",
+    "stages": [
+      {
+        "stage": "sample-bundles",
+        "start": "2026-12-26T11:59:40.4047287+00:00",
+        "end": "2026-12-26T12:00:36.1260456+00:00",
+        "exit": 0,
+        "reports": []
+      },
+      {
+        "stage": "core-editmode",
+        "start": "2026-12-26T12:00:46.7748428+00:00",
+        "end": "2026-12-26T12:01:45.4814204+00:00",
+        "exit": 0,
+        "reports": [
+          {
+            "total": 313,
+            "passed": 313,
+            "rawReportSha256": "a9efe80bae8f4f203c210c1a18eb018525d3ef415e3602e7f9c0c88d6d13c780"
+          },
+          {
+            "passedAssertions": 2,
+            "rawReportSha256": "214542cd97e01f6d8711fcd63e2843e830c0e65e36eb2d01cca4fa1f1a6a85c8"
+          },
+          {
+            "passedAssertions": 2,
+            "rawReportSha256": "909680f8221ddac8894b600fce2fc05dd529483b45c9eade8e95bc32a5af0152"
+          },
+          {
+            "passedAssertions": 2,
+            "rawReportSha256": "f4e6dd0aa3595ee93df96bbcbb7193253f1aad03ae84a0c621626177229b0fa3"
+          },
+          {
+            "passedAssertions": 2,
+            "rawReportSha256": "603f33f5791b0d74bd47388791179344621d1fdb3de1514551c231b1e3292176"
+          },
+          {
+            "passedAssertions": 2,
+            "rawReportSha256": "f53a654ed0eccf1d80d7bce12fdb8b21977aa17fc895f05de7011ff5952587a4"
+          }
+        ]
+      },
+      {
+        "stage": "optional-audio-playmode",
+        "start": "2026-12-26T12:01:55.8983862+00:00",
+        "end": "2026-12-26T12:02:19.0256511+00:00",
+        "exit": 0,
+        "reports": [
+          {
+            "total": 15,
+            "passed": 15,
+            "rawReportSha256": "a21e73a407f16c19437a353c930282c954bd86c1881f2bf686076dc7f65c8078"
+          }
+        ]
+      },
+      {
+        "stage": "editor-smoke",
+        "start": "2026-12-26T12:02:29.3359929+00:00",
+        "end": "2026-12-26T12:03:52.9988565+00:00",
+        "exit": 0,
+        "reports": [
+          {
+            "passedAssertions": 241,
+            "rawReportSha256": "8423ef510ccdea37799f5c3e5e48d4c0ca2c9f81b9795636306ad3ab5f8c66f8"
+          }
+        ]
+      },
+      {
+        "stage": "editor-lifecycle",
+        "start": "2026-12-26T12:04:03.3097672+00:00",
+        "end": "2026-12-26T12:04:29.5869334+00:00",
+        "exit": 0,
+        "reports": [
+          {
+            "passedAssertions": 44,
+            "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+          },
+          {
+            "passedAssertions": 44,
+            "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+          },
+          {
+            "passedAssertions": 44,
+            "rawReportSha256": "4bafc09b5a26c5c65190168cfe745703c74472c97967fce201cbe14fbcc60fa2"
+          },
+          {
+            "passedAssertions": 3,
+            "rawReportSha256": "126a83e9bee48cc3eefa416d30290afd6cd873f1ae1203ea20cdd3ca2aebe9d8"
+          }
+        ]
+      },
+      {
+        "stage": "editor-startup",
+        "start": "2026-12-26T12:04:39.9075863+00:00",
+        "end": "2026-12-26T12:05:18.2768099+00:00",
+        "exit": 0,
+        "reports": [
+          {
+            "passedAssertions": 90,
+            "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+          }
+        ]
+      },
+      {
+        "stage": "windows-player-build",
+        "start": "2026-12-26T12:05:28.6575337+00:00",
+        "end": "2026-12-26T12:08:13.2037599+00:00",
+        "exit": 0,
+        "reports": []
+      },
+      {
+        "stage": "player-smoke",
+        "start": "2026-12-26T12:08:23.4960225+00:00",
+        "end": "2026-12-26T12:09:11.9293282+00:00",
+        "exit": 0,
+        "reports": [
+          {
+            "passedAssertions": 240,
+            "rawReportSha256": "36e09c3db388833d42aa7aa7e4470463eecd01bf1ef4aa8ca18f3d57b6034411"
+          }
+        ]
+      },
+      {
+        "stage": "player-ugui",
+        "start": "2026-12-26T12:09:11.9354801+00:00",
+        "end": "2026-12-26T12:09:15.8594892+00:00",
+        "exit": 0,
+        "reports": [
+          {
+            "passedAssertions": 14,
+            "rawReportSha256": "d41a37b6577f00da2cb51c438d250e8b778f7d6e251f2ecc57c93e0d87489c35"
+          }
+        ]
+      },
+      {
+        "stage": "player-lifecycle",
+        "start": "2026-12-26T12:09:15.8667333+00:00",
+        "end": "2026-12-26T12:09:20.4899242+00:00",
+        "exit": 0,
+        "reports": [
+          {
+            "passedAssertions": 44,
+            "rawReportSha256": "a17b89555088d61fa3ecb3cfceda1479a5bbdf7f134ab30e8ca807650975cf14"
+          }
+        ]
+      },
+      {
+        "stage": "player-startup",
+        "start": "2026-12-26T12:09:20.4942057+00:00",
+        "end": "2026-12-26T12:09:32.5911788+00:00",
+        "exit": 0,
+        "reports": [
+          {
+            "passedAssertions": 90,
+            "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+          }
+        ]
+      }
+    ],
+    "installedSha256": "f26e97fb9f4d8bb02bf88628b74c65e4cdbe19a2b05d0fd604483e042f33704a",
+    "additionalChecks": {
+      "performance": "14e3fc5e709244dd2d5a3423e7f28de00c2c5f203766229375012c6b84564c74",
+      "settlement": "122c08eedbf93689c05032e9fc7ca935e71ab9b532e8933420554f33344bde82",
+      "motion": "48fec5aecd57e523605e54ff71e00c0474e99d93a6b5e7b6afeaad5b1265f054",
+      "pursuit": "ffc894c00fca7cc0f3a6b41649218d342b7d5a5d18e4e75aaf5cf940f59bfb61"
+    }
+  }
+}

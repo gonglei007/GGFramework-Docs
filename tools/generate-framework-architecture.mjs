@@ -71,7 +71,7 @@ for (const { repo, sha, exports = [], host, asm, testHost } of sources) {
     const apiPath = api && git('grep', '-l', '-E', '-e', declaration, entry.sha, '--', folder)
       .split(/\r?\n/).map(line => line.slice(entry.sha.length + 1)).find(path => path.endsWith('.cs'));
     if (api && !apiPath) throw new Error('Framework entry point not found: ' + api);
-    const members = { ClientFlow: 'FlowStage.Context', WebSocketPomeloClient: 'SubscribeJson' };
+    const members = { ClientFlow: 'FlowStage.Context', WebSocketPomeloClient: 'RequestAsync', UIHost: 'Initialize', AcquireAsset: 'Inspect' };
     const member = members[api];
     if (member && !git('show', entry.sha + ':' + apiPath).includes(member.split('.').pop()))
       throw new Error('Missing public entry point: ' + member);
