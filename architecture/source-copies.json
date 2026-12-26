@@ -1,0 +1,407 @@
+{
+  "legacy": [
+    {
+      "source": "GGResource/GGResource/Assets/Scripts/GGResource/Resource/GBundleBuilder.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/Resource/GBundleBuilder.cs": "39ba432e3c81093646d42227d4c5a396b7563f9a87fa2611f17f7dc2ea1f3a32",
+        "GGUI/GGUI/Assets/Scripts/Dependency/Resource/GBundleBuilder.cs": "39ba432e3c81093646d42227d4c5a396b7563f9a87fa2611f17f7dc2ea1f3a32"
+      }
+    },
+    {
+      "source": "GGResource/GGResource/Assets/Scripts/GGResource/Resource/GMappingPathInfoParser.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/Resource/GMappingPathInfoParser.cs": "e8a0a129dd4f33f80c6f735e6dc007bc0544689b0dca514095d62bf682007ce6",
+        "GGUI/GGUI/Assets/Scripts/Dependency/Resource/GMappingPathInfoParser.cs": "e8a0a129dd4f33f80c6f735e6dc007bc0544689b0dca514095d62bf682007ce6"
+      }
+    },
+    {
+      "source": "GGResource/GGResource/Assets/Scripts/GGResource/Resource/GSimulationAutoMappingPathInfoParser.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/Resource/GSimulationAutoMappingPathInfoParser.cs": "129240f622ae7d09b71a7995cf3c3583a89cd7c8edfc81a669946094814a5e31",
+        "GGUI/GGUI/Assets/Scripts/Dependency/Resource/GSimulationAutoMappingPathInfoParser.cs": "129240f622ae7d09b71a7995cf3c3583a89cd7c8edfc81a669946094814a5e31"
+      }
+    },
+    {
+      "source": "GGResource/GGResource/Assets/Scripts/GGResource/Resource/ResourceItem.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/Resource/ResourceItem.cs": "8c862de63b76bcd3cb86163f4f849604c993d3231adce0711ab86e5b4367f2c5",
+        "GGUI/GGUI/Assets/Scripts/Dependency/Resource/ResourceItem.cs": "8c862de63b76bcd3cb86163f4f849604c993d3231adce0711ab86e5b4367f2c5"
+      }
+    },
+    {
+      "source": "GGResource/GGResource/Assets/Scripts/GGResource/Resource/ResourceObject.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/Resource/ResourceObject.cs": "049930e017dab39e62305fc559a50107b00326bc9b7535d17e6a1677f6c53855",
+        "GGUI/GGUI/Assets/Scripts/Dependency/Resource/ResourceObject.cs": "049930e017dab39e62305fc559a50107b00326bc9b7535d17e6a1677f6c53855"
+      }
+    },
+    {
+      "source": "GGResource/GGResource/Assets/Scripts/GGResource/Systems/ResourceSystem.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/Systems/ResourceSystem.cs": "59a0fb323118227779ea8da860ad299499912c0ec847dbcb7377581aeedd0304",
+        "GGUI/GGUI/Assets/Scripts/Dependency/Systems/ResourceSystem.cs": "8efab15d393d18deef3b36eecee9d404cc50d9dfc7361aa01e883ee463ad1dc8"
+      }
+    },
+    {
+      "source": "GGNetwork/GGNetwork/Assets/Scripts/GGNetwork/NetworkConst.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/Network/NetworkConst.cs": "0e8c7a1b9e40bdc9f35094ed2ad9578b5979288b94e57f53442d364c5d211c1d"
+      }
+    },
+    {
+      "source": "GGNetwork/GGNetwork/Assets/Scripts/GGNetwork/Socket/NetworkRequest.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/Network/NetworkRequest.cs": "68f37a72ed88821530824571e124804efcf2dd3fdec164a0d95d5b05fea94bd0"
+      }
+    },
+    {
+      "source": "GGNetwork/GGNetwork/Assets/Scripts/GGNetwork/Systems/DownloadSystem.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/Systems/DownloadSystem.cs": "68586a6e62444ca3b1d1c822e3aa5640026916b6c1b74a43c9dacfd7b7363cf3"
+      }
+    },
+    {
+      "source": "GGNetwork/GGNetwork/Assets/Scripts/GGNetwork/Systems/HttpNetworkSystem.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/Systems/HttpNetworkSystem.cs": "6b938cb541371758635dee2e57ca50d435b5c3f16865d2c8b52828cb4b80d642"
+      }
+    },
+    {
+      "source": "GGNetwork/GGNetwork/Assets/Scripts/GGNetwork/Systems/NetworkSystem.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/Systems/NetworkSystem.cs": "f871714f58819f3dd6cc81d78fdef0a46f0d8c66f7f627134b1218732fc0e471"
+      }
+    },
+    {
+      "source": "GGNetwork/GGNetwork/Assets/Scripts/GGNetwork/Utils/NetworkRecorder.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/Network/Utils/NetworkRecorder.cs": "75118aa1ae4fbfcd2a1ddc6501bdf43c6c4634364825962ae55d4c07272f1338"
+      }
+    },
+    {
+      "source": "GGNetwork/GGNetwork/Assets/Scripts/GGNetwork/Utils/NetworkTest.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/Network/Utils/NetworkTest.cs": "0650aedb062edc2113efe6112e7b66f256f50cc90760be49b2de4e6fe06f91ca"
+      }
+    },
+    {
+      "source": "GGNetwork/GGNetwork/Assets/Scripts/GGNetwork/Utils/NetworkUtil.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/Utils/NetworkUtil.cs": "811c2ac85f87531e42a1ebdc694cc64ae59835d80792edb3faf5801cda7e05b1"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/FX/CountDown.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/FX/CountDown.cs": "2d49659090aa3d49f69e5bc254eb7b6dcf1e837f6072bfad258286705b66cc01"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/Implementation/NGUI/UILabelLocalization.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/Utils/UILabelLocalization.cs": "c59dedae3d54ae366776ae8c91386deb7499b742f1e56949dba215fba63c39ca"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/NGUIExtend/InputChild.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/NGUIExtend/InputChild.cs": "5342090114eeea219f3f09b6007b5f1d619cef166128f7970811568ba5f41adb"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/NGUIExtend/InputController.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/NGUIExtend/InputController.cs": "90cbbaba68f536364fbe5fd082618d461f8718daa0674c152b39b7b6ff5e10cd"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/NGUIExtend/NGUISetRenderQueue.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/NGUIExtend/NGUISetRenderQueue.cs": "d7ad3032c8a92930053c7fc9dc4f26e70843c163d56565be34e11fc3e70b4534"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/NGUIExtend/NGUIToolsAddon.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/NGUIExtend/NGUIToolsAddon.cs": "822baabd17036f50025c64066a2503a60208ce3bf4aad98f89ae93a54daa2b92"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/NGUIExtend/TweenAlphaAddon.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/NGUIExtend/TweenAlphaAddon.cs": "9012df33835fdc65d8295f637123a4ac0702e97c25fb0cef2301d0bf9af95f21"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/NGUIExtend/TweenAlphaRespective.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/NGUIExtend/TweenAlphaRespective.cs": "c0d776ac48046b1fee5fced78040a3422423aa61bb32313ca751b5086d13ee74"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/NGUIExtend/TweenScaleAddon.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/NGUIExtend/TweenScaleAddon.cs": "3ae2f8f4b3711a4d2db5b73a11c2df0862d4d53f5e96ad53672858e550d70c33"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/NGUIExtend/TweenValue.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/NGUIExtend/TweenValue.cs": "a68ac60bcdb000b5ae496ecf41b19ada0385dbe3fae0fb663d455d536eb6bae1"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/NGUIExtend/UIAnimation.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/NGUIExtend/UIAnimation.cs": "40f4e5f97a51484aa8fe9425325f6acdafc5c85dea58ba105b948297b5d82e2c"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/NGUIExtend/UIButtonColorAddon.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/NGUIExtend/UIButtonColorAddon.cs": "43d2a305b888ec11194e0739cfa4f97e53ffb49526824bb53a0791b20dd2ccf4"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/NGUIExtend/UIButtonState.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/NGUIExtend/UIButtonState.cs": "f62049000c5b8a11d859a3f00bcbada1dc23a93f113cbf195e9f36746cbcf730"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/NGUIExtend/UIButtonStateEx.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/NGUIExtend/UIButtonStateEx.cs": "ca094ce453f95f7865802c65761cdaa6e8a4e60fafac4bdaa13eb8e89db19da0"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/NGUIExtend/UIButtonStateEx2.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/NGUIExtend/UIButtonStateEx2.cs": "8df0dbf24e3847e2a59834a083a076879a750280684b3c456143e7afef22bc16"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/NGUIExtend/UIClose.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/NGUIExtend/UIClose.cs": "610cb089020d901ea540b20c47beaf1f8348124f4e42441555fe3cec9edab0e3"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/NGUIExtend/UIEmojiManager.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/NGUIExtend/UIEmojiManager.cs": "f683144811eb9dbd19f300d68e67b76f8ca217970387a6cfa4b55846e4133848"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/NGUIExtend/UIGraySprite.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/NGUIExtend/UIGraySprite.cs": "311ad9ce596237c77086b5406ed75a21e2e9b56bbe6e12e13bd0ba476513bcaf"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/NGUIExtend/UIRotate.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/NGUIExtend/UIRotate.cs": "a242a4a6c61f9781d18e6a751401efb7cc8201b167db25f9fe7b3cf8bb53c9cf"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/NGUIExtend/UIScale.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/NGUIExtend/UIScale.cs": "3703ec7db4acf477012f4fa8a5930fbbce4dc6f41eea932a9706e5f1bd5ba5d7"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/NGUIExtend/UIShake.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/NGUIExtend/UIShake.cs": "f1d39a5dfaf1892a57c4c0d8871293c61dbd89396b122200cc248a57ea399f0f"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/NGUIExtend/UIWidgetFlash.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/NGUIExtend/UIWidgetFlash.cs": "518b37da618d1a322d2d06975c5c3510dc20aa1a878bac723131b9a47631f9f9"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/Systems/UISystem.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/Systems/UISystem.cs": "2f803ea8ec11749496e7f368f8992751b11cef5a3ee6a40bcf72c3a68e4195ec"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/UIBase.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/UIBase.cs": "6093237d2d18e51ea7a4a032b59f0dd2422a835c5b1f527deb8b89606b329209"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/UIComponent.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/UIComponent.cs": "48f7941933305bd27a02b444e6cd8acaeb0ee5538d924ba41680dcc584bf0cca"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/UIDialog.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/UIDialog.cs": "ad3329dfb2d5476b34d770ae9c21772e572309d208aebdd92fe4e7d51da71669"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/UILoading.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/UILoading.cs": "bab70f94dfceedd68f207eac93ff32c5bcf0300d9e15a14558ad7ae28e58806d"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/UIPage.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/UIPage.cs": "8edabe68728f2cd6f3c2418c1f4755b80491d79dd1bff5d2b5e02a03ca6b5bca"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/UIWaiting.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/UIWaiting.cs": "78762ac015f4eb8d7834fc09cbbeb5b7313ea76226374d00dcbd49d2e119f3a7"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/UIWindow.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/UI/UIWindow.cs": "886dcee782731a1e3e19042702253f392b56265c25abda4e052e88009ad05abb"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/Utils/ComponentUtil.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/Utils/ComponentUtil.cs": "bfbeb82382211a474c5bc75665cb114afa06af2ea988aef31f1da00c110feb08"
+      }
+    },
+    {
+      "source": "GGUI/GGUI/Assets/Scripts/GGUI/Utils/UIAnimationClipEvent.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/Utils/UIAnimationClipEvent.cs": "fdbe68ada928d5483b47cf686b950fc5e397bcbdf210a8cadbdc357ca8b0d376"
+      }
+    },
+    {
+      "source": "GGUser/GGUser/Assets/Scripts/GGUser/Platform/Android/AndroidInterfaces.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/Platform/Android/AndroidInterfaces.cs": "aff03090e298950d27c40969d2a963f167ec971eabfa430d521e40d7123067a3"
+      }
+    },
+    {
+      "source": "GGUser/GGUser/Assets/Scripts/GGUser/Platform/Global.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/Global.cs": "b19d9bc0d2f71c7fa6c878e9e5be6c9e2a64a02d4adef1ff6c3c32d4a250fe01"
+      }
+    },
+    {
+      "source": "GGUser/GGUser/Assets/Scripts/GGUser/Platform/NativeLuaBridge.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/Platform/NativeLuaBridge.cs": "278404569d07974288dd98a8cf9e17e606a2b6d6b5f41c01148e20ac25f3ea13"
+      }
+    },
+    {
+      "source": "GGUser/GGUser/Assets/Scripts/GGUser/Platform/PlatformInterfaces.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/Platform/PlatformInterfaces.cs": "a4e82b14109704876710ed8baf40a8d56f2c0f4fbb8b6f75b17f6b4ea5a4777b"
+      }
+    },
+    {
+      "source": "GGUser/GGUser/Assets/Scripts/GGUser/Systems/UserSystem.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/Systems/UserSystem.cs": "e45f522ebccb9cc9e5be1a09a20b9066162132383c67e067606d81b9699c858b"
+      }
+    },
+    {
+      "source": "GGUser/GGUser/Assets/Scripts/GGUser/User/ISDK.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/User/ISDK.cs": "455ad3e55e62d8666a682c57b12ecfe26b80c52e457071846f2a662d319c817b"
+      }
+    },
+    {
+      "source": "GGUser/GGUser/Assets/Scripts/GGUser/User/InternalSDK/InternalSDK.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/User/InternalSDK/InternalSDK.cs": "f1a35ede197a366d3be1a10c1fee5c915f95e0387094e05707adc422611ae718"
+      }
+    },
+    {
+      "source": "GGUser/GGUser/Assets/Scripts/GGUser/User/NativeSDK/NativeSDK.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/User/NativeSDK/NativeSDK.cs": "fee72ac5c440b2c05ab06c467aa2d03cd53b425afe8830463e868f1fd0117fc5"
+      }
+    },
+    {
+      "source": "GGUser/GGUser/Assets/Scripts/GGUser/User/QuickSDK/QuickSDKEventHandle.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/User/QuickSDK/QuickSDKEventHandle.cs": "a933b07f17c22e59fe36850bf798d0d8015832c4dfe208dad8884940794fb6d7"
+      }
+    },
+    {
+      "source": "GGUser/GGUser/Assets/Scripts/GGUser/User/QuickSDK/QuickSDKImpl.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/User/QuickSDK/QuickSDKImpl.cs": "c3a69eb03d150d76df593c4b28378577e31b0b79bce5d91060ad26340aeb232c"
+      }
+    },
+    {
+      "source": "GGUser/GGUser/Assets/Scripts/GGUser/User/SDKFactory.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/User/SDKFactory.cs": "912659e666b3afbc333fdea287e40f4d522b70a1fc732c4139eec53140b9bd99"
+      }
+    },
+    {
+      "source": "GGUser/GGUser/Assets/Scripts/GGUser/User/UserManager.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/User/UserManager.cs": "e6f71dd8ab5b9aeb07d1b7b60c49dac67fb6694edb088456fb490d2df4a906de"
+      }
+    },
+    {
+      "source": "GGUser/GGUser/Assets/Scripts/GGUser/User/ZhiShangSDK/ZhiShangSDK.cs",
+      "consumers": {
+        "Demo/unity_project/Assets/ggsource/Scripts/User/ZhiShangSDK/ZhiShangSDK.cs": "adbab33d7997cef26ffc8f4105a2aa3864bd428ccfe1406786291f7e90af97d4"
+      }
+    }
+  ],
+  "independent": [
+    [
+      "Core/Runtime/ObjectPool.cs",
+      "Demo/unity_project/Assets/ggsource/LuaFramework/ObjectPool/ObjectPool.cs"
+    ],
+    [
+      "Core/Runtime/ObjectPool.cs",
+      "Demo/unity_project/Assets/ggsource/LuaFramework/ObjectPool/GameObjectPool.cs"
+    ],
+    [
+      "GGResource/GGResource/Assets/Scripts/GGResource/Resource/BundleVersionStore.cs",
+      "GGResource/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning/Runtime/BundleVersionStore.cs"
+    ],
+    [
+      "GGResource/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/Runtime/GroupResource.cs",
+      "GGResource/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/Runtime/ResourceGroups.cs"
+    ],
+    [
+      "GGNetwork/GGNetwork/Assets/Scripts/GGNetwork/HTTP/Raw/RangeTransport.cs",
+      "GGResource/Tools/HotUpdate/CandidateProbe.cs"
+    ],
+    [
+      "GGNetwork/GGNetwork/Assets/Demo/Scripts/Demo.cs",
+      "GGUI/GGUI/Assets/Demo/Scripts/Demo.cs",
+      "GGUser/GGUser/Assets/Demo/Scripts/Demo.cs"
+    ],
+    [
+      "GGNetwork/GGNetwork/Assets/Scripts/GGNetwork/Adaptors/LogAdaptor.cs",
+      "GGUser/GGUser/Assets/Scripts/GGUser/Adaptors/LogAdaptor.cs"
+    ],
+    [
+      "GGNetwork/GGNetwork/Assets/Scripts/GGNetwork/Adaptors/UIAdaptor.cs",
+      "GGUser/GGUser/Assets/Scripts/GGUser/Adaptors/UIAdaptor.cs"
+    ],
+    [
+      "Demo/unity_project/Assets/ggsource/LuaFramework/Framework/Core/Message.cs",
+      "GGNetwork/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket/Runtime/Message.cs"
+    ],
+    [
+      "Demo/unity_project/Assets/FrameworkShowcase/Scenes/UguiDemo.cs",
+      "GGUI/GGUI/Assets/Demo/Scripts/UguiDemo.cs"
+    ]
+  ]
+}

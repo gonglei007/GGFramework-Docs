@@ -4,7 +4,7 @@
 
 ## 模块之间如何交接资源
 
-下图实线表示包依赖，虚线表示宿主调用。[五项 P1 验收](../roadmap/p1-verification.md) · [所有权与回退验收](../roadmap/ownership-verification.md) · [上一轮模块边界验收](../roadmap/module-boundaries-verification.md)
+下图实线表示包依赖，虚线表示宿主调用。[四项 P2 验收](../roadmap/p2-verification.md) · [五项 P1 验收](../roadmap/p1-verification.md) · [所有权与回退验收](../roadmap/ownership-verification.md) · [上一轮模块边界验收](../roadmap/module-boundaries-verification.md)
 
 ```mermaid
 flowchart TB
@@ -21,10 +21,14 @@ flowchart TB
       Loading["Loading · Unbind"] --> Groups["Groups · FindAsset / ListenAsset / EntryCount"]
     end
     subgraph NetworkBoundary["GGNetwork"]
+      Outbox["DurableOutbox · FIFO"]
       DNS["HttpDNS"] --> Transport["Transport · HTTP"]
     end
     Adapter --> Transport
     Host["宿主"] -.->|"登记清理"| Runtime
+    Host -.->|"TryEnqueue · Resolve"| Outbox
+    Outbox -.->|"快照回调"| Writer["宿主 · 序列化与冲突处理"]
+    Writer -.->|"Write"| Storage["GGData · CompareExchangeTextFile"]
     Host -.->|"切换场景"| Flow
     Host -.->|"登录渠道"| Channels
     Host -.->|"领取会话"| Startup
@@ -39,6 +43,7 @@ flowchart TB
     Socket -.->|"返回订阅句柄"| Subscription["IDisposable · 解绑本次监听"]
 ```
 
+- **上报队列**　[Outbox](https://github.com/gonglei007/GGFramework-GGNetwork/tree/outbox-v0.1.0-preview.2/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.outbox) 管理队列和队首重试时间。[宿主](https://github.com/gonglei007/GGFramework-Demo/blob/eb01038309f4ec10a67b3988ed2b817cf055a0b8/unity_project/Assets/FrameworkShowcase/ShowcaseSmoke.Outbox.cs)注入 GGData 快照写入，区分 Full 与 Duplicate。默认满队不删除记录。仅允许丢弃的上报显式使用 EnqueueDroppingOldest 并处理被移除的记录。业务负责幂等、确认和保留策略。
 - **作用域**　GameClient 管理模块、根和会话。ClientFlow 管理场景。调用方借用上下文登记清理，只有自己创建的子作用域可以主动释放。Flow 在旧场景退出后复核会话，若换号导致新场景失效，切换任务返回取消。
 - **请求**　WebSocket 同时回收请求回调和协议路由。业务取消不会断开连接，也不会撤销服务器已执行的动作。GGClient 继续负责恢复编排，Demo 只决定哪些业务可重试。
 - **界面**　UIHost 在初始化期间拒绝重入和挂载。Init 失败时，宿主释放已接管的 IDisposable 实现，借用后端的外部资源仍由提供方释放。

@@ -1,0 +1,57 @@
+[Editor] public GGFramework.GGHotUpdate.Editor.ReleaseBuild.ReleaseBuild()
+[Editor] public GGFramework.GGHotUpdate.Editor.ReleaseGroupRule.ReleaseGroupRule()
+[Editor] public GGFramework.GGHotUpdate.Editor.ReleaseGroupRule[] GGFramework.GGHotUpdate.Editor.ReleaseProfile.groups
+[Editor] public GGFramework.GGHotUpdate.Editor.ReleaseManagerWindow.ReleaseManagerWindow()
+[Editor] public GGFramework.GGHotUpdate.Editor.ReleasePreview.Group.Group()
+[Editor] public GGFramework.GGHotUpdate.Editor.ReleasePreview.Group[] GGFramework.GGHotUpdate.Editor.ReleasePreview.Groups { get; }
+[Editor] public GGFramework.GGHotUpdate.Editor.ReleasePreview.ReleasePreview()
+[Editor] public GGFramework.GGHotUpdate.Editor.ReleaseProfile.ReleaseProfile()
+[Editor] public bool GGFramework.GGHotUpdate.Editor.ReleaseBuild.zip
+[Editor] public bool GGFramework.GGHotUpdate.Editor.ReleaseGroupRule.reuse
+[Editor] public bool GGFramework.GGHotUpdate.Editor.ReleaseGroupRule.zip
+[Editor] public bool GGFramework.GGHotUpdate.Editor.ReleasePreview.Group.Reuse
+[Editor] public int GGFramework.GGHotUpdate.Editor.ReleaseProfile.schema
+[Editor] public long GGFramework.GGHotUpdate.Editor.ReleasePreview.DownloadBytes { get; }
+[Editor] public sealed class GGFramework.GGHotUpdate.Editor.ReleaseBuild
+[Editor] public sealed class GGFramework.GGHotUpdate.Editor.ReleaseGroupRule
+[Editor] public sealed class GGFramework.GGHotUpdate.Editor.ReleaseManagerWindow : EditorWindow
+[Editor] public sealed class GGFramework.GGHotUpdate.Editor.ReleasePreview
+[Editor] public sealed class GGFramework.GGHotUpdate.Editor.ReleasePreview.Group
+[Editor] public sealed class GGFramework.GGHotUpdate.Editor.ReleaseProfile
+[Editor] public static GGFramework.GGHotUpdate.Editor.ReleasePreview GGFramework.GGHotUpdate.Editor.ReleasePublisher.Preview(GGFramework.GGHotUpdate.Editor.ReleaseProfile profile)
+[Editor] public static GGFramework.GGHotUpdate.Editor.ReleaseProfile GGFramework.GGHotUpdate.Editor.ReleaseProfile.Load(string path)
+[Editor] public static class GGFramework.GGHotUpdate.Editor.ReleasePublisher
+[Editor] public static string GGFramework.GGHotUpdate.Editor.ReleasePublisher.NextVersion(GGFramework.GGHotUpdate.Editor.ReleaseProfile profile)
+[Editor] public static string GGFramework.GGHotUpdate.Editor.ReleasePublisher.Publish(GGFramework.GGHotUpdate.Editor.ReleaseBuild build)
+[Editor] public static string GGFramework.GGHotUpdate.Editor.ReleasePublisher.PublishProfile(GGFramework.GGHotUpdate.Editor.ReleaseProfile profile, GGFramework.GGHotUpdate.Editor.ReleasePreview approved)
+[Editor] public static string GGFramework.GGHotUpdate.Editor.ReleasePublisher.PublishSet(string output, string version, System.Collections.Generic.IReadOnlyDictionary<string, string> groups)
+[Editor] public static void GGFramework.GGHotUpdate.Editor.ReleaseManagerWindow.Open()
+[Editor] public static void GGFramework.GGHotUpdate.Editor.ReleaseManagerWindow.OpenProfile(string path)
+[Editor] public static void GGFramework.GGHotUpdate.Editor.ReleasePublisher.Build()
+[Editor] public static void GGFramework.GGHotUpdate.Editor.ReleasePublisher.BuildProfile()
+[Editor] public static void GGFramework.GGHotUpdate.Editor.ReleasePublisher.Rollback(string output, string group, string version)
+[Editor] public static void GGFramework.GGHotUpdate.Editor.ReleasePublisher.RollbackSet(string output, string version)
+[Editor] public static void GGFramework.GGHotUpdate.Editor.ReleasePublisher.ValidateCompatibility(GGFramework.GGHotUpdate.ReleaseSet release, params string[] clients)
+[Editor] public string GGFramework.GGHotUpdate.Editor.ReleaseBuild.group
+[Editor] public string GGFramework.GGHotUpdate.Editor.ReleaseBuild.output
+[Editor] public string GGFramework.GGHotUpdate.Editor.ReleaseBuild.source
+[Editor] public string GGFramework.GGHotUpdate.Editor.ReleaseBuild.version
+[Editor] public string GGFramework.GGHotUpdate.Editor.ReleaseGroupRule.group
+[Editor] public string GGFramework.GGHotUpdate.Editor.ReleaseGroupRule.source
+[Editor] public string GGFramework.GGHotUpdate.Editor.ReleaseGroupRule.version
+[Editor] public string GGFramework.GGHotUpdate.Editor.ReleasePreview.Group.From
+[Editor] public string GGFramework.GGHotUpdate.Editor.ReleasePreview.Group.Name
+[Editor] public string GGFramework.GGHotUpdate.Editor.ReleasePreview.Group.To
+[Editor] public string GGFramework.GGHotUpdate.Editor.ReleaseProfile.output
+[Editor] public string GGFramework.GGHotUpdate.Editor.ReleaseProfile.version
+[Editor] public string[] GGFramework.GGHotUpdate.Editor.ReleaseBuild.clients
+[Editor] public string[] GGFramework.GGHotUpdate.Editor.ReleaseBuild.mirrors
+[Editor] public string[] GGFramework.GGHotUpdate.Editor.ReleaseGroupRule.clients
+[Editor] public string[] GGFramework.GGHotUpdate.Editor.ReleaseGroupRule.exclude
+[Editor] public string[] GGFramework.GGHotUpdate.Editor.ReleaseGroupRule.include
+[Editor] public string[] GGFramework.GGHotUpdate.Editor.ReleasePreview.Group.Added
+[Editor] public string[] GGFramework.GGHotUpdate.Editor.ReleasePreview.Group.Changed
+[Editor] public string[] GGFramework.GGHotUpdate.Editor.ReleasePreview.Group.Removed
+[Editor] public string[] GGFramework.GGHotUpdate.Editor.ReleasePreview.RemovedGroups { get; }
+[Editor] public void GGFramework.GGHotUpdate.Editor.ReleaseManagerWindow.LoadFile(string path)
+[Editor] public void GGFramework.GGHotUpdate.Editor.ReleaseProfile.Save(string path)

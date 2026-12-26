@@ -1,0 +1,14 @@
+bool GGFramework.GGLua.ILuaRuntime.HasFunction(string qualifiedName)
+object[] GGFramework.GGLua.ILuaRuntime.Call(string qualifiedName, object[] arguments)
+public GGFramework.GGLua.LuaPatchSession<T>.LuaPatchSession()
+public GGFramework.GGLua.LuaPatches GGFramework.GGLua.LuaPatchSession<T>.Active { get; }
+public GGFramework.GGLua.LuaPatches.LuaPatches(GGFramework.GGLua.ILuaRuntime runtime)
+public bool GGFramework.GGLua.LuaPatches.HasPatch(string className, string method)
+public interface GGFramework.GGLua.ILuaRuntime
+public object GGFramework.GGLua.LuaPatches.CallPatch(string className, string method, params object[] args)
+public sealed class GGFramework.GGLua.LuaPatchSession<T> : System.IDisposable where T : class, GGFramework.GGLua.ILuaRuntime, System.IDisposable
+public sealed class GGFramework.GGLua.LuaPatches
+public void GGFramework.GGLua.LuaPatchSession<T>.Activate(System.Func<T> create, System.Action<GGFramework.GGLua.LuaPatches> registerAndCheck)
+public void GGFramework.GGLua.LuaPatchSession<T>.Dispose()
+public void GGFramework.GGLua.LuaPatches.AddHotfixLuaFile(string className, string path)
+void GGFramework.GGLua.ILuaRuntime.Load(string relativePath)

@@ -1,0 +1,20 @@
+System.Threading.Tasks.Task<GGFramework.GGNetwork.HttpDns.HttpDnsAnswer> GGFramework.GGNetwork.HttpDns.IHttpDnsProvider.QueryAsync(string domain, System.Threading.CancellationToken cancellation)
+public GGFramework.GGNetwork.HttpDns.HttpDnsAnswer GGFramework.GGNetwork.HttpDns.HttpDnsResolution.Answer { get; }
+public GGFramework.GGNetwork.HttpDns.HttpDnsAnswer.HttpDnsAnswer(IPAddress address, int ttlSeconds)
+public GGFramework.GGNetwork.HttpDns.HttpDnsResolver.HttpDnsResolver(GGFramework.GGNetwork.HttpDns.IHttpDnsProvider provider, System.Func<double> monotonicSeconds = null)
+public GGFramework.GGNetwork.HttpDns.RawHttpDnsProvider.RawHttpDnsProvider(System.Uri endpoint, int timeoutSeconds = 10)
+public IPAddress GGFramework.GGNetwork.HttpDns.HttpDnsAnswer.Address { get; }
+public System.Threading.Tasks.Task<GGFramework.GGNetwork.HttpDns.HttpDnsAnswer> GGFramework.GGNetwork.HttpDns.RawHttpDnsProvider.QueryAsync(string domain, System.Threading.CancellationToken cancellation)
+public System.Threading.Tasks.Task<GGFramework.GGNetwork.HttpDns.HttpDnsResolution> GGFramework.GGNetwork.HttpDns.HttpDnsResolver.ResolveAsync(string domain, System.Threading.CancellationToken cancellation = default)
+public System.Uri GGFramework.GGNetwork.HttpDns.HttpDnsResolution.GetHttpRoute(System.Uri original)
+public bool GGFramework.GGNetwork.HttpDns.HttpDnsResolution.FromCache { get; }
+public bool GGFramework.GGNetwork.HttpDns.HttpDnsResolver.TryGetCached(string domain, out GGFramework.GGNetwork.HttpDns.HttpDnsResolution resolution)
+public int GGFramework.GGNetwork.HttpDns.HttpDnsAnswer.TtlSeconds { get; }
+public interface GGFramework.GGNetwork.HttpDns.IHttpDnsProvider
+public sealed class GGFramework.GGNetwork.HttpDns.HttpDnsAnswer
+public sealed class GGFramework.GGNetwork.HttpDns.HttpDnsResolution
+public sealed class GGFramework.GGNetwork.HttpDns.HttpDnsResolver : System.IDisposable
+public sealed class GGFramework.GGNetwork.HttpDns.RawHttpDnsProvider : GGFramework.GGNetwork.HttpDns.IHttpDnsProvider, System.IDisposable
+public string GGFramework.GGNetwork.HttpDns.HttpDnsResolution.Domain { get; }
+public void GGFramework.GGNetwork.HttpDns.HttpDnsResolver.Dispose()
+public void GGFramework.GGNetwork.HttpDns.RawHttpDnsProvider.Dispose()

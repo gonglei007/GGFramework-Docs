@@ -1,0 +1,160 @@
+GGFramework.GGNetwork.Socket.MessageType.MSG_NOTIFY = 1
+GGFramework.GGNetwork.Socket.MessageType.MSG_PUSH = 3
+GGFramework.GGNetwork.Socket.MessageType.MSG_REQUEST = 0
+GGFramework.GGNetwork.Socket.MessageType.MSG_RESPONSE = 2
+GGFramework.GGNetwork.Socket.PackageType.PKG_DATA = 4
+GGFramework.GGNetwork.Socket.PackageType.PKG_HANDSHAKE = 1
+GGFramework.GGNetwork.Socket.PackageType.PKG_HANDSHAKE_ACK = 2
+GGFramework.GGNetwork.Socket.PackageType.PKG_HEARTBEAT = 3
+GGFramework.GGNetwork.Socket.PackageType.PKG_KICK = 5
+GGFramework.GGNetwork.Socket.WsNetWorkState.CLOSED = 0
+GGFramework.GGNetwork.Socket.WsNetWorkState.CONNECTED = 2
+GGFramework.GGNetwork.Socket.WsNetWorkState.CONNECTING = 1
+GGFramework.GGNetwork.Socket.WsNetWorkState.DISCONNECTED = 3
+GGFramework.GGNetwork.Socket.WsNetWorkState.ERROR = 5
+GGFramework.GGNetwork.Socket.WsNetWorkState.TIMEOUT = 4
+bool SimpleJson.IJsonSerializerStrategy.TrySerializeNonPrimitiveObject(object input, out object output)
+object SimpleJson.IJsonSerializerStrategy.DeserializeObject(object value, System.Type type)
+protected virtual bool SimpleJson.PocoJsonSerializerStrategy.TrySerializeKnownTypes(object input, out object output)
+protected virtual bool SimpleJson.PocoJsonSerializerStrategy.TrySerializeUnknownTypes(object input, out object output)
+protected virtual object SimpleJson.PocoJsonSerializerStrategy.SerializeEnum(System.Enum p)
+protected virtual string SimpleJson.PocoJsonSerializerStrategy.MapClrMemberNameToJsonFieldName(string clrPropertyName)
+public GGFramework.GGNetwork.Socket.EventManager.EventManager()
+public GGFramework.GGNetwork.Socket.HandShakeService.HandShakeService(GGFramework.GGNetwork.Socket.IProtocolSession session)
+public GGFramework.GGNetwork.Socket.HeartBeatService GGFramework.GGNetwork.Socket.HandShakeService.HeartBeatService { get; }
+public GGFramework.GGNetwork.Socket.HeartBeatService.HeartBeatService(int intervalMS, GGFramework.GGNetwork.Socket.IProtocolSession session)
+public GGFramework.GGNetwork.Socket.Message GGFramework.GGNetwork.Socket.MessageProtocol.Decode(byte[] buffer)
+public GGFramework.GGNetwork.Socket.Message.Message(GGFramework.GGNetwork.Socket.MessageType type, uint id, string route, SimpleJson.JsonObject data)
+public GGFramework.GGNetwork.Socket.MessageProtocol GGFramework.GGNetwork.Socket.HandShakeService.MessageProtocol { get; }
+public GGFramework.GGNetwork.Socket.MessageProtocol.MessageProtocol(SimpleJson.JsonObject dict)
+public GGFramework.GGNetwork.Socket.MessageType GGFramework.GGNetwork.Socket.Message.type
+public GGFramework.GGNetwork.Socket.Package.Package(GGFramework.GGNetwork.Socket.PackageType type, byte[] body)
+public GGFramework.GGNetwork.Socket.PackageStream.PackageStream(System.Action<GGFramework.GGNetwork.Socket.Package> onPackage)
+public GGFramework.GGNetwork.Socket.PackageType GGFramework.GGNetwork.Socket.Package.type
+public GGFramework.GGNetwork.Socket.WebSocketClient.WebSocketClient()
+public GGFramework.GGNetwork.Socket.WebSocketPomeloClient.WebSocketPomeloClient()
+public GGFramework.GGNetwork.Socket.WsNetWorkState GGFramework.GGNetwork.Socket.WebSocketPomeloClient.NetworkState { get; }
+public SimpleJson.JsonArray.JsonArray()
+public SimpleJson.JsonArray.JsonArray(int capacity)
+public SimpleJson.JsonObject GGFramework.GGNetwork.Socket.Message.data
+public SimpleJson.JsonObject.JsonObject()
+public SimpleJson.JsonObject.JsonObject(System.Collections.Generic.IEqualityComparer<string> comparer)
+public SimpleJson.PocoJsonSerializerStrategy.PocoJsonSerializerStrategy()
+public System.Collections.Generic.ICollection<object> SimpleJson.JsonObject.Values { get; }
+public System.Collections.Generic.ICollection<string> SimpleJson.JsonObject.Keys { get; }
+public System.Collections.Generic.IEnumerator<System.Collections.Generic.KeyValuePair<string, object>> SimpleJson.JsonObject.GetEnumerator()
+public System.IDisposable GGFramework.GGNetwork.Socket.WebSocketPomeloClient.Subscribe(string route, System.Action<SimpleJson.JsonObject> action)
+public System.IDisposable GGFramework.GGNetwork.Socket.WebSocketPomeloClient.SubscribeJson(string route, System.Action<string> callback)
+public System.Threading.Tasks.Task<SimpleJson.JsonObject> GGFramework.GGNetwork.Socket.WebSocketPomeloClient.RequestAsync(string route, SimpleJson.JsonObject msg, int timeoutMs, System.Threading.CancellationToken cancellationToken = default)
+public System.Threading.Tasks.Task<string> GGFramework.GGNetwork.Socket.WebSocketPomeloClient.RequestJsonAsync(string route, string json, int timeoutMs, System.Threading.CancellationToken cancellationToken = default)
+public bool GGFramework.GGNetwork.Socket.EventManager.InvokeCallBack(uint id, SimpleJson.JsonObject data)
+public bool GGFramework.GGNetwork.Socket.EventManager.InvokeOnEvent(string route, SimpleJson.JsonObject data)
+public bool GGFramework.GGNetwork.Socket.HandShakeService.ProcessHandshakeData(SimpleJson.JsonObject msg, out string error)
+public bool GGFramework.GGNetwork.Socket.WebSocketClient.IsOpen { get; }
+public bool SimpleJson.JsonObject.Contains(System.Collections.Generic.KeyValuePair<string, object> item)
+public bool SimpleJson.JsonObject.ContainsKey(string key)
+public bool SimpleJson.JsonObject.IsReadOnly { get; }
+public bool SimpleJson.JsonObject.Remove(System.Collections.Generic.KeyValuePair<string, object> item)
+public bool SimpleJson.JsonObject.Remove(string key)
+public bool SimpleJson.JsonObject.TryGetValue(string key, out object value)
+public byte[] GGFramework.GGNetwork.Socket.MessageProtocol.Encode(string route, uint id, SimpleJson.JsonObject msg)
+public byte[] GGFramework.GGNetwork.Socket.Package.body
+public class GGFramework.GGNetwork.Socket.EventManager : System.IDisposable
+public class GGFramework.GGNetwork.Socket.HandShakeService
+public class GGFramework.GGNetwork.Socket.HeartBeatService
+public class GGFramework.GGNetwork.Socket.Message
+public class GGFramework.GGNetwork.Socket.MessageProtocol
+public class GGFramework.GGNetwork.Socket.Package
+public class GGFramework.GGNetwork.Socket.PackageStream
+public class GGFramework.GGNetwork.Socket.WebSocketClient : GGFramework.GGNetwork.Socket.IWebSocketTransport
+public class GGFramework.GGNetwork.Socket.WebSocketPomeloClient : GGFramework.GGNetwork.Socket.IProtocolSession, System.IDisposable
+public class SimpleJson.JsonArray : System.Collections.Generic.List<object>
+public class SimpleJson.JsonObject : System.Collections.Generic.IDictionary<string, object>
+public class SimpleJson.PocoJsonSerializerStrategy : SimpleJson.IJsonSerializerStrategy
+public const int GGFramework.GGNetwork.Socket.MessageProtocol.MSG_Route_Limit = 255
+public const int GGFramework.GGNetwork.Socket.MessageProtocol.MSG_Route_Mask = 1
+public const int GGFramework.GGNetwork.Socket.MessageProtocol.MSG_Type_Mask = 7
+public const int GGFramework.GGNetwork.Socket.PackageProtocol.HEADER_LENGTH = 4
+public const int GGFramework.GGNetwork.Socket.PackageStream.HEADER_LENGTH = 4
+public const string GGFramework.GGNetwork.Socket.HandShakeService.Type = "unity-websocket"
+public const string GGFramework.GGNetwork.Socket.HandShakeService.Version = "0.3.0"
+public enum GGFramework.GGNetwork.Socket.MessageType
+public enum GGFramework.GGNetwork.Socket.PackageType
+public enum GGFramework.GGNetwork.Socket.WsNetWorkState
+public event System.Action GGFramework.GGNetwork.Socket.WebSocketClient.OnClosed
+public event System.Action GGFramework.GGNetwork.Socket.WebSocketClient.OnConnected
+public event System.Action<GGFramework.GGNetwork.Socket.WsNetWorkState> GGFramework.GGNetwork.Socket.WebSocketPomeloClient.OnNetWorkStateChanged
+public event System.Action<byte[]> GGFramework.GGNetwork.Socket.WebSocketClient.OnDataReceived
+public event System.Action<string> GGFramework.GGNetwork.Socket.WebSocketClient.OnError
+public int GGFramework.GGNetwork.Socket.Package.length
+public int GGFramework.GGNetwork.Socket.WebSocketPomeloClient.PendingRequestCount { get; }
+public int SimpleJson.JsonObject.Count { get; }
+public interface GGFramework.GGNetwork.Socket.IProtocolSession
+public interface SimpleJson.IJsonSerializerStrategy
+public object SimpleJson.JsonObject.this[int index] { get; }
+public object SimpleJson.JsonObject.this[string key] { get; set; }
+public override string SimpleJson.JsonArray.ToString()
+public override string SimpleJson.JsonObject.ToString()
+public static GGFramework.GGNetwork.Socket.Package GGFramework.GGNetwork.Socket.PackageProtocol.Decode(byte[] buf)
+public static SimpleJson.IJsonSerializerStrategy SimpleJson.SimpleJson.CurrentJsonSerializerStrategy { get; set; }
+public static SimpleJson.PocoJsonSerializerStrategy SimpleJson.SimpleJson.PocoJsonSerializerStrategy { get; }
+public static T SimpleJson.SimpleJson.DeserializeObject<T>(string json)
+public static T SimpleJson.SimpleJson.DeserializeObject<T>(string json, SimpleJson.IJsonSerializerStrategy jsonSerializerStrategy)
+public static bool SimpleJson.SimpleJson.TryDeserializeObject(string json, out object obj)
+public static byte[] GGFramework.GGNetwork.Socket.PackageProtocol.Encode(GGFramework.GGNetwork.Socket.PackageType type)
+public static byte[] GGFramework.GGNetwork.Socket.PackageProtocol.Encode(GGFramework.GGNetwork.Socket.PackageType type, byte[] body)
+public static byte[] GGFramework.GGNetwork.Socket.WsEncoder.EncodeSInt32(int n)
+public static byte[] GGFramework.GGNetwork.Socket.WsEncoder.EncodeUInt32(uint n)
+public static class GGFramework.GGNetwork.Socket.PackageProtocol
+public static class GGFramework.GGNetwork.Socket.WsDecoder
+public static class GGFramework.GGNetwork.Socket.WsEncoder
+public static class SimpleJson.SimpleJson
+public static int GGFramework.GGNetwork.Socket.WsDecoder.DecodeSInt32(byte[] bytes)
+public static int GGFramework.GGNetwork.Socket.WsEncoder.ByteLength(string msg)
+public static object SimpleJson.SimpleJson.DeserializeObject(string json)
+public static object SimpleJson.SimpleJson.DeserializeObject(string json, System.Type type)
+public static object SimpleJson.SimpleJson.DeserializeObject(string json, System.Type type, SimpleJson.IJsonSerializerStrategy jsonSerializerStrategy)
+public static string SimpleJson.SimpleJson.EscapeToJavascriptString(string jsonString)
+public static string SimpleJson.SimpleJson.SerializeObject(object json)
+public static string SimpleJson.SimpleJson.SerializeObject(object json, SimpleJson.IJsonSerializerStrategy jsonSerializerStrategy)
+public static uint GGFramework.GGNetwork.Socket.WsDecoder.DecodeUInt32(byte[] bytes)
+public static uint GGFramework.GGNetwork.Socket.WsDecoder.DecodeUInt32(int offset, byte[] bytes, out int length)
+public string GGFramework.GGNetwork.Socket.Message.route
+public uint GGFramework.GGNetwork.Socket.Message.id
+public virtual bool SimpleJson.PocoJsonSerializerStrategy.TrySerializeNonPrimitiveObject(object input, out object output)
+public virtual object SimpleJson.PocoJsonSerializerStrategy.DeserializeObject(object value, System.Type type)
+public void GGFramework.GGNetwork.Socket.EventManager.AddCallBack(uint id, System.Action<SimpleJson.JsonObject> callback)
+public void GGFramework.GGNetwork.Socket.EventManager.AddOnEvent(string eventName, System.Action<SimpleJson.JsonObject> callback)
+public void GGFramework.GGNetwork.Socket.EventManager.Dispose()
+public void GGFramework.GGNetwork.Socket.HandShakeService.Request(SimpleJson.JsonObject user, System.Action<SimpleJson.JsonObject> callback)
+public void GGFramework.GGNetwork.Socket.HandShakeService.StopHeartBeat()
+public void GGFramework.GGNetwork.Socket.HeartBeatService.ResetTimeout()
+public void GGFramework.GGNetwork.Socket.HeartBeatService.Start()
+public void GGFramework.GGNetwork.Socket.HeartBeatService.Stop()
+public void GGFramework.GGNetwork.Socket.PackageStream.Clear()
+public void GGFramework.GGNetwork.Socket.PackageStream.Dispose()
+public void GGFramework.GGNetwork.Socket.PackageStream.Feed(byte[] data)
+public void GGFramework.GGNetwork.Socket.WebSocketClient.Close()
+public void GGFramework.GGNetwork.Socket.WebSocketClient.Connect(string url)
+public void GGFramework.GGNetwork.Socket.WebSocketClient.Dispose()
+public void GGFramework.GGNetwork.Socket.WebSocketClient.SendBinary(byte[] data)
+public void GGFramework.GGNetwork.Socket.WebSocketPomeloClient.Connect(string url, SimpleJson.JsonObject user, System.Action<SimpleJson.JsonObject> handshakeCallback)
+public void GGFramework.GGNetwork.Socket.WebSocketPomeloClient.ConnectJson(string url, string userJson, System.Action<string> handshakeCallback)
+public void GGFramework.GGNetwork.Socket.WebSocketPomeloClient.Disconnect(GGFramework.GGNetwork.Socket.WsNetWorkState finalState, bool reset)
+public void GGFramework.GGNetwork.Socket.WebSocketPomeloClient.Dispose()
+public void GGFramework.GGNetwork.Socket.WebSocketPomeloClient.Notify(string route, SimpleJson.JsonObject msg)
+public void GGFramework.GGNetwork.Socket.WebSocketPomeloClient.NotifyJson(string route, string json)
+public void GGFramework.GGNetwork.Socket.WebSocketPomeloClient.On(string route, System.Action<SimpleJson.JsonObject> action)
+public void GGFramework.GGNetwork.Socket.WebSocketPomeloClient.OnJson(string route, System.Action<string> callback)
+public void GGFramework.GGNetwork.Socket.WebSocketPomeloClient.OnStateChanged(GGFramework.GGNetwork.Socket.WsNetWorkState s)
+public void GGFramework.GGNetwork.Socket.WebSocketPomeloClient.Request(string route, SimpleJson.JsonObject msg, System.Action<SimpleJson.JsonObject> callback)
+public void GGFramework.GGNetwork.Socket.WebSocketPomeloClient.RequestJson(string route, string json, System.Action<string> callback)
+public void GGFramework.GGNetwork.Socket.WebSocketPomeloClient.Send(GGFramework.GGNetwork.Socket.PackageType type)
+public void GGFramework.GGNetwork.Socket.WebSocketPomeloClient.Send(GGFramework.GGNetwork.Socket.PackageType type, byte[] body)
+public void SimpleJson.JsonObject.Add(System.Collections.Generic.KeyValuePair<string, object> item)
+public void SimpleJson.JsonObject.Add(string key, object value)
+public void SimpleJson.JsonObject.Clear()
+public void SimpleJson.JsonObject.CopyTo(System.Collections.Generic.KeyValuePair<string, object>[] array, int arrayIndex)
+void GGFramework.GGNetwork.Socket.IProtocolSession.OnStateChanged(GGFramework.GGNetwork.Socket.WsNetWorkState state)
+void GGFramework.GGNetwork.Socket.IProtocolSession.Send(GGFramework.GGNetwork.Socket.PackageType type)
+void GGFramework.GGNetwork.Socket.IProtocolSession.Send(GGFramework.GGNetwork.Socket.PackageType type, byte[] body)

@@ -1,0 +1,21 @@
+public GGFramework.Core.Persistence.CompareExchangeTextFile.CompareExchangeTextFile(string path)
+public GGFramework.Core.Persistence.PendingOperation<T>.PendingOperation(GGFramework.Core.Persistence.ITextStore store, System.Func<string, T> decode, System.Func<T, string> encode, string empty)
+public GGFramework.Core.Persistence.ProfileClaim.ProfileClaim(GGFramework.Core.Persistence.ITextStore source, GGFramework.Core.Persistence.ITextStore owner, System.Func<string, GGFramework.Core.Persistence.ITextStore> target, System.Func<string, GGFramework.Core.Persistence.ITextStore> declined, System.Func<System.IDisposable> acquire, System.Func<string, bool> canWrite)
+public T GGFramework.Core.Persistence.PendingOperation<T>.Begin(T value)
+public T GGFramework.Core.Persistence.PendingOperation<T>.Pending { get; }
+public T GGFramework.Core.Persistence.PendingOperation<T>.Update(T expected, System.Action<T> change)
+public bool GGFramework.Core.Persistence.CompareExchangeTextFile.CompareExchange(string expected, string value)
+public bool GGFramework.Core.Persistence.ProfileClaim.Available(string id)
+public interface GGFramework.Core.Persistence.ITextStore
+public sealed class GGFramework.Core.Persistence.CompareExchangeTextFile : GGFramework.Core.Persistence.ITextStore
+public sealed class GGFramework.Core.Persistence.PendingOperation<T> where T : class
+public sealed class GGFramework.Core.Persistence.ProfileClaim
+public static class GGFramework.Core.Persistence.ProfilePaths
+public static string GGFramework.Core.Persistence.ProfilePaths.DirectoryFor(string root, string identity)
+public static string GGFramework.Core.Persistence.ProfilePaths.Slot(string root, string identity, string slot)
+public string GGFramework.Core.Persistence.CompareExchangeTextFile.Read()
+public void GGFramework.Core.Persistence.CompareExchangeTextFile.Write(string expected, string value)
+public void GGFramework.Core.Persistence.PendingOperation<T>.Finish(T expected)
+public void GGFramework.Core.Persistence.ProfileClaim.Choose(string id, bool inherit)
+string GGFramework.Core.Persistence.ITextStore.Read()
+void GGFramework.Core.Persistence.ITextStore.Write(string expected, string value)

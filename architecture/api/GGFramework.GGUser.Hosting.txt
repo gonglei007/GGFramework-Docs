@@ -1,0 +1,26 @@
+public GGFramework.GGUser.Hosting.SessionLifecycle<TState>.SessionLifecycle()
+public GGFramework.GGUser.Hosting.SessionOperation GGFramework.GGUser.Hosting.SessionLifecycle<TState>.Begin(string kind, System.Func<bool> ownerCurrent = null)
+public System.Threading.CancellationToken GGFramework.GGUser.Hosting.SessionOperation.Cancellation { get; }
+public TState GGFramework.GGUser.Hosting.SessionLifecycle<TState>.Current { get; }
+public bool GGFramework.GGUser.Hosting.SessionLifecycle<TState>.ChangeState(TState state)
+public bool GGFramework.GGUser.Hosting.SessionLifecycle<TState>.IsDisposed { get; }
+public bool GGFramework.GGUser.Hosting.SessionOperation.Complete()
+public bool GGFramework.GGUser.Hosting.SessionOperation.IsCurrent { get; }
+public bool GGFramework.GGUser.Hosting.SessionOperation.IsFinished { get; }
+public event System.Action<TState, TState> GGFramework.GGUser.Hosting.SessionLifecycle<TState>.StateChanged
+public int GGFramework.GGUser.Hosting.SessionLifecycle<TState>.ActiveCount { get; }
+public long GGFramework.GGUser.Hosting.SessionLifecycle<TState>.BegunCount { get; }
+public long GGFramework.GGUser.Hosting.SessionLifecycle<TState>.CancelledCount { get; }
+public long GGFramework.GGUser.Hosting.SessionLifecycle<TState>.CompletedCount { get; }
+public long GGFramework.GGUser.Hosting.SessionLifecycle<TState>.Revision { get; }
+public long GGFramework.GGUser.Hosting.SessionLifecycle<TState>.TransitionCount { get; }
+public long GGFramework.GGUser.Hosting.SessionOperation.Revision { get; }
+public sealed class GGFramework.GGUser.Hosting.SessionLifecycle<TState> : GGFramework.GGUser.Hosting.ISessionOperationOwner, System.IDisposable where TState : struct
+public sealed class GGFramework.GGUser.Hosting.SessionOperation : System.IDisposable
+public string GGFramework.GGUser.Hosting.SessionOperation.Kind { get; }
+public void GGFramework.GGUser.Hosting.SessionLifecycle<TState>.CancelActive()
+public void GGFramework.GGUser.Hosting.SessionLifecycle<TState>.Configure(TState state, System.Action onEnter = null, System.Action onExit = null, System.Action<float> onUpdate = null)
+public void GGFramework.GGUser.Hosting.SessionLifecycle<TState>.Dispose()
+public void GGFramework.GGUser.Hosting.SessionLifecycle<TState>.Update(float deltaTime)
+public void GGFramework.GGUser.Hosting.SessionOperation.Cancel()
+public void GGFramework.GGUser.Hosting.SessionOperation.Dispose()

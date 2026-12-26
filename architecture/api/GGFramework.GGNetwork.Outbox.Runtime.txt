@@ -1,0 +1,14 @@
+GGFramework.GGNetwork.Outbox.EnqueueResult.Added = 0
+GGFramework.GGNetwork.Outbox.EnqueueResult.Duplicate = 1
+GGFramework.GGNetwork.Outbox.EnqueueResult.Full = 2
+public GGFramework.GGNetwork.Outbox.DurableOutbox<T>.DurableOutbox(System.Collections.Generic.IEnumerable<T> restored, int capacity, long maxAge, System.Func<T, string> key, System.Func<T, long> timestamp, System.Action<System.Collections.Generic.IReadOnlyList<T>> persist)
+public GGFramework.GGNetwork.Outbox.EnqueueResult GGFramework.GGNetwork.Outbox.DurableOutbox<T>.TryEnqueue(T item)
+public T GGFramework.GGNetwork.Outbox.DurableOutbox<T>.Head { get; }
+public bool GGFramework.GGNetwork.Outbox.DurableOutbox<T>.Enqueue(T item)
+public bool GGFramework.GGNetwork.Outbox.DurableOutbox<T>.EnqueueDroppingOldest(T item, out T evicted)
+public bool GGFramework.GGNetwork.Outbox.DurableOutbox<T>.Resolve(T sent, bool terminal, double retryAt)
+public double GGFramework.GGNetwork.Outbox.DurableOutbox<T>.RetryAt { get; }
+public enum GGFramework.GGNetwork.Outbox.EnqueueResult
+public int GGFramework.GGNetwork.Outbox.DurableOutbox<T>.Count { get; }
+public sealed class GGFramework.GGNetwork.Outbox.DurableOutbox<T> where T : class
+public void GGFramework.GGNetwork.Outbox.DurableOutbox<T>.Prune(long now)

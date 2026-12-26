@@ -1,0 +1,31 @@
+public GGFramework.GGRendering.Effects.CameraEffects.CameraEffects()
+public GGFramework.GGRendering.Effects.EffectPlayer.EffectPlayer()
+public GGFramework.GGRendering.Effects.EffectPrefabLease.EffectPrefabLease(GameObject prefab, System.IDisposable resource = null)
+public GGFramework.GGRendering.Effects.ScreenEffects.ScreenEffects()
+public GGFramework.GGRendering.Effects.SpritePulse.SpritePulse()
+public GameObject GGFramework.GGRendering.Effects.EffectPlayback.Instance { get; }
+public GameObject GGFramework.GGRendering.Effects.EffectPrefabLease.Prefab { get; }
+public System.Threading.Tasks.Task<GGFramework.GGRendering.Effects.EffectPlayback> GGFramework.GGRendering.Effects.EffectPlayer.PlayAsync(string key, Vector3 position, Quaternion rotation, float duration, System.Threading.CancellationToken cancellation = default)
+public bool GGFramework.GGRendering.Effects.CameraEffects.IsShaking { get; }
+public bool GGFramework.GGRendering.Effects.CameraEffects.IsZooming { get; }
+public bool GGFramework.GGRendering.Effects.EffectPlayback.IsPlaying { get; }
+public bool GGFramework.GGRendering.Effects.ScreenEffects.IsPlaying { get; }
+public int GGFramework.GGRendering.Effects.EffectPlayer.ActiveCount { get; }
+public int GGFramework.GGRendering.Effects.EffectPlayer.CountIdle(string key)
+public sealed class GGFramework.GGRendering.Effects.CameraEffects : MonoBehaviour
+public sealed class GGFramework.GGRendering.Effects.EffectPlayback
+public sealed class GGFramework.GGRendering.Effects.EffectPlayer : MonoBehaviour
+public sealed class GGFramework.GGRendering.Effects.EffectPrefabLease : System.IDisposable
+public sealed class GGFramework.GGRendering.Effects.ScreenEffects : MonoBehaviour
+public sealed class GGFramework.GGRendering.Effects.SpritePulse : MonoBehaviour
+public void GGFramework.GGRendering.Effects.CameraEffects.PunchZoom(float fraction, float seconds)
+public void GGFramework.GGRendering.Effects.CameraEffects.Shake(float strength, float seconds)
+public void GGFramework.GGRendering.Effects.CameraEffects.Stop()
+public void GGFramework.GGRendering.Effects.EffectPlayback.Stop()
+public void GGFramework.GGRendering.Effects.EffectPlayer.Clear()
+public void GGFramework.GGRendering.Effects.EffectPlayer.Initialize(System.Func<string, System.Threading.Tasks.Task<GGFramework.GGRendering.Effects.EffectPrefabLease>> loadPrefab, int maxIdlePerPrefab = 4)
+public void GGFramework.GGRendering.Effects.EffectPrefabLease.Dispose()
+public void GGFramework.GGRendering.Effects.ScreenEffects.FadePulse(Color color, float duration)
+public void GGFramework.GGRendering.Effects.ScreenEffects.Flash(Color color, float duration)
+public void GGFramework.GGRendering.Effects.ScreenEffects.Stop()
+public void GGFramework.GGRendering.Effects.ScreenEffects.VignettePulse(Color color, float duration)

@@ -1,0 +1,5 @@
+public AssetBundle GGFramework.GGResource.NativeBundleLoader.GetLoadedBundle(string bundleName)
+public GGFramework.GGResource.NativeBundleLoader.NativeBundleLoader(System.Uri directory)
+public System.Collections.IEnumerator GGFramework.GGResource.NativeBundleLoader.Load(string bundleName, System.Collections.Generic.IReadOnlyList<string> orderedDependencies = null)
+public sealed class GGFramework.GGResource.NativeBundleLoader : System.IDisposable
+public void GGFramework.GGResource.NativeBundleLoader.Dispose()

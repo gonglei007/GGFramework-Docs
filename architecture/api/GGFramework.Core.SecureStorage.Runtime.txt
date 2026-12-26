@@ -1,0 +1,3 @@
+public GGFramework.Core.Persistence.ITextStore GGFramework.Core.SecureStorage.SecureDirectory.FileAt(string relativeName)
+public GGFramework.Core.SecureStorage.SecureDirectory.SecureDirectory(string root, string keyAlias, System.Func<string, System.Collections.Generic.IEnumerable<string>> legacyFiles = null, System.Func<string, bool> preserveSource = null)
+public sealed class GGFramework.Core.SecureStorage.SecureDirectory

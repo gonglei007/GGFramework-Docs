@@ -1,0 +1,2 @@
+public static GGFramework.GGClient.Startup.StartupStage GGFramework.GGUser.Startup.GameServerStartup.CreateStage(System.Func<System.Threading.CancellationToken, System.Threading.Tasks.Task<GGFramework.GGUser.LoginResult>> getTicket, System.Func<GGFramework.GGClient.Startup.StartupContext, GGFramework.GGUser.Auth.GameServerSession> createSession, System.Action<GGFramework.GGUser.Auth.GameServerSession> receiveSession, string name = "Authenticate game server")
+public static class GGFramework.GGUser.Startup.GameServerStartup

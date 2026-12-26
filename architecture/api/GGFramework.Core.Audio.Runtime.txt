@@ -1,0 +1,32 @@
+public AudioClip GGFramework.Core.Audio.AudioChannels.ReplaceMusicClip(AudioClip clip)
+public AudioClip GGFramework.Core.Audio.OwnedClipPlayback.Clip { get; }
+public AudioSource GGFramework.Core.Audio.AudioChannels.AuxiliarySource { get; }
+public AudioSource GGFramework.Core.Audio.AudioChannels.MusicSource { get; }
+public GGFramework.Core.Audio.AudioChannels.AudioChannels(GameObject owner, int effectVoiceCount = 12, float musicVolume = 0.35)
+public GGFramework.Core.Audio.OwnedClipPlayback.OwnedClipPlayback(GameObject host)
+public bool GGFramework.Core.Audio.AudioChannels.CanPlayEffects { get; }
+public bool GGFramework.Core.Audio.AudioChannels.IsDisposed { get; }
+public bool GGFramework.Core.Audio.AudioChannels.MusicPlaying { get; }
+public bool GGFramework.Core.Audio.AudioChannels.PlayAuxiliary(AudioClip clip, float volume)
+public bool GGFramework.Core.Audio.AudioChannels.PlayEffect(AudioClip clip, float volume)
+public bool GGFramework.Core.Audio.OwnedClipPlayback.IsPlaying { get; }
+public float GGFramework.Core.Audio.AudioChannels.MusicPosition { get; }
+public int GGFramework.Core.Audio.AudioChannels.ActiveEffectVoices { get; }
+public int GGFramework.Core.Audio.AudioChannels.EffectVoiceCount { get; }
+public sealed class GGFramework.Core.Audio.AudioChannels : System.IDisposable
+public sealed class GGFramework.Core.Audio.OwnedClipPlayback : System.IDisposable
+public static bool GGFramework.Core.Audio.Pcm16Wave.TryDecode(byte[] wave, out float[] samples, out int channels, out int sampleRate, int maxChannels = 2, int minSampleRate = 8000, int maxSampleRate = 96000, int maxSamples = 1572864)
+public static byte[] GGFramework.Core.Audio.Pcm16Wave.Encode(float[] samples, int count, int channels, int sampleRate)
+public static class GGFramework.Core.Audio.Pcm16Wave
+public void GGFramework.Core.Audio.AudioChannels.Dispose()
+public void GGFramework.Core.Audio.AudioChannels.SetApplicationPaused(bool value)
+public void GGFramework.Core.Audio.AudioChannels.SetEnabled(bool effectsOn, bool musicOn)
+public void GGFramework.Core.Audio.AudioChannels.SetFocused(bool focus)
+public void GGFramework.Core.Audio.AudioChannels.SetMusicOutputVolume(float volume)
+public void GGFramework.Core.Audio.AudioChannels.StopAuxiliary()
+public void GGFramework.Core.Audio.AudioChannels.StopEffects()
+public void GGFramework.Core.Audio.AudioChannels.SyncMusic()
+public void GGFramework.Core.Audio.OwnedClipPlayback.Dispose()
+public void GGFramework.Core.Audio.OwnedClipPlayback.Play(AudioClip clip)
+public void GGFramework.Core.Audio.OwnedClipPlayback.Release()
+public void GGFramework.Core.Audio.OwnedClipPlayback.Stop()

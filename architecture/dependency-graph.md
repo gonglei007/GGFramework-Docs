@@ -213,7 +213,7 @@ Demo 的 [manifest](https://github.com/gonglei007/GGFramework-Demo/blob/main/uni
 Git 包的解析版本取自锁定提交中的 `package.json`。版本链接指向该包清单，提交链接指向锁记录的 SHA。按版本标签安装的包会在“安装方式”列同时显示标签，便于区分版本号相同的开发提交和发布版本。注册表包的解析版本取自锁文件。
 
 <!-- demo-dependencies:start -->
-锁文件快照 [`283d1a9`](https://github.com/gonglei007/GGFramework-Demo/blob/283d1a9d87ba852a46fe1e0d6cad4178007b4cf6/unity_project/Packages/packages-lock.json)
+锁文件快照 [`eb01038`](https://github.com/gonglei007/GGFramework-Demo/blob/eb01038309f4ec10a67b3988ed2b817cf055a0b8/unity_project/Packages/packages-lock.json)
 
 | 包 | UPM 包 ID | 解析版本 | 锁定提交 | 安装方式 |
 | --- | --- | --- | --- | --- |
@@ -229,6 +229,7 @@ Git 包的解析版本取自锁定提交中的 `package.json`。版本链接指�
 | GGHotUpdate.Editor | `com.gonglei.ggframework.gghotupdate.editor` | [`0.1.0-preview.10`](https://github.com/gonglei007/GGFramework-GGResource/blob/fe774dcd30c834811e5b369133f3331c419489f3/HotUpdate.Editor/package.json) | [`fe774dc`](https://github.com/gonglei007/GGFramework-GGResource/commit/fe774dcd30c834811e5b369133f3331c419489f3) | 直接安装 · `hotupdate-editor-v0.1.0-preview.10` |
 | GGLua | `com.gonglei.ggframework.gglua` | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGResource/blob/d97ea7c9b07ff9c4986b860cd9be0573340a65f5/Lua/package.json) | [`d97ea7c`](https://github.com/gonglei007/GGFramework-GGResource/commit/d97ea7c9b07ff9c4986b860cd9be0573340a65f5) | 直接安装 · `lua-v0.1.0-preview.1` |
 | GGNetwork HttpDNS | `com.gonglei.ggframework.ggnetwork.httpdns` | [`0.1.0-preview.3`](https://github.com/gonglei007/GGFramework-GGNetwork/blob/ed9f389e242d3e37dd4d2ecb4e4f65d6dc7d622d/HttpDNS/package.json) | [`ed9f389`](https://github.com/gonglei007/GGFramework-GGNetwork/commit/ed9f389e242d3e37dd4d2ecb4e4f65d6dc7d622d) | 直接安装 · `httpdns-v0.1.0-preview.3` |
+| GGNetwork Outbox | `com.gonglei.ggframework.ggnetwork.outbox` | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGNetwork/blob/bba683dbe648c658b215f637be02b1ff15f94732/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.outbox/package.json) | [`bba683d`](https://github.com/gonglei007/GGFramework-GGNetwork/commit/bba683dbe648c658b215f637be02b1ff15f94732) | 直接安装 · `outbox-v0.1.0-preview.2` |
 | GGNetwork Transport | `com.gonglei.ggframework.ggnetwork.transport` | [`0.1.0-preview.6`](https://github.com/gonglei007/GGFramework-GGNetwork/blob/87067bb990c117f3ac656421df4d5353e82c03c8/Transport/package.json) | [`87067bb`](https://github.com/gonglei007/GGFramework-GGNetwork/commit/87067bb990c117f3ac656421df4d5353e82c03c8) | 直接安装 · `transport-v0.1.0-preview.6` |
 | GGNetwork WebSocket | `com.gonglei.ggframework.ggnetwork.websocket` | [`0.1.0-preview.4`](https://github.com/gonglei007/GGFramework-GGNetwork/blob/550c58821557a5f892f97ee2fffd343712902a2f/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket/package.json) | [`550c588`](https://github.com/gonglei007/GGFramework-GGNetwork/commit/550c58821557a5f892f97ee2fffd343712902a2f) | 直接安装 · `websocket-v0.1.0-preview.4` |
 | GGRendering Effects | `com.gonglei.ggframework.ggrendering.effects` | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGRendering/blob/1d0365a98800b71782f2237b720e64a0d61dd93b/Effects/package.json) | [`1d0365a`](https://github.com/gonglei007/GGFramework-GGRendering/commit/1d0365a98800b71782f2237b720e64a0d61dd93b) | 直接安装 |

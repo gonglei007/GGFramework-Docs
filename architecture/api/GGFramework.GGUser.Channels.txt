@@ -1,0 +1,55 @@
+GGFramework.GGUser.Channels.ChannelPaymentStatus.Canceled = 2
+GGFramework.GGUser.Channels.ChannelPaymentStatus.Failed = 0
+GGFramework.GGUser.Channels.ChannelPaymentStatus.Succeeded = 1
+GGFramework.GGUser.Channels.ChannelSdkEventKind.InitializationFailed = 1
+GGFramework.GGUser.Channels.ChannelSdkEventKind.Initialized = 0
+GGFramework.GGUser.Channels.ChannelSdkEventKind.LoginFailed = 3
+GGFramework.GGUser.Channels.ChannelSdkEventKind.LoginSucceeded = 2
+GGFramework.GGUser.Channels.ChannelSdkEventKind.LogoutFailed = 5
+GGFramework.GGUser.Channels.ChannelSdkEventKind.LogoutSucceeded = 4
+GGFramework.GGUser.Channels.ChannelSdkEventKind.PaymentCanceled = 8
+GGFramework.GGUser.Channels.ChannelSdkEventKind.PaymentFailed = 7
+GGFramework.GGUser.Channels.ChannelSdkEventKind.PaymentSucceeded = 6
+GGFramework.GGUser.Channels.ChannelSdkState.Closed = 6
+GGFramework.GGUser.Channels.ChannelSdkState.Initializing = 1
+GGFramework.GGUser.Channels.ChannelSdkState.LoggedIn = 4
+GGFramework.GGUser.Channels.ChannelSdkState.LoggingIn = 3
+GGFramework.GGUser.Channels.ChannelSdkState.LoggingOut = 5
+GGFramework.GGUser.Channels.ChannelSdkState.Ready = 2
+GGFramework.GGUser.Channels.ChannelSdkState.Uninitialized = 0
+forward GGFramework.GGUser.Hosting.SessionLifecycle<>
+forward GGFramework.GGUser.Hosting.SessionOperation
+public GGFramework.GGUser.Channels.ChannelIdentity GGFramework.GGUser.Channels.ChannelSdkSession.Identity { get; }
+public GGFramework.GGUser.Channels.ChannelIdentity.ChannelIdentity(string userId, string credential = null)
+public GGFramework.GGUser.Channels.ChannelPaymentOrder.ChannelPaymentOrder(string id, string productId, decimal amount)
+public GGFramework.GGUser.Channels.ChannelSdkEvent.ChannelSdkEvent()
+public GGFramework.GGUser.Channels.ChannelSdkEventKind GGFramework.GGUser.Channels.ChannelSdkEvent.Kind { get; }
+public GGFramework.GGUser.Channels.ChannelSdkSession.ChannelSdkSession(GGFramework.GGUser.Channels.IChannelSdk sdk)
+public GGFramework.GGUser.Channels.ChannelSdkState GGFramework.GGUser.Channels.ChannelSdkEvent.State { get; }
+public GGFramework.GGUser.Channels.ChannelSdkState GGFramework.GGUser.Channels.ChannelSdkSession.State { get; }
+public bool GGFramework.GGUser.Channels.ChannelSdkSession.Initialize()
+public bool GGFramework.GGUser.Channels.ChannelSdkSession.IsBusy { get; }
+public bool GGFramework.GGUser.Channels.ChannelSdkSession.Login()
+public bool GGFramework.GGUser.Channels.ChannelSdkSession.Logout()
+public bool GGFramework.GGUser.Channels.ChannelSdkSession.Pay(GGFramework.GGUser.Channels.ChannelPaymentOrder order)
+public decimal GGFramework.GGUser.Channels.ChannelPaymentOrder.Amount { get; }
+public enum GGFramework.GGUser.Channels.ChannelPaymentStatus
+public enum GGFramework.GGUser.Channels.ChannelSdkEventKind
+public enum GGFramework.GGUser.Channels.ChannelSdkState
+public event System.Action<GGFramework.GGUser.Channels.ChannelSdkEvent> GGFramework.GGUser.Channels.ChannelSdkSession.Changed
+public interface GGFramework.GGUser.Channels.IChannelSdk : System.IDisposable
+public readonly readonly struct GGFramework.GGUser.Channels.ChannelSdkEvent
+public sealed class GGFramework.GGUser.Channels.ChannelIdentity
+public sealed class GGFramework.GGUser.Channels.ChannelPaymentOrder
+public sealed class GGFramework.GGUser.Channels.ChannelSdkSession : System.IDisposable
+public string GGFramework.GGUser.Channels.ChannelIdentity.Credential { get; }
+public string GGFramework.GGUser.Channels.ChannelIdentity.UserId { get; }
+public string GGFramework.GGUser.Channels.ChannelPaymentOrder.Id { get; }
+public string GGFramework.GGUser.Channels.ChannelPaymentOrder.ProductId { get; }
+public string GGFramework.GGUser.Channels.ChannelSdkEvent.Message { get; }
+public string GGFramework.GGUser.Channels.ChannelSdkEvent.OrderId { get; }
+public void GGFramework.GGUser.Channels.ChannelSdkSession.Dispose()
+void GGFramework.GGUser.Channels.IChannelSdk.Initialize(System.Action<bool, string> completed)
+void GGFramework.GGUser.Channels.IChannelSdk.Login(System.Action<GGFramework.GGUser.Channels.ChannelIdentity, string> completed)
+void GGFramework.GGUser.Channels.IChannelSdk.Logout(System.Action<bool, string> completed)
+void GGFramework.GGUser.Channels.IChannelSdk.Pay(GGFramework.GGUser.Channels.ChannelPaymentOrder order, System.Action<GGFramework.GGUser.Channels.ChannelPaymentStatus, string> completed)

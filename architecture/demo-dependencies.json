@@ -1,7 +1,7 @@
 {
-  "revision": "283d1a9d87ba852a46fe1e0d6cad4178007b4cf6",
-  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/283d1a9d87ba852a46fe1e0d6cad4178007b4cf6/unity_project/Packages/packages-lock.json",
-  "lockSha256": "99096fac58ad3082b287a86b80d735686a2393f99d3be33395f49e73f5f6e25f",
+  "revision": "eb01038309f4ec10a67b3988ed2b817cf055a0b8",
+  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/eb01038309f4ec10a67b3988ed2b817cf055a0b8/unity_project/Packages/packages-lock.json",
+  "lockSha256": "318dd0476652553ffeef36cfc5547ff5e0a1cd0073531ab9a37d60ea3fd51c51",
   "packages": [
     {
       "id": "com.gonglei.ggframework.core",
@@ -146,6 +146,18 @@
       "packageVersion": "0.1.0-preview.3",
       "commitUrl": "https://github.com/gonglei007/GGFramework-GGNetwork/commit/ed9f389e242d3e37dd4d2ecb4e4f65d6dc7d622d",
       "manifestUrl": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/ed9f389e242d3e37dd4d2ecb4e4f65d6dc7d622d/HttpDNS/package.json"
+    },
+    {
+      "id": "com.gonglei.ggframework.ggnetwork.outbox",
+      "label": "GGNetwork Outbox",
+      "api": "TryEnqueue · Resolve",
+      "version": "https://github.com/gonglei007/GGFramework-GGNetwork.git?path=/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.outbox#outbox-v0.1.0-preview.2",
+      "pin": "outbox-v0.1.0-preview.2",
+      "revision": "bba683dbe648c658b215f637be02b1ff15f94732",
+      "direct": true,
+      "packageVersion": "0.1.0-preview.2",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGNetwork/commit/bba683dbe648c658b215f637be02b1ff15f94732",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/bba683dbe648c658b215f637be02b1ff15f94732/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.outbox/package.json"
     },
     {
       "id": "com.gonglei.ggframework.ggnetwork.transport",
@@ -400,6 +412,11 @@
       "to": "com.gonglei.ggframework.ggnetwork.transport",
       "kind": "package",
       "version": "0.1.0-preview.6"
+    },
+    {
+      "from": "demo",
+      "to": "com.gonglei.ggframework.ggnetwork.outbox",
+      "kind": "host"
     },
     {
       "from": "demo",

@@ -1,0 +1,9 @@
+public GGFramework.GGData.Config.ConfigSnapshot<T> GGFramework.GGData.Config.ConfigTable<T>.Current { get; }
+public GGFramework.GGData.Config.ConfigTable<T>.ConfigTable(System.Func<T, string> key, System.Func<T, string> validate = null, System.Func<T, System.Collections.Generic.IEnumerable<string>> references = null)
+public System.Collections.Generic.IReadOnlyList<T> GGFramework.GGData.Config.ConfigSnapshot<T>.Items { get; }
+public T GGFramework.GGData.Config.ConfigSnapshot<T>.Get(string id)
+public bool GGFramework.GGData.Config.ConfigSnapshot<T>.TryGet(string id, out T item)
+public bool GGFramework.GGData.Config.ConfigTable<T>.TryReplace(string json, out string error)
+public sealed class GGFramework.GGData.Config.ConfigSnapshot<T> where T : class
+public sealed class GGFramework.GGData.Config.ConfigTable<T> where T : class
+public string GGFramework.GGData.Config.ConfigSnapshot<T>.Version { get; }

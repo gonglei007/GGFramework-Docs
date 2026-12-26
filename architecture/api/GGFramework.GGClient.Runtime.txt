@@ -1,0 +1,60 @@
+GGFramework.Core.GenerationToken GGFramework.GGClient.Runtime.IClientContext.Token { get; }
+GGFramework.GGClient.Runtime.ClientScope GGFramework.GGClient.Runtime.IClientContext.CreateChild(string name)
+GGFramework.GGClient.Runtime.ClientState.Created = 0
+GGFramework.GGClient.Runtime.ClientState.Failed = 6
+GGFramework.GGClient.Runtime.ClientState.Running = 2
+GGFramework.GGClient.Runtime.ClientState.Starting = 1
+GGFramework.GGClient.Runtime.ClientState.Stopped = 5
+GGFramework.GGClient.Runtime.ClientState.Stopping = 4
+GGFramework.GGClient.Runtime.ClientState.Suspended = 3
+System.Threading.CancellationToken GGFramework.GGClient.Runtime.IClientContext.Cancellation { get; }
+T GGFramework.GGClient.Runtime.IClientContext.Own<T>(T resource) where T : class, System.IDisposable
+bool GGFramework.GGClient.Runtime.IClientContext.IsCurrent { get; }
+public GGFramework.Core.GenerationToken GGFramework.GGClient.Runtime.ClientScope.Token { get; }
+public GGFramework.Core.GenerationToken GGFramework.GGClient.Runtime.ScopedPlayback<TClip>.Token { get; }
+public GGFramework.GGClient.Runtime.ClientScope GGFramework.GGClient.Runtime.ClientScope.CreateChild(string name)
+public GGFramework.GGClient.Runtime.ClientScope GGFramework.GGClient.Runtime.ClientTaskSlot.Begin(string name, GGFramework.GGClient.Runtime.ClientScope parent = null)
+public GGFramework.GGClient.Runtime.ClientScope GGFramework.GGClient.Runtime.ClientTaskSlot.Current { get; }
+public GGFramework.GGClient.Runtime.ClientScope GGFramework.GGClient.Runtime.GameClient.ReplaceSession()
+public GGFramework.GGClient.Runtime.ClientScope GGFramework.GGClient.Runtime.GameClient.Root { get; }
+public GGFramework.GGClient.Runtime.ClientScope GGFramework.GGClient.Runtime.GameClient.Session { get; }
+public GGFramework.GGClient.Runtime.ClientScope GGFramework.GGClient.Runtime.ScopedPlayback<TClip>.Begin(string name)
+public GGFramework.GGClient.Runtime.ClientScope.ClientScope(string name)
+public GGFramework.GGClient.Runtime.ClientState GGFramework.GGClient.Runtime.GameClient.State { get; }
+public GGFramework.GGClient.Runtime.ClientTaskSlot.ClientTaskSlot()
+public GGFramework.GGClient.Runtime.GameClient GGFramework.GGClient.Runtime.GameClient.Use(string name, System.Func<GGFramework.GGClient.Runtime.ClientScope, System.Threading.Tasks.Task> start, System.Action suspend = null, System.Action resume = null)
+public GGFramework.GGClient.Runtime.GameClient.GameClient()
+public GGFramework.GGClient.Runtime.IClientContext GGFramework.GGClient.Runtime.GameClient.RootContext { get; }
+public GGFramework.GGClient.Runtime.IClientContext GGFramework.GGClient.Runtime.GameClient.SessionContext { get; }
+public GGFramework.GGClient.Runtime.ScopedPlayback<TClip>.ScopedPlayback(System.Action<TClip> play, System.Action release, System.Action<bool> focus)
+public System.Exception GGFramework.GGClient.Runtime.GameClient.LastError { get; }
+public System.Threading.CancellationToken GGFramework.GGClient.Runtime.ClientScope.Cancellation { get; }
+public System.Threading.Tasks.Task GGFramework.GGClient.Runtime.GameClient.RestartAsync()
+public System.Threading.Tasks.Task GGFramework.GGClient.Runtime.GameClient.StartAsync()
+public T GGFramework.GGClient.Runtime.ClientScope.Own<T>(T resource) where T : class, System.IDisposable
+public bool GGFramework.GGClient.Runtime.ClientScope.IsCurrent { get; }
+public bool GGFramework.GGClient.Runtime.ClientTaskSlot.Busy { get; }
+public bool GGFramework.GGClient.Runtime.ScopedPlayback<TClip>.TryPlay(GGFramework.GGClient.Runtime.ClientScope scope, TClip clip)
+public enum GGFramework.GGClient.Runtime.ClientState
+public int GGFramework.GGClient.Runtime.GameClient.ModuleCount { get; }
+public int GGFramework.GGClient.Runtime.GameClient.StartedCount { get; }
+public interface GGFramework.GGClient.Runtime.IClientContext
+public sealed class GGFramework.GGClient.Runtime.ClientScope : GGFramework.GGClient.Runtime.IClientContext, System.IDisposable
+public sealed class GGFramework.GGClient.Runtime.ClientTaskSlot
+public sealed class GGFramework.GGClient.Runtime.GameClient : System.IDisposable
+public sealed class GGFramework.GGClient.Runtime.ScopedPlayback<TClip> where TClip : class
+public static class GGFramework.GGClient.Runtime.ClientCoroutines
+public static void GGFramework.GGClient.Runtime.ClientCoroutines.Run(this GGFramework.GGClient.Runtime.ClientScope scope, MonoBehaviour host, System.Collections.IEnumerator work)
+public string GGFramework.GGClient.Runtime.ClientScope.Name { get; }
+public string GGFramework.GGClient.Runtime.GameClient.StartingModule { get; }
+public void GGFramework.GGClient.Runtime.ClientScope.Defer(string name, System.Action release)
+public void GGFramework.GGClient.Runtime.ClientScope.Dispose()
+public void GGFramework.GGClient.Runtime.ClientTaskSlot.Cancel()
+public void GGFramework.GGClient.Runtime.GameClient.Dispose()
+public void GGFramework.GGClient.Runtime.GameClient.Resume()
+public void GGFramework.GGClient.Runtime.GameClient.Stop()
+public void GGFramework.GGClient.Runtime.GameClient.Suspend()
+public void GGFramework.GGClient.Runtime.ScopedPlayback<TClip>.Cancel()
+public void GGFramework.GGClient.Runtime.ScopedPlayback<TClip>.Update(bool playing)
+string GGFramework.GGClient.Runtime.IClientContext.Name { get; }
+void GGFramework.GGClient.Runtime.IClientContext.Defer(string name, System.Action release)

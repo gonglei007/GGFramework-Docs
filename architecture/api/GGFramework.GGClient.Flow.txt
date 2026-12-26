@@ -1,0 +1,17 @@
+[System.ObsoleteAttribute("Borrow Context instead. Only ClientFlow can retire this stage.")] public GGFramework.GGClient.Runtime.ClientScope GGFramework.GGClient.Flow.FlowStage<T>.Scope { get; }
+public GGFramework.GGClient.Flow.ClientFlow<T>.ClientFlow(GGFramework.GGClient.Runtime.ClientScope session)
+public GGFramework.GGClient.Flow.ClientFlow<T>.ClientFlow(GGFramework.GGClient.Runtime.IClientContext session)
+public GGFramework.GGClient.Runtime.IClientContext GGFramework.GGClient.Flow.FlowStage<T>.Context { get; }
+public System.Exception GGFramework.GGClient.Flow.ClientFlow<T>.LastExitError { get; }
+public System.Threading.Tasks.Task<T> GGFramework.GGClient.Flow.ClientFlow<T>.SwitchAsync(string name, System.Func<GGFramework.GGClient.Flow.FlowStage<T>, System.Threading.Tasks.Task<T>> prepare)
+public T GGFramework.GGClient.Flow.ClientFlow<T>.Current { get; }
+public T GGFramework.GGClient.Flow.FlowStage<T>.Previous { get; }
+public bool GGFramework.GGClient.Flow.ClientFlow<T>.IsSwitching { get; }
+public float GGFramework.GGClient.Flow.ClientFlow<T>.Progress { get; }
+public float GGFramework.GGClient.Flow.FlowStage<T>.Progress { get; }
+public sealed class GGFramework.GGClient.Flow.ClientFlow<T> : System.IDisposable
+public sealed class GGFramework.GGClient.Flow.FlowStage<T>
+public string GGFramework.GGClient.Flow.ClientFlow<T>.CurrentName { get; }
+public void GGFramework.GGClient.Flow.ClientFlow<T>.Cancel()
+public void GGFramework.GGClient.Flow.ClientFlow<T>.Dispose()
+public void GGFramework.GGClient.Flow.FlowStage<T>.Report(float value)

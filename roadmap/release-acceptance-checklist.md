@@ -1,8 +1,17 @@
 # GGFramework 正式版验收清单
 
-[模块交接与依赖图](../architecture/runtime-paths.md#模块之间如何交接资源) · [本轮升级与验收](p1-verification.md) · [上一轮所有权验收](ownership-verification.md)
+[模块交接与依赖图](../architecture/runtime-paths.md#模块之间如何交接资源) · [本轮 P2 验收](p2-verification.md) · [P1 验收](p1-verification.md) · [上一轮所有权验收](ownership-verification.md)
 
 本清单可按包复制为候选发布记录。首发范围和现有证据见[发布路线图](stable-release-roadmap.md)。勾选项表示已有可定位证据；正式放行以**同一候选的记录和发布组合**为准。记录超出承诺范围的平台或功能时，填写「不适用」并说明原因。
+
+## 四项 P2 架构治理
+
+2026-12-27 · [分项报告与迁移说明](p2-verification.md) · [逐阶段结果和版本摘要](evidence/p2-regression.json)
+
+- [x] GGNetwork 197 项通过，Outbox 与 GGData 的宿主接入在 Editor、Windows Player 均通过。
+- [x] 27 包命名对照和 1,393 条公开 API 基线已核对，旧版负测识别 6 条缺失。10 仓源码扫描无未登记副本。
+- [x] 两组同工程升级回退共 88 阶段、8 次 D3D11 性能检查通过。整合版通过结算、角色移动、追逐和 Android ARM64 构建检查。
+- [ ] 实体键鼠、Android 真机、真实渠道 SDK、R4 仍待验收。
 
 ## 五项 P1 架构复验
 

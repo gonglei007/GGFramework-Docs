@@ -1,0 +1,34 @@
+public GGFramework.Core.GenerationToken GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.Token { get; }
+public GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.GroupedAssetLoader(long budgetBytes, int concurrency, GGFramework.GGResource.Groups.ResourceTag tag, GGFramework.GGResource.Loading.BeginAssetRead<T> read, System.Action<T> release, System.Action<TTarget, T> apply)
+public GGFramework.GGResource.Loading.WebAssetReader<T>.WebAssetReader(MonoBehaviour host, System.Func<string, UnityWebRequest> create, System.Func<string, byte[], (T Asset, long Bytes)> decode)
+public System.IDisposable GGFramework.GGResource.Loading.WebAssetReader<T>.Begin(string key, System.Action<T, long, System.Exception> complete)
+public T GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.Cached(string key)
+public delegate System.IDisposable GGFramework.GGResource.Loading.BeginAssetRead<T>(string key, System.Action<T, long, System.Exception> complete) where T : UnityEngine.Object
+public event System.Action<string> GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.Failed
+public int GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.ActiveRequests { get; }
+public int GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.CacheHits { get; }
+public int GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.CachedCount { get; }
+public int GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.CancelledRequests { get; }
+public int GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.Evictions { get; }
+public int GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.GroupEntries { get; }
+public int GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.MaxConcurrency { get; set; }
+public int GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.PeakActiveRequests { get; }
+public int GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.Pending { get; }
+public int GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.PendingReaders { get; }
+public int GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.RequestCount { get; }
+public int GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.TotalRequests { get; }
+public long GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.BudgetBytes { get; set; }
+public long GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.CachedBytes { get; }
+public long GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.PinnedBytes { get; }
+public sealed class GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget> : System.IDisposable where T : UnityEngine.Object where TTarget : UnityEngine.Object
+public sealed class GGFramework.GGResource.Loading.WebAssetReader<T> where T : UnityEngine.Object
+public string GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.Error { get; }
+public string GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.Group { get; }
+public void GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.BeginGroup(string group)
+public void GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.CancelPending()
+public void GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.ClearError()
+public void GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.Dispose()
+public void GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.Load(string key, TTarget target = default)
+public void GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.Release()
+public void GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.TrimUnused()
+public void GGFramework.GGResource.Loading.GroupedAssetLoader<T, TTarget>.Unbind(TTarget target)

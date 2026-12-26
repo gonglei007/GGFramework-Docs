@@ -1,0 +1,30 @@
+GGFramework.GGUser.Auth.GameServerSessionState.ReauthenticationRequired = 2
+GGFramework.GGUser.Auth.GameServerSessionState.SignedIn = 1
+GGFramework.GGUser.Auth.GameServerSessionState.SignedOut = 0
+System.Threading.Tasks.Task<GGFramework.GGUser.Auth.GameServerHttpResponse> GGFramework.GGUser.Auth.IGameServerTransport.PostAsync(System.Uri uri, string json, string bearerToken, System.Threading.CancellationToken cancellationToken)
+public GGFramework.GGUser.Auth.GameServerHttpResponse.GameServerHttpResponse()
+public GGFramework.GGUser.Auth.GameServerHttpResponse.GameServerHttpResponse(int statusCode, string body)
+public GGFramework.GGUser.Auth.GameServerSession.GameServerSession(System.Uri baseUri, GGFramework.GGUser.Auth.IGameServerTransport transport, string loginPath = "/ggaccount/token", string refreshPath = "/ggaccount/refresh", string logoutPath = "/ggaccount/logout")
+public GGFramework.GGUser.Auth.GameServerSessionState GGFramework.GGUser.Auth.GameServerSession.State { get; }
+public GGFramework.GGUser.LoginResult.LoginResult()
+public System.Threading.Tasks.Task<GGFramework.GGUser.Auth.GameServerHttpResponse> GGFramework.GGUser.Auth.GameServerSession.PostAuthorizedAsync(string path, string json, System.Threading.CancellationToken cancellationToken = default)
+public System.Threading.Tasks.Task<bool> GGFramework.GGUser.Auth.GameServerSession.LoginAsync(GGFramework.GGUser.LoginResult ticket, System.Threading.CancellationToken cancellationToken = default)
+public System.Threading.Tasks.Task<bool> GGFramework.GGUser.Auth.GameServerSession.LogoutAsync(System.Threading.CancellationToken cancellationToken = default)
+public System.Threading.Tasks.Task<bool> GGFramework.GGUser.Auth.GameServerSession.RefreshAsync(System.Threading.CancellationToken cancellationToken = default)
+public bool GGFramework.GGUser.Auth.GameServerHttpResponse.IsSuccess { get; }
+public bool GGFramework.GGUser.LoginResult.success
+public class GGFramework.GGUser.LoginResult
+public enum GGFramework.GGUser.Auth.GameServerSessionState
+public int GGFramework.GGUser.Auth.GameServerHttpResponse.StatusCode { get; }
+public interface GGFramework.GGUser.Auth.IGameServerTransport
+public readonly readonly struct GGFramework.GGUser.Auth.GameServerHttpResponse
+public sealed class GGFramework.GGUser.Auth.GameServerSession : System.IDisposable
+public string GGFramework.GGUser.Auth.GameServerHttpResponse.Body { get; }
+public string GGFramework.GGUser.Auth.GameServerSession.UserId { get; }
+public string GGFramework.GGUser.LoginResult.channel
+public string GGFramework.GGUser.LoginResult.channelToken
+public string GGFramework.GGUser.LoginResult.channelUid
+public string GGFramework.GGUser.LoginResult.message
+public string GGFramework.GGUser.LoginResult.platformToken
+public string GGFramework.GGUser.LoginResult.platformUid
+public void GGFramework.GGUser.Auth.GameServerSession.Dispose()

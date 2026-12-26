@@ -1,0 +1,114 @@
+public CoroutineUtil.CoroutineUtil()
+public GGFramework.Core.BudgetedResourceCache<TKey, TValue>.BudgetedResourceCache(long budgetBytes, System.Action<TValue> release, System.Collections.Generic.IEqualityComparer<TKey> comparer = null)
+public GGFramework.Core.EventBus.EventBus()
+public GGFramework.Core.GameObjectPool.GameObjectPool(GameObject prefab, Transform root = null, int preload = 0, int maxSize = 2147483647)
+public GGFramework.Core.GenerationScope.GenerationScope()
+public GGFramework.Core.GenerationToken GGFramework.Core.GenerationScope.Advance()
+public GGFramework.Core.GenerationToken GGFramework.Core.GenerationScope.Capture()
+public GGFramework.Core.GenerationToken.GenerationToken()
+public GGFramework.Core.MainThreadDispatcher.MainThreadDispatcher()
+public GGFramework.Core.Pool<T>.Pool(System.Func<T> factory, System.Action<T> onGet = null, System.Action<T> onRelease = null, int preload = 0, int maxSize = 2147483647)
+public GGFramework.Core.ResourceRequestQueue<TKey, TRequest>.Lease GGFramework.Core.ResourceRequestQueue<TKey, TRequest>.GetOrCreate(TKey key, System.Func<TRequest> create)
+public GGFramework.Core.ResourceRequestQueue<TKey, TRequest>.Lease[] GGFramework.Core.ResourceRequestQueue<TKey, TRequest>.CancelAll()
+public GGFramework.Core.ResourceRequestQueue<TKey, TRequest>.ResourceRequestQueue(int maxConcurrency, System.Collections.Generic.IEqualityComparer<TKey> comparer = null)
+public GGFramework.Core.StateMachine<TState>.StateMachine()
+public GGFramework.GGTask.GTask.GTask(System.Threading.ThreadStart threadStart)
+public GGFramework.GGTask.TaskSystem.TaskSystem()
+public GameObject GGFramework.Core.GameObjectPool.Get()
+public Singleton<T>.Singleton()
+public T GGFramework.Core.Pool<T>.Get()
+public TKey GGFramework.Core.ResourceRequestQueue<TKey, TRequest>.Lease.Key { get; }
+public TRequest GGFramework.Core.ResourceRequestQueue<TKey, TRequest>.Lease.Value { get; }
+public TState GGFramework.Core.StateMachine<TState>.Current { get; }
+public bool GGFramework.Core.BudgetedResourceCache<TKey, TValue>.TryGet(TKey key, out TValue value)
+public bool GGFramework.Core.GenerationToken.IsCurrent { get; }
+public bool GGFramework.Core.ResourceRequestQueue<TKey, TRequest>.Complete(GGFramework.Core.ResourceRequestQueue<TKey, TRequest>.Lease lease)
+public bool GGFramework.Core.ResourceRequestQueue<TKey, TRequest>.IsCurrent(GGFramework.Core.ResourceRequestQueue<TKey, TRequest>.Lease lease)
+public bool GGFramework.Core.StateMachine<TState>.ChangeState(TState next)
+public bool GGFramework.Core.StateMachine<TState>.HasState { get; }
+public class CoroutineUtil : Singleton<CoroutineUtil>
+public class GGFramework.Core.EventBus
+public class GGFramework.Core.GameObjectPool
+public class GGFramework.Core.MainThreadDispatcher : MonoBehaviour
+public class GGFramework.Core.Pool<T> where T : class
+public class GGFramework.Core.StateMachine<TState> where TState : struct
+public class GGFramework.GGTask.GTask
+public class GGFramework.GGTask.TaskSystem : Singleton<GGFramework.GGTask.TaskSystem>
+public class Singleton<T> : MonoBehaviour where T : MonoBehaviour
+public const string GGFramework.Core.NetUtil.UnknownAddress = "0.0.0.0"
+public event System.Action<TState, TState> GGFramework.Core.StateMachine<TState>.StateChanged
+public int GGFramework.Core.BudgetedResourceCache<TKey, TValue>.Count { get; }
+public int GGFramework.Core.BudgetedResourceCache<TKey, TValue>.Evictions { get; }
+public int GGFramework.Core.EventBus.SubscriberCount<T>()
+public int GGFramework.Core.GameObjectPool.CountInactive { get; }
+public int GGFramework.Core.Pool<T>.CountInactive { get; }
+public int GGFramework.Core.ResourceRequestQueue<TKey, TRequest>.ActiveCount { get; }
+public int GGFramework.Core.ResourceRequestQueue<TKey, TRequest>.CancelledCount { get; }
+public int GGFramework.Core.ResourceRequestQueue<TKey, TRequest>.MaxConcurrency { get; set; }
+public int GGFramework.Core.ResourceRequestQueue<TKey, TRequest>.PeakActiveCount { get; }
+public int GGFramework.Core.ResourceRequestQueue<TKey, TRequest>.PendingCount { get; }
+public int GGFramework.GGTask.TaskSystem.TaskNumber { get; }
+public long GGFramework.Core.BudgetedResourceCache<TKey, TValue>.BudgetBytes { get; set; }
+public long GGFramework.Core.BudgetedResourceCache<TKey, TValue>.PinnedBytes { get; }
+public long GGFramework.Core.BudgetedResourceCache<TKey, TValue>.TotalBytes { get; }
+public readonly readonly struct GGFramework.Core.GenerationToken
+public sealed class GGFramework.Core.BudgetedResourceCache<TKey, TValue>
+public sealed class GGFramework.Core.GenerationScope : System.IDisposable
+public sealed class GGFramework.Core.ResourceRequestQueue<TKey, TRequest> where TRequest : class
+public sealed class GGFramework.Core.ResourceRequestQueue<TKey, TRequest>.Lease
+public static GGFramework.Core.MainThreadDispatcher GGFramework.Core.MainThreadDispatcher.Instance { get; }
+public static System.Threading.Tasks.Task<bool> GGFramework.GGTask.TaskSystem.TimeTask(System.Threading.Tasks.Task task)
+public static T Singleton<T>.Instance { get; }
+public static bool GGFramework.Core.MainThreadDispatcher.IsMainThread { get; }
+public static bool GGFramework.Core.PersistentPathResolver.FileExists(string root, string relativePath)
+public static bool GGFramework.Core.PersistentPathResolver.IsDirectoryWritable(string path)
+public static bool SingletonLifetime.IsQuitting
+public static byte[] GGFramework.Core.GZipText.Compress(string text)
+public static class GGFramework.Core.FormatUtil
+public static class GGFramework.Core.GZipText
+public static class GGFramework.Core.NetUtil
+public static class GGFramework.Core.PersistentPathResolver
+public static class SingletonLifetime
+public static int GGFramework.Core.MainThreadDispatcher.PendingCount { get; }
+public static int GGFramework.GGTask.TaskSystem.TaskTimeout
+public static long GGFramework.Core.FormatUtil.UnixTimestampMs()
+public static string GGFramework.Core.FormatUtil.DataSize(double bytes)
+public static string GGFramework.Core.FormatUtil.Md5Hex(string text)
+public static string GGFramework.Core.GZipText.Decompress(byte[] payload)
+public static string GGFramework.Core.GZipText.DecompressBase64(string payload)
+public static string GGFramework.Core.NetUtil.HostFromUrl(string url)
+public static string GGFramework.Core.NetUtil.ResolveHostAddress(string host, int timeoutMs = 3000)
+public static string GGFramework.Core.NetUtil.Sign(string urlWithQuery, string secretKey)
+public static string GGFramework.Core.PersistentPathResolver.Best { get; }
+public static string GGFramework.Core.PersistentPathResolver.External { get; }
+public static string GGFramework.Core.PersistentPathResolver.Internal { get; }
+public static string[] GGFramework.Core.PersistentPathResolver.Candidates { get; }
+public static void CoroutineUtil.DoCoroutine(System.Collections.IEnumerator coroutine, System.Action callback = null)
+public static void GGFramework.Core.MainThreadDispatcher.Enqueue(System.Action action)
+public static void GGFramework.Core.MainThreadDispatcher.Initialize()
+public static void GGFramework.Core.MainThreadDispatcher.Post(System.Action action)
+public static void GGFramework.Core.MainThreadDispatcher.ProcessQueue()
+public void GGFramework.Core.BudgetedResourceCache<TKey, TValue>.Add(TKey key, TValue value, long bytes, bool pinned = true)
+public void GGFramework.Core.BudgetedResourceCache<TKey, TValue>.Clear()
+public void GGFramework.Core.BudgetedResourceCache<TKey, TValue>.Trim(long targetBytes)
+public void GGFramework.Core.BudgetedResourceCache<TKey, TValue>.TrimToBudget()
+public void GGFramework.Core.BudgetedResourceCache<TKey, TValue>.UnpinAll()
+public void GGFramework.Core.EventBus.Clear()
+public void GGFramework.Core.EventBus.Publish<T>(T evt)
+public void GGFramework.Core.EventBus.Subscribe<T>(System.Action<T> handler)
+public void GGFramework.Core.EventBus.Unsubscribe<T>(System.Action<T> handler)
+public void GGFramework.Core.GameObjectPool.Clear()
+public void GGFramework.Core.GameObjectPool.Release(GameObject go)
+public void GGFramework.Core.GenerationScope.Dispose()
+public void GGFramework.Core.Pool<T>.Clear()
+public void GGFramework.Core.Pool<T>.Release(T item)
+public void GGFramework.Core.ResourceRequestQueue<TKey, TRequest>.Pump(System.Action<GGFramework.Core.ResourceRequestQueue<TKey, TRequest>.Lease> start)
+public void GGFramework.Core.StateMachine<TState>.AddTransitionGuard(TState from, TState to, System.Func<bool> guard)
+public void GGFramework.Core.StateMachine<TState>.Clear()
+public void GGFramework.Core.StateMachine<TState>.Configure(TState state, System.Action onEnter = null, System.Action onExit = null, System.Action<float> onUpdate = null)
+public void GGFramework.Core.StateMachine<TState>.Update(float deltaTime)
+public void GGFramework.GGTask.GTask.Dispose()
+public void GGFramework.GGTask.GTask.Start(System.Action onFinish)
+public void GGFramework.GGTask.TaskSystem.Init()
+public void GGFramework.GGTask.TaskSystem.QueueJob(System.Func<System.Type> job)
+public void Singleton<T>.OnDestroy()

@@ -1,0 +1,50 @@
+GGFramework.GGResource.Groups.ResourceTag.Model = 1
+GGFramework.GGResource.Groups.ResourceTag.Other = 3
+GGFramework.GGResource.Groups.ResourceTag.UI = 0
+GGFramework.GGResource.Groups.ResourceTag.VFX = 2
+UnityEngine.Object GGFramework.GGResource.Groups.IResourceInfo.Asset { get; }
+[System.ObsoleteAttribute("Use FindAsset for a known asset or EntryCount for group diagnostics.")] public TEntry[] GGFramework.GGResource.Groups.ResourceGroups<TTag, TRequest, TEntry>.FindBundle<T>(string group, TTag tag, string bundle)
+[System.ObsoleteAttribute("Use FindAsset or AcquireAsset to consume resources and Put to register them.")] public System.Collections.Generic.Dictionary<string, TEntry> GGFramework.GGResource.Groups.ResourceGroups<TTag, TRequest, TEntry>.GetTable(string group, TTag tag)
+[System.ObsoleteAttribute("Use FindAsset or Inspect. Entry access is for legacy integrations only.")] public TEntry GGFramework.GGResource.Groups.ResourceGroups<TTag, TRequest, TEntry>.Find(string group, TTag tag, string name)
+[System.ObsoleteAttribute("Use ListenAsset to borrow or AcquireAsset to retain.")] public System.IDisposable GGFramework.GGResource.Groups.ResourceGroups<TTag, TRequest, TEntry>.Listen(string group, TTag tag, string name, System.Action<TEntry> callback, bool retain = false)
+int GGFramework.GGResource.Groups.IResourceInfo.HoldCount { get; }
+public (int Completed, int Total, bool HighComplete, bool Complete) GGFramework.GGResource.Groups.ResourceGroups<TTag, TRequest, TEntry>.Progress(string group)
+public GGFramework.GGResource.Groups.GroupResource.GroupResource(string bundleName, string assetName, UnityEngine.Object assetObject)
+public GGFramework.GGResource.Groups.GroupResourceRequest<TTag>.GroupResourceRequest(string name, TTag tag, string bundle, int priority)
+public GGFramework.GGResource.Groups.IResourceInfo GGFramework.GGResource.Groups.ResourceGroups<TTag, TRequest, TEntry>.Inspect(string group, TTag tag, string name)
+public GGFramework.GGResource.Groups.IResourceInfo GGFramework.GGResource.Groups.ResourceGroups<TTag, TRequest, TEntry>.RegisterAsset(string group, TTag tag, string bundle, string name, UnityEngine.Object asset, bool ownsAsset = true)
+public GGFramework.GGResource.Groups.ResourceGroups.ResourceGroups(GGFramework.GGResource.Groups.ReadGroupResource read)
+public GGFramework.GGResource.Groups.ResourceGroups<TTag, TRequest, TEntry>.ResourceGroups(GGFramework.GGResource.Groups.ReadGroupResource read, System.Func<string, string, UnityEngine.Object, TEntry> createEntry, bool ownsLoadedAssets = false)
+public System.Action GGFramework.GGResource.Groups.GroupResourceRequest<TTag>.onLoaded
+public System.IDisposable GGFramework.GGResource.Groups.ResourceGroups<TTag, TRequest, TEntry>.AcquireAsset(string group, TTag tag, string name, System.Action<UnityEngine.Object> callback)
+public System.IDisposable GGFramework.GGResource.Groups.ResourceGroups<TTag, TRequest, TEntry>.ListenAsset(string group, TTag tag, string name, System.Action<UnityEngine.Object> callback)
+public TEntry GGFramework.GGResource.Groups.ResourceGroups<TTag, TRequest, TEntry>.Put(string group, TTag tag, TEntry entry, bool ownsAsset = true)
+public TTag GGFramework.GGResource.Groups.GroupResourceRequest<TTag>.tag
+public UnityEngine.Object GGFramework.GGResource.Groups.GroupResourceRequest<TTag>.prefab
+public UnityEngine.Object GGFramework.GGResource.Groups.ResourceGroups<TTag, TRequest, TEntry>.FindAsset(string group, TTag tag, string name)
+public bool GGFramework.GGResource.Groups.GroupResourceRequest<TTag>.loading
+public class GGFramework.GGResource.Groups.GroupResource : GGFramework.GGResource.Groups.IResourceInfo
+public class GGFramework.GGResource.Groups.GroupResourceRequest<TTag>
+public class GGFramework.GGResource.Groups.ResourceGroups<TTag, TRequest, TEntry> : System.IDisposable where TRequest : GGFramework.GGResource.Groups.GroupResourceRequest<TTag> where TEntry : GGFramework.GGResource.Groups.GroupResource
+public delegate void GGFramework.GGResource.Groups.ReadGroupResource(string bundle, string name, System.Action<UnityEngine.Object> asset, System.Action<System.Exception> completed)
+public enum GGFramework.GGResource.Groups.ResourceTag
+public int GGFramework.GGResource.Groups.GroupResource.refCount { get; }
+public int GGFramework.GGResource.Groups.GroupResourceRequest<TTag>.priority
+public int GGFramework.GGResource.Groups.ResourceGroups<TTag, TRequest, TEntry>.EntryCount(string group, TTag tag)
+public interface GGFramework.GGResource.Groups.IResourceInfo
+public readonly UnityEngine.Object GGFramework.GGResource.Groups.GroupResource.assetObject
+public readonly string GGFramework.GGResource.Groups.GroupResource.assetName
+public readonly string GGFramework.GGResource.Groups.GroupResource.bundleName
+public sealed class GGFramework.GGResource.Groups.ResourceGroups : GGFramework.GGResource.Groups.ResourceGroups<GGFramework.GGResource.Groups.ResourceTag, GGFramework.GGResource.Groups.GroupResourceRequest<GGFramework.GGResource.Groups.ResourceTag>, GGFramework.GGResource.Groups.GroupResource>
+public string GGFramework.GGResource.Groups.GroupResourceRequest<TTag>.name
+public string GGFramework.GGResource.Groups.GroupResourceRequest<TTag>.path
+public void GGFramework.GGResource.Groups.ResourceGroups<TTag, TRequest, TEntry>.Add(string group, TRequest request)
+public void GGFramework.GGResource.Groups.ResourceGroups<TTag, TRequest, TEntry>.Clear(string group)
+public void GGFramework.GGResource.Groups.ResourceGroups<TTag, TRequest, TEntry>.Dispose()
+public void GGFramework.GGResource.Groups.ResourceGroups<TTag, TRequest, TEntry>.Prioritize(string group, string bundle)
+public void GGFramework.GGResource.Groups.ResourceGroups<TTag, TRequest, TEntry>.Publish(string group, TTag tag, string name, TEntry entry)
+public void GGFramework.GGResource.Groups.ResourceGroups<TTag, TRequest, TEntry>.Release(string group, TTag tag, string name)
+public void GGFramework.GGResource.Groups.ResourceGroups<TTag, TRequest, TEntry>.Reset(string group)
+public void GGFramework.GGResource.Groups.ResourceGroups<TTag, TRequest, TEntry>.Resume(string group)
+public void GGFramework.GGResource.Groups.ResourceGroups<TTag, TRequest, TEntry>.Retain(string group, TTag tag, string name)
+public void GGFramework.GGResource.Groups.ResourceGroups<TTag, TRequest, TEntry>.Start(string group, System.Action<System.Exception> high, System.Action<System.Exception> done, System.Action<TRequest, string, UnityEngine.Object> assetLoaded = null, bool replaceBatch = false)

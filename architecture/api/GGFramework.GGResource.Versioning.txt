@@ -1,0 +1,21 @@
+public GGFramework.GGResource.Versioning.BundleVersionEntry.BundleVersionEntry()
+public GGFramework.GGResource.Versioning.BundleVersionEntry.BundleVersionEntry(string name, string filename, long fileSize, System.Collections.Generic.IReadOnlyList<string> dependencies = null)
+public GGFramework.GGResource.Versioning.BundleVersionManifest<TManifest>.BundleVersionManifest(TManifest value, string version, System.Collections.Generic.IReadOnlyList<GGFramework.GGResource.Versioning.BundleVersionEntry> bundles)
+public GGFramework.GGResource.Versioning.BundleVersionStore<TManifest>.BundleVersionStore(string rootDirectory, string manifestFilename, System.Func<string, GGFramework.GGResource.Versioning.BundleVersionManifest<TManifest>> parseManifest)
+public GGFramework.GGResource.Versioning.BundleVersionStore<TManifest>.Snapshot GGFramework.GGResource.Versioning.BundleVersionStore<TManifest>.Activate(string stagingDirectory, System.Collections.Generic.IReadOnlyDictionary<string, string> expectedSha256)
+public GGFramework.GGResource.Versioning.BundleVersionStore<TManifest>.Snapshot GGFramework.GGResource.Versioning.BundleVersionStore<TManifest>.ReadActiveVersion()
+public System.Collections.Generic.IReadOnlyList<GGFramework.GGResource.Versioning.BundleVersionEntry> GGFramework.GGResource.Versioning.BundleVersionManifest<TManifest>.Bundles { get; }
+public System.Collections.Generic.IReadOnlyList<string> GGFramework.GGResource.Versioning.BundleVersionEntry.Dependencies { get; }
+public TManifest GGFramework.GGResource.Versioning.BundleVersionManifest<TManifest>.Value { get; }
+public TManifest GGFramework.GGResource.Versioning.BundleVersionStore<TManifest>.Snapshot.Manifest { get; }
+public long GGFramework.GGResource.Versioning.BundleVersionEntry.FileSize { get; }
+public readonly readonly struct GGFramework.GGResource.Versioning.BundleVersionEntry
+public sealed class GGFramework.GGResource.Versioning.BundleVersionManifest<TManifest> where TManifest : class
+public sealed class GGFramework.GGResource.Versioning.BundleVersionStore<TManifest> where TManifest : class
+public sealed class GGFramework.GGResource.Versioning.BundleVersionStore<TManifest>.Snapshot
+public string GGFramework.GGResource.Versioning.BundleVersionEntry.Filename { get; }
+public string GGFramework.GGResource.Versioning.BundleVersionEntry.Name { get; }
+public string GGFramework.GGResource.Versioning.BundleVersionManifest<TManifest>.Version { get; }
+public string GGFramework.GGResource.Versioning.BundleVersionStore<TManifest>.CreateStagingDirectory()
+public string GGFramework.GGResource.Versioning.BundleVersionStore<TManifest>.Snapshot.DirectoryPath { get; }
+public string GGFramework.GGResource.Versioning.BundleVersionStore<TManifest>.Snapshot.Version { get; }

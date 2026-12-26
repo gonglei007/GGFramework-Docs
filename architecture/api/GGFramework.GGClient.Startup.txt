@@ -1,0 +1,30 @@
+GGFramework.GGClient.Startup.StartupState.Cancelled = 4
+GGFramework.GGClient.Startup.StartupState.Failed = 3
+GGFramework.GGClient.Startup.StartupState.Idle = 0
+GGFramework.GGClient.Startup.StartupState.Running = 1
+GGFramework.GGClient.Startup.StartupState.Succeeded = 2
+public GGFramework.GGClient.Startup.StartupContext.StartupContext()
+public GGFramework.GGClient.Startup.StartupFlow.StartupFlow(System.Collections.Generic.IEnumerable<GGFramework.GGClient.Startup.StartupStage> stages)
+public GGFramework.GGClient.Startup.StartupStage.StartupStage(string name, System.Func<GGFramework.GGClient.Startup.StartupContext, System.Threading.Tasks.Task> execute)
+public GGFramework.GGClient.Startup.StartupState GGFramework.GGClient.Startup.StartupStatus.State { get; }
+public GGFramework.GGClient.Startup.StartupStatus GGFramework.GGClient.Startup.StartupFlow.Current { get; }
+public GGFramework.GGClient.Startup.StartupStatus.StartupStatus()
+public System.Exception GGFramework.GGClient.Startup.StartupStatus.Error { get; }
+public System.Threading.CancellationToken GGFramework.GGClient.Startup.StartupContext.CancellationToken { get; }
+public System.Threading.Tasks.Task<GGFramework.GGClient.Startup.StartupStatus> GGFramework.GGClient.Startup.StartupFlow.RunAsync()
+public bool GGFramework.GGClient.Startup.StartupContext.IsCurrent { get; }
+public bool GGFramework.GGClient.Startup.StartupContext.TryOwn(System.IDisposable resource, bool transferOnSuccess = false)
+public bool GGFramework.GGClient.Startup.StartupFlow.TryTakeHandoff(GGFramework.GGClient.Startup.StartupStatus result, out GGFramework.GGClient.Startup.StartupHandoff handoff)
+public enum GGFramework.GGClient.Startup.StartupState
+public int GGFramework.GGClient.Startup.StartupStatus.CompletedStages { get; }
+public int GGFramework.GGClient.Startup.StartupStatus.TotalStages { get; }
+public readonly readonly struct GGFramework.GGClient.Startup.StartupContext
+public readonly readonly struct GGFramework.GGClient.Startup.StartupStatus
+public sealed class GGFramework.GGClient.Startup.StartupFlow : System.IDisposable
+public sealed class GGFramework.GGClient.Startup.StartupHandoff : System.IDisposable
+public sealed class GGFramework.GGClient.Startup.StartupStage
+public string GGFramework.GGClient.Startup.StartupStage.Name { get; }
+public string GGFramework.GGClient.Startup.StartupStatus.Stage { get; }
+public void GGFramework.GGClient.Startup.StartupFlow.Cancel()
+public void GGFramework.GGClient.Startup.StartupFlow.Dispose()
+public void GGFramework.GGClient.Startup.StartupHandoff.Dispose()

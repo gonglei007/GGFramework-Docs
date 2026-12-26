@@ -1,0 +1,60 @@
+public GGFramework.GGNetwork.Transport.FileDownloadClient.DownloadTask GGFramework.GGNetwork.Transport.FileDownloadClient.Download(string url, string downloadPath, System.Action<float> progress = null, System.Action<int> total = null, System.Action<string> complete = null)
+public GGFramework.GGNetwork.Transport.FileDownloadClient.FileDownloadClient(int timeoutSeconds = 25, int maxRetries = 3, double retryDelaySeconds = 3)
+public GGFramework.GGNetwork.Transport.RangeTransport.RangeTransport()
+public GGFramework.GGNetwork.Transport.RawHttpClient.RawHttpClient()
+public GGFramework.GGNetwork.Transport.RawHttpExchange GGFramework.GGNetwork.Transport.RawHttpClient.Create(GGFramework.GGNetwork.Transport.RawHttpRequest request)
+public GGFramework.GGNetwork.Transport.RawHttpRequest.RawHttpRequest(string url, string method = "GET", byte[] body = null, System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<string, string>> headers = null, int timeoutSeconds = 0, bool explicitCookiesOnly = false, System.Collections.Generic.IEnumerable<IMultipartFormSection> multipart = null, int? redirectLimit = null)
+public GGFramework.GGNetwork.Transport.RawHttpResponse GGFramework.GGNetwork.Transport.RawHttpExchange.Response { get; }
+public GGFramework.GGNetwork.Transport.TransferFailure.TransferFailure(string reason, int status = 0, bool discard = false, System.TimeSpan? after = null, System.Exception cause = null)
+public System.Collections.Generic.IReadOnlyDictionary<string, string> GGFramework.GGNetwork.Transport.RawHttpRequest.Headers { get; }
+public System.Collections.Generic.IReadOnlyDictionary<string, string> GGFramework.GGNetwork.Transport.RawHttpResponse.Headers { get; }
+public System.Collections.IEnumerator GGFramework.GGNetwork.Transport.RawHttpExchange.Send()
+public System.Threading.Tasks.Task GGFramework.GGNetwork.Transport.RangeTransport.ReceiveAsync(System.Uri url, string part, long offset, long length, long limit, int timeoutSeconds, System.Threading.CancellationToken token, System.Action<int> received = null, byte[] post = null)
+public System.Threading.Tasks.Task<GGFramework.GGNetwork.Transport.RawHttpResponse> GGFramework.GGNetwork.Transport.RawHttpExchange.Completion { get; }
+public System.Threading.Tasks.Task<GGFramework.GGNetwork.Transport.RawHttpResponse> GGFramework.GGNetwork.Transport.RawHttpExchange.SendAsync(System.Threading.CancellationToken token = default)
+public System.TimeSpan? GGFramework.GGNetwork.Transport.TransferFailure.RetryAfter { get; }
+public UnityWebRequest.Result GGFramework.GGNetwork.Transport.RawHttpResponse.Result { get; }
+public bool GGFramework.GGNetwork.Transport.FileDownloadClient.DownloadTask.Cancel()
+public bool GGFramework.GGNetwork.Transport.FileDownloadClient.DownloadTask.IsCancellationRequested { get; }
+public bool GGFramework.GGNetwork.Transport.FileDownloadClient.DownloadTask.IsDone { get; }
+public bool GGFramework.GGNetwork.Transport.FileDownloadClient.DownloadTask.IsWaitingToRetry { get; }
+public bool GGFramework.GGNetwork.Transport.RawHttpClient.IsClosed { get; }
+public bool GGFramework.GGNetwork.Transport.RawHttpExchange.IsDone { get; }
+public bool GGFramework.GGNetwork.Transport.RawHttpRequest.ExplicitCookiesOnly { get; }
+public bool GGFramework.GGNetwork.Transport.RawHttpResponse.Cancelled { get; }
+public bool GGFramework.GGNetwork.Transport.RawHttpResponse.Succeeded { get; }
+public bool GGFramework.GGNetwork.Transport.TransferFailure.DiscardPartial { get; }
+public byte[] GGFramework.GGNetwork.Transport.RawHttpResponse.Bytes { get; }
+public int GGFramework.GGNetwork.Transport.RawHttpClient.CancelledCount { get; }
+public int GGFramework.GGNetwork.Transport.RawHttpClient.CompletedCount { get; }
+public int GGFramework.GGNetwork.Transport.RawHttpClient.CreatedCount { get; }
+public int GGFramework.GGNetwork.Transport.RawHttpClient.InFlightCount { get; }
+public int GGFramework.GGNetwork.Transport.RawHttpClient.ReleasedNativeCount { get; }
+public int GGFramework.GGNetwork.Transport.RawHttpClient.StartedCount { get; }
+public int GGFramework.GGNetwork.Transport.RawHttpRequest.TimeoutSeconds { get; }
+public int GGFramework.GGNetwork.Transport.RawHttpResponse.CompletionThreadId { get; }
+public int GGFramework.GGNetwork.Transport.TransferFailure.Status { get; }
+public int? GGFramework.GGNetwork.Transport.RawHttpRequest.RedirectLimit { get; }
+public long GGFramework.GGNetwork.Transport.RawHttpResponse.StatusCode { get; }
+public sealed class GGFramework.GGNetwork.Transport.FileDownloadClient : System.IDisposable
+public sealed class GGFramework.GGNetwork.Transport.FileDownloadClient.DownloadTask
+public sealed class GGFramework.GGNetwork.Transport.RangeTransport : System.IDisposable
+public sealed class GGFramework.GGNetwork.Transport.RawHttpClient : System.IDisposable
+public sealed class GGFramework.GGNetwork.Transport.RawHttpExchange : System.IDisposable
+public sealed class GGFramework.GGNetwork.Transport.RawHttpRequest
+public sealed class GGFramework.GGNetwork.Transport.RawHttpResponse
+public sealed class GGFramework.GGNetwork.Transport.TransferFailure : System.IO.IOException
+public static GGFramework.GGNetwork.Transport.RawHttpResponse GGFramework.GGNetwork.Transport.RawHttpResponse.Capture(UnityWebRequest request)
+public string GGFramework.GGNetwork.Transport.RawHttpRequest.Method { get; }
+public string GGFramework.GGNetwork.Transport.RawHttpRequest.Url { get; }
+public string GGFramework.GGNetwork.Transport.RawHttpResponse.Error { get; }
+public string GGFramework.GGNetwork.Transport.RawHttpResponse.Header(string name)
+public string GGFramework.GGNetwork.Transport.RawHttpResponse.Text { get; }
+public string GGFramework.GGNetwork.Transport.RawHttpResponse.Url { get; }
+public ulong GGFramework.GGNetwork.Transport.RawHttpResponse.DownloadedBytes { get; }
+public void GGFramework.GGNetwork.Transport.FileDownloadClient.CancelAll()
+public void GGFramework.GGNetwork.Transport.FileDownloadClient.Dispose()
+public void GGFramework.GGNetwork.Transport.RangeTransport.Dispose()
+public void GGFramework.GGNetwork.Transport.RawHttpClient.Dispose()
+public void GGFramework.GGNetwork.Transport.RawHttpExchange.Abort()
+public void GGFramework.GGNetwork.Transport.RawHttpExchange.Dispose()

@@ -2,11 +2,11 @@
 
 [返回框架首页](../README.md) · [Demo 依赖图与版本矩阵](../architecture/dependency-graph.md#demo-独立包与兼容代码) · [功能与发布里程碑](project-status.md)
 
-2026-12-26 更新。GGFramework 整体处于**公开预览**阶段。9 个模块仓库共维护 27 个独立包或导出方案，25 个有公开版本标签，另有 2 个处于实验阶段。Demo 与 Docs 分别作为集成体验和文档入口持续更新。
+2026-12-26 更新。GGFramework 整体处于**公开预览**阶段。9 个模块仓库共维护 27 个独立包或导出方案，26 个有公开版本标签，SecureStorage 仍处于实验阶段。Demo 与 Docs 分别作为集成体验和文档入口持续更新。
 
 [Core](#core) · [GGData](#ggdata) · [GGClient](#ggclient) · [GGResource](#ggresource) · [GGNetwork](#ggnetwork) · [GGUI](#ggui) · [GGUser](#gguser) · [GGRendering](#ggrendering) · [GGAudio](#ggaudio) · [首批候选](#首批候选)
 
-[本轮升级与验收](ownership-verification.md) · [四项 P0 修复、组合回归与回退](p0-lifecycle-verification.md)
+[本轮 P2 验收](p2-verification.md) · [P1 升级与验收](p1-verification.md) · [所有权验收](ownership-verification.md) · [四项 P0 修复、组合回归与回退](p0-lifecycle-verification.md)
 
 ## 如何选择版本
 
@@ -70,9 +70,9 @@ Groups preview.5 提供 FindAsset、AcquireAsset、ListenAsset、EntryCount 和�
 | Transport<br>`ggnetwork.transport` | 公开预览 | [`transport-v0.1.0-preview.6`](https://github.com/gonglei007/GGFramework-GGNetwork/releases/tag/transport-v0.1.0-preview.6) | [`0.1.0-preview.6`](https://github.com/gonglei007/GGFramework-GGNetwork/blob/87163ff9eb97c70a093a98b4c0cb11ab33586a00/Packaging/transport-package.json) | `0.1.0-preview.6` · [`87067bb`](https://github.com/gonglei007/GGFramework-GGNetwork/commit/87067bb990c117f3ac656421df4d5353e82c03c8) |
 | HttpDNS<br>`ggnetwork.httpdns` | 公开预览 | [`httpdns-v0.1.0-preview.3`](https://github.com/gonglei007/GGFramework-GGNetwork/tree/httpdns-v0.1.0-preview.3) | [`0.1.0-preview.3`](https://github.com/gonglei007/GGFramework-GGNetwork/blob/ed9f389e242d3e37dd4d2ecb4e4f65d6dc7d622d/HttpDNS/package.json) | `0.1.0-preview.3` · [`ed9f389`](https://github.com/gonglei007/GGFramework-GGNetwork/commit/ed9f389e242d3e37dd4d2ecb4e4f65d6dc7d622d) |
 | WebSocket / Pomelo<br>`ggnetwork.websocket` | 公开预览 | [`websocket-v0.1.0-preview.4`](https://github.com/gonglei007/GGFramework-GGNetwork/blob/websocket-v0.1.0-preview.4/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket/package.json) | [`0.1.0-preview.4`](https://github.com/gonglei007/GGFramework-GGNetwork/blob/550c58821557a5f892f97ee2fffd343712902a2f/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket/package.json) | `0.1.0-preview.4` · [`550c588`](https://github.com/gonglei007/GGFramework-GGNetwork/blob/550c58821557a5f892f97ee2fffd343712902a2f/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket/package.json) |
-| Outbox<br>`ggnetwork.outbox` | 实验性 | 无 | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGNetwork/blob/9ae9e51d56e54270f8c72e64b3161621dc4a5cee/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.outbox/package.json) | 未接入 |
+| Outbox<br>`ggnetwork.outbox` | 公开预览 | [`outbox-v0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGNetwork/tree/outbox-v0.1.0-preview.2) | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGNetwork/blob/bba683dbe648c658b215f637be02b1ff15f94732/GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.outbox/package.json) | `0.1.0-preview.2` · [`bba683d`](https://github.com/gonglei007/GGFramework-GGNetwork/commit/bba683dbe648c658b215f637be02b1ff15f94732) |
 
-Transport 的候选范围限于 HTTP 与文件下载。WebSocket preview.4 提供单次请求超时和取消，并保留[旧连接隔离与待处理请求清理](https://github.com/gonglei007/GGFramework-GGNetwork/commit/d8324cf)。Outbox 需宿主提供持久化写入，并由服务端按消息 ID 去重，尚待联合验证。
+Transport 的候选范围限于 HTTP 与文件下载。WebSocket preview.4 提供单次请求超时和取消，并保留[旧连接隔离与待处理请求清理](https://github.com/gonglei007/GGFramework-GGNetwork/commit/d8324cf)。Outbox 由宿主注入 GGData 写入。[P2 演练](p2-verification.md)覆盖冲突和重开，生产服务端仍须按消息 ID 去重。
 
 ## GGUI
 

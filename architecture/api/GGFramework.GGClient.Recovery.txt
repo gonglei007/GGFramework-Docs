@@ -1,0 +1,16 @@
+GGFramework.GGClient.Recovery.RecoveryResult.Exhausted = 3
+GGFramework.GGClient.Recovery.RecoveryResult.LoginRequired = 2
+GGFramework.GGClient.Recovery.RecoveryResult.Restored = 0
+GGFramework.GGClient.Recovery.RecoveryResult.Retry = 1
+public GGFramework.GGClient.Recovery.ClientRecovery.ClientRecovery(GGFramework.GGClient.Runtime.ClientScope session, GGFramework.GGClient.Recovery.RetryPolicy policy)
+public GGFramework.GGClient.Recovery.ClientRecovery.ClientRecovery(GGFramework.GGClient.Runtime.IClientContext session, GGFramework.GGClient.Recovery.RetryPolicy policy)
+public GGFramework.GGClient.Recovery.RetryPolicy.RetryPolicy(int maxRetries, int delayMilliseconds)
+public System.Threading.Tasks.Task<GGFramework.GGClient.Recovery.RecoveryResult> GGFramework.GGClient.Recovery.ClientRecovery.RecoverAsync(System.Func<System.Threading.CancellationToken, System.Threading.Tasks.Task<GGFramework.GGClient.Recovery.RecoveryResult>> restore)
+public bool GGFramework.GGClient.Recovery.ClientRecovery.IsRecovering { get; }
+public bool GGFramework.GGClient.Recovery.RetryPolicy.CanRetry(int retries)
+public enum GGFramework.GGClient.Recovery.RecoveryResult
+public int GGFramework.GGClient.Recovery.ClientRecovery.Attempts { get; }
+public int GGFramework.GGClient.Recovery.RetryPolicy.DelayMilliseconds { get; }
+public int GGFramework.GGClient.Recovery.RetryPolicy.MaxRetries { get; }
+public sealed class GGFramework.GGClient.Recovery.ClientRecovery
+public sealed class GGFramework.GGClient.Recovery.RetryPolicy

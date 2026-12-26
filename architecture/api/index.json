@@ -1,0 +1,280 @@
+[
+  {
+    "id": "com.gonglei.ggframework.core",
+    "assembly": "GGFramework.Core.Runtime",
+    "namespaces": [
+      "",
+      "GGFramework.Core",
+      "GGFramework.GGTask"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.Core.Runtime.txt",
+    "signatures": 114
+  },
+  {
+    "id": "com.gonglei.ggframework.core.audio",
+    "assembly": "GGFramework.Core.Audio.Runtime",
+    "namespaces": [
+      "GGFramework.Core.Audio"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.Core.Audio.Runtime.txt",
+    "signatures": 32
+  },
+  {
+    "id": "com.gonglei.ggframework.core.persistence",
+    "assembly": "GGFramework.Core.Persistence.Runtime",
+    "namespaces": [
+      "GGFramework.Core.Persistence"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.Core.Persistence.Runtime.txt",
+    "signatures": 21
+  },
+  {
+    "id": "com.gonglei.ggframework.core.securestorage",
+    "assembly": "GGFramework.Core.SecureStorage.Runtime",
+    "namespaces": [
+      "GGFramework.Core.SecureStorage"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.Core.SecureStorage.Runtime.txt",
+    "signatures": 3
+  },
+  {
+    "id": "com.gonglei.ggframework.ggclient.flow",
+    "assembly": "GGFramework.GGClient.Flow",
+    "namespaces": [
+      "GGFramework.GGClient.Flow"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGClient.Flow.txt",
+    "signatures": 17
+  },
+  {
+    "id": "com.gonglei.ggframework.ggclient.recovery",
+    "assembly": "GGFramework.GGClient.Recovery",
+    "namespaces": [
+      "GGFramework.GGClient.Recovery"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGClient.Recovery.txt",
+    "signatures": 16
+  },
+  {
+    "id": "com.gonglei.ggframework.ggclient.runtime",
+    "assembly": "GGFramework.GGClient.Runtime",
+    "namespaces": [
+      "GGFramework.GGClient.Runtime"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGClient.Runtime.txt",
+    "signatures": 60
+  },
+  {
+    "id": "com.gonglei.ggframework.ggclient.startup",
+    "assembly": "GGFramework.GGClient.Startup",
+    "namespaces": [
+      "GGFramework.GGClient.Startup"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGClient.Startup.txt",
+    "signatures": 30
+  },
+  {
+    "id": "com.gonglei.ggframework.ggdata.config",
+    "assembly": "GGFramework.GGData.Config.Runtime",
+    "namespaces": [
+      "GGFramework.GGData.Config"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGData.Config.Runtime.txt",
+    "signatures": 9
+  },
+  {
+    "id": "com.gonglei.ggframework.gghotupdate",
+    "assembly": "GGFramework.GGHotUpdate",
+    "namespaces": [
+      "GGFramework.GGHotUpdate"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGHotUpdate.txt",
+    "signatures": 182
+  },
+  {
+    "id": "com.gonglei.ggframework.gghotupdate.editor",
+    "assembly": "GGFramework.GGHotUpdate.Editor",
+    "namespaces": [
+      "GGFramework.GGHotUpdate.Editor"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGHotUpdate.Editor.txt",
+    "signatures": 57
+  },
+  {
+    "id": "com.gonglei.ggframework.gglua",
+    "assembly": "GGFramework.GGLua",
+    "namespaces": [
+      "GGFramework.GGLua"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGLua.txt",
+    "signatures": 14
+  },
+  {
+    "id": "com.gonglei.ggframework.ggnetwork.httpdns",
+    "assembly": "GGFramework.GGNetwork.HttpDns",
+    "namespaces": [
+      "GGFramework.GGNetwork.HttpDns"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGNetwork.HttpDns.txt",
+    "signatures": 20
+  },
+  {
+    "id": "com.gonglei.ggframework.ggnetwork.outbox",
+    "assembly": "GGFramework.GGNetwork.Outbox.Runtime",
+    "namespaces": [
+      "GGFramework.GGNetwork.Outbox"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGNetwork.Outbox.Runtime.txt",
+    "signatures": 14
+  },
+  {
+    "id": "com.gonglei.ggframework.ggnetwork.transport",
+    "assembly": "GGFramework.GGNetwork.Runtime",
+    "namespaces": [
+      "GGFramework.GGNetwork.Transport"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGNetwork.Runtime.txt",
+    "signatures": 60
+  },
+  {
+    "id": "com.gonglei.ggframework.ggnetwork.websocket",
+    "assembly": "GGFramework.GGNetwork.WebSocket",
+    "namespaces": [
+      "GGFramework.GGNetwork.Socket",
+      "SimpleJson"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGNetwork.WebSocket.txt",
+    "signatures": 160
+  },
+  {
+    "id": "com.gonglei.ggframework.ggrendering.effects",
+    "assembly": "GGFramework.GGRendering.Effects",
+    "namespaces": [
+      "GGFramework.GGRendering.Effects"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGRendering.Effects.txt",
+    "signatures": 31
+  },
+  {
+    "id": "com.gonglei.ggframework.ggresource.groups",
+    "assembly": "GGFramework.GGResource.Groups",
+    "namespaces": [
+      "GGFramework.GGResource.Groups"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGResource.Groups.txt",
+    "signatures": 50
+  },
+  {
+    "id": "com.gonglei.ggframework.ggresource.loading",
+    "assembly": "GGFramework.GGResource.Loading",
+    "namespaces": [
+      "GGFramework.GGResource.Loading"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGResource.Loading.txt",
+    "signatures": 34
+  },
+  {
+    "id": "com.gonglei.ggframework.ggresource.nativebundles",
+    "assembly": "GGFramework.GGResource.NativeBundles",
+    "namespaces": [
+      "GGFramework.GGResource"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGResource.NativeBundles.txt",
+    "signatures": 5
+  },
+  {
+    "id": "com.gonglei.ggframework.ggresource.versioning",
+    "assembly": "GGFramework.GGResource.Versioning",
+    "namespaces": [
+      "GGFramework.GGResource.Versioning"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGResource.Versioning.txt",
+    "signatures": 21
+  },
+  {
+    "id": "com.gonglei.ggframework.ggui.ugui",
+    "assembly": "GGFramework.GGUI.Runtime",
+    "namespaces": [
+      "",
+      "GGFramework.GGUI",
+      "GGFramework.GGUI.UGUI"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGUI.Runtime.txt",
+    "signatures": 326
+  },
+  {
+    "id": "com.gonglei.ggframework.gguser.auth",
+    "assembly": "GGFramework.GGUser.Auth",
+    "namespaces": [
+      "GGFramework.GGUser",
+      "GGFramework.GGUser.Auth"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGUser.Auth.txt",
+    "signatures": 30
+  },
+  {
+    "id": "com.gonglei.ggframework.gguser.auth.ggnetwork",
+    "assembly": "GGFramework.GGUser.Auth.GGNetwork",
+    "namespaces": [
+      "GGFramework.GGUser.Auth"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGUser.Auth.GGNetwork.txt",
+    "signatures": 4
+  },
+  {
+    "id": "com.gonglei.ggframework.gguser.channels",
+    "assembly": "GGFramework.GGUser.Channels",
+    "namespaces": [
+      "GGFramework.GGUser.Channels"
+    ],
+    "forwardedNamespaces": [
+      "GGFramework.GGUser.Hosting"
+    ],
+    "file": "GGFramework.GGUser.Channels.txt",
+    "signatures": 55
+  },
+  {
+    "id": "com.gonglei.ggframework.gguser.session",
+    "assembly": "GGFramework.GGUser.Hosting",
+    "namespaces": [
+      "GGFramework.GGUser.Hosting"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGUser.Hosting.txt",
+    "signatures": 26
+  },
+  {
+    "id": "com.gonglei.ggframework.gguser.startup",
+    "assembly": "GGFramework.GGUser.Startup",
+    "namespaces": [
+      "GGFramework.GGUser.Startup"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGUser.Startup.txt",
+    "signatures": 2
+  }
+]

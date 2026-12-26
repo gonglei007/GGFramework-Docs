@@ -1,0 +1,326 @@
+GGFramework.GGUI.IUIButton GGFramework.GGUI.IUIImplementation.FindButton(GameObject root, string path)
+GGFramework.GGUI.IUILayoutGroup GGFramework.GGUI.IUIImplementation.FindLayoutGroup(GameObject root, string path)
+GGFramework.GGUI.IUIProgressBar GGFramework.GGUI.IUIImplementation.FindProgressBar(GameObject root, string path)
+GGFramework.GGUI.IUIProgressBar GGFramework.GGUI.IUIImplementation.WrapProgressBar(GameObject go)
+GGFramework.GGUI.IUIText GGFramework.GGUI.IUIImplementation.FindText(GameObject root, string path)
+GGFramework.GGUI.IUIText GGFramework.GGUI.IUIImplementation.WrapText(GameObject go)
+GGFramework.GGUI.IUITweener GGFramework.GGUI.IUIImplementation.CreateTweener(GameObject target, string animName)
+GGFramework.GGUI.UIAnimationClipEvent.EvnetPlace.End = 1
+GGFramework.GGUI.UIAnimationClipEvent.EvnetPlace.Start = 0
+GGFramework.GGUI.UIDialog.Option.Cancel = 4
+GGFramework.GGUI.UIDialog.Option.No = 2
+GGFramework.GGUI.UIDialog.Option.None = 0
+GGFramework.GGUI.UIDialog.Option.Yes = 1
+GGFramework.GGUI.UISystem.UILayer.Count = 8
+GGFramework.GGUI.UISystem.UILayer.Dialog = 5
+GGFramework.GGUI.UISystem.UILayer.Loading = 4
+GGFramework.GGUI.UISystem.UILayer.Message = 6
+GGFramework.GGUI.UISystem.UILayer.Page = 1
+GGFramework.GGUI.UISystem.UILayer.Root = 0
+GGFramework.GGUI.UISystem.UILayer.UIFX = 3
+GGFramework.GGUI.UISystem.UILayer.Waiting = 7
+GGFramework.GGUI.UISystem.UILayer.Window = 2
+GameObject GGFramework.GGUI.IUIButton.gameObject { get; }
+GameObject GGFramework.GGUI.IUIImplementation.CreateLayerGroup(string layerName, int depth, Transform parent)
+GameObject GGFramework.GGUI.IUIImplementation.FindGameObject(GameObject root, string path)
+GameObject GGFramework.GGUI.IUILayoutGroup.gameObject { get; }
+GameObject GGFramework.GGUI.IUIProgressBar.gameObject { get; }
+GameObject GGFramework.GGUI.IUIText.gameObject { get; }
+float GGFramework.GGUI.IUILayoutGroup.cellWidth { get; set; }
+float GGFramework.GGUI.IUIProgressBar.value { get; set; }
+protected GGFramework.GGUI.IUIImplementation GGFramework.GGUI.UIBase.ResolveImplementation()
+protected override void GGFramework.GGUI.UGUI.UGUIFocusRing.OnDisable()
+protected override void GGFramework.GGUI.UGUI.UGUIFocusRing.OnEnable()
+protected override void GGFramework.GGUI.UGUI.UGUIFocusRing.OnPopulateMesh(VertexHelper mesh)
+protected override void GGFramework.GGUI.UIDialog.Awake()
+protected string GGFramework.GGUI.UIBase.hideAnimationName
+protected string GGFramework.GGUI.UIBase.hideuifx
+protected string GGFramework.GGUI.UIBase.showAnimationName
+protected string GGFramework.GGUI.UIBase.uifx
+protected virtual GGFramework.GGUI.UGUI.UGUIButtonVisual GGFramework.GGUI.UGUI.UGUIButtonMotion.AddVisual(GameObject target)
+protected virtual bool GGFramework.GGUI.UGUI.UGUIButtonMotion.MotionEnabled { get; }
+protected virtual void GGFramework.GGUI.UGUI.ModalFocusScope.LateUpdate()
+protected virtual void GGFramework.GGUI.UGUI.ModalFocusScope.OnDisable()
+protected virtual void GGFramework.GGUI.UGUI.ModalFocusScope.OnEnable()
+protected virtual void GGFramework.GGUI.UGUI.ModalFocusScope.Update()
+protected virtual void GGFramework.GGUI.UGUI.UGUIButtonMotion.OnDisable()
+protected virtual void GGFramework.GGUI.UGUI.UGUIButtonMotion.Update()
+protected virtual void GGFramework.GGUI.UGUI.UGUIFade.OnDisable()
+protected virtual void GGFramework.GGUI.UGUI.UGUIHoldGesture.OnApplicationFocus(bool focused)
+protected virtual void GGFramework.GGUI.UGUI.UGUIHoldGesture.OnApplicationPause(bool paused)
+protected virtual void GGFramework.GGUI.UGUI.UGUIHoldGesture.OnDisable()
+protected virtual void GGFramework.GGUI.UGUI.UGUIHoldGesture.Update()
+protected virtual void GGFramework.GGUI.UIBase.Awake()
+protected virtual void GGFramework.GGUI.UIBase.OnDestroy()
+protected virtual void GGFramework.GGUI.UIBase.OnDisable()
+public CanvasGroup GGFramework.GGUI.UGUI.UGUIFade.Group { get; }
+public GGFramework.GGUI.IUIButton GGFramework.GGUI.UGUI.UGUIImplementation.FindButton(GameObject root, string path)
+public GGFramework.GGUI.IUIImplementation GGFramework.GGUI.UIHost.Implementation { get; }
+public GGFramework.GGUI.IUIImplementation GGFramework.GGUI.UISystem.Implementation { get; }
+public GGFramework.GGUI.IUILayoutGroup GGFramework.GGUI.UGUI.UGUIImplementation.FindLayoutGroup(GameObject root, string path)
+public GGFramework.GGUI.IUIProgressBar GGFramework.GGUI.UGUI.UGUIImplementation.FindProgressBar(GameObject root, string path)
+public GGFramework.GGUI.IUIProgressBar GGFramework.GGUI.UGUI.UGUIImplementation.WrapProgressBar(GameObject go)
+public GGFramework.GGUI.IUIText GGFramework.GGUI.UGUI.UGUIImplementation.FindText(GameObject root, string path)
+public GGFramework.GGUI.IUIText GGFramework.GGUI.UGUI.UGUIImplementation.WrapText(GameObject go)
+public GGFramework.GGUI.IUITweener GGFramework.GGUI.UGUI.UGUIImplementation.CreateTweener(GameObject target, string animName)
+public GGFramework.GGUI.TextAdaptor GGFramework.GGUI.UISystem.TextAdaptor { get; }
+public GGFramework.GGUI.TextAdaptor.TextAdaptor()
+public GGFramework.GGUI.UGUI.ModalFocusScope.ModalFocusScope()
+public GGFramework.GGUI.UGUI.UGUIButton.UGUIButton(Button button)
+public GGFramework.GGUI.UGUI.UGUIButtonMotion.UGUIButtonMotion()
+public GGFramework.GGUI.UGUI.UGUIButtonVisual.UGUIButtonVisual()
+public GGFramework.GGUI.UGUI.UGUIClickRelay.UGUIClickRelay()
+public GGFramework.GGUI.UGUI.UGUIFade.UGUIFade()
+public GGFramework.GGUI.UGUI.UGUIFocusRing.UGUIFocusRing()
+public GGFramework.GGUI.UGUI.UGUIHoldGesture.UGUIHoldGesture()
+public GGFramework.GGUI.UGUI.UGUIImplementation.UGUIImplementation()
+public GGFramework.GGUI.UGUI.UGUILayoutGroup.UGUILayoutGroup(GameObject target)
+public GGFramework.GGUI.UGUI.UGUIProgressBar.UGUIProgressBar(Slider slider)
+public GGFramework.GGUI.UGUI.UGUITMPText.UGUITMPText(TMP_Text target)
+public GGFramework.GGUI.UGUI.UGUIText.UGUIText(Text target)
+public GGFramework.GGUI.UGUI.UGUITweener.UGUITweener(GameObject target = null, string clipName = null)
+public GGFramework.GGUI.UIAnimationClipEvent.UIAnimationClipEvent()
+public GGFramework.GGUI.UIBase GGFramework.GGUI.UIBase.Parent { get; set; }
+public GGFramework.GGUI.UIBase GGFramework.GGUI.UIHost.Lease.View { get; }
+public GGFramework.GGUI.UIBase GGFramework.GGUI.UISystem.Create(GGFramework.GGUI.UISystem.UILayer layer, string name, UnityEngine.Object uiObject)
+public GGFramework.GGUI.UIBase GGFramework.GGUI.UISystem.GetUIBase(GGFramework.GGUI.UISystem.UILayer layer, string name)
+public GGFramework.GGUI.UIBase.UIBase()
+public GGFramework.GGUI.UIComponent GGFramework.GGUI.UIPage.GetComponent(string name)
+public GGFramework.GGUI.UIComponent.UIComponent()
+public GGFramework.GGUI.UIDialog GGFramework.GGUI.UISystem.PopDialog(string title, string message, int options = 1, System.Action<GGFramework.GGUI.UIDialog.Option> onCallback = null)
+public GGFramework.GGUI.UIDialog.UIDialog()
+public GGFramework.GGUI.UIHost.Lease GGFramework.GGUI.UIHost.Present(string layer, GameObject window)
+public GGFramework.GGUI.UIHost.Lease.Lease()
+public GGFramework.GGUI.UIHost.UIHost()
+public GGFramework.GGUI.UILoading GGFramework.GGUI.UISystem.GetLoadingUI(string name = null)
+public GGFramework.GGUI.UILoading GGFramework.GGUI.UISystem.ShowLoading(string name, string fxName = null, string hint = null)
+public GGFramework.GGUI.UILoading.UILoading()
+public GGFramework.GGUI.UIPage GGFramework.GGUI.UISystem.GetCurrentPage()
+public GGFramework.GGUI.UIPage GGFramework.GGUI.UISystem.GetPage(string name)
+public GGFramework.GGUI.UIPage.UIPage()
+public GGFramework.GGUI.UISystem.UISystem()
+public GGFramework.GGUI.UIWaiting.UIWaiting()
+public GGFramework.GGUI.UIWindow GGFramework.GGUI.UISystem.GetWindow(string name)
+public GGFramework.GGUI.UIWindow.UIWindow()
+public GameObject GGFramework.GGUI.UGUI.UGUIButton.gameObject { get; }
+public GameObject GGFramework.GGUI.UGUI.UGUIImplementation.CreateLayerGroup(string layerName, int depth, Transform parent)
+public GameObject GGFramework.GGUI.UGUI.UGUIImplementation.FindGameObject(GameObject root, string path)
+public GameObject GGFramework.GGUI.UGUI.UGUILayoutGroup.gameObject { get; }
+public GameObject GGFramework.GGUI.UGUI.UGUIProgressBar.gameObject { get; }
+public GameObject GGFramework.GGUI.UGUI.UGUITMPText.gameObject { get; }
+public GameObject GGFramework.GGUI.UGUI.UGUIText.gameObject { get; }
+public GameObject GGFramework.GGUI.UIBase.tweenObject
+public GameObject GGFramework.GGUI.UIDialog.noButtonLabel
+public GameObject GGFramework.GGUI.UIDialog.yesButtonLabel
+public GameObject GGFramework.GGUI.UILoading.baseLoadingRoot
+public GameObject GGFramework.GGUI.UILoading.labelInfo
+public GameObject GGFramework.GGUI.UILoading.labelTips
+public GameObject GGFramework.GGUI.UILoading.pbLoading
+public GameObject GGFramework.GGUI.UISystem.uiAnimationRoot
+public GameObject GGFramework.GGUI.UIWaiting.view
+public KeyCode GGFramework.GGUI.UGUI.UGUIHoldGesture.HoldKey { get; set; }
+public System.Action GGFramework.GGUI.UGUI.ModalFocusScope.escape
+public System.Action GGFramework.GGUI.UGUI.UGUIHoldGesture.begin
+public System.Action GGFramework.GGUI.UGUI.UGUIHoldGesture.cancel
+public System.Action GGFramework.GGUI.UGUI.UGUIHoldGesture.tap
+public System.Action GGFramework.GGUI.UIAnimationClipEvent.endEvent
+public System.Action GGFramework.GGUI.UIAnimationClipEvent.startEvent
+public System.Action<GGFramework.GGUI.UIDialog.Option> GGFramework.GGUI.UIDialog.onCallback
+public System.Action<bool> GGFramework.GGUI.UGUI.UGUIHoldGesture.arm
+public System.Action<bool> GGFramework.GGUI.UGUI.UGUIHoldGesture.release
+public System.Collections.Generic.Dictionary<string, Animation> GGFramework.GGUI.UILoading.fxDic
+public System.Func<Vector2, bool> GGFramework.GGUI.UGUI.UGUIHoldGesture.ArmWhen { get; set; }
+public System.Func<bool> GGFramework.GGUI.UGUI.UGUIHoldGesture.ignoreFocusLoss
+public System.Func<double> GGFramework.GGUI.UGUI.UGUIHoldGesture.clock
+public System.Func<float> GGFramework.GGUI.UGUI.UGUIHoldGesture.pixelsToUnits
+public System.Func<string, GameObject> GGFramework.GGUI.UISystem.ResolveLoadingEffect { get; set; }
+public System.Func<string, string> GGFramework.GGUI.TextAdaptor.onGetText
+public Transform GGFramework.GGUI.UILoading.fxRoot
+public bool GGFramework.GGUI.UGUI.UGUIHoldGesture.ConsumeClick()
+public bool GGFramework.GGUI.UGUI.UGUIHoldGesture.Held { get; }
+public bool GGFramework.GGUI.UGUI.UGUIHoldGesture.LongPress { get; }
+public bool GGFramework.GGUI.UIBase.IsShowing()
+public bool GGFramework.GGUI.UIHost.Close(GGFramework.GGUI.UIHost.Lease lease)
+public bool GGFramework.GGUI.UIHost.IsCurrent(GGFramework.GGUI.UIHost.Lease lease)
+public bool GGFramework.GGUI.UIHost.Lease.IsCurrent { get; }
+public bool GGFramework.GGUI.UISystem.IsPageInStack(string name)
+public bool GGFramework.GGUI.UISystem.PresentPage(string name, bool hideCurrentPage = true, System.Action onShow = null)
+public class GGFramework.GGUI.TextAdaptor
+public class GGFramework.GGUI.UGUI.ModalFocusScope : MonoBehaviour
+public class GGFramework.GGUI.UGUI.UGUIButton : GGFramework.GGUI.IUIButton
+public class GGFramework.GGUI.UGUI.UGUIButtonMotion : MonoBehaviour, IDeselectHandler, IPointerDownHandler, IPointerEnterHandler, IPointerExitHandler, IPointerUpHandler, ISelectHandler
+public class GGFramework.GGUI.UGUI.UGUIButtonVisual : BaseMeshEffect
+public class GGFramework.GGUI.UGUI.UGUIFade : MonoBehaviour
+public class GGFramework.GGUI.UGUI.UGUIFocusRing : MaskableGraphic
+public class GGFramework.GGUI.UGUI.UGUIHoldGesture : MonoBehaviour, IBeginDragHandler, ICancelHandler, IDeselectHandler, IDragHandler, IEndDragHandler, IPointerDownHandler, IPointerUpHandler, IUpdateSelectedHandler
+public class GGFramework.GGUI.UGUI.UGUIImplementation : GGFramework.GGUI.IUIImplementation, GGFramework.GGUI.IUILayerOrdering, System.IDisposable
+public class GGFramework.GGUI.UGUI.UGUILayoutGroup : GGFramework.GGUI.IUILayoutGroup
+public class GGFramework.GGUI.UGUI.UGUIProgressBar : GGFramework.GGUI.IUIProgressBar
+public class GGFramework.GGUI.UGUI.UGUITMPText : GGFramework.GGUI.IUIText
+public class GGFramework.GGUI.UGUI.UGUIText : GGFramework.GGUI.IUIText
+public class GGFramework.GGUI.UGUI.UGUITweener : GGFramework.GGUI.IUITweener
+public class GGFramework.GGUI.UIAnimationClipEvent : MonoBehaviour
+public class GGFramework.GGUI.UIBase : MonoBehaviour
+public class GGFramework.GGUI.UIComponent : MonoBehaviour
+public class GGFramework.GGUI.UIDialog : GGFramework.GGUI.UIBase
+public class GGFramework.GGUI.UILoading : GGFramework.GGUI.UIBase
+public class GGFramework.GGUI.UIPage : GGFramework.GGUI.UIBase
+public class GGFramework.GGUI.UISystem : MonoBehaviour
+public class GGFramework.GGUI.UIWaiting : GGFramework.GGUI.UIBase
+public class GGFramework.GGUI.UIWindow : GGFramework.GGUI.UIBase
+public double GGFramework.GGUI.UGUI.UGUIHoldGesture.HoldSeconds { get; set; }
+public enum GGFramework.GGUI.UIAnimationClipEvent.EvnetPlace
+public enum GGFramework.GGUI.UIDialog.Option
+public enum GGFramework.GGUI.UISystem.UILayer
+public float GGFramework.GGUI.UGUI.UGUIButtonMotion.HighlightedScale { get; set; }
+public float GGFramework.GGUI.UGUI.UGUIButtonMotion.PressHoldSeconds { get; set; }
+public float GGFramework.GGUI.UGUI.UGUIButtonMotion.PressedScale { get; set; }
+public float GGFramework.GGUI.UGUI.UGUIButtonMotion.Response { get; set; }
+public float GGFramework.GGUI.UGUI.UGUIButtonMotion.VisualScale { get; }
+public float GGFramework.GGUI.UGUI.UGUIFocusRing.WidthPixels { get; set; }
+public float GGFramework.GGUI.UGUI.UGUIHoldGesture.MoveLimit { get; set; }
+public float GGFramework.GGUI.UGUI.UGUILayoutGroup.cellWidth { get; set; }
+public float GGFramework.GGUI.UGUI.UGUIProgressBar.value { get; set; }
+public float GGFramework.GGUI.UILoading.hintSwitchTime
+public float GGFramework.GGUI.UIWaiting.delay
+public int GGFramework.GGUI.UIHost.ActiveCount { get; }
+public int GGFramework.GGUI.UIHost.ClosedCount { get; }
+public int GGFramework.GGUI.UIHost.PresentedCount { get; }
+public interface GGFramework.GGUI.IUIButton
+public interface GGFramework.GGUI.IUIImplementation
+public interface GGFramework.GGUI.IUILayerOrdering
+public interface GGFramework.GGUI.IUILayoutGroup
+public interface GGFramework.GGUI.IUIProgressBar
+public interface GGFramework.GGUI.IUIText
+public interface GGFramework.GGUI.IUITweener
+public interface IFunction
+public override void GGFramework.GGUI.UGUI.UGUIButtonVisual.ModifyMesh(VertexHelper mesh)
+public override void GGFramework.GGUI.UILoading.OnLoad()
+public override void GGFramework.GGUI.UILoading.OnPreHide(System.Action onFinished)
+public override void GGFramework.GGUI.UILoading.OnShowed(System.Action onFinished)
+public override void GGFramework.GGUI.UIPage.OnLoad()
+public override void GGFramework.GGUI.UIPage.OnPreHide(System.Action onFinished)
+public override void GGFramework.GGUI.UIPage.OnPreShow(System.Action onFinished)
+public override void GGFramework.GGUI.UIPage.OnShowed(System.Action onFinished)
+public override void GGFramework.GGUI.UIPage.Show(string uifx)
+public override void GGFramework.GGUI.UIWaiting.Hide()
+public override void GGFramework.GGUI.UIWaiting.Show()
+public override void GGFramework.GGUI.UIWindow.OnPreHide(System.Action onFinished)
+public override void GGFramework.GGUI.UIWindow.OnShowed(System.Action onFinished)
+public sealed class GGFramework.GGUI.UGUI.UGUIClickRelay : MonoBehaviour, IPointerClickHandler
+public sealed class GGFramework.GGUI.UIHost : MonoBehaviour
+public sealed class GGFramework.GGUI.UIHost.Lease : System.IDisposable
+public static GGFramework.GGUI.IUIImplementation GGFramework.GGUI.UIImplementationResolver.Resolve(Component target)
+public static T GGFramework.GGUI.UGUI.SpatialNavigation.Find<T>(System.Collections.Generic.IEnumerable<T> targets, Vector2 origin, Vector2 direction, System.Func<T, Vector2> point, float minimumForward = 1, double lateralWeight = 2, double angularWeight = 1) where T : class
+public static Vector2 GGFramework.GGUI.UGUI.ViewportGeometry.Clamp(Vector2 position, Vector2 content, Vector2 viewport)
+public static bool GGFramework.GGUI.UGUI.ModalFocusScope.Handle(KeyCode key, bool reverse = false)
+public static bool GGFramework.GGUI.UGUI.ModalFocusScope.OwnsKeyboard { get; }
+public static class GGFramework.GGUI.UGUI.SpatialNavigation
+public static class GGFramework.GGUI.UGUI.ViewportGeometry
+public static class GGFramework.GGUI.UIImplementationResolver
+public static float GGFramework.GGUI.UGUI.ViewportGeometry.Fit(Vector2 content, Vector2 viewport)
+public string GGFramework.GGUI.TextAdaptor.GetText(string text)
+public string GGFramework.GGUI.UGUI.UGUIImplementation.Name { get; }
+public string GGFramework.GGUI.UGUI.UGUITMPText.text { get; set; }
+public string GGFramework.GGUI.UGUI.UGUIText.text { get; set; }
+public string GGFramework.GGUI.UIBase.Name { get; set; }
+public string GGFramework.GGUI.UIBase.Path { get; set; }
+public string GGFramework.GGUI.UIBase.tweenAnimationName
+public virtual void GGFramework.GGUI.UIBase.Hide()
+public virtual void GGFramework.GGUI.UIBase.Hide(string hideuifx, System.Action onFinish = null)
+public virtual void GGFramework.GGUI.UIBase.OnLoad()
+public virtual void GGFramework.GGUI.UIBase.OnPreHide(System.Action onFinished)
+public virtual void GGFramework.GGUI.UIBase.OnPreShow(System.Action onFinished)
+public virtual void GGFramework.GGUI.UIBase.OnShowed(System.Action onFinished)
+public virtual void GGFramework.GGUI.UIBase.Show()
+public virtual void GGFramework.GGUI.UIBase.Show(string uifx)
+public void GGFramework.GGUI.UGUI.ModalFocusScope.Activate(GameObject target = null)
+public void GGFramework.GGUI.UGUI.ModalFocusScope.Cycle(int step)
+public void GGFramework.GGUI.UGUI.UGUIButton.AddClickListener(System.Action<GameObject> handler)
+public void GGFramework.GGUI.UGUI.UGUIButton.RemoveClickListener(System.Action<GameObject> handler)
+public void GGFramework.GGUI.UGUI.UGUIButton.SetActive(bool active)
+public void GGFramework.GGUI.UGUI.UGUIButtonMotion.OnDeselect(BaseEventData e)
+public void GGFramework.GGUI.UGUI.UGUIButtonMotion.OnPointerDown(PointerEventData e)
+public void GGFramework.GGUI.UGUI.UGUIButtonMotion.OnPointerEnter(PointerEventData e)
+public void GGFramework.GGUI.UGUI.UGUIButtonMotion.OnPointerExit(PointerEventData e)
+public void GGFramework.GGUI.UGUI.UGUIButtonMotion.OnPointerUp(PointerEventData e)
+public void GGFramework.GGUI.UGUI.UGUIButtonMotion.OnSelect(BaseEventData e)
+public void GGFramework.GGUI.UGUI.UGUIButtonMotion.Refresh(Button target)
+public void GGFramework.GGUI.UGUI.UGUIButtonVisual.Bind(GGFramework.GGUI.UGUI.UGUIButtonMotion feedback)
+public void GGFramework.GGUI.UGUI.UGUIButtonVisual.RefreshMesh()
+public void GGFramework.GGUI.UGUI.UGUIClickRelay.Add(System.Action<GameObject> handler)
+public void GGFramework.GGUI.UGUI.UGUIClickRelay.OnPointerClick(PointerEventData data)
+public void GGFramework.GGUI.UGUI.UGUIClickRelay.Remove(System.Action<GameObject> handler)
+public void GGFramework.GGUI.UGUI.UGUIFade.Play(bool forward, float duration)
+public void GGFramework.GGUI.UGUI.UGUIFade.Reveal(float duration, System.Func<bool> motionEnabled = null)
+public void GGFramework.GGUI.UGUI.UGUIHoldGesture.CancelHold()
+public void GGFramework.GGUI.UGUI.UGUIHoldGesture.KeyDown()
+public void GGFramework.GGUI.UGUI.UGUIHoldGesture.KeyUp()
+public void GGFramework.GGUI.UGUI.UGUIHoldGesture.OnBeginDrag(PointerEventData data)
+public void GGFramework.GGUI.UGUI.UGUIHoldGesture.OnCancel(BaseEventData data)
+public void GGFramework.GGUI.UGUI.UGUIHoldGesture.OnDeselect(BaseEventData data)
+public void GGFramework.GGUI.UGUI.UGUIHoldGesture.OnDrag(PointerEventData e)
+public void GGFramework.GGUI.UGUI.UGUIHoldGesture.OnEndDrag(PointerEventData data)
+public void GGFramework.GGUI.UGUI.UGUIHoldGesture.OnPointerDown(PointerEventData e)
+public void GGFramework.GGUI.UGUI.UGUIHoldGesture.OnPointerUp(PointerEventData e)
+public void GGFramework.GGUI.UGUI.UGUIHoldGesture.OnUpdateSelected(BaseEventData data)
+public void GGFramework.GGUI.UGUI.UGUIHoldGesture.Tick()
+public void GGFramework.GGUI.UGUI.UGUIImplementation.AddClickHandler(GameObject target, System.Action<GameObject> handler)
+public void GGFramework.GGUI.UGUI.UGUIImplementation.Dispose()
+public void GGFramework.GGUI.UGUI.UGUIImplementation.Init(GameObject uiRoot, GameObject animationRoot)
+public void GGFramework.GGUI.UGUI.UGUIImplementation.RefreshLayerGroup(GameObject layerGroup, int logicalDepth)
+public void GGFramework.GGUI.UGUI.UGUIImplementation.RemoveClickHandler(GameObject target, System.Action<GameObject> handler)
+public void GGFramework.GGUI.UGUI.UGUILayoutGroup.Reposition()
+public void GGFramework.GGUI.UGUI.UGUITweener.Play(bool forward)
+public void GGFramework.GGUI.UIBase.BindImplementation(GGFramework.GGUI.IUIImplementation value)
+public void GGFramework.GGUI.UIDialog.SetButtonText(string yesButtonText, string noButtonText)
+public void GGFramework.GGUI.UIDialog.Show(string title, string message, int options = 0, System.Action<GGFramework.GGUI.UIDialog.Option> onCallback = null)
+public void GGFramework.GGUI.UIDialog.ShowX(string title, string message, int options = 0, IFunction onCallback = null)
+public void GGFramework.GGUI.UIHost.CloseAll()
+public void GGFramework.GGUI.UIHost.CloseLayer(string layer)
+public void GGFramework.GGUI.UIHost.Initialize(GGFramework.GGUI.IUIImplementation implementation, bool owns = false)
+public void GGFramework.GGUI.UIHost.Lease.Dispose()
+public void GGFramework.GGUI.UIHost.RegisterLayer(string id, Transform layer)
+public void GGFramework.GGUI.UILoading.HideAllFX()
+public void GGFramework.GGUI.UILoading.LoadFX(string fxName)
+public void GGFramework.GGUI.UILoading.PlayCompleteFX(string fxName, System.Action onFinished = null)
+public void GGFramework.GGUI.UILoading.PlayFX()
+public void GGFramework.GGUI.UILoading.PlayHideFX(System.Action onFinished = null)
+public void GGFramework.GGUI.UILoading.SetInfo(string info)
+public void GGFramework.GGUI.UILoading.SetPercent(float percent)
+public void GGFramework.GGUI.UILoading.SetTips(string tips)
+public void GGFramework.GGUI.UILoading.ShowOneFX(string uifxName = null)
+public void GGFramework.GGUI.UILoading.UpdateInnerTips()
+public void GGFramework.GGUI.UIPage.SetComponent(string name, GGFramework.GGUI.UIComponent component)
+public void GGFramework.GGUI.UISystem.CreateFrameworkUIs(GGFramework.GGUI.UIDialog dialog, GGFramework.GGUI.UILoading loading, GGFramework.GGUI.UIWaiting waiting)
+public void GGFramework.GGUI.UISystem.DestroyDialog(string name)
+public void GGFramework.GGUI.UISystem.DestroyFrameworkUIs()
+public void GGFramework.GGUI.UISystem.DestroyLoading(string name)
+public void GGFramework.GGUI.UISystem.DestroyWaiting(string name)
+public void GGFramework.GGUI.UISystem.DimissToPage(string name)
+public void GGFramework.GGUI.UISystem.DismissAllPage()
+public void GGFramework.GGUI.UISystem.DismissPage(string name = null, bool dismissSelf = true)
+public void GGFramework.GGUI.UISystem.HideAllWindows()
+public void GGFramework.GGUI.UISystem.HideLoading()
+public void GGFramework.GGUI.UISystem.HideLoading(string hideFXName, System.Action onFinish = null)
+public void GGFramework.GGUI.UISystem.HideWindow(string name)
+public void GGFramework.GGUI.UISystem.HideWindowsByPage(GGFramework.GGUI.UIPage page)
+public void GGFramework.GGUI.UISystem.Init(GGFramework.GGUI.IUIImplementation implementation, GameObject root)
+public void GGFramework.GGUI.UISystem.RefreshLayerOrder(GGFramework.GGUI.UISystem.UILayer layer)
+public void GGFramework.GGUI.UISystem.RemoveUIBase(GGFramework.GGUI.UISystem.UILayer layer, string name)
+public void GGFramework.GGUI.UISystem.SetUIBase(GGFramework.GGUI.UISystem.UILayer layer, string name, GGFramework.GGUI.UIBase uiBase)
+public void GGFramework.GGUI.UISystem.ShowLoading(string name, float delay)
+public void GGFramework.GGUI.UISystem.ShowLoadingSwitch(string name, string fxName, System.Action onFinished = null)
+public void GGFramework.GGUI.UISystem.ShowWaiting(bool show)
+public void GGFramework.GGUI.UISystem.ShowWindow(string name, bool global = false)
+string GGFramework.GGUI.IUIImplementation.Name { get; }
+string GGFramework.GGUI.IUIText.text { get; set; }
+void GGFramework.GGUI.IUIButton.AddClickListener(System.Action<GameObject> handler)
+void GGFramework.GGUI.IUIButton.RemoveClickListener(System.Action<GameObject> handler)
+void GGFramework.GGUI.IUIButton.SetActive(bool active)
+void GGFramework.GGUI.IUIImplementation.AddClickHandler(GameObject target, System.Action<GameObject> handler)
+void GGFramework.GGUI.IUIImplementation.Init(GameObject uiRoot, GameObject animationRoot)
+void GGFramework.GGUI.IUIImplementation.RemoveClickHandler(GameObject target, System.Action<GameObject> handler)
+void GGFramework.GGUI.IUILayerOrdering.RefreshLayerGroup(GameObject layerGroup, int logicalDepth)
+void GGFramework.GGUI.IUILayoutGroup.Reposition()
+void GGFramework.GGUI.IUITweener.Play(bool forward)

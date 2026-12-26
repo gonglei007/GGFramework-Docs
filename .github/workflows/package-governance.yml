@@ -1,0 +1,62 @@
+name: Public API and source ownership
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  governance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Exercise API, migration and duplicate detection
+        run: |
+          node --test tools/test-package-names.mjs tools/test-source-copies.mjs
+          dotnet run --project tools/api -- --test
+      - name: Show API changes even when baselines were regenerated
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          if git cat-file -e "$BASE_SHA:architecture/api/index.json" 2>/dev/null; then
+            mkdir "$RUNNER_TEMP/previous"
+            git archive "$BASE_SHA" architecture/api | tar -x -C "$RUNNER_TEMP/previous"
+            dotnet run --no-build --project tools/api -- --compare "$RUNNER_TEMP/previous/architecture/api"
+          else
+            echo 'First published API baseline.'
+          fi
+      - name: Read immutable sources and record main revisions
+        id: sources
+        run: node tools/fetch-framework-sources.mjs "$RUNNER_TEMP/sources" --governance
+      - name: Verify distribution snapshots, public API and historical names
+        run: |
+          node tools/generate-framework-architecture.mjs --check "$RUNNER_TEMP/sources"
+          dotnet run --no-build --project tools/api -- --check "$RUNNER_TEMP/sources"
+          node tools/generate-package-names.mjs --check
+      - name: Check source ownership at the recorded revisions
+        if: always() && steps.sources.outcome == 'success'
+        run: node tools/check-source-copies.mjs "$RUNNER_TEMP/sources"
+      - name: Detect new copies on all ten default branches
+        if: always() && steps.sources.outcome == 'success'
+        run: node tools/check-source-copies.mjs --heads "$RUNNER_TEMP/sources"
+      - name: Detect API changes on the framework default branches
+        if: always() && steps.sources.outcome == 'success'
+        run: dotnet run --no-build --project tools/api -- --heads "$RUNNER_TEMP/sources"

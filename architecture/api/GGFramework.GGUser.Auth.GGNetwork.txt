@@ -1,0 +1,4 @@
+public GGFramework.GGUser.Auth.GGNetworkGameServerTransport.GGNetworkGameServerTransport(int timeoutSeconds = 10)
+public System.Threading.Tasks.Task<GGFramework.GGUser.Auth.GameServerHttpResponse> GGFramework.GGUser.Auth.GGNetworkGameServerTransport.PostAsync(System.Uri uri, string json, string bearerToken, System.Threading.CancellationToken cancellationToken)
+public sealed class GGFramework.GGUser.Auth.GGNetworkGameServerTransport : GGFramework.GGUser.Auth.IGameServerTransport, System.IDisposable
+public void GGFramework.GGUser.Auth.GGNetworkGameServerTransport.Dispose()
