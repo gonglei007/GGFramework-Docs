@@ -4,6 +4,16 @@
 
 本清单可按包复制为候选发布记录。首发范围和现有证据见[发布路线图](stable-release-roadmap.md)。勾选项表示已有可定位证据；正式放行以**同一候选的记录和发布组合**为准。记录超出承诺范围的平台或功能时，填写「不适用」并说明原因。
 
+## 模块边界与回退复验
+
+2026-12-26 · [五仓远端作业与四阶段验收](module-boundaries-verification.md#本轮远端-ci-与原地升级回退) · [锁文件及报告摘要](evidence/module-boundaries/upgrade-rollback.json)
+
+- [x] GGUser、GGResource、GGNetwork、GGUI、Demo 五个原运行号均通过 Unity 回归，制品 SHA-256 与提交号已核对。
+- [x] Demo `4701bbe → 1b265e7 → 4701bbe → 1b265e7` 共 44 个阶段及四轮 D3D11 性能检查通过。GGUI、GGUser 与独立加载宿主也完成同版本往返。
+- [x] 两次旧版、两次新版各自的安装快照一致。退回旧版后，独立 Session 包和 Hosting DLL 均已移除。
+
+此记录只适用于上述提交的工程升级回退。GGUI 实体键鼠、Android 真机和正式分发包签核仍按各自清单验收。
+
 ## 四项 P0 修复复验
 
 [2026-12-25 测试记录、版本和回退基线](p0-lifecycle-verification.md) · [原始断言与测试明细](evidence/p0-lifecycle/)
