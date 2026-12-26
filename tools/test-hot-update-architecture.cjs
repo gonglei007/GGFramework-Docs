@@ -38,7 +38,7 @@ async function check(page, width) {
       '当前 v' + version + ' 上一套 ' + (previous ? 'v' + previous : '—'));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
-  assert.equal(await text('.tag'), 'preview.9');
+  assert.equal(await text('.tag'), 'preview.10');
   await verify(1);
   await click('.recovery-nav a[href="#stable"]');
   assert.match(await text('#pointers'), /当前 —/);
@@ -47,6 +47,17 @@ async function check(page, width) {
   await click('#variants a[href="#canary"]');
   await click('.track button:last-child');
   await verify(2, null);
+  for (const [family, scene, message] of [
+    ['stable','renew',/只替换授权/], ['rescue','packaged',/安装包读取/],
+    ['rescue','repair',/损坏记录的副本/], ['business','budget',/超过预算/]
+  ]) {
+    await click('.recovery-nav a[href="#'+family+'"]');
+    await click('#variants a[href="#'+scene+'"]');
+    await click('.track button:nth-child(2)');
+    assert.match(await text('.description h3'), message);
+    await click('.track button:last-child');
+    await verify(1, null);
+  }
   for (const [id, state] of [['rescue',1],['business',1],['standby',1],['checkpoint',2],['withdrawal',1]]) {
     await click('.recovery-nav a[href="#'+id+'"]');
     await click('.track button:last-child');

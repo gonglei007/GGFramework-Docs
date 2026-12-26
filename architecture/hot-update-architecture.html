@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>统一热更新架构 · GGHotUpdate preview.9 · GGFramework</title>
+<title>统一热更新架构 · GGHotUpdate preview.10 · GGFramework</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#142846;--muted:#536784;--line:#d6e0ed;--blue:#195bda;--soft:#edf4ff;--red:#b8303d}
@@ -220,7 +220,7 @@ footer a{color:#2557a5}
 <main class="wrap" id="gg-hu-map">
   <div class="heading">
     <div>
-      <div class="flex"><h1>统一热更新架构</h1><span class="tag">preview.9</span></div>
+      <div class="flex"><h1>统一热更新架构</h1><span class="tag">preview.10</span></div>
       <p>配置、资源和 Lua 分组构建，由同一份版本集清单决定哪些版本一起生效。</p>
     </div>
     <nav aria-label="选择演示场景">
@@ -230,7 +230,7 @@ footer a{color:#2557a5}
       <a href="#rollback"><svg><use href="#undo"/></svg>整体回滚</a>
     </nav>
   </div>
-  <div class="recovery-nav" role="navigation" aria-label="preview.9 启动恢复">
+  <div class="recovery-nav" role="navigation" aria-label="preview.10 启动恢复">
     <a href="#cleanup"><b>01</b><span><strong>候选目录清理</strong><small>中断后哪些文件可以删除？</small></span></a>
     <a href="#fallback"><b>02</b><span><strong>临时回退</strong><small>运行 v1，为什么磁盘仍选 v2？</small></span></a>
     <a href="#persist"><b>03</b><span><strong>回滚持久化</strong><small>线上确认后，离线重启会用哪套？</small></span></a>
@@ -331,7 +331,7 @@ footer a{color:#2557a5}
     </aside>
   </div>
   <footer>
-    <span>GGHotUpdate &amp; Editor 0.1.0-preview.9 预发布版 · Transport 0.1.0-preview.6</span>
+    <span>GGHotUpdate &amp; Editor 0.1.0-preview.10 预发布版 · Transport 0.1.0-preview.6</span>
     <span class="spacer"></span>
     <a href="https://github.com/gonglei007/GGFramework-GGResource/blob/main/documents/hot-update.md">安装与发布指南</a>
     <a href="https://github.com/gonglei007/GGFramework-GGResource/blob/main/HotUpdate/Runtime/ReleaseDownload.Plan.cs">下载计划</a>
@@ -577,14 +577,40 @@ const business = {
     recoveryStep('保留 v1','r2','旧规则仍然可用','旧版的表、Bundle 和 Lua 同时保留，Grant(7) 仍为 7。',{...durable,previous:null},['旧版可用','返回 7','v1 保留'],'未发生版本切换')
   ]
 };
+const renew = {...stable, title:'稳定版续签', note:'暂停放量 · 稳定 v1 内容保持不变',
+  rows:[['已安装','稳定版 v1'],['新授权','序号 2，暂停 v2'],['离线重开','使用续签后的授权']],
+  steps:[
+    recoveryStep('收到授权','r0','已有 v1，暂停放量','本次不安装 v2。新签名同时包含 v1，核对已装版本、分组和清单。',{...durable,previous:null},['运行中','0%','待核对'],'保留 v1'),
+    recoveryStep('续签','r1','只替换授权文件','描述完全一致且复验通过，原子替换 .grant。当前 VM 和选择记录不变。',{...durable,previous:null},['一致','已验签','已续签'],'不重装'),
+    recoveryStep('离线重开','r2','新授权支持离线恢复','在允许离线启动的策略下使用新授权。过期或撤回仍拒绝运行。',{...durable,previous:null},['v1','有效','就绪'],'使用新授权')
+  ]};
+const packaged = {...rescue,title:'隔离后救援',note:'全量 v2 连续两次未确认 · 没有可用历史安装',
+  rows:[['当前 v2','达到启动失败阈值'],['包内 v1','复验授权和文件'],['业务入口','完成后确认健康']],
+  steps:[
+    recoveryStep('隔离','r0','第三次启动拒绝 v2','在线授权有效，但 v2 已被隔离，且没有可用稳定版。报告 NoUsableRelease。',{disk:2,active:null,previous:null},['已隔离','无可用版','未加载'],'禁止运行 v2',true),
+    recoveryStep('验证基线','r1','从安装包读取 v1','宿主允许回退，已准备好全量基线。核对签名、序号下限、撤回、完整文件和 Lua 业务。',{disk:2,active:null,previous:null},['已隔离','已验证','待提交'],'保留安全日志'),
+    recoveryStep('恢复','r2','三组一起恢复 v1','提交成功后再进入大厅并确认健康。隔离记录与序号上限不变。',{...durable,previous:null},['拒绝 v2','可用','已确认'],'保留 v1')
+  ]};
+const repair = {...rescue,title:'选择记录修复',note:'两份记录已损坏 · 安全日志完整',
+  rows:[['选择记录','两份均无效'],['安全日志','必须有效且可读'],['临时锁定','等存储恢复再试']],
+  steps:[
+    recoveryStep('判定','r0','两份选择记录均已损坏','逐份区分结构损坏与临时读取异常。任一份可用时按正常流程恢复。遇到锁定则停止修复。',emptyInstall,['损坏','损坏','未选择'],'不扫描目录',true),
+    recoveryStep('保留证据','r1','保留损坏记录的副本','宿主明确请求修复，复读两份记录，保留 .damaged 副本。校验可信基线，原指针保持到提交。',emptyInstall,['已备份','已备份','验证 v1'],'不清空撤回日志'),
+    recoveryStep('提交','r2','从受信任的 v1 重建选择','新版本内容准备成功后提交主记录并同步备份。后续重开仍拒绝旧序号。',{...durable,previous:null},['v1','v1','已恢复'],'安全日志保留')
+  ]};
+const budget = {...business,title:'Lua 执行预算',note:'初始化和业务调用分别受限',
+  rows:[['指令上限','每次 100 万条'],['单次时限','250 毫秒'],['Lua 堆','每个 VM 4 MiB']],
+  steps:[business.steps[0],
+    recoveryStep('中止候选','r1','候选脚本超过预算','关闭 JIT，每 1000 条指令检查次数与耗时。内存分配器限制 Lua 堆。超限从原生保护调用返回。',{...durable,previous:null},['已加载','超限','拒绝提交'],'释放候选 VM',true),
+    business.steps[2]]};
 const variants = {
-  stable:{stable:'未命中',canary:'命中灰度'},rescue:{rescue:'临时读取失败'},business:{business:'业务结果无效'},
+  stable:{stable:'未命中',canary:'命中灰度',renew:'稳定版续签'},rescue:{rescue:'临时读取失败',packaged:'全量隔离',repair:'记录损坏'},business:{business:'业务结果无效',budget:'执行超限'},
   checkpoint:{checkpoint:'入口恢复'},standby:{standby:'下载中断'},withdrawal:{withdrawal:'主日志可写',blocked:'两处均不可写'},
   cleanup:{cleanup:'正常清理',defer:'备份不可读'},
   fallback:{fallback:'临时运行',restart:'未确认就重启'},
   persist:{persist:'正常提交',mismatch:'摘要不符','persist-write':'主记录失败',mirror:'备份失败'}
 };
-const scenes = {stable,canary,rescue,business,checkpoint,standby,withdrawal,blocked,download,upgrade,rollback,return:activation(1,2,true),...faults,
+const scenes = {renew,packaged,repair,budget,stable,canary,rescue,business,checkpoint,standby,withdrawal,blocked,download,upgrade,rollback,return:activation(1,2,true),...faults,
   cleanup,defer,fallback,restart,persist,mismatch,'persist-write':persistWrite,mirror};
 let key, scene, index, timer;
 const controls = $('#playback');

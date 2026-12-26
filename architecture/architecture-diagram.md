@@ -112,6 +112,16 @@ graph TD
 
 ### 热更新与 Lua 补丁
 
+#### preview.10 启动救援与续签
+
+[全量版本隔离](hot-update-architecture.html#packaged) · [未命中灰度仍续签](hot-update-architecture.html#renew) · [选择记录修复](hot-update-architecture.html#repair) · [Lua 超出执行预算](hot-update-architecture.html#budget)
+
+[GGHotUpdate](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-v0.1.0-preview.10) 和 [GGHotUpdate.Editor](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-editor-v0.1.0-preview.10) 均指向 [GGResource fe774dc](https://github.com/gonglei007/GGFramework-GGResource/commit/fe774dcd30c834811e5b369133f3331c419489f3)。[Demo 283d1a9](https://github.com/gonglei007/GGFramework-Demo/commit/283d1a9d87ba852a46fe1e0d6cad4178007b4cf6) 通过 UPM 直接引用这两个标签。
+
+运行时仅在可信在线决定和宿主策略允许时处理已隔离版本。新用户无可用历史版本时可用已签名包内基线恢复。双记录结构损坏可显式修复，临时读取异常应等待重试。安全日志损坏不允许通过替换选择记录恢复。
+
+若历史健康的 v2 实际损坏而 v1 暂时不可读，安装 v3 时排除已证实损坏的 v2，保留 v1 指针。受保护的新候选尚未确认时延后清理退役安装。示意图仅模拟状态转换，发布依赖矩阵继续按 Demo 主线锁文件生成。
+
 #### preview.9 稳定版与故障恢复
 
 [GGHotUpdate](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-v0.1.0-preview.9) 和 [GGHotUpdate.Editor](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-editor-v0.1.0-preview.9) 均为 0.1.0-preview.9。[Demo](https://github.com/gonglei007/GGFramework-Demo/blob/695c62ea921f2a618f9636416bdd3b90eace88d0/documents/hot-release.md#upm-安装来源) 通过 UPM 直接引用两个标签。
@@ -259,7 +269,7 @@ flowchart TD
 
 <a id="preview5-热更新交互演示"></a>
 
-#### preview.9 热更新交互演示
+#### preview.10 热更新交互演示
 
 [发布入口丢失](hot-update-architecture.html#checkpoint) · [镜像故障与下载中断](hot-update-architecture.html#standby) · [撤回意图写入失败](hot-update-architecture.html#withdrawal) · [两条写入路径都不可用](hot-update-architecture.html#blocked)
 
@@ -296,7 +306,7 @@ flowchart TD
 <details>
 <summary>查看交互页面的桌面版截图</summary>
 
-[![GGHotUpdate preview.5 交互总览。上方是启动恢复入口，下方展示三组候选内容和当前运行时。](../images/hot-update-architecture.png)](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html)
+[![GGHotUpdate preview.10 交互总览。上方是启动恢复入口，下方展示三组候选内容和当前运行时。](../images/hot-update-architecture.png)](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html)
 
 </details>
 
@@ -500,7 +510,7 @@ graph LR
 
 ## 5. 图表格式与维护约定
 
-每张图只维护一份源文件。交互式架构图以 GitHub Pages 页面为准。[preview.9 热更新交互图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html) 的桌面版截图从页面的「架构总览」视图导出，更新页面时同步截图。
+每张图只维护一份源文件。交互式架构图以 GitHub Pages 页面为准。[preview.10 热更新交互图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html) 的桌面版截图从页面的「架构总览」视图导出，更新页面时同步截图。
 
 竖版图和各版本的热更新架构图、原理图以 `images/` 下的 SVG 为源文件，修改后同步导出同名 PNG。README 和本文共用以下两张竖图，均按 3 倍导出。
 
