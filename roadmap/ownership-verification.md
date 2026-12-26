@@ -45,4 +45,10 @@
 
 本图的 Demo 快照为 [695c62e](https://github.com/gonglei007/GGFramework-Demo/commit/695c62ea921f2a618f9636416bdd3b90eace88d0)，已保留本次五个包的锁定提交，并将两项 HotUpdate 依赖升到 preview.9。该版本的复验与上表分开计数。
 
+[合并版报告与 Actions 产物摘要](evidence/ownership/merged.json)记录了 24 个包的实装版本和提交、15 条内部依赖及 232 个文件的核对结果。安装锁 SHA-256 为 `124ebb49dba2f5b082c54460bf599359893c4d3dd4f4b439e5fd8d77ba025b74`，与架构数据一致。
+
+- 本机和 GitHub Actions 各自通过 11/11 阶段及 D3D11 检查。两份报告均为 EditMode 312、PlayMode 15、Editor 冒烟 239、Player 冒烟 238。本机的两份冒烟报告均含本轮新增的三项断言。
+- Demo 远端还通过 Windows Player 跨服务重启结算和 Android ARM64 IL2CPP 开发包构建及 APK 检查。Android 真机仍待验。
+- GGResource 在整合提交 `3c2baf7` 上通过。GGNetwork 首次执行 `network-editmode` 超时，在 SSD 上对相同提交 `66fe494` 沿用原脚本和超时阈值复跑通过。GGClient 的依据为独立宿主和 Demo 集成结果。
+
 工作流可按运行号核对。[GGNetwork](https://github.com/gonglei007/GGFramework-GGNetwork/actions/runs/51917418866) · [GGResource](https://github.com/gonglei007/GGFramework-GGResource/actions/runs/51917393478) · [合并后的 Demo](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51917712231)。[5a9d83a 的远端排队记录](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51917438409)在合并版入队后取消，表中的结果来自本机。

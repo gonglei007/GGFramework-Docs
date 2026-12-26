@@ -1,0 +1,379 @@
+{
+  "commit": "695c62ea921f2a618f9636416bdd3b90eace88d0",
+  "unity": "6000.7.0f1",
+  "reportSha256": "337908f50f3858431c50f3ce6b9b329c68f08019f3a721fd8f0ce298a23bd254",
+  "stages": [
+    {
+      "stage": "sample-bundles",
+      "start": "2026-12-26T07:50:11.0769407+00:00",
+      "end": "2026-12-26T08:11:08.7861524+00:00",
+      "exit": 0,
+      "reports": []
+    },
+    {
+      "stage": "core-editmode",
+      "start": "2026-12-26T08:11:26.5802283+00:00",
+      "end": "2026-12-26T08:20:11.4077112+00:00",
+      "exit": 0,
+      "reports": [
+        {
+          "total": 312,
+          "passed": 312,
+          "rawReportSha256": "7d0eee6abe337f9c20dbd13b4967b303b3cd00458f3f387e92e8b433ddbebaf6"
+        },
+        {
+          "passedAssertions": 2,
+          "rawReportSha256": "214542cd97e01f6d8711fcd63e2843e830c0e65e36eb2d01cca4fa1f1a6a85c8"
+        },
+        {
+          "passedAssertions": 2,
+          "rawReportSha256": "909680f8221ddac8894b600fce2fc05dd529483b45c9eade8e95bc32a5af0152"
+        },
+        {
+          "passedAssertions": 2,
+          "rawReportSha256": "f4e6dd0aa3595ee93df96bbcbb7193253f1aad03ae84a0c621626177229b0fa3"
+        },
+        {
+          "passedAssertions": 2,
+          "rawReportSha256": "603f33f5791b0d74bd47388791179344621d1fdb3de1514551c231b1e3292176"
+        },
+        {
+          "passedAssertions": 2,
+          "rawReportSha256": "35af35adf1e01aa061c6ac6836ee9ce7332231cdd3d897da490dae21cad8ddc9"
+        }
+      ]
+    },
+    {
+      "stage": "optional-audio-playmode",
+      "start": "2026-12-26T08:20:22.3424522+00:00",
+      "end": "2026-12-26T08:22:32.0386986+00:00",
+      "exit": 0,
+      "reports": [
+        {
+          "total": 15,
+          "passed": 15,
+          "rawReportSha256": "7de5443025616268ff937d68f74f840fc662805d2a8ded5f4f2ff1eb6c94863a"
+        }
+      ]
+    },
+    {
+      "stage": "editor-smoke",
+      "start": "2026-12-26T08:22:46.6887961+00:00",
+      "end": "2026-12-26T08:25:09.0819470+00:00",
+      "exit": 0,
+      "reports": [
+        {
+          "passedAssertions": 239,
+          "rawReportSha256": "e0066cfc7f8446dc5a8eae84afc07e04806f1e0bc5b9530e642bcd18369ad463"
+        }
+      ]
+    },
+    {
+      "stage": "editor-lifecycle",
+      "start": "2026-12-26T08:25:19.4126401+00:00",
+      "end": "2026-12-26T08:25:46.4873383+00:00",
+      "exit": 0,
+      "reports": [
+        {
+          "passedAssertions": 44,
+          "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+        },
+        {
+          "passedAssertions": 44,
+          "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+        },
+        {
+          "passedAssertions": 44,
+          "rawReportSha256": "4bafc09b5a26c5c65190168cfe745703c74472c97967fce201cbe14fbcc60fa2"
+        },
+        {
+          "passedAssertions": 3,
+          "rawReportSha256": "126a83e9bee48cc3eefa416d30290afd6cd873f1ae1203ea20cdd3ca2aebe9d8"
+        }
+      ]
+    },
+    {
+      "stage": "editor-startup",
+      "start": "2026-12-26T08:25:57.1624151+00:00",
+      "end": "2026-12-26T08:26:36.7343198+00:00",
+      "exit": 0,
+      "reports": [
+        {
+          "passedAssertions": 90,
+          "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+        }
+      ]
+    },
+    {
+      "stage": "windows-player-build",
+      "start": "2026-12-26T08:26:47.0885071+00:00",
+      "end": "2026-12-26T08:29:04.2676887+00:00",
+      "exit": 0,
+      "reports": []
+    },
+    {
+      "stage": "player-smoke",
+      "start": "2026-12-26T08:29:15.3749465+00:00",
+      "end": "2026-12-26T08:30:24.5210348+00:00",
+      "exit": 0,
+      "reports": [
+        {
+          "passedAssertions": 238,
+          "rawReportSha256": "2c74bdea495799602fdd9eb1d8f218b0de33636ee37bff505644b8b219360aa4"
+        }
+      ]
+    },
+    {
+      "stage": "player-ugui",
+      "start": "2026-12-26T08:30:24.5265701+00:00",
+      "end": "2026-12-26T08:30:29.4469308+00:00",
+      "exit": 0,
+      "reports": [
+        {
+          "passedAssertions": 14,
+          "rawReportSha256": "d41a37b6577f00da2cb51c438d250e8b778f7d6e251f2ecc57c93e0d87489c35"
+        }
+      ]
+    },
+    {
+      "stage": "player-lifecycle",
+      "start": "2026-12-26T08:30:29.4512940+00:00",
+      "end": "2026-12-26T08:30:34.1037102+00:00",
+      "exit": 0,
+      "reports": [
+        {
+          "passedAssertions": 44,
+          "rawReportSha256": "a17b89555088d61fa3ecb3cfceda1479a5bbdf7f134ab30e8ca807650975cf14"
+        }
+      ]
+    },
+    {
+      "stage": "player-startup",
+      "start": "2026-12-26T08:30:34.1082961+00:00",
+      "end": "2026-12-26T08:30:47.5059380+00:00",
+      "exit": 0,
+      "reports": [
+        {
+          "passedAssertions": 90,
+          "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+        }
+      ]
+    }
+  ],
+  "installed": {
+    "manifestSha256": "c8fddde3ce02ed698cc8991cb862baa8a4371655ccfdd87af1324a1de2e40e28",
+    "lockSha256": "124ebb49dba2f5b082c54460bf599359893c4d3dd4f4b439e5fd8d77ba025b74",
+    "packages": {
+      "com.gonglei.ggframework.core": {
+        "version": "0.4.0-preview.3",
+        "commit": "7bb636fafc54521676da4e7ac08a7d98e4ad9876",
+        "files": 45
+      },
+      "com.gonglei.ggframework.core.audio": {
+        "version": "0.1.0-preview.2",
+        "commit": "b9d35f696c182fa3a6f1f41c163b35527d47e766",
+        "files": 8
+      },
+      "com.gonglei.ggframework.core.persistence": {
+        "version": "0.1.0-preview.2",
+        "commit": "612b956ad348851c8afccf3b1899fc3fa4f208ae",
+        "files": 9
+      },
+      "com.gonglei.ggframework.ggclient.flow": {
+        "version": "0.1.0-preview.3",
+        "commit": "284b9b17d03226c0cd9bedf2b5a51b06eb379ca0",
+        "files": 6
+      },
+      "com.gonglei.ggframework.ggclient.recovery": {
+        "version": "0.1.0-preview.3",
+        "commit": "284b9b17d03226c0cd9bedf2b5a51b06eb379ca0",
+        "files": 6
+      },
+      "com.gonglei.ggframework.ggclient.runtime": {
+        "version": "0.1.3",
+        "commit": "284b9b17d03226c0cd9bedf2b5a51b06eb379ca0",
+        "files": 10
+      },
+      "com.gonglei.ggframework.ggclient.startup": {
+        "version": "0.1.0-preview.2",
+        "commit": "7c3f47e9ca44938930c9030b869ed7c4409cc77c",
+        "files": 7
+      },
+      "com.gonglei.ggframework.ggdata.config": {
+        "version": "0.1.0-preview.1",
+        "commit": "594e914e028749bb8a80cf11234a88ebeee1644b",
+        "files": 5
+      },
+      "com.gonglei.ggframework.gghotupdate": {
+        "version": "0.1.0-preview.9",
+        "commit": "79dbcf79ed9ba4ed2408f26563937f18264c497d",
+        "files": 11
+      },
+      "com.gonglei.ggframework.gghotupdate.editor": {
+        "version": "0.1.0-preview.9",
+        "commit": "79dbcf79ed9ba4ed2408f26563937f18264c497d",
+        "files": 8
+      },
+      "com.gonglei.ggframework.gglua": {
+        "version": "0.1.0-preview.1",
+        "commit": "d97ea7c9b07ff9c4986b860cd9be0573340a65f5",
+        "files": 3
+      },
+      "com.gonglei.ggframework.ggnetwork.httpdns": {
+        "version": "0.1.0-preview.3",
+        "commit": "ed9f389e242d3e37dd4d2ecb4e4f65d6dc7d622d",
+        "files": 4
+      },
+      "com.gonglei.ggframework.ggnetwork.transport": {
+        "version": "0.1.0-preview.6",
+        "commit": "87067bb990c117f3ac656421df4d5353e82c03c8",
+        "files": 9
+      },
+      "com.gonglei.ggframework.ggnetwork.websocket": {
+        "version": "0.1.0-preview.3",
+        "commit": "66fe494ebebf26177af9da286a8ec76da3b13292",
+        "files": 19
+      },
+      "com.gonglei.ggframework.ggrendering.effects": {
+        "version": "0.1.0-preview.2",
+        "commit": "1d0365a98800b71782f2237b720e64a0d61dd93b",
+        "files": 9
+      },
+      "com.gonglei.ggframework.ggresource.groups": {
+        "version": "0.1.0-preview.4",
+        "commit": "23666d35260333ef1fb18737ce052e4328cac673",
+        "files": 7
+      },
+      "com.gonglei.ggframework.ggresource.nativebundles": {
+        "version": "0.1.0-preview.1",
+        "commit": "666856737c5a4653ebd8dcea181aae4edcd69c79",
+        "files": 5
+      },
+      "com.gonglei.ggframework.ggresource.versioning": {
+        "version": "0.1.0-preview.1",
+        "commit": "fb82f48dd87934ad800cc98716f3bf1b920df46a",
+        "files": 6
+      },
+      "com.gonglei.ggframework.ggui.ugui": {
+        "version": "0.1.0-preview.5",
+        "commit": "8ca1383823b0522ab19b1502cdda74c74010faa7",
+        "files": 33
+      },
+      "com.gonglei.ggframework.gguser.auth": {
+        "version": "0.1.0-preview.2",
+        "commit": "4df2197c328b332e8284fe81cc05e97a19dd44b5",
+        "files": 4
+      },
+      "com.gonglei.ggframework.gguser.auth.ggnetwork": {
+        "version": "0.1.0-preview.2",
+        "commit": "a5af63f08d8e0991881077d2596774a21e53c51e",
+        "files": 3
+      },
+      "com.gonglei.ggframework.gguser.channels": {
+        "version": "0.1.0-preview.2",
+        "commit": "a5af63f08d8e0991881077d2596774a21e53c51e",
+        "files": 6
+      },
+      "com.gonglei.ggframework.gguser.session": {
+        "version": "0.1.0-preview.2",
+        "commit": "a5af63f08d8e0991881077d2596774a21e53c51e",
+        "files": 4
+      },
+      "com.gonglei.ggframework.gguser.startup": {
+        "version": "0.1.0-preview.2",
+        "commit": "a5af63f08d8e0991881077d2596774a21e53c51e",
+        "files": 5
+      }
+    },
+    "internalEdges": 15,
+    "differences": [],
+    "files": 232,
+    "hostingDll": true
+  },
+  "installedSha256": "8af2921dc97e42ef9e5a5bcfc938e3156245286a792cf3b642caf34fa9d051ec",
+  "performanceSha256": "6c4f0e65518ddecffc8737761117d8e23f72802a8d7d89f73ee8a7dda3645604",
+  "graphics": "Direct3D 11.0 [level 11.1]",
+  "smokeProbes": [
+    "Flow owns a borrowed scene until teardown",
+    "Group release preserves the replacement prefab",
+    "Disposed socket suppresses remaining push subscribers"
+  ],
+  "actions": {
+    "GGResource": {
+      "sha": "3c2baf7d9d39110a008a3a615db5d29a36a9990a",
+      "id": 51917393478,
+      "status": "completed",
+      "conclusion": "success",
+      "artifact": "unity-regression-3c2baf7d9d39110a008a3a615db5d29a36a9990a",
+      "digest": "sha256:0fb08195257157e89586e2f58d93aa1be8e576c2e7188f6440f70cbf3c2cf9f8",
+      "jobs": [
+        {
+          "id": 160529523153,
+          "name": "Validate Unity CI Contract",
+          "conclusion": "success"
+        },
+        {
+          "id": 160529742858,
+          "name": "Unity Regression",
+          "conclusion": "success"
+        }
+      ],
+      "url": "https://github.com/gonglei007/GGFramework-GGResource/actions/runs/51917393478"
+    },
+    "GGNetwork": {
+      "sha": "66fe494ebebf26177af9da286a8ec76da3b13292",
+      "id": 51917418866,
+      "status": "completed",
+      "conclusion": "success",
+      "artifact": "unity-regression-66fe494ebebf26177af9da286a8ec76da3b13292",
+      "digest": "sha256:31fdfea38a86969b61ea792292fededfc3ffc135d561632205be62c69b2e847a",
+      "jobs": [
+        {
+          "id": 160529837019,
+          "name": "Unity Regression",
+          "conclusion": "success"
+        },
+        {
+          "id": 160529839299,
+          "name": "Validate Unity CI Contract",
+          "conclusion": "success"
+        }
+      ],
+      "url": "https://github.com/gonglei007/GGFramework-GGNetwork/actions/runs/51917418866"
+    },
+    "Demo": {
+      "sha": "695c62ea921f2a618f9636416bdd3b90eace88d0",
+      "id": 51917712231,
+      "status": "completed",
+      "conclusion": "success",
+      "artifact": "unity-regression-695c62ea921f2a618f9636416bdd3b90eace88d0",
+      "digest": "sha256:a05f594513e73caf4d8172129be436e70bcf5676d3a0a9c0256c6837875f2dd8",
+      "jobs": [
+        {
+          "id": 160527843650,
+          "name": "Validate Unity CI Contract",
+          "conclusion": "success"
+        },
+        {
+          "id": 160527959153,
+          "name": "Unity Regression",
+          "conclusion": "success"
+        }
+      ],
+      "android": {
+        "abi": "arm64-v8a",
+        "backend": "IL2CPP",
+        "apkSha256": "b39f1b150bcf4d3754e1d5aba1bdb6595ec7c68cf676523346c7a3b33e4c03be",
+        "bytes": 44062907,
+        "signatureVerified": true,
+        "deviceRun": "NotRun"
+      },
+      "reportSha256": {
+        "results": "d270bc27f353eee57047bcf2e2d60ecf582dbffa9d2ef8e9aff80ee4f6e15ac1",
+        "performance": "46f452648b80f76222ad229fc0e6c5fee98c216d491d94eb375204f97751a159",
+        "settlement": "62830da7bcfc4e5de64d785fe18330fa0bf3513657eb013d39874128372c92c9"
+      },
+      "url": "https://github.com/gonglei007/GGFramework-Demo/actions/runs/51917712231"
+    }
+  }
+}
