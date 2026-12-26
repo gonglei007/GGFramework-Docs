@@ -10,6 +10,7 @@
 
 - [x] WebSocket 单次取消与超时、资源计数只读、GGUI 初始化重试、GGUser 旧 DLL 和热更新跨版本持久化均已验证。
 - [x] 历史和本轮两组往返通过 88 个回归阶段及 8 次 D3D11 检查。另验 Windows 结算恢复和 Android ARM64 开发包。
+- [x] [五仓 GitHub Unity CI](p1-verification.md#github-actions-最终复核) 全部通过。整合版 `bc10873` 另计 11 阶段及角色移动、追逐、结算和 Android 构建检查。
 - [ ] 实体键鼠、Android 真机、真实渠道 SDK 和 R4 正式发布签核仍待验收。
 
 ## 场景、资源和推送所有权

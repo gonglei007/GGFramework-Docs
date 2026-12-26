@@ -40,7 +40,7 @@
 
 ## 合并版补验
 
-演练期间 Demo 主分支合入 [6ac62bb](https://github.com/gonglei007/GGFramework-Demo/commit/6ac62bbcaa48f05a9e19b5bef8b1bd054c66ca81)。本轮候选 [1c1a5c4](https://github.com/gonglei007/GGFramework-Demo/commit/1c1a5c49bb52d313718181fcaf5ff9fe6ea9df27) 与该版本合并为 [bc10873](https://github.com/gonglei007/GGFramework-Demo/commit/bc10873ea5cf67721b3bcff5521722cf03eae0c4)。README、在线架构图和版本矩阵采用合并后的提交。两次检出的 manifest、锁和 24 包实装快照完全相同。
+演练期间 Demo 主分支合入 [6ac62bb](https://github.com/gonglei007/GGFramework-Demo/commit/6ac62bbcaa48f05a9e19b5bef8b1bd054c66ca81)。本轮候选 [1c1a5c4](https://github.com/gonglei007/GGFramework-Demo/commit/1c1a5c49bb52d313718181fcaf5ff9fe6ea9df27) 与该版本合并为 [bc10873](https://github.com/gonglei007/GGFramework-Demo/commit/bc10873ea5cf67721b3bcff5521722cf03eae0c4)。README、在线架构图和版本矩阵按[自动同步规则](../tools/read-demo-lock.mjs)标注最后修改依赖锁的 `1c1a5c4`。完整宿主的远端验收提交为 `bc10873`。两次检出的 manifest、锁和 24 包实装快照完全相同。
 
 | 阶段 | Demo | EditMode | PlayMode | Editor 冒烟 | Player 冒烟 | 回归阶段 | D3D11 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -67,6 +67,20 @@
 - GGUI 首轮新增用例中，重试后销毁的两项失败。补齐显式初始化的编辑模式宿主销毁通知，重新跑完 37 项，再从通过的提交导出独立包。
 - 第一次跨进程续传时，模拟服务器重启后又截断了首个 Range 请求。新增只对恢复阶段生效的首次 Range 应答，从全新目录跑完五次进程，仍要求断点和最终字节完全匹配。
 - 与 Android 构建并行时，本轮基线 [6183ce7](https://github.com/gonglei007/GGFramework-Demo/commit/6183ce720e9c19ef7926127ceb4b4ef617ca53ca) 的大文件下载冒烟超时。等待构建结束后保持原阈值及代码，重新连续完成四阶段。上表不计入失败轮次。
+
+## GitHub Actions 最终复核
+
+五个仓库的 CI 契约检查和 Unity 作业均已通过。以下摘要来自 GitHub Actions 的验收产物，完整摘要、工作流与作业编号见[机器报告](evidence/p1-regression.json)。摘要对应上传的报告归档，APK 文件摘要另列在上文。
+
+| 仓库 | 运行 | 提交 | 验收产物 SHA-256 前 12 位 |
+| --- | --- | --- | --- |
+| GGNetwork | [通过 · 51945815676](https://github.com/gonglei007/GGFramework-GGNetwork/actions/runs/51945815676) | `550c588` | `79e7bf8de976` |
+| GGResource | [通过 · 51945849055](https://github.com/gonglei007/GGFramework-GGResource/actions/runs/51945849055) | `0265c13` | `0df919713419` |
+| GGUI | [通过 · 51945882433](https://github.com/gonglei007/GGFramework-GGUI/actions/runs/51945882433) | `3f86e93` | `17bbbd413fa2` |
+| GGUser | [通过 · 51945916840](https://github.com/gonglei007/GGFramework-GGUser/actions/runs/51945916840) | `11f54c9` | `2c3651edd587` |
+| Demo | [通过 · 51945949553](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51945949553) | `bc10873` | `16312c0d9aaa` |
+
+合并版 Demo 在独立执行器重新导入 Git 包，依次通过桌面回归、D3D11 性能、结算、角色移动、NPC 追逐、Android ARM64 IL2CPP 开发包构建和 APK 检查。未运行 Android 真机。
 
 ## 发布边界
 
