@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>统一热更新架构 · GGHotUpdate preview.5 · GGFramework</title>
+<title>统一热更新架构 · GGHotUpdate preview.8 · GGFramework</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#142846;--muted:#536784;--line:#d6e0ed;--blue:#195bda;--soft:#edf4ff;--red:#b8303d}
@@ -215,12 +215,12 @@ footer a{color:#2557a5}
   <strong class="brand flex"><svg aria-hidden="true"><use href="#layers"/></svg>GGFramework</strong>
   <span class="spacer"></span>
   <a href="https://github.com/gonglei007/GGFramework-Docs/blob/main/architecture/architecture-diagram.md#热更新与-lua-补丁">架构文档<svg><use href="#out"/></svg></a>
-  <a href="https://github.com/gonglei007/GGFramework-Demo/blob/0bb1825a8d1ba0c82c3640e1e9f337f88bf84945/documents/hot-release.md">Demo 验证<svg><use href="#out"/></svg></a>
+  <a href="https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/hot-release.md">Demo 验证<svg><use href="#out"/></svg></a>
 </div></header>
 <main class="wrap" id="gg-hu-map">
   <div class="heading">
     <div>
-      <div class="flex"><h1>统一热更新架构</h1><span class="tag">preview.5</span></div>
+      <div class="flex"><h1>统一热更新架构</h1><span class="tag">preview.8</span></div>
       <p>配置、资源和 Lua 分组构建，由同一份版本集清单决定哪些版本一起生效。</p>
     </div>
     <nav aria-label="选择演示场景">
@@ -230,10 +230,13 @@ footer a{color:#2557a5}
       <a href="#rollback"><svg><use href="#undo"/></svg>整体回滚</a>
     </nav>
   </div>
-  <div class="recovery-nav" role="navigation" aria-label="preview.5 启动恢复">
+  <div class="recovery-nav" role="navigation" aria-label="preview.8 启动恢复">
     <a href="#cleanup"><b>01</b><span><strong>候选目录清理</strong><small>中断后哪些文件可以删除？</small></span></a>
     <a href="#fallback"><b>02</b><span><strong>临时回退</strong><small>运行 v1，为什么磁盘仍选 v2？</small></span></a>
     <a href="#persist"><b>03</b><span><strong>回滚持久化</strong><small>线上确认后，离线重启会用哪套？</small></span></a>
+    <a href="#checkpoint"><b>04</b><span><strong>发布检查点</strong><small>入口丢失后能否继续放量？</small></span></a>
+    <a href="#standby"><b>05</b><span><strong>下载与启动</strong><small>等待新版本会误伤旧版吗？</small></span></a>
+    <a href="#withdrawal"><b>06</b><span><strong>紧急撤回</strong><small>意图文件无法写入怎么办？</small></span></a>
   </div>
   <div class="layout">
     <figure>
@@ -325,11 +328,11 @@ footer a{color:#2557a5}
     </aside>
   </div>
   <footer>
-    <span>GGHotUpdate &amp; Editor 0.1.0-preview.5 · Transport 0.1.0-preview.6</span>
+    <span>GGHotUpdate &amp; Editor 0.1.0-preview.8 预发布版 · Transport 0.1.0-preview.6</span>
     <span class="spacer"></span>
-    <a href="https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.5/documents/hot-update.md">安装与发布指南</a>
-    <a href="https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.5/HotUpdate/Runtime/ReleaseDownload.Plan.cs">下载计划</a>
-    <a href="https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.5/HotUpdate/Runtime/HotUpdateManager.cs">激活与回滚</a>
+    <a href="https://github.com/gonglei007/GGFramework-GGResource/blob/main/documents/hot-update.md">安装与发布指南</a>
+    <a href="https://github.com/gonglei007/GGFramework-GGResource/blob/main/HotUpdate/Runtime/ReleaseDownload.Plan.cs">下载计划</a>
+    <a href="https://github.com/gonglei007/GGFramework-GGResource/blob/main/HotUpdate/Runtime/HotUpdateManager.cs">激活与回滚</a>
   </footer>
 </main>
 <script>
@@ -505,12 +508,46 @@ const mirror = {...persist,steps:[...persist.steps.slice(0,2),
   recoveryStep('离线重启','active','主记录可读，仍选择 v1',
     '本次重启从已提交的主记录恢复 v1，不需要读取旧备份。',durable,['无需联网','v1 通过','主记录可用'],'磁盘首选 v1')
 ]};
+const checkpoint = {
+  title:'发布检查点', family:'checkpoint', next:'withdrawal', note:'签名授权 · 发布作业与客户端分开显示',
+  rows:[['不可变授权','grants/12.json'],['签名检查点','.history/latest.json'],['公开入口','protected.json']],
+  steps:[
+    recoveryStep('签发撤回','r0','序号 12 明确撤回 v2','发布工具签名后先上传不可变授权，并回读核对摘要。下方展示尚未获取新授权的设备。',{disk:2,active:2},['已签发','待写入','序号 11'],'设备尚未收到撤回'),
+    recoveryStep('保存历史','r1','先提交独立检查点','核对上一份签名和历史撤回集合，用强 ETag 条件写入检查点。',{disk:2,active:2},['序号 12','已提交','序号 11'],'设备尚未收到撤回'),
+    recoveryStep('入口丢失','r2','普通发布被阻止','模拟入口丢失。发布作业发现检查点仍在，拒绝按新环境初始化或跳过撤回名单。',{disk:2,active:2},['序号 12','已保留','缺失'],'仍需恢复线上入口',true),
+    recoveryStep('核对恢复','r2','通过可信摘要恢复入口','用独立台账中的摘要核验签名历史及原件，再恢复相同授权。下一步查看设备收到撤回后的处理。',{disk:2,active:2},['已核对','已验签','序号 12'],'设备等待下一次检查')
+  ]
+};
+const standby = {
+  title:'下载与启动', family:'standby', next:'upgrade', note:'启动记账 · 备用镜像接管下载',
+  rows:[['旧版本 v1','上一轮已确认健康'],['下载候选 v2','首镜像持续返回 503'],['业务确认','场景加载后确认健康']],
+  steps:[
+    recoveryStep('恢复旧版','r0','v1 工厂完成，暂停旧版计数','等待 v2 的下载确认或复制时，不让 v1 承担中断责任。',{disk:1,active:1,previous:null},['standby','待下载','未交付'],'v1 等待业务交付'),
+    recoveryStep('切换镜像','r1','一个会话内记住故障镜像','清单请求收到 503，换到健康镜像。接下来的 50 个散文件可直接使用备用地址。',{disk:1,active:1,previous:null},['standby','换源 1 次','未交付'],'v1 仍是磁盘首选'),
+    recoveryStep('下载中断','r1','两次中断都不隔离 v1','模拟在下载过程中结束进程。v2 尚未进入工厂，v1 也没有待确认的业务启动。',{disk:1,active:null,previous:null},['失败 0 次','已中断','未交付'],'允许离线恢复',true),
+    recoveryStep('交付大厅','r2','离线复验 v1 并进入首页','允许离线且本地授权仍有效时，重新登记 v1 启动，等大厅接收数据并就绪后再确认健康。',{disk:1,active:1,previous:null},['已恢复','未切换','已确认'],'继续使用 v1')
+  ]
+};
+const withdrawal = {
+  title:'紧急撤回', family:'withdrawal', next:'standby', note:'客户端 · 撤回先于旧版恢复',
+  rows:[['内存禁用名单','已验证签名与序号'],['撤回意图','.withdrawal'],['安全日志','release-safety.json']],
+  steps:[
+    recoveryStep('禁用 v2','r0','先在内存阻止 v2','本次冷启动已收到撤回。先禁止 v2，旧选择记录尚未修复。',pending,['禁止 v2','待写入','旧状态'],'不加载 v2'),
+    recoveryStep('意图失败','r1','意图文件不可写','模拟该路径被占用。禁用决定仍在内存，继续尝试直接替换主安全日志。',pending,['禁止 v2','不可写','尝试直写'],'不加载 v2',true),
+    recoveryStep('直写成功','r2','主日志保存禁用决定','主日志原子替换成功。即使进程现在退出，下一次恢复也会拒绝 v2。',pending,['禁止 v2','不可写','已提交'],'撤回已持久化'),
+    recoveryStep('恢复旧版','record','仅启用通过复验的 v1','恢复 v1 并修复选择记录，清除已撤回的回滚目标。',{...durable,previous:null},['禁止 v2','无需重放','已提交'],'磁盘首选 v1')
+  ]
+};
+const blocked = {...withdrawal,steps:[...withdrawal.steps.slice(0,2),
+  recoveryStep('双写失败','r2','停用旧内容，等待存储恢复','当前进程无法恢复 v2。若此时断电，本地无法记住新决定。高风险业务须预先配置每次启动联网验签。',pending,['禁止 v2','不可写','不可写'],'停止加载，等待补写',true)
+]};
 const variants = {
+  checkpoint:{checkpoint:'入口恢复'},standby:{standby:'下载中断'},withdrawal:{withdrawal:'主日志可写',blocked:'两处均不可写'},
   cleanup:{cleanup:'正常清理',defer:'备份不可读'},
   fallback:{fallback:'临时运行',restart:'未确认就重启'},
   persist:{persist:'正常提交',mismatch:'摘要不符','persist-write':'主记录失败',mirror:'备份失败'}
 };
-const scenes = {download,upgrade,rollback,return:activation(1,2,true),...faults,
+const scenes = {checkpoint,standby,withdrawal,blocked,download,upgrade,rollback,return:activation(1,2,true),...faults,
   cleanup,defer,fallback,restart,persist,mismatch,'persist-write':persistWrite,mirror};
 let key, scene, index, timer;
 const controls = $('#playback');
@@ -534,7 +571,7 @@ function render(position) {
   const recovery = !!scene?.family;
   const disk = recovery ? s.disk : s.committed ? scene.to : from;
   const current = recovery ? s.active : disk;
-  const previous = recovery ? (disk === 2 ? 1 : 2) : (s.committed ? from : scene?.previous);
+  const previous = recovery ? (Object.hasOwn(s,'previous') ? s.previous : disk === 2 ? 1 : 2) : (s.committed ? from : scene?.previous);
   const offline = !!scene?.offline;
   const target = 'v' + (scene?.to || 2);
   const waiting = offline ? '等待本地复验' : '等待准备';

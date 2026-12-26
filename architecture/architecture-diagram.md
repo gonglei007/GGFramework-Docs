@@ -112,6 +112,38 @@ graph TD
 
 ### 热更新与 Lua 补丁
 
+#### preview.8 撤回与启动确认
+
+[GGHotUpdate](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-v0.1.0-preview.8) 与 [GGHotUpdate.Editor](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-editor-v0.1.0-preview.8) 已发布 0.1.0-preview.8。[Demo 验收指南](https://github.com/gonglei007/GGFramework-Demo/blob/undefined/documents/hot-release.md#preview8-验收)使用两个 Git 标签，均锁定到 `91a73f2`。升级前请按[生产保护手册](https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.8/documents/protected-release.md#preview8-上线与故障恢复)核对历史发布记录。
+
+发布工具采用独立签名检查点。两个可变记录不一致时，发布工具停止普通发布，要求核对历史摘要。客户端下载期间不向已经恢复的旧版累计启动失败。
+
+```mermaid
+flowchart TD
+    S[发布作业核对签名与累积撤回] --> G[保存不可变授权]
+    G --> H[条件写入签名检查点]
+    H --> P[条件切换公开入口]
+    P --> A[客户端验签并更新内存禁用名单]
+    A --> W{记录撤回意图}
+    W -->|成功| J[提交主日志]
+    W -->|失败| J
+    J -->|失败| F[停止使用旧运行时并等待补写]
+    J -->|成功| R[恢复允许的本地运行时]
+    R --> B[旧版本暂停计数]
+    B --> D[检查分组并下载候选]
+    D -->|镜像故障| M[降低故障镜像优先级]
+    M --> D
+    D -->|全部校验通过| C[登记候选并构造隔离运行时]
+    D -->|允许回退| O[重新登记可用旧版]
+    C --> L[统一提交并移交大厅]
+    O --> L
+    L -->|首页和关键业务就绪| K[确认健康]
+    L -->|外部取消或登录失败| E[放弃本次尝试]
+    L -->|未确认退出| Q[下次启动按版本累计并隔离]
+```
+
+撤回意图或主日志至少一份写入成功才能跨进程记住撤回。两份都不可写时，要求每次启动联网的业务需事先设置 requireOnline。详见 [GGResource 生产保护手册](https://github.com/gonglei007/GGFramework-GGResource/blob/main/documents/protected-release.md)。
+
 #### preview.7 启动恢复
 
 [GGHotUpdate](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-v0.1.0-preview.7) 与 [GGHotUpdate.Editor](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-editor-v0.1.0-preview.7) 0.1.0-preview.7 已发布。[Demo 验收指南](https://github.com/gonglei007/GGFramework-Demo/blob/622c3666e7114c8f70765b2f5fccaa81176c8724/documents/hot-release.md#preview7-生产保护验证)使用两个 Git 标签，均锁定到 `a7ff7c0`。[升级与撤回手册](https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.7/documents/protected-release.md#preview7-启动与恢复)说明 preview.6 安全日志迁移和离线边界。安装目录由选择记录引用，健康标识不代替内容完整性、授权和兼容性检查。
@@ -207,7 +239,13 @@ flowchart TD
 
 <a id="preview4-热更新交互演示"></a>
 
-#### preview.5 热更新交互演示
+<a id="preview5-热更新交互演示"></a>
+
+#### preview.8 热更新交互演示
+
+[发布入口丢失](hot-update-architecture.html#checkpoint) · [镜像故障与下载中断](hot-update-architecture.html#standby) · [撤回意图写入失败](hot-update-architecture.html#withdrawal) · [两条写入路径都不可用](hot-update-architecture.html#blocked)
+
+下方静态竖图记录 preview.5 的恢复模型，交互图保留这些场景。
 
 <p align="center">
   <a href="https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html"><img src="../images/hot-update-mobile.png" width="540" alt="GGHotUpdate preview.5 启动恢复。临时回退时运行 v1、磁盘首选 v2，确认并提交后两者都为 v1"></a>
@@ -444,7 +482,7 @@ graph LR
 
 ## 5. 图表格式与维护约定
 
-每张图只维护一份源文件。交互式架构图以 GitHub Pages 页面为准。[preview.5 热更新交互图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html) 的桌面版截图从页面的「架构总览」视图导出，更新页面时同步截图。
+每张图只维护一份源文件。交互式架构图以 GitHub Pages 页面为准。[preview.8 热更新交互图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html) 的桌面版截图从页面的「架构总览」视图导出，更新页面时同步截图。
 
 竖版图和各版本的热更新架构图、原理图以 `images/` 下的 SVG 为源文件，修改后同步导出同名 PNG。README 和本文共用以下两张竖图，均按 3 倍导出。
 

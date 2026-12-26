@@ -252,13 +252,13 @@ Demo 使用 ClientRuntime `0.1.2` 和 Flow、Recovery `0.1.0-preview.2`。模块
 
 [在线框架依赖图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html#framework-graph-title) · [包与程序集清单](architecture/framework-inventory.md) · [运行时路径与证据](architecture/runtime-paths.md)
 
-**[统一热更新与整体回滚](architecture/architecture-diagram.md#热更新与-lua-补丁)**　[preview.7 启动恢复](architecture/architecture-diagram.md#preview7-启动恢复)展示按版本隔离、撤回重放与健康回退目标。[preview.6 生产保护流程](architecture/architecture-diagram.md#preview6-受保护发布撤回与启动确认)说明签名验证、紧急撤回和连续启动失败隔离。GGHotUpdate preview.5 的[统一热更新架构图](architecture/architecture-diagram.md#统一热更新架构图)展示分组发布、候选目录清理和跨组提交。[热更新原理图](architecture/architecture-diagram.md#热更新原理图)以 v1 → v2 升级为例，解释[临时回退](architecture/architecture-diagram.md#preview5-候选安装与回滚持久化)后，为什么业务运行 v1，重启却可能回到 v2。
+**[统一热更新与整体回滚](architecture/architecture-diagram.md#热更新与-lua-补丁)**　[preview.8 预发布版](architecture/architecture-diagram.md#preview8-撤回与启动确认)增加发布检查点、健康确认与撤回双路径。　[preview.7 启动恢复](architecture/architecture-diagram.md#preview7-启动恢复)展示按版本隔离、撤回重放与健康回退目标。[preview.6 生产保护流程](architecture/architecture-diagram.md#preview6-受保护发布撤回与启动确认)说明签名验证、紧急撤回和连续启动失败隔离。GGHotUpdate preview.5 的[统一热更新架构图](architecture/architecture-diagram.md#统一热更新架构图)展示分组发布、候选目录清理和跨组提交。[热更新原理图](architecture/architecture-diagram.md#热更新原理图)以 v1 → v2 升级为例，解释[临时回退](architecture/architecture-diagram.md#preview5-候选安装与回滚持久化)后，为什么业务运行 v1，重启却可能回到 v2。
 
 <p align="center">
   <a href="https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html"><img src="images/hot-update-mobile.png" width="440" alt="GGHotUpdate preview.5 启动恢复，比较临时回退和持久化后的运行时与磁盘选择。点击进入交互演示"></a>
 </p>
 
-**[在线体验 preview.5 热更新](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html)** · [高清竖图](images/hot-update-mobile.png) · [SVG 源文件](images/hot-update-mobile.svg)
+**[打开热更新交互图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html)** · [高清竖图](images/hot-update-mobile.png) · [SVG 源文件](images/hot-update-mobile.svg)
 
 先看[候选目录清理](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#cleanup)怎样保护仍在使用的目录，再试[临时回退](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#fallback)。当业务已运行 v1、磁盘仍选 v2 时，对比[直接重启](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#restart)和[确认回滚后重启](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#persist)的结果。
 
@@ -280,7 +280,7 @@ Demo 使用 ClientRuntime `0.1.2` 和 Flow、Recovery `0.1.0-preview.2`。模块
 下图按来源仓库分组。**深蓝色**是 Demo 宿主，**浅青色**是框架包。**实线**指向包依赖并标出声明版本，**虚线**指向 Demo 直接安装的包。节点显示实际解析版本、Git 锁定提交和关键接口。Unity 内置包和第三方依赖可在锁文件中查看。
 
 <!-- demo-dependencies:start -->
-锁文件快照 [`1b265e7`](https://github.com/gonglei007/GGFramework-Demo/blob/1b265e7fcd4bd002af51fa4ddec47c1f2ae7c4f6/unity_project/Packages/packages-lock.json)
+锁文件快照 [`0bd0476`](https://github.com/gonglei007/GGFramework-Demo/blob/0bd04764f1eca8a49668400ed35e84ac1d365475/unity_project/Packages/packages-lock.json)
 
 ```mermaid
 ---
@@ -310,8 +310,8 @@ flowchart TB
         P6["ClientStartup<br/>0.1.0-preview.2 · 7c3f47e<br/>StartupFlow"]:::frameworkPackage
     end
     subgraph Repo4["GGFramework-GGResource"]
-        P8["GGHotUpdate<br/>0.1.0-preview.7 · a7ff7c0<br/>HotUpdateManager<br/>UpdateClient"]:::frameworkPackage
-        P9["GGHotUpdate.Editor<br/>0.1.0-preview.7 · a7ff7c0<br/>ReleasePublisher"]:::frameworkPackage
+        P8["GGHotUpdate<br/>0.1.0-preview.8 · 91a73f2<br/>HotUpdateManager<br/>UpdateClient"]:::frameworkPackage
+        P9["GGHotUpdate.Editor<br/>0.1.0-preview.8 · 91a73f2<br/>ReleasePublisher"]:::frameworkPackage
         P10["GGLua<br/>0.1.0-preview.1 · d97ea7c<br/>LuaPatches<br/>LuaPatchSession"]:::frameworkPackage
         P15["Groups<br/>0.1.0-preview.3 · cbb13b0<br/>FindAsset<br/>AcquireAsset<br/>ListenAsset"]:::frameworkPackage
         P16["Native AssetBundles<br/>0.1.0-preview.1 · 6668567<br/>NativeBundleLoader"]:::frameworkPackage
@@ -352,7 +352,7 @@ flowchart TB
     P8 -->|"0.1.0-preview.6"| P12
     P8 -->|"0.1.0-preview.1"| P17
     Demo -.-> P9
-    P9 -->|"0.1.0-preview.7"| P8
+    P9 -->|"0.1.0-preview.8"| P8
     Demo -.-> P10
     Demo -.-> P11
     P11 -->|"0.1.0-preview.6"| P12
