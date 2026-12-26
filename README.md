@@ -280,7 +280,7 @@ Demo 使用 ClientRuntime `0.1.2` 和 Flow、Recovery `0.1.0-preview.2`。模块
 下图按来源仓库分组。**深蓝色**是 Demo 宿主，**浅青色**是框架包。**实线**指向包依赖并标出声明版本，**虚线**指向 Demo 直接安装的包。节点显示实际解析版本、Git 锁定提交和关键接口。Unity 内置包和第三方依赖可在锁文件中查看。
 
 <!-- demo-dependencies:start -->
-锁文件快照 [`cf9151e`](https://github.com/gonglei007/GGFramework-Demo/blob/cf9151e6cb5761037f717d3224b36649a8970a26/unity_project/Packages/packages-lock.json)
+锁文件快照 [`695c62e`](https://github.com/gonglei007/GGFramework-Demo/blob/695c62ea921f2a618f9636416bdd3b90eace88d0/unity_project/Packages/packages-lock.json)
 
 ```mermaid
 ---
@@ -304,23 +304,23 @@ flowchart TB
         P7["Config<br/>0.1.0-preview.1 · 594e914<br/>ConfigTable"]:::frameworkPackage
     end
     subgraph Repo3["GGFramework-GGClient"]
-        P3["ClientFlow<br/>0.1.0-preview.2 · 22f449f<br/>ClientFlow"]:::frameworkPackage
-        P4["ClientRecovery<br/>0.1.0-preview.2 · 22f449f<br/>ClientRecovery<br/>RetryPolicy"]:::frameworkPackage
-        P5["ClientRuntime<br/>0.1.2 · 22f449f<br/>GameClient<br/>IClientContext<br/>ClientScope"]:::frameworkPackage
+        P3["ClientFlow<br/>0.1.0-preview.3 · 284b9b1<br/>ClientFlow"]:::frameworkPackage
+        P4["ClientRecovery<br/>0.1.0-preview.3 · 284b9b1<br/>ClientRecovery<br/>RetryPolicy"]:::frameworkPackage
+        P5["ClientRuntime<br/>0.1.3 · 284b9b1<br/>GameClient<br/>IClientContext<br/>ClientScope"]:::frameworkPackage
         P6["ClientStartup<br/>0.1.0-preview.2 · 7c3f47e<br/>StartupFlow"]:::frameworkPackage
     end
     subgraph Repo4["GGFramework-GGResource"]
-        P8["GGHotUpdate<br/>0.1.0-preview.8 · 91a73f2<br/>HotUpdateManager<br/>UpdateClient"]:::frameworkPackage
-        P9["GGHotUpdate.Editor<br/>0.1.0-preview.8 · d869c8f<br/>ReleasePublisher"]:::frameworkPackage
+        P8["GGHotUpdate<br/>0.1.0-preview.9 · 79dbcf7<br/>HotUpdateManager<br/>UpdateClient"]:::frameworkPackage
+        P9["GGHotUpdate.Editor<br/>0.1.0-preview.9 · 79dbcf7<br/>ReleasePublisher"]:::frameworkPackage
         P10["GGLua<br/>0.1.0-preview.1 · d97ea7c<br/>LuaPatches<br/>LuaPatchSession"]:::frameworkPackage
-        P15["Groups<br/>0.1.0-preview.3 · cbb13b0<br/>FindAsset<br/>AcquireAsset<br/>ListenAsset"]:::frameworkPackage
+        P15["Groups<br/>0.1.0-preview.4 · 23666d3<br/>FindAsset<br/>AcquireAsset<br/>ListenAsset"]:::frameworkPackage
         P16["Native AssetBundles<br/>0.1.0-preview.1 · 6668567<br/>NativeBundleLoader"]:::frameworkPackage
         P17["Version Store<br/>0.1.0-preview.1 · fb82f48<br/>BundleVersionStore"]:::frameworkPackage
     end
     subgraph Repo5["GGFramework-GGNetwork"]
         P11["HttpDNS<br/>0.1.0-preview.3 · ed9f389<br/>HttpDnsResolver"]:::frameworkPackage
         P12["Transport<br/>0.1.0-preview.6 · 87067bb<br/>RawHttpClient<br/>FileDownloadClient<br/>RangeTransport"]:::frameworkPackage
-        P13["WebSocket<br/>0.1.0-preview.2 · f4d6a4f<br/>WebSocketPomeloClient"]:::frameworkPackage
+        P13["WebSocket<br/>0.1.0-preview.3 · 66fe494<br/>WebSocketPomeloClient"]:::frameworkPackage
     end
     subgraph Repo6["GGFramework-GGRendering"]
         P14["Effects<br/>0.1.0-preview.2 · 1d0365a<br/>EffectPrefabLease"]:::frameworkPackage
@@ -340,9 +340,9 @@ flowchart TB
     Demo -.-> P1
     Demo -.-> P2
     Demo -.-> P3
-    P3 -->|"0.1.2"| P5
+    P3 -->|"0.1.3"| P5
     Demo -.-> P4
-    P4 -->|"0.1.2"| P5
+    P4 -->|"0.1.3"| P5
     Demo -.-> P5
     P5 -->|"0.4.0-preview.3"| P0
     Demo -.-> P6
@@ -352,7 +352,7 @@ flowchart TB
     P8 -->|"0.1.0-preview.6"| P12
     P8 -->|"0.1.0-preview.1"| P17
     Demo -.-> P9
-    P9 -->|"0.1.0-preview.8"| P8
+    P9 -->|"0.1.0-preview.9"| P8
     Demo -.-> P10
     Demo -.-> P11
     P11 -->|"0.1.0-preview.6"| P12
