@@ -35,7 +35,7 @@
 | 1 | Message | LuaFramework 消息与 GGNetwork WebSocket 协议消息 |
 | 2 | LogAdaptor、UIAdaptor | GGNetwork、GGUser 各自维护回调契约，见 [ADR-0003](../adr/0003-phase3-改为副本对齐.md) |
 
-**退出确认仍有行为差异。** 未注入对话框时，[GGNetwork](https://github.com/gonglei007/GGFramework-GGNetwork/blob/bba683dbe648c658b215f637be02b1ff15f94732/GGNetwork/Assets/Scripts/GGNetwork/Adaptors/UIAdaptor.cs#L28-L46) 对需要确认的请求返回 false。[GGUser 的现有测试](https://github.com/gonglei007/GGFramework-GGUser/blob/11f54c9868ec22b79da4397eb2da60d5f55f695b/GGUser/Assets/Tests/EditMode/UIAdaptorTests.cs#L19-L27) 则要求返回 true。[UserSystem.OnNativeQuit(true)](https://github.com/gonglei007/GGFramework-GGUser/blob/11f54c9868ec22b79da4397eb2da60d5f55f695b/GGUser/Assets/Scripts/GGUser/Systems/UserSystem.cs#L226-L233) 会据此调用 Application.Quit。旧宿主需要注入实际确认界面。本轮按现有契约登记，未改退出流程，也未将静态调用分析计作真机实测。
+**未注入弹窗时，确认请求默认拒绝。** [GGNetwork](https://github.com/gonglei007/GGFramework-GGNetwork/blob/bba683dbe648c658b215f637be02b1ff15f94732/GGNetwork/Assets/Scripts/GGNetwork/Adaptors/UIAdaptor.cs#L28-L46) 和 [GGUser](https://github.com/gonglei007/GGFramework-GGUser/blob/f5a47b898e46ae9650ec5fdbb16e09705c3389fd/GGUser/Assets/Scripts/GGUser/Adaptors/UIAdaptor.cs) 都返回 false，普通通知返回 true。两个模块保留独立适配器。GGUser 旧版 `11f54c9` 仍会默认确认，回退前需接入宿主弹窗。[两条渠道回调与回退验收](../roadmap/stability-verification.md#gguser-旧宿主)记录了兼容影响。
 
 ## 导出包与检查方法
 

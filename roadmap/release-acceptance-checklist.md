@@ -1,8 +1,17 @@
 # GGFramework 正式版验收清单
 
-[模块交接与依赖图](../architecture/runtime-paths.md#模块之间如何交接资源) · [本轮 P2 验收](p2-verification.md) · [P1 验收](p1-verification.md) · [上一轮所有权验收](ownership-verification.md)
+[模块交接与依赖图](../architecture/runtime-paths.md#模块之间如何交接资源) · [发布前稳定性](stability-verification.md) · [P2 验收](p2-verification.md) · [P1 验收](p1-verification.md) · [上一轮所有权验收](ownership-verification.md)
 
 本清单可按包复制为候选发布记录。首发范围和现有证据见[发布路线图](stable-release-roadmap.md)。勾选项表示已有可定位证据；正式放行以**同一候选的记录和发布组合**为准。记录超出承诺范围的平台或功能时，填写「不适用」并说明原因。
+
+## 发布前稳定性复验
+
+2026-12-27 · [逐项实测、失败记录与回退风险](stability-verification.md) · [机器报告摘要](evidence/stability-regression.json)
+
+- [x] 机械盘上复现旧版粒子晚读超时，禁用发射器时修复版按预期拒绝通过。Win64 预导入与桌面测试隔离 Unity Ads 自动导入。
+- [x] GGUser 两条旧退出路径只接受明确同意。候选、回退、再升级分别通过 105+14、102+14、105+14 项测试。
+- [x] Demo 基线、升级、回退、再升级各通过 11 阶段与 D3D11。另验重启结算、相机与移动、追逐、音频及 Android ARM64 开发包。
+- [ ] 跟踪一次 HTTP 503 手动重试超时。GGUI 实体键鼠、Android 真机、真实渠道 SDK 仍待验。[R4 签核与 R5 公开入口复验](stability-verification.md#剩余放行项)保持开放。
 
 ## 四项 P2 架构治理
 

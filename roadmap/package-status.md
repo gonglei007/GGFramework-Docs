@@ -6,7 +6,7 @@
 
 [Core](#core) · [GGData](#ggdata) · [GGClient](#ggclient) · [GGResource](#ggresource) · [GGNetwork](#ggnetwork) · [GGUI](#ggui) · [GGUser](#gguser) · [GGRendering](#ggrendering) · [GGAudio](#ggaudio) · [首批候选](#首批候选)
 
-[本轮 P2 验收](p2-verification.md) · [P1 升级与验收](p1-verification.md) · [所有权验收](ownership-verification.md) · [四项 P0 修复、组合回归与回退](p0-lifecycle-verification.md)
+[发布前稳定性](stability-verification.md) · [P2 验收](p2-verification.md) · [P1 升级与验收](p1-verification.md) · [所有权验收](ownership-verification.md) · [四项 P0 修复、组合回归与回退](p0-lifecycle-verification.md)
 
 ## 如何选择版本
 
