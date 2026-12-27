@@ -11,6 +11,7 @@
 - [x] GGNetwork 197 项通过，Outbox 与 GGData 的宿主接入在 Editor、Windows Player 均通过。
 - [x] 27 包命名对照和 1,393 条公开 API 基线已核对，旧版负测识别 6 条缺失。10 仓源码扫描无未登记副本。
 - [x] 两组同工程升级回退共 88 阶段、8 次 D3D11 性能检查通过。整合版通过结算、角色移动、追逐和 Android ARM64 构建检查。
+- [x] [推送后复验](p2-verification.md#推送后复验)通过，含 GGNetwork、Demo 的两套 Unity CI 和 Docs 的跨仓治理检查。
 - [ ] 实体键鼠、Android 真机、真实渠道 SDK、R4 仍待验收。
 
 ## 五项 P1 架构复验

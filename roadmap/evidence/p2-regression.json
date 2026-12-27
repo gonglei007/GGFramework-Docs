@@ -1978,5 +1978,53 @@
     "indexSha256": "86ab2e09c62613d6b2b3c504b4b4d6a63210a7052c74e4ded42d7758ca1dbf97",
     "ciToolTests": 44,
     "nodeTests": 15
+  },
+  "actions": {
+    "GGNetwork": {
+      "sha": "f7ac62566815f4c587112c8ec49f2bb1d638445f",
+      "id": 51980739216,
+      "status": "completed",
+      "conclusion": "success",
+      "artifact": "unity-regression-f7ac62566815f4c587112c8ec49f2bb1d638445f",
+      "artifactId": 17925566609,
+      "digest": "sha256:54e2733161baace1177eacdf60227be2b96a7dbc649573c5ab30b86dc88cf5e3",
+      "jobs": [
+        {
+          "id": 160716366623,
+          "name": "Validate Unity CI Contract",
+          "conclusion": "success"
+        },
+        {
+          "id": 160716481860,
+          "name": "Unity Regression",
+          "conclusion": "success"
+        }
+      ],
+      "attempt": 1,
+      "url": "https://github.com/gonglei007/GGFramework-GGNetwork/actions/runs/51980739216"
+    },
+    "Demo": {
+      "sha": "eb01038309f4ec10a67b3988ed2b817cf055a0b8",
+      "id": 51980774126,
+      "status": "completed",
+      "conclusion": "success",
+      "artifact": "unity-regression-eb01038309f4ec10a67b3988ed2b817cf055a0b8",
+      "artifactId": 17958986060,
+      "digest": "sha256:0b53b88d59bc30fb3cf4a9ef2706c047246ef2d81d687e13bb13bdaec3dd4c54",
+      "jobs": [
+        {
+          "id": 160982952208,
+          "name": "Unity Regression",
+          "conclusion": "success"
+        },
+        {
+          "id": 160982953288,
+          "name": "Validate Unity CI Contract",
+          "conclusion": "success"
+        }
+      ],
+      "attempt": 3,
+      "url": "https://github.com/gonglei007/GGFramework-Demo/actions/runs/51980774126"
+    }
   }
 }

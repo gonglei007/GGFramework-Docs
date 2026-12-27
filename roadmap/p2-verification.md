@@ -39,6 +39,19 @@ Unity 6000.7.0f1，同一隔离工程保留 Library。第一组基于上轮主�
 
 两组再升级后均另跑 Windows Player 服务重启结算、相机与角色移动、动态 NavMesh 追逐。合并版 `eb01038` 另从隔离检出构建 Android ARM64 IL2CPP 开发包并检查签名和内容。APK SHA-256 为 `b91dc21a02457e7f6a65e334cf4979ab86bf713508f24b728acfe4c7fedaf13b`。
 
+## 推送后复验
+
+两仓均通过 CI 契约检查和 Unity 作业。下表摘要对应上传的验收报告，完整值见[机器报告](evidence/p2-regression.json)。本机 APK 的摘要另列在上文。
+
+| 仓库 | GitHub Actions | 提交 | 报告归档 SHA-256 前 12 位 |
+| --- | --- | --- | --- |
+| GGNetwork | [通过 · 51980739216](https://github.com/gonglei007/GGFramework-GGNetwork/actions/runs/51980739216) | `f7ac625` | `54e2733161ba` |
+| Demo | [通过 · 51980774126](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51980774126) | `eb01038` | `0b53b88d59bc` |
+
+Demo 首次作业因执行器失联中止，第二次的四项 Outbox 检查均通过，随后 Editor 在 Hit particles emit 超时。第三次仍使用同一提交、原有 15 秒断言和全部用例，将执行目录移至 SSD，重新导入后通过。尚不能确定超时根因，慢盘冷启动的稳定性仍需跟踪。执行器登记时对 GitHub API 的临时网络失败做了有限重试，未修改测试脚本。
+
+Docs 初次提交 [f56fec9](https://github.com/gonglei007/GGFramework-Docs/commit/f56fec9f30bec581a3689e19677c225d80d62fb6) 的 [公开 API 和源码归属](https://github.com/gonglei007/GGFramework-Docs/actions/runs/51980809605)、[README 检查](https://github.com/gonglei007/GGFramework-Docs/actions/runs/51980809599)、[Pages 部署](https://github.com/gonglei007/GGFramework-Docs/actions/runs/51980810039)通过。回读[线上架构图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html)，两份嵌入数据与版本库一致。
+
 ## 未计入通过数的尝试
 
 - GGNetwork 冷导入在内置图标导入时达到 30 分钟上限。补齐内嵌包锁，独立复跑仍使用 30 分钟上限。
