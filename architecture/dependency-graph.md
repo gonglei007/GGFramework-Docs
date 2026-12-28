@@ -258,6 +258,17 @@ Git 包的解析版本取自锁定提交中的 `package.json`。版本链接指�
 
 **远端验收**　[70c0c9a 的 GitHub Actions 第 2 次运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52277331504/attempts/2)使用 Unity 6000.7.0f1，桌面 **11/11 阶段通过**。Editor 和 Windows Player 启动与运行期各 **97/97**。两端第 8～13 项分别验证串行交接、并发上限、切页隔离、结果顺序、主线程单次更新和离开标签取消，[各 6/6](https://github.com/gonglei007/GGFramework-Demo/blob/b2db7749e5cfdebf2f2dcd21a703b910ff81ff77/documents/showcase-verification.md#70c0c9a-远端验收)。同一作业另行检查了 Android ARM64 IL2CPP 开发包的 96 项测试资源、原生库导出和签名，构建检查通过，真机未运行。
 
+#### 配置商店图标批次
+
+从大厅打开 **配置 / 商店 → 8 件集市**，无需选择 CsAsync 专用启动模式。[Demo 41fa7ff 的锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/41fa7ffe3a9de27b4f7af95ea73a144423e45221/unity_project/Packages/packages-lock.json)沿用上表的 `unity-v0.1.0-preview.1`。Demo 在宿主层组合 GGData Config、GGResource Groups 和可选的 [CsAsync](https://github.com/gonglei007/CsAsync/blob/master/README.zh-CN.md#商店图标批次)。GGData 和 GGResource 均可独立于 CsAsync 使用。
+
+| 安装状态 | 图标调度 | 验证范围 |
+| --- | --- | --- |
+| 安装 `com.gonglei.csasync` | `ParallelOptions.MaxConcurrency` 限流，`UnityFlow.InvokeAsync` 在主线程发起读取 | 远端 Unity Regression 和本地独立克隆 |
+| 移除该包并等 UPM 刷新 | 商店自动切换到 Unity 协程，保留 1、2、4 三档上限、进度展示和取消释放 | [无包独立克隆的 Editor 与 Windows Player](https://github.com/gonglei007/GGFramework-Demo/blob/41fa7ffe3a9de27b4f7af95ea73a144423e45221/documents/showcase-verification.md#商店图标批次验收) |
+
+[GitHub Actions 第 2 次运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52310390281/attempts/2)在 Unity 6000.7.0f1 上通过桌面 **11/11** 阶段。Editor 冒烟 **269** 项，Windows Player **268** 项。两端商店各 **19/19**，其中第 30～37 项为新增的 8 项批次检查。Android ARM64 IL2CPP 开发包构建和签名检查通过，未运行真机。[逐项验收与首次超时记录](../roadmap/demo-shop-verification.md) · [操作步骤](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/config-shop.md#图标批次)
+
 ### I1 资源生命周期验收
 
 [Demo 4416f0b](https://github.com/gonglei007/GGFramework-Demo/blob/4416f0baf4b4e90646ffb2f69621fdee83a5c409/documents/showcase-verification.md#i1-06-资源生命周期验收) 在 Unity 6000.7.0f1 通过全部 7 项条件。[实际 Unity 作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50647533782/job/156281596144)与独立克隆的测试名和断言一致。下表保留当时的资源管理验收快照（依赖锁 `48d57f3`）。当前 Demo 版本见上方自动生成的矩阵。

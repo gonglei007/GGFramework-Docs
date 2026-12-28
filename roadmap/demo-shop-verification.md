@@ -4,6 +4,8 @@
 
 **远端完整通过。** CI 合约和 [Unity 回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52310390281/job/161810475754) 均成功。Unity 回归用时 26 分 14 秒。Editor 通过 269 项，Windows Player 通过 268 项。商城在每端各通过 19 项，较[上一轮下载回归](demo-download-import-verification.md)各新增 8 项。
 
+从大厅的 **配置 / 商店 → 8 件集市** 复现。[操作步骤](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/config-shop.md#图标批次) · [可选依赖与协程回退](../architecture/dependency-graph.md#配置商店图标批次) · [Demo 双端报告序号](https://github.com/gonglei007/GGFramework-Demo/blob/dc030ae60b300d5a7f20805f9f9563d1820c2ea5/documents/showcase-verification.md#41fa7ff-远端验收)
+
 ## 首轮中断与复验
 
 [首次运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52310390281/attempts/1)完成资源包、Core 与音频阶段。Editor 日志已记录 105 条通过信息，其中含全部 8 条新增商城检查。旧版 PackageSystem 取消下载的断言通过后，第 3501 行记录了预期的 HTTP 404 重试，第 3514 行触发 [Editor 冒烟看门狗](https://github.com/gonglei007/GGFramework-Demo/blob/41fa7ffe3a9de27b4f7af95ea73a144423e45221/unity_project/Assets/FrameworkShowcase/Editor/ShowcaseTools.cs#L196)。阶段退出码为 1，外层 CI 进程未超时。

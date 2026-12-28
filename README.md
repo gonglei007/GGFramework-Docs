@@ -52,6 +52,8 @@ git clone https://github.com/gonglei007/GGFramework-Demo.git
 
 **可选的异步编排体验**　选择 **Start offline + CsAsync · serial tasks**，在大厅的 **CsAsync 编排** 面板点击 **暂留首批回调**，等到 **2/4** 再切到背包。观察旧页面取消等待、新页面在主线程更新一次。Demo 直接安装 [CsAsync unity-v0.1.0-preview.1](architecture/dependency-graph.md#csasync-可选编排)，普通离线和联机启动都可以不装它。[体验步骤](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md#csasync-异步编排) · [70c0c9a 远端验收](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52277331504/attempts/2)（11/11 阶段，Editor 与 Windows Player 各 97/97，含 CsAsync 各 6/6）
 
+**配置商店**　从普通离线或联机入口进入大厅，打开 **配置 / 商店 → 8 件集市**，选择 **并发 2 → 暂留首批**。观察 2 项加载、6 项排队，再点击 **取消批次**。移除可选包后，商店自动使用协程。[CsAsync 接入与回退](architecture/dependency-graph.md#配置商店图标批次) · [41fa7ff GitHub Actions](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52310390281/attempts/2) · [商店双端各 19/19，含新增 8 项](roadmap/demo-shop-verification.md#商城逐项核验)
+
 ### 第一次验证
 
 在侧栏打开 **资源管理**，点「加载 / 获取引用」，等加载完成后再点一次。接着点两次「释放一个引用」。查看「操作记录」，引用计数应依次为 **1 → 2 → 1 → 0**，最后移除缓存。「资源预算 / 队列」是另一个示例。
