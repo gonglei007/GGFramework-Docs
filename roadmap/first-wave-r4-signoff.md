@@ -1,82 +1,111 @@
 # 首批三个包 R4 签核单
 
-**2026-12-11 · 待签核。** Core、GGNetwork Transport、GGUI UGUI/TMP 的 P0 技术基线已冻结，各包发布准备度为 **60%（R3，3/5）**。可以逐包采纳或修改下列建议。批准方案后，用批准的文件重建并验收最终包，再签 R4，计为 **80%**。实际分发入口回读、组合复验及发布签署通过后，计为 **100%（R5）**。 [P0 实测和构件证据](first-wave-p0-recheck.md) · [正式版验收清单](release-acceptance-checklist.md#首批-100-分发准备)
+2026-12-28 · 待决策 · Core、Transport、UGUI/TMP 均维持 **R3（60%）**。本单修订 [12 月 11 日方案](https://github.com/gonglei007/GGFramework-Docs/blob/734c7032001a37d88f831cb90fd8d9064e37795a/roadmap/first-wave-r4-signoff.md)的技术依据。方案获批后仍需验证正式构件并逐包签署 R4。GGUI 实体键鼠保持待验。
+
+[发布路线图](stable-release-roadmap.md) · [剩余放行项](release-acceptance-checklist.md#首批剩余放行项) · [任务与验收条件](project-milestone-backlog.md#首批三个包)
+
+## 11 项待决策事项
+
+在决定栏将「待确认」替换为「同意建议」「附条件批准」或「暂缓」，改项附说明。L、A、D、P 分别代表许可、API、依赖和发布。与旧清单的对应关系为 C1 对应 L1–L3，C2 对应 A1–A3，C4 对应 D1–D3 和 P1–P2。C3 单列实体输入验收。这里的 A1–A3 表示本次 API 决策，与 12 月 11 日 P0 的历史任务编号分开记录。
+
+| 编号 | 待决事项 | 推荐与取舍 | 决定 |
+| --- | --- | --- | --- |
+| L1 | Core 的权利人、年份、贡献授权依据及许可 | 仅对下列 Core 白名单采用 MIT。测试与文档也需覆盖。 | 待确认 |
+| L2 | Transport 的权利人、年份、贡献授权依据及许可 | 仅对导出包采用 MIT，确认新增分段传输代码来源。 | 待确认 |
+| L3 | UGUI/TMP 的权利人、年份、贡献授权依据及许可 | 仅对导出包采用 MIT，字体、Prefab 及外部组件不随包再分发。 | 待确认 |
+| A1 | Core 类型、兼容性与三条测试线 | 保持 19 个公开类型，保留旧项目迁移线。若要减负，可先不承诺 2021.3，需对外明示。 | 待确认 |
+| A2 | Transport 八个类型和两条 HTTP 路径 | 纳入分段下载与失败语义。若只承诺原六类，须另行安排热更新的依赖和兼容策略。 | 待确认 |
+| A3 | UGUI/TMP 宿主、Prefab 与输入边界 | 显式宿主，保留预览 Prefab 迁移。旧全局入口不恢复，需提供迁移说明。 | 待确认 |
+| D1 | HttpDNS 的 Transport 版本 | 本批保留 preview.6，Transport 公开回读通过后随新版消费包提升。 | 待确认 |
+| D2 | Auth GGNetwork 的 Transport 版本 | 本批保留 preview.6，独立安排认证适配包升级窗口。 | 待确认 |
+| D3 | Channels 的 Core 升级归属 | 不加直接依赖，改由 Session 在 Core 公开回读后升级，联测 Channels。 | 待确认 |
+| P1 | 分发、标签及是否要求自动传递解析 | 首选各仓 GitHub Release 附件。若要求仅输入包名即可自动解析整条链，先验收 scoped registry。 | 待确认 |
+| P2 | 放行顺序、逐包放行与签署人 | Core → Transport → UGUI/TMP。允许前两包先行，指定每包维护人和放行人。整组完成以三包均通过为准。 | 待确认 |
 
 ## C1 随包许可与授权
 
-**建议三个包各自采用 MIT，前提是权利人逐包确认可授权的源码、文档、测试、既有贡献及署名。** MIT 便于商业项目和内部项目采用，随分发保留版权及许可声明。若明确需要贡献者专利授权条款，可选 Apache-2.0，并按其要求保留适用声明及处理 NOTICE。权利人或授权范围无法确认时，建议暂缓受影响的包，先补授权或更换相应文件并复验。 [MIT](https://opensource.org/license/mit) · [Apache-2.0](https://opensource.org/license/apache-2.0)
+| 包 | 权利主体及版权行 | 既有贡献、来源与可再分发凭据 | 许可选择及例外 | 技术维护人 / 最终放行人 |
+| --- | --- | --- | --- | --- |
+| Core | 待填 | 待填 | 待定 | 待填 |
+| Transport | 待填 | 待填 | 待定 | 待填 |
+| UGUI/TMP | 待填 | 待填 | 待定 | 待填 |
 
-| 包 | 建议签署的许可范围与随包文件 |
-| --- | --- |
-| **Core** | 覆盖批准的 Runtime、Tests、Documentation~、README 和 CHANGELOG。Audio、Persistence 在各自发布时单独确认。 |
-| **Transport** | 覆盖批准的独立 Transport Runtime、README 和 CHANGELOG。UnityWebRequest 由 Unity 内置模块提供。WebSocket、BestHTTP 和其他完整工程内容按各自来源核对。 |
-| **UGUI/TMP** | 覆盖批准的独立 GGUI Runtime、README 和 CHANGELOG。Unity UGUI 2.0.0、TMP 及其资源继续走 Unity 的 UPM 依赖，消费方提供字体、场景与 Prefab。若以后要随包分发字体、Prefab、Unity 组件源码或完整工程资源，应单独确认其许可。 [Unity Companion License](https://unity.com/legal/licenses/unity-companion-license) |
-
-各 UPM 包根目录放入批准的 `LICENSE.md`、适用的第三方声明与必要的 Unity 元数据，并在 `package.json` 写入对应 SPDX 标识。GitHub Release 说明列明授权适用的包 ID 和目录。逐包签字前核对版权持有人、实际归档文件和许可证文本，并重算归档 SHA-256。当前三份 1.0.0 待分发归档均缺包级许可及可核验的公开分发授权。 [实际归档清点](first-wave-p0-recheck.md#a1-首发范围与-a2-随包文件) · [Unity 包清单规范](https://docs.unity.com/en-us/engine/6000.3/manual/packages-list/cus-pkg-lp/cus-pkg-development/cus-pkg-manifest/upm-manifest-pkg)
+建议采用 [MIT](https://opensource.org/license/mit)，允许商业使用和再分发，副本或实质部分须保留版权及许可声明。若希望限制商业使用或源码再分发，先确认其他许可条款。仓库作者和公开可读性无法证明全体文件的授权范围。没有可核验依据的包暂缓。三包均需把批准文本、适用的第三方声明、README、CHANGELOG 和必要元数据写进实际归档，并在 [Unity 包清单](https://docs.unity.com/en-us/engine/6000.3/manual/packages-list/cus-pkg-lp/cus-pkg-development/cus-pkg-manifest/upm-manifest-pkg)登记对应 license。历史 1.0.0 构件缺许可，不能直接签署。
 
 ## C2 首发 API 与支持范围
 
+**统一建议**　首发支持 Windows 编辑器及对应 Windows x64 Mono Player。三个包均保留原验收线 Unity 6000.3.13f1，并加入本轮 Demo 所用的 6000.7.0f1。Core 另保留 2021.3.45f1。每条承诺线须由最终包实测。安装最低版本不等于承诺该系列全部补丁。Android ARM64 IL2CPP 已验证构建，未验真机，暂不承诺移动端、WebGL 或其他后端。
+
 ### Core 1.0.0
 
-- **建议承诺**基础运行时、事件/状态/对象池、代次令牌、资源预算与请求准入、路径与 GZip。以 19 个导出类型及其成员清单为签核附件，保留程序集标识。Audio 与 Persistence 为独立包。
-- **建议支持** Windows 上的 Unity **2021.3.45f1**、**6000.3.13f1** 编辑器及各自的 **Windows x64 Mono Player**。包清单的 `unity: 2021.3` 作为安装条件，公开支持表列明实测补丁版本。
-- **取舍**双版本支持覆盖旧项目迁移，后续修复要维护两条测试线。若维护资源只够单版本，可把首次支持收窄到 6000.3.13f1，并在发布说明标明 2021.3 使用者的迁移选择。签核以正式构件补齐两条已批准的测试线及独立 `0.3.0 → 1.0.0 → 0.3.0` 结果。 [API 清单](evidence/core-1.0.0-rc.2-api.txt) · [Core 候选验收](core-rc2-verification.md)
+`com.gonglei.ggframework.core` · `GGFramework.Core.Runtime`
+
+- [源码 d955b31](https://github.com/gonglei007/GGFramework-Core/tree/d955b316d454ae8f9d697f937e07246dd2b1b792) 对比 Demo 锁定的 [0.4.0-preview.3](https://github.com/gonglei007/GGFramework-Core/tree/7bb636fafc54521676da4e7ac08a7d98e4ad9876)，Runtime 和 Tests 没有变化。按原归档的 74 个文件核对，只有 README 和两份文档发生变化。以 Runtime、Tests、`Documentation~`、清单、README、CHANGELOG 及对应元数据为基础再加许可。排除 CI、`Optional~`、`Tests~`、Audio、Persistence、SecureStorage 及本机文件。
+- [公开类型与成员](https://github.com/gonglei007/GGFramework-Docs/blob/734c7032001a37d88f831cb90fd8d9064e37795a/architecture/api/GGFramework.Core.Runtime.txt)共 19 个类型。保留程序集、命名空间、脚本标识和现有调用约定。建议承诺任务、协程、主线程派发、状态机、事件、对象池、代次与请求租约、资源预算、路径、格式、网络工具、GZip。宿主负责终止底层 I/O。
+- 验收旧项目独立 0.3.0 和当前组合 0.4.0-preview.3 两条迁移。核对 GZip、旧数据、取消与过期结果隔离。另跑 [GGResource Loading](https://github.com/gonglei007/GGFramework-GGResource/blob/0265c13c0452558528062a124bb1bd9d6a4c137c/GGResource/Packages/com.gonglei.ggframework.ggresource.loading/package.json) 独立宿主，它未进入本次 Demo 锁。
 
 ### GGNetwork Transport 1.0.0
 
-- **建议承诺**六个导出类型中的 raw HTTP 请求与响应快照、流式下载、取消、重试、目标文件提交、宿主释放。维持诊断计数、`CompletionThreadId`、`RawHttpResponse.Capture` 当前可见性，列为稳定契约之外。业务签名、HttpDNS、WebSocket 和旧 Lua 桥接各自维护。
-- **建议支持** Windows 上的 Unity **6000.3.13f1** 编辑器和 **Windows x64 Mono Player**，使用 UnityWebRequest 默认 TLS 信任链。其他补丁、平台和脚本后端按后续实测纳入。
-- **取舍**保留可见性让完整工程与现有工具继续调用。把这些成员纳入稳定契约会增加对诊断语义和 Unity 原生适配入口的兼容义务。最终包验收覆盖 HTTPS、取消、超时、同路径互斥、旧文件保护及 `0.1.0-preview.5` 回退。 [API 清单](evidence/transport-1.0.0-rc.1-api.txt) · [Transport 候选验收及 Capture 调用证据](transport-rc1-verification.md)
+`com.gonglei.ggframework.ggnetwork.transport` · `GGFramework.GGNetwork.Runtime`
+
+- [主线 f7ac625](https://github.com/gonglei007/GGFramework-GGNetwork/tree/f7ac62566815f4c587112c8ec49f2bb1d638445f/Packaging) 的导出逻辑对应 [preview.6 · 87067bb](https://github.com/gonglei007/GGFramework-GGNetwork/tree/87067bb990c117f3ac656421df4d5353e82c03c8/Transport)。当前导出树 22 个文件，包清单仅依赖 `com.unity.modules.unitywebrequest@1.0.0`。补上 CHANGELOG、许可及适用声明。HttpDNS、WebSocket、BestHTTP 和业务适配不随包。旧 1.0.0 取自 preview.5，文件数量相同也不能复用。
+- [公开类型与成员](https://github.com/gonglei007/GGFramework-Docs/blob/734c7032001a37d88f831cb90fd8d9064e37795a/architecture/api/GGFramework.GGNetwork.Runtime.txt)从 6 个类型增至 8 个。建议保留 RawHttpClient、RawHttpRequest、RawHttpExchange、RawHttpResponse、FileDownloadClient 和其 DownloadTask，覆盖快照、取消、重试、目标路径互斥与文件提交。诊断计数、CompletionThreadId、RawHttpResponse.Capture 保留可见性，排除在稳定承诺外。
+- 纳入 [RangeTransport 和 TransferFailure](https://github.com/gonglei007/GGFramework-GGNetwork/blob/87067bb990c117f3ac656421df4d5353e82c03c8/Transport/Runtime/Raw/RangeTransport.cs#L12-L47)。该路径使用 HttpClient，单次请求、配额、超时、取消和错误字段由 Transport 提供。[GGHotUpdate 调用与异常处理](https://github.com/gonglei007/GGFramework-GGResource/blob/fe774dcd30c834811e5b369133f3331c419489f3/HotUpdate/Runtime/ReleaseDownload.Transfer.cs#L193-L247)负责重试策略、摘要、临时文件处置和发布。若整体回退到 preview.5，依赖新增类型的 GGHotUpdate 也需同步换回兼容组合。
+- 两条路径分别验证 HTTPS、取消和超时。补齐 200 从头下载、206 续传、416、错误区间、429/503、旧文件保护与中断恢复。当前组合回退用 preview.6，preview.5 只做旧宿主迁移验证。
 
 ### GGUI UGUI/TMP 1.0.0
 
-- **建议承诺** `UIHost` 和租约、`UISystem` 与页面/窗口生命周期、`UIDialog`、`UILoading`、`UIWaiting` 及候选记录中的 UGUI/TMP 绑定接口。其余解析器、具体控件包装器、辅助控件及旧桥接成员保持可见。兼容使用 `0.1.0-preview.4` 导出组件制作的 UGUI Prefab，并复核脚本 GUID、引用与多宿主隔离。
-- **建议支持** Windows 上的 Unity **6000.3.13f1**、**Windows x64 Mono、Direct3D 11、Overlay Canvas、单 EventSystem、Legacy Input Manager 和 StandaloneInputModule**。NGUI、Lua、Input System UI、触屏、手柄、其他 Canvas 模式及后端分开验收。
-- **取舍**较窄的范围便于锁定 Prefab 与输入兼容性。把全部 40 个可见类型或新输入栈纳入承诺，需要补齐独立宿主、多宿主和实体输入证据。实体键鼠四项通过后再签 GGUI 的 R4。 [API 清单](evidence/ugui-1.0.0-rc.1-api.txt) · [Prefab 与候选支持矩阵](ugui-rc1-verification.md)
+`com.gonglei.ggframework.ggui.ugui` · `GGFramework.GGUI.Runtime`
+
+- [主线 3f86e93](https://github.com/gonglei007/GGFramework-GGUI/tree/3f86e93b3a1b776688b35e0e25a3a4f783f2b5a3/Packaging) 导出 [preview.6 · 12fa7c7](https://github.com/gonglei007/GGFramework-GGUI/tree/12fa7c74c398ea730664c0c75cd1fbb10953b403/UGUI)。导出树 77 文件，补 CHANGELOG、许可与适用声明。[README](https://github.com/gonglei007/GGFramework-GGUI/blob/12fa7c74c398ea730664c0c75cd1fbb10953b403/UGUI/README.md) 安装示例仍指向 preview.5，发布前改为正式入口。清单声明 `com.unity.ugui@2.0.0` 和 `com.unity.modules.animation@1.0.0`，本轮 Demo 实际解析 UGUI 2.7.0，分别保存各条测试线真实解析值。应用提供场景、字体、Prefab 和加载器。
+- [公开类型与成员](https://github.com/gonglei007/GGFramework-Docs/blob/734c7032001a37d88f831cb90fd8d9064e37795a/architecture/api/GGFramework.GGUI.Runtime.txt)仍为 40 个类型。建议仅承诺 UIHost、Lease、UISystem、UIBase、UIPage、UIWindow、UIDialog、UILoading、UIWaiting、UGUIImplementation、IUIImplementation、IUIText、IUIButton、IUIProgressBar 和 ModalFocusScope 的约定接入面。诊断、具体包装器及完整工程桥接暂不纳入。[旧版 LegacyDefault](https://github.com/gonglei007/GGFramework-GGUI/blob/e9fd344bde99ac684ffe63c7fc21e8a278a23066/UGUI/Runtime/Hosting/UIImplementationResolver.cs) 在[当前解析器](https://github.com/gonglei007/GGFramework-GGUI/blob/12fa7c74c398ea730664c0c75cd1fbb10953b403/UGUI/Runtime/Hosting/UIImplementationResolver.cs)中不再对独立包开放，改用显式 UIHost。ConfigurePrefabSource 属于完整版。补验初始化失败重试、借用与接管释放、切场及多宿主隔离。
+- D3D11、Overlay Canvas、单 EventSystem、Legacy Input Manager、StandaloneInputModule。NGUI、Lua、新输入栈、手柄、触控与其他 Canvas 模式单独验收。preview.4 至 preview.6 全部 43 个元数据 GUID 未变。沿用旧 Prefab 和当前 preview.6 两组样本验证脚本、序列化引用、字体及回退。
+
+## C3 GGUI 实体键鼠待验
+
+同一最终候选 Player 上用实体鼠标打开 **Open dialog**，移开指针并确认初始描边在 **×**。D3D11 自动化 14 项通过，以下四项仍待验。
+
+- [ ] **Tab** 从 × 移至 Yes。
+- [ ] **Shift+Tab** 从 Yes 返回 ×。
+- [ ] **Esc** 关闭并显示 `Dialog result: Cancel`，焦点回到 Open dialog。
+- [ ] 重新打开，用实体鼠标点 **Yes**，关闭并显示 `Dialog result: Yes`。
+
+[实体输入历史](ggui-physical-keyboard-mouse-verification.md) · 操作者、日期、Windows 环境、Player EXE 与 Demo 程序集 SHA-256、锁摘要和逐项结果均待填。
 
 ## C4 旧依赖、分发入口与发布顺序
 
 ### 三处旧依赖
 
-建议首批发布时三处声明都**暂不升到 1.0.0**，继续保留各自的既有约束，给采用首批 1.0.0 的宿主提供显式固定示例。三处分别以旧声明版本及 1.0.0 通过了独立解析和编译，完整 Demo 覆盖新组合。继续正式承诺旧下限时，还需有该旧下限的消费路径运行时证据。 [下游最小宿主证据](first-wave-p0-recheck.md#a3-依赖锁和升级回退)
+| 当前清单 | 升级动作及必要复验 |
+| --- | --- |
+| [HttpDNS preview.3](https://github.com/gonglei007/GGFramework-GGNetwork/blob/ed9f389e242d3e37dd4d2ecb4e4f65d6dc7d622d/HttpDNS/package.json) → Transport preview.6 | 新版 HttpDNS 改到 1.0.0，验证同域合并、TTL、原域回退、取消。 |
+| [Auth GGNetwork preview.2](https://github.com/gonglei007/GGFramework-GGUser/blob/f5a47b898e46ae9650ec5fdbb16e09705c3389fd/GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork/package.json) → Transport preview.6 | 新版适配包改到 1.0.0，保留 Auth 自身约束，验证并发 401、刷新、取消、登出后迟到回复。 |
+| [Channels preview.2](https://github.com/gonglei007/GGFramework-GGUser/blob/f5a47b898e46ae9650ec5fdbb16e09705c3389fd/GGUser/Packages/com.gonglei.ggframework.gguser.channels/package.json) → [Session preview.2](https://github.com/gonglei007/GGFramework-GGUser/blob/f5a47b898e46ae9650ec5fdbb16e09705c3389fd/GGUser/Packages/com.gonglei.ggframework.gguser.session/package.json) → Core 0.4.0-preview.3 | 新版 Session 提升 Core，Channels 按实际需要跟进 Session。联测登录、登出、取消、旧回调隔离和模拟支付。 |
 
-| 消费包 | 当前声明与建议 | 提升约束的取舍与验收 |
-| --- | --- | --- |
-| HttpDNS | Transport `0.1.0-preview.5`，首批保留 | 优先在 Transport 正式入口通过 R5 后评估下一版。升到 1.0.0 可统一 DNS 回退和取消路径的维护基线，旧 Transport 宿主需同步迁移。单测同域合并、TTL、原域回退和取消。 |
-| GGUser Auth GGNetwork | Transport `0.1.0-preview.3`，首批保留 | 待 Transport 入口通过 R5，再用新版本适配包提高约束。应用可按自己的认证迁移窗口升级。补刷新、并发 401、取消和登出后旧响应隔离。 |
-| GGUser Channels | Core `0.2.0`，首批保留 | 待 Core 入口通过 R5，再用新版本渠道包提高约束。可减少跨代 Core 维护成本，消费方需同时做登录、登出、渠道回调和模拟支付回归。 |
-
-若你选择任一项提前提升，在对应的新消费包版本中改为 `1.0.0`，并先验证实际分发渠道和干净项目解析。GitHub Release 的附件用于下载，Git URL 固定于宿主的 `Packages/manifest.json`，Unity 包的 `package.json` 依赖使用版本号。采用 GitHub 首发时，消费方要显式装齐来源并锁定。要求按包名自动解析时，建议先验证受控 UPM scoped registry 的命名空间、权限、旧/新版本共存和回退。 [Unity Git 依赖规则](https://docs.unity.com/en-us/engine/6000.3/manual/packages-list/upm-git-dependencies/upm-git) · [Unity scoped registry](https://docs.unity.com/en-us/engine/6000.3/manual/packages-list/upm-scoped)
+建议首批由宿主显式固定并实测上游正式包，保留旧标签。上游从公开入口复验通过后再发布消费包的新版本，旧组合保留锁定来源供回退。[框架依赖数据](https://github.com/gonglei007/GGFramework-Docs/blob/734c7032001a37d88f831cb90fd8d9064e37795a/architecture/framework-architecture.json) 共 27 包。Core 的 5 个直接消费者为 GGClient Runtime、GGClient Startup、GGRendering Effects、GGResource Loading 和 GGUser Session。Transport 的 3 个为 HttpDNS、Auth GGNetwork 和 GGHotUpdate。其余消费包同时做兼容检查，暂不批量提升最低版本。
 
 ### 推荐正式入口
 
-以各源码仓库的 **GitHub Release 附件**作为首发下载入口。每个 Release 使用批准的包版本提交和独立标签，上传实际 UPM `.tgz` 与 `SHA256SUMS`，发布说明列出包 ID、提交、安装、迁移和回退说明。仓库可用时采用不可变 Release，发布前一次性附齐文件。Git URL 可作为源码安装入口，需从干净工程单独验证，并核对来源提交和包版本。CI 和 Demo 固定完整提交并保存 Unity 解析锁，R5 仍需回读实际分发的 tarball。GitHub 方案便于按现有仓库逐包上线，代价是多包宿主需显式锁定来源。若首发必须支持自动传递解析，选择 scoped registry，并为其安装、权限、精确构件和回退另做实测。 [GitHub Release 操作](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository) · [GitHub 不可变 Release](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases)
+建议按 **Core → Transport → GGUI UGUI/TMP** 逐包放行。Core 提供共享基础能力，Transport 支撑认证和热更新，两包可在各自验收通过后先行。GGUI 仍需实体键鼠记录。这个顺序用于组织发布，三个包之间没有直接的包依赖。
 
-| 顺序 | 正式下载入口与拟用标签 | Git 安装路径 |
+| 顺序及拟用入口 | 待创建标签 | 标签内 UPM 根 |
 | --- | --- | --- |
-| 1 | [GGFramework-Core Releases](https://github.com/gonglei007/GGFramework-Core/releases) · `v1.0.0` | `https://github.com/gonglei007/GGFramework-Core.git#v1.0.0` |
-| 2 | [GGFramework-GGNetwork Releases](https://github.com/gonglei007/GGFramework-GGNetwork/releases) · `transport-v1.0.0` | `https://github.com/gonglei007/GGFramework-GGNetwork.git?path=/Transport#transport-v1.0.0` |
-| 3 | [GGFramework-GGUI Releases](https://github.com/gonglei007/GGFramework-GGUI/releases) · `ugui-v1.0.0` | `https://github.com/gonglei007/GGFramework-GGUI.git?path=/UGUI#ugui-v1.0.0` |
+| 1 · [Core Releases](https://github.com/gonglei007/GGFramework-Core/releases) | v1.0.0 | 仓库根，推荐生成干净的包专用提交 |
+| 2 · [Transport Releases](https://github.com/gonglei007/GGFramework-GGNetwork/releases) | transport-v1.0.0 | /Transport |
+| 3 · [UGUI/TMP Releases](https://github.com/gonglei007/GGFramework-GGUI/releases) | ugui-v1.0.0 | /UGUI |
 
-先签核各包，构建并验证本地最终归档，再按 **Core → Transport → GGUI** 逐包公开和回读。三包可分别签，GGUI 需先补实体输入。只有选了提升约束的消费包才进入后续版本变更，顺序跟随其上游的正式入口和复验结果。三包公开入口都通过后，再固定 Demo 的正式组合，复跑九阶段及回退，并更新 Docs 的正式矩阵和首页。回退使用上一组已验收的来源、归档和锁，后续修复发新版本。
+本次核对未发现上表三个正式标签或对应的公开 Release。每个 Release 附 UPM `.tgz`、`SHA256SUMS`、源码和导出提交、迁移与回退说明。优先采用 [不可变 Release](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases)，先在草稿中附齐文件。以附件为标准分发物，Git 安装单独复验。按 [Unity Git 依赖说明](https://docs.unity.com/en-us/engine/6000.3/manual/packages-list/upm-git-dependencies/upm-git) 在宿主 manifest 显式固定路径和提交。确认发布范围仅覆盖目标包。下载整个仓库的源码压缩包可能带入无关组件。
 
-## C3 GGUI 实体键鼠待验
-
-- [ ] 实体鼠标打开 **Open dialog**，移开指针，确认初始描边在 **×**。
-- [ ] **Tab** 从 **×** 到 **Yes**，**Shift+Tab** 从 **Yes** 回到 **×**。
-- [ ] **Esc** 关闭并显示 **Dialog result: Cancel**，描边回到 **Open dialog**。
-- [ ] 重新打开，用实体鼠标点 **Yes**，关闭并显示 **Dialog result: Yes**。
-
-登记操作者、日期、Windows 环境、Player 的 EXE 与 Demo 程序集 SHA-256、依赖锁 SHA-256 和逐项结果。现有 D3D11 自动化 14 项通过，实体键鼠保持待验。 [Player 与锁哈希](first-wave-p0-recheck.md#a4-自动复验与实体输入夹具) · [实体输入历史](ggui-physical-keyboard-mouse-verification.md)
+1. **R4 签前**　由权利人及维护人确认范围。用批准文件一次生成最终归档。核对文件白名单、许可、版本、公开成员、标签目标和 SHA-256。逐包干净安装、独立宿主、支持矩阵、升级与回退，同一套归档按[组合验收要求](release-acceptance-checklist.md#组合演练与-r5-公开回读)完成回归与回退。GGUI 另附实体输入记录。签字后对应包记为 80%。
+2. **R5 放行**　从实际入口下载并比对同一字节，验证包路径、版本、锁定提交、依赖解析和 SHA-256。按当前预览组合 → 正式组合 → 预览组合 → 正式组合顺序演练。各轮运行 Demo 11 阶段与 D3D11 性能检查，在再升级后的 Player 验证六项专项，保留旧锁和回退证据。按包记录公开复验和放行人，整组通过后再更新正式矩阵。
+3. **证据边界**　[旧 P0](https://github.com/gonglei007/GGFramework-Docs/blob/734c7032001a37d88f831cb90fd8d9064e37795a/roadmap/first-wave-p0-recheck.md)是早期本地归档与九阶段。[最新报告](https://github.com/gonglei007/GGFramework-Docs/blob/734c7032001a37d88f831cb90fd8d9064e37795a/roadmap/startup-stability-verification.md)及 [Demo 锁](https://github.com/gonglei007/GGFramework-Demo/blob/2f7206ed1f9b4910c24d08a093508dea06e01c24/unity_project/Packages/packages-lock.json)显示七轮 77 个通过阶段、25 包安装快照一致。该演练切换了 Demo 提交，三包始终为预览版。[Demo CI](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52238716021) 和 [Docs API 检查](https://github.com/gonglei007/GGFramework-Docs/actions/runs/52247405042)通过。[Core](https://github.com/gonglei007/GGFramework-Core/actions/runs/50602661831)、[GGNetwork](https://github.com/gonglei007/GGFramework-GGNetwork/actions/runs/51980739216)、[GGUI](https://github.com/gonglei007/GGFramework-GGUI/actions/runs/51945882433) 主线作业均为单阶段 EditMode。以上不能替代正式归档验收。
 
 ## 签署与放行记录
 
-可直接填写下面三行。方案可填「同意建议」「附条件批准」或「暂缓」，并写明改项。权利确认人与维护人可以是同一人，分别记录签署依据。
+本次仅修订方案。各项授权和责任人待确认，所有签署栏留待对应负责人填写。批准方案后才能按批准范围生成正式归档。每包单独附文件清单、许可及来源依据、源码和导出提交、API 快照、归档 SHA-256、解析锁与报告链接。
 
-| 包 | C1 权利确认人、许可、归档范围与凭据 | C2 维护人、API 及支持范围意见 | C4 标签、分发入口、下游决定与放行人 | R4 签署人、日期与最终构件证据 |
+| 包 | 方案意见及例外 | R4 最终构件和验收证据 | R4 签署人及日期 | R5 公开回读与放行人 |
 | --- | --- | --- | --- | --- |
-| Core | 待填 | 待填 | Channels 待决定 | 待签 |
-| Transport | 待填 | 待填 | HttpDNS、Auth GGNetwork 分别待决定 | 待签 |
-| UGUI/TMP | 待填 | 待填 | 待填 | C3 待验，R4 待签 |
-
-R4 签署附最终源码提交、实际文件清单、许可证和归档 SHA-256、Unity 解析锁、专项复验报告。GGUI 加附实体输入记录。公开入口按获批规格发布后，从干净项目下载并回读实际归档、版本、SHA-256、标签提交与锁，使用干净 Bundle 输出跑 Demo 九阶段并验证回退，留作 R5 证据。
+| Core | L1、A1、D3、P1–P2 待确认 | 待补 | 待签 | 待确认 |
+| Transport | L2、A2、D1–D2、P1–P2 待确认 | 待补 | 待签 | 待确认 |
+| UGUI/TMP | L3、A3、P1–P2 待确认 | 待补，C3 待验 | 待签 | 待确认 |

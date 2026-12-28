@@ -33,7 +33,7 @@
 
 以下优先级只用于原有里程碑验收和发布放行，可与功能迭代并行。两处涉及同一功能时复用验收记录。新增功能不改变原有完成度的分母。
 
-**核对日期 2026-12-11。** 按功能与正式发布两套完成度拆解剩余里程碑。每项完成度仍按五个等权里程碑计算，下面的子任务用于验收里程碑。功能验收与发布放行分别记录。 [计分依据](project-status.md) · [正式版验收清单](release-acceptance-checklist.md)
+**首批放行任务更新于 2026-12-28。** 按功能与正式发布两套完成度拆解剩余里程碑。每项完成度仍按五个等权里程碑计算，下面的子任务用于验收里程碑。功能验收与发布放行分别记录。 [计分依据](project-status.md) · [正式版验收清单](release-acceptance-checklist.md)
 
 - **P0** 首批三个包和对应 Demo / Docs 的放行路径。
 - **P1** 可并行补齐的现有功能证据，以及下一批独立包的候选验收。
@@ -41,46 +41,39 @@
 
 ## 首批三个包
 
-2026-12-28 · [HTTP 503 重试验收](http-retry-verification.md)已覆盖延迟、断连、并发与回退。[后续三项稳定性复验](startup-stability-verification.md)已通过。下一步按[剩余放行项](release-acceptance-checklist.md#首批剩余放行项)推进。并发导入和进程退出仍需跟踪。
+**Core → GGNetwork Transport → GGUI UGUI/TMP** 是建议顺序。三包当前均为 **R3（60%）**，逐包完成 R4 签署后记 80%，R5 公开复验及放行后记 100%。[路线图](stable-release-roadmap.md) · [签核单](first-wave-r4-signoff.md) · [验收清单](release-acceptance-checklist.md#首批剩余放行项)
 
-2026-12-27 · [发布前稳定性复验](stability-verification.md)已覆盖机械盘启动、旧版退出确认、含音频的 Demo 组合与回退。首批仍需完成 [R4 签核单](first-wave-r4-signoff.md) 和 [正式分发复验](stability-verification.md#剩余放行项)。后续使用当前 11 阶段及相应 Player 专项，保留早期九阶段记录的原始范围。
-
-Core 主包、GGNetwork Transport、GGUI UGUI/TMP 均已完成 R1 范围与基线、R2 候选验证、R3 构件与自动回归，正式发布准备度为 **60%（3/5）**。R4 人工放行完成后记为 **80%**。R5 完成实际分发物的公开入口回读与复验后记为 **100%**。当前使用本地 1.0.0 归档通过的九阶段回归，是 R3 的证据。Demo 的 UGUI 测试修正后续已合入公开提交 367e754，正式复验还需固定新的精确锁文件。 [首批分发验收](first-wave-1.0.0-distribution-verification.md) · [Demo 测试修正](https://github.com/gonglei007/GGFramework-Demo/blob/367e7544cbf82e1d897a0951f32b72a821f81ab6/unity_project/Assets/FrameworkShowcase/Tests/Editor/UguiShowcaseTests.cs)
-
-2026-12-11 已按公开 Demo 提交 `367e754` 完成 A1–A4 的本地复验。R4 所需的人工决定和实体输入仍开放。 [P0 实测、冻结范围与待确认事项](first-wave-p0-recheck.md)
+[12 月 11 日 P0](first-wave-p0-recheck.md)记录旧归档与九阶段结果。[发布前稳定性](stability-verification.md)、[HTTP 503 重试](http-retry-verification.md)及[登录、替换和清理](startup-stability-verification.md)已在预览组合上复验。七轮 77 个通过阶段没有切换三包版本。以下按新签核单编号推进。
 
 ### P0 可直接推进
 
 | 任务 | 验收条件 |
 | --- | --- |
-| A1 冻结交付基线 | 每包列出候选来源提交、包 ID、程序集、公开 API 清单、安装方式、Unity 核验版本和已知限制。核对原归档 SHA-256 与 Unity 解析锁，逐包形成可签署的范围草案。 |
-| A2 整理随包文件和来源凭据 | 列出三包的源文件、作者或贡献来源、现有授权证据及缺项，准备 README、变更记录、迁移说明和许可证 / 第三方声明的归档位置。为 UGUI/TMP 区分本包文件与 Unity 提供的 UGUI、TMP 和字体资源。 |
-| A3 核对下游依赖和回退路径 | 记录 HttpDNS、GGUser 的 GGNetwork 认证适配和 Channel SDK 三处版本声明、独立解析结果、Demo 的实际锁及上一组合的具体恢复步骤。准备保留旧最低版本与升级最低版本的影响说明。 |
-| A4 准备实体输入夹具和回归入口 | 保留修复版图形 Player 的构建与锁文件来源，预填 Tab、Shift+Tab、Esc、鼠标确认的实测步骤。用独立临时输出验证 Demo 九阶段可重复启动，样例 Bundle 产物检查能发现缺文件。 |
+| 建立逐包对照 | 按主线和实际导出分别记录来源。Core preview.3（7bb636f）核 19 个类型，Transport preview.6（87067bb）核 8 个类型，UGUI/TMP preview.6（12fa7c7）从 40 个可见类型核对稳定接入面。按签核单列明变化和迁移方式。 |
+| 补齐归档准备 | 按包整理权利来源、文件白名单、许可及声明位置。Transport 和 GGUI 导出补 CHANGELOG，GGUI 安装示例清除过期 preview.5 引用。等待授权后再加入许可正文。 |
+| 准备回退与专项 | 保存 [Demo 预览锁](https://github.com/gonglei007/GGFramework-Demo/blob/2f7206ed1f9b4910c24d08a093508dea06e01c24/unity_project/Packages/packages-lock.json)，区分旧宿主迁移和当前组合回退。备齐 GGResource Loading 独立宿主、两条 HTTP 路径、历史 Prefab 和实体输入验收场景。继续记录并发导入与子进程退出异常。 |
 
 ### P0 需你确认或协调
 
-请在 [首批三个包 R4 签核单](first-wave-r4-signoff.md)逐包记录 C1–C4 的决定和签署。
+[11 项待决策事项](first-wave-r4-signoff.md#11-项待决策事项)均待确认。GGUI 实体输入另列，授权与最终签署分别登记。
 
-| 决定 | 验收条件 |
+| 项目 | 需确认的决定 |
 | --- | --- |
-| C1 确定公开分发授权 | 请指定每包的权利确认人。由权利人确认源文件及贡献来源可分发的范围，并批准 LICENSE、适用的第三方声明以及随包文件。验收记录逐包登记批准人、受批准的源码与文件清单。 |
-| C2 签署首发 API、维护责任与支持范围 | 逐包签署公开成员和兼容承诺，明确维护人、Unity 版本、目标平台、脚本后端与范围外配置。三个包的具体签署项见下表。 |
-| C3 安排 GGUI 实体键鼠验收 | 请你或指定验收人使用修复版 Player 实测。Tab 的描边从关闭按钮移到 Yes，Shift+Tab 移回。Esc 显示 Cancel 并把焦点还给 Open dialog。重新打开后用鼠标点 Yes，结果显示 Yes。保留操作者、平台、Player 和锁文件哈希以及逐项结论。 [当前实测记录](ggui-physical-keyboard-mouse-verification.md) |
-| C4 确认下游衔接及分发入口 | 为三处旧依赖声明决定保留最低版本或提升约束，并记录对应消费包的发布顺序。确认每个 1.0.0 的正式标签命名、分发入口与放行人。单包可分别签署，Demo 和 Docs 的首批组合发布以获批组合为准。 |
-
-| 包 | C2 须确认的边界 | 最终包专项验收 |
-| --- | --- | --- |
-| Core 主包 | 基础运行时、代次令牌、缓存和请求准入、GZip 的公开 API。复核 Windows 下 Unity 2021.3.45f1 与 6000.3.13f1 的支持承诺。GGAudio、GGData 各自验收。 | 已确认的平台完成干净安装与 Player 回归。用 0.3.0 做升级回退，旧存档、场景和 Prefab 按候选基线保持兼容。 [Core RC.2](core-rc2-verification.md) |
-| GGNetwork Transport | raw HTTP 请求与响应快照、流式文件下载、下载任务和宿主释放。诊断计数及 RawHttpResponse.Capture 的承诺范围须明确。复核 Unity 6000.3.13f1、Windows x64 Mono。 | HTTPS、重定向、超时、取消、临时文件清理和同路径互斥通过。用 0.1.0-preview.5 做升级回退，原目标文件受保护。 [Transport RC.1](transport-rc1-verification.md) |
-| GGUI UGUI/TMP | 稳定的 UIHost 与窗口租约、页面栈、叠层及公开组件，确认 Unity 6000.3.13f1、Windows x64 Mono、Direct3D 11 和当前输入模式。完整工程 NGUI 按单独范围验收。 | 0.1.0-preview.4 的脚本 GUID、场景和 Prefab 保持兼容，多宿主和图形 UGUI 回归通过，并收齐 C3 的实体键鼠记录。 [UGUI/TMP RC.1](ugui-rc1-verification.md) |
+| L1–L3 · 许可 | 逐包确认贡献授权、版权行、可分发文件、许可文本和适用声明。MIT 为推荐选项。 |
+| A1–A3 · 契约 | 逐包指定维护人，确认稳定成员和平台。建议 Windows 编辑器与 x64 Mono 覆盖 6000.3.13f1、6000.7.0f1，Core 保留 2021.3.45f1。 |
+| D1–D3 · 依赖 | 建议 HttpDNS、Auth GGNetwork 先保留 Transport preview.6，Channels 保持依赖 Session。上游通过公开回读后，新消费版本再分别提高 Transport 和 Core 约束。 |
+| P1–P2 · 分发 | 确认 GitHub Release 附件、标签、是否需要自动传递解析、发布顺序和逐包放行人。 |
+| C3 · 实体输入 | **待验**。指定操作者，最终 Player 就绪后按 [C3](first-wave-r4-signoff.md#c3-ggui-实体键鼠待验)记录 Tab、Shift+Tab、Esc 和鼠标 Yes。 |
 
 ### P0 确认后执行
 
-| 任务 | 前置 | 验收条件 |
-| --- | --- | --- |
-| A5 形成最终三包并关闭 R4 | C1、C2、C4。UGUI/TMP 还需 C3 | 将批准的授权文件和说明纳入实际出口，逐包重建并解包，核对版本、文件清单、SHA-256、原有 GUID 和声明依赖。复核专项结果及适用的人工证据，留存签署记录。 |
-| A6 正式分发与回读，关闭 R5 | 对应包 R4 完成，分发方案已确认 | 从正式入口在干净项目回读标签提交、安装包字节、SHA-256、UPM 源及解析结果。Demo 锁定这些正式构件，通过完整九阶段，归档实际依赖锁、报告、回退结果和负责人确认。构件字节变化后重新生成对应证据。 [Demo 回归契约](https://github.com/gonglei007/GGFramework-Demo/blob/367e7544cbf82e1d897a0951f32b72a821f81ab6/ci/unity-regression.json) |
+| 顺序 | 前置与验收条件 |
+| --- | --- |
+| 1. 重建最终包 | 按各包批准内容出包，回读文件、许可、API、版本、GUID、SHA-256 和锁。每条批准线分别验证干净安装、独立宿主和升级回退。 |
+| 2. 逐包专项 | Core 验 0.3.0 迁移、GZip 和预算释放。Transport 验分段下载、断点恢复、取消和旧文件保护。GGUI 验显式 UIHost、初始化失败、旧 Prefab 与多宿主隔离。完整条件见[逐包清单](release-acceptance-checklist.md#r4-逐包验收与签署)。 |
+| 3. R4 签署 | 用同一组最终归档跑本地组合演练，附证据逐包签署。GGUI 另需实体键鼠通过。前两包可先行。 |
+| 4. R5 分发 | 每包签署后按获批顺序发布，逐包核验实际下载件。三包入口齐备后跑[公开组合复验](release-acceptance-checklist.md#组合演练与-r5-公开回读)。如字节变化，重新验证受影响的证据。 |
+| 5. 下游跟进 | 按 D1–D3 执行，验证 DNS 合并及回退、认证并发 401 与取消、Session 和 Channels 登出隔离。同步检查 GGHotUpdate、GGClient Runtime / Startup、GGRendering Effects 和 GGResource Loading。 |
 
 ## 其余项目和发布单元
 
@@ -88,7 +81,7 @@ Core 主包、Demo 和 Docs 的功能里程碑已按首页范围完成，相关�
 
 | 优先级 | 项目与里程碑 | 可推进的任务 | 验收条件 | 需要的确认 |
 | --- | --- | --- | --- | --- |
-| P0 | Demo R4、R5 | 固定获批的三个包与其余十个框架包，准备组合回退锁。复用已合入的焦点测试。 | 确认后的正式锁能在干净检出解析。Bundle、Edit Mode、Audio Play Mode、Editor 冒烟与生命周期、Player 构建、通用冒烟、图形 UGUI、Player 生命周期九阶段通过。从正式组合切回基线后核对锁、场景引用和读写数据。 | 维护人签署实际组合和支持口径。正式入口需等三个包可读。 |
+| P0 | Demo R4、R5 | 隔离检出中固定三个目标包及其余 22 个框架包。分别使用本地最终归档和公开下载件。 | 两次均按预览 → 正式 → 预览 → 正式演练，各轮通过 11 阶段和 D3D11 性能检查，再升级后验证六项 Player 专项。核对锁、场景引用和读写数据。 | 维护人签署实际组合和支持口径，公开组合复验等待三包入口可读。 |
 | P0 | Docs R4、R5 | 准备仓库导航、版本矩阵、依赖图、验收清单和对应证据入口。 | 签署后按正式标签逐包更新版本、提交与最低 Unity 版本。逐条验证链接和锚点，README、架构图、矩阵及放行记录指向同一组证据。 | 采用已签署的 API、支持矩阵和已回读的版本信息。 |
 | P1 | GGResource 剩余功能 | 编写资源获取句柄的最小宿主和与旧入口的接入用例。 | 获取与释放可配对，同资源多持有者隔离，失败或取消后的引用及底层资源可清理。记录句柄生命周期和原有调用路径的结果。 |
 | P1 | GGResource R2、R3 | Groups、Native AssetBundles、Version Store 分别固定候选及依赖，用独立宿主补证。 | 每包都有安装、迁移及回退报告。Groups 验证共享释放，Native 验证依赖装卸，Version Store 验证校验失败和回退。归档包、SHA-256、解析锁和自动报告。 | 维护人确认各包首发的后端和支持矩阵。 |

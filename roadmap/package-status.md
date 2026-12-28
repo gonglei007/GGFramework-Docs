@@ -78,7 +78,7 @@ Transport 的候选范围限于 HTTP 与文件下载。WebSocket preview.4 提�
 
 | 独立包 | 成熟度 | 公开标签 | 源码清单 | Demo 版本与提交 |
 | --- | --- | --- | --- | --- |
-| UGUI / TMP<br>`ggui.ugui` | 公开预览 | [`ugui-v0.1.0-preview.6`](https://github.com/gonglei007/GGFramework-GGUI/blob/ugui-v0.1.0-preview.6/UGUI/package.json) | [`0.1.0-preview.6`](https://github.com/gonglei007/GGFramework-GGUI/blob/3f86e93b3a1b776688b35e0e25a3a4f783f2b5a3/Packaging/hosted-package.json) | `0.1.0-preview.6` · [`12fa7c7`](https://github.com/gonglei007/GGFramework-GGUI/blob/3f86e93b3a1b776688b35e0e25a3a4f783f2b5a3/UGUI/package.json) |
+| UGUI / TMP<br>`ggui.ugui` | 公开预览 | [`ugui-v0.1.0-preview.6`](https://github.com/gonglei007/GGFramework-GGUI/blob/ugui-v0.1.0-preview.6/UGUI/package.json) | [`0.1.0-preview.6`](https://github.com/gonglei007/GGFramework-GGUI/blob/3f86e93b3a1b776688b35e0e25a3a4f783f2b5a3/Packaging/hosted-package.json) | `0.1.0-preview.6` · [`12fa7c7`](https://github.com/gonglei007/GGFramework-GGUI/blob/12fa7c74c398ea730664c0c75cd1fbb10953b403/UGUI/package.json) |
 
 UGUI preview.6 支持后端初始化失败后重试，保留了[弹窗展示异常时按取消处理](https://github.com/gonglei007/GGFramework-GGUI/commit/9bc4152)的修复。旧 1.0.0 候选来源为 `e9fd344`，正式放行前仍须重新打包并复验。NGUI 与资源适配随完整工程维护。
 
@@ -112,7 +112,7 @@ Demo 的清单版本与公开预览版相同，但 `1d0365a` 还包含[单个租
 
 ## 首批候选
 
-Core 主包、GGNetwork Transport、GGUI UGUI/TMP 的 `1.0.0` 候选归档已通过[隔离工程组合回归](first-wave-1.0.0-distribution-verification.md)。三个包均未发布 `1.0.0` 标签。正式分发前还需确认授权、公开 API 和支持范围，验收最终构件。GGUI 另需实体键鼠验证。
+**2026-12-28 · R3（60%）。** [早期本地 1.0.0 归档](first-wave-1.0.0-distribution-verification.md)已通过当时的九阶段测试。[最新 Demo](startup-stability-verification.md)锁定 Core 0.4.0-preview.3、Transport 与 UGUI/TMP 0.1.0-preview.6。正式包仍需按[修订路线图](stable-release-roadmap.md)重新构建和验收。建议 Core → Transport → UGUI/TMP 逐包放行，授权、API、支持范围与签署均待确认，GGUI 实体键鼠待验。
 
 [Core 验收](core-rc2-verification.md) · [Transport 验收](transport-rc1-verification.md) · [UGUI/TMP 验收](ugui-rc1-verification.md) · [放行签核单](first-wave-r4-signoff.md)
 
