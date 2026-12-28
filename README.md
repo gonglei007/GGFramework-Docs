@@ -282,7 +282,7 @@ Demo 使用 ClientRuntime `0.1.3` 和 Flow、Recovery `0.1.0-preview.3`。GameCl
 下图按来源仓库分组。**深蓝色**是 Demo 宿主，**浅青色**是框架包。**实线**指向包依赖并标出声明版本，**虚线**指向 Demo 直接安装的包。节点显示实际解析版本、Git 锁定提交和关键接口。Unity 内置包和第三方依赖可在锁文件中查看。
 
 <!-- demo-dependencies:start -->
-锁文件快照 [`eb01038`](https://github.com/gonglei007/GGFramework-Demo/blob/eb01038309f4ec10a67b3988ed2b817cf055a0b8/unity_project/Packages/packages-lock.json)
+锁文件快照 [`70c0c9a`](https://github.com/gonglei007/GGFramework-Demo/blob/70c0c9a92bdc5985938bddecbef84650eb84819b/unity_project/Packages/packages-lock.json)
 
 ```mermaid
 ---

@@ -1,7 +1,7 @@
 {
-  "revision": "eb01038309f4ec10a67b3988ed2b817cf055a0b8",
-  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/eb01038309f4ec10a67b3988ed2b817cf055a0b8/unity_project/Packages/packages-lock.json",
-  "lockSha256": "318dd0476652553ffeef36cfc5547ff5e0a1cd0073531ab9a37d60ea3fd51c51",
+  "revision": "70c0c9a92bdc5985938bddecbef84650eb84819b",
+  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/70c0c9a92bdc5985938bddecbef84650eb84819b/unity_project/Packages/packages-lock.json",
+  "lockSha256": "c838516eae9cacbc7167c998138e1a826252335fa7c3e980ab056258dfb79b1d",
   "packages": [
     {
       "id": "com.gonglei.ggframework.core",
