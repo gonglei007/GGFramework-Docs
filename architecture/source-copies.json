@@ -38,7 +38,7 @@
     {
       "source": "GGResource/GGResource/Assets/Scripts/GGResource/Systems/ResourceSystem.cs",
       "consumers": {
-        "Demo/unity_project/Assets/ggsource/Scripts/Systems/ResourceSystem.cs": "59a0fb323118227779ea8da860ad299499912c0ec847dbcb7377581aeedd0304",
+        "Demo/unity_project/Assets/ggsource/Scripts/Systems/ResourceSystem.cs": "7ecfcc0fc89ee7db681d4b298bc3d1ca8dca5a244538de22eaa70cbee2a584ee",
         "GGUI/GGUI/Assets/Scripts/Dependency/Systems/ResourceSystem.cs": "8efab15d393d18deef3b36eecee9d404cc50d9dfc7361aa01e883ee463ad1dc8"
       }
     },

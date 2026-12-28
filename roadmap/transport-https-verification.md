@@ -68,4 +68,6 @@
 - 下游独立工程 6000.3 通过 63/63，6000.7 通过 78/78。两条线各含 9 项 HttpClient 分段路径测试，锁未变。
 - [Demo 09ae540](https://github.com/gonglei007/GGFramework-Demo/commit/09ae540587e616fdbe484326f3c84096d4715e83) 沿用三包演练锁，84 条依赖回读一致。完整回归 11/11，含 Editor 冒烟 261、Player 冒烟 260、UGUI 14、生命周期 44、启动 91。D3D11 和重启结算、移动、追逐、音频、生命周期、共享租约、渠道中断七项专项通过。并发构建时记录到慢导入退出等待，未跳过阶段。
 
+**快照变动。** 回归进行期间 [Demo 70c0c9a](https://github.com/gonglei007/GGFramework-Demo/commit/70c0c9a92bdc5985938bddecbef84650eb84819b) 新增可选 CsAsync。原 84 条锁记录未变。与上一份 Docs 快照比较，[ResourceSystem.cs](https://github.com/gonglei007/GGFramework-Demo/blob/70c0c9a92bdc5985938bddecbef84650eb84819b/unity_project/Assets/ggsource/Scripts/Systems/ResourceSystem.cs#L10) 仅新增 Whilst 别名，仍绑定 [CsAsync.Legacy.Whilst](https://github.com/gonglei007/GGFramework-Demo/blob/70c0c9a92bdc5985938bddecbef84650eb84819b/unity_project/Assets/LocalPackages/CsAsync/Source/Whilst.cs#L4-L10)。据此更新[旧副本摘要](../architecture/source-copies.json)，源码归属不变。本页 11 阶段的结果只对应 09ae540。
+
 正式验收仍须在批准的分发包和目标网络上复验。再次出现观察超期时保留 `timing.txt` 与 Player 日志，若独立对照稳定且仅 Transport 重复失败，再沿 Send、原生完成、主线程回调和释放逐步定位。三包仍为 R3，授权、签署及 GGUI 实体输入状态不变。
