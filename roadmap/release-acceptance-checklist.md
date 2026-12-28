@@ -4,6 +4,16 @@
 
 本清单可按包复制为候选发布记录。首发范围和现有证据见[发布路线图](stable-release-roadmap.md)。勾选项表示已有可定位证据；正式放行以**同一候选的记录和发布组合**为准。记录超出承诺范围的平台或功能时，填写「不适用」并说明原因。
 
+## Demo 商城图标批次与取消清理
+
+2026-12-28 · [Demo 41fa7ff 验收记录](demo-shop-verification.md) · [两轮证据](evidence/demo-shop-ci.json) · [远端 Unity CI](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52310390281/attempts/2)
+
+- [x] Editor 269/269、Windows Player 268/268。每端商城 19/19，含 8 项 CsAsync 批次断言，各出现一次。
+- [x] 首轮 Editor 冒烟触发总时限。同一提交重跑后，两端均完成旧版 PackageSystem 的失败重试与文件保护检查，桌面 11/11、D3D11、7 项 Player 专项、Editor 导入恢复及 Android ARM64 IL2CPP 构建检查通过。
+- [x] 回读成功轮次的报告归档并核对 11 份 JSON。
+
+本轮使用已安装的 CsAsync，未执行 Android 真机和 GGUI 实体键鼠验收。
+
 ## Demo 下载失败与 Editor 导入恢复
 
 2026-12-28 · [Demo 58e01da 验收记录](demo-download-import-verification.md) · [逐项证据](evidence/demo-download-import.json)

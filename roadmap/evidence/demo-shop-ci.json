@@ -1,0 +1,252 @@
+{
+  "run": {
+    "id": 52310390281,
+    "event": "push",
+    "head_branch": "main",
+    "head_sha": "41fa7ffe3a9de27b4f7af95ea73a144423e45221",
+    "run_attempt": 2,
+    "conclusion": "success",
+    "run_started_at": "2026-12-28T14:52:11Z",
+    "updated_at": "2026-12-28T15:19:20Z"
+  },
+  "jobs": [
+    {
+      "id": 161810475754,
+      "name": "Unity Regression",
+      "conclusion": "success",
+      "started_at": "2026-12-28T14:53:05Z",
+      "completed_at": "2026-12-28T15:19:19Z"
+    },
+    {
+      "id": 161810478184,
+      "name": "Validate Unity CI Contract",
+      "conclusion": "success",
+      "started_at": "2026-12-28T14:19:54Z",
+      "completed_at": "2026-12-28T14:20:20Z"
+    }
+  ],
+  "artifact": {
+    "id": 18062655833,
+    "name": "unity-regression-41fa7ffe3a9de27b4f7af95ea73a144423e45221",
+    "size_in_bytes": 64264,
+    "digest": "sha256:6c4910a10278333b1fa70988ce908836252aaba946bf6066d613d3e70f2ef84c",
+    "expires_at": "2027-01-11T15:19:04Z"
+  },
+  "unity": "6000.7.0f1",
+  "dependencies": {
+    "lockSHA256": "c838516eae9cacbc7167c998138e1a826252335fa7c3e980ab056258dfb79b1d",
+    "contractSHA256": "7f816a9e5181f24d0063f3cb7dd41a632b35cf5f7d59f2a76bd539846be3b93c",
+    "entries": 85,
+    "git": 26,
+    "shopPackages": {
+      "com.gonglei.csasync": {
+        "tag": "unity-v0.1.0-preview.1",
+        "revision": "ea1a65365a822fab68c40e3d864da93a4cb1dd8a"
+      },
+      "com.gonglei.ggframework.ggdata.config": {
+        "tag": "config-v0.1.0-preview.1",
+        "revision": "594e914e028749bb8a80cf11234a88ebeee1644b"
+      },
+      "com.gonglei.ggframework.ggresource.groups": {
+        "tag": "groups-v0.1.0-preview.5",
+        "revision": "0265c13c0452558528062a124bb1bd9d6a4c137c"
+      }
+    }
+  },
+  "stages": {
+    "sample-bundles": "passed",
+    "core-editmode": [
+      326,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "optional-audio-playmode": [
+      15
+    ],
+    "editor-smoke": [
+      269
+    ],
+    "editor-lifecycle": [
+      44,
+      44,
+      44,
+      3
+    ],
+    "editor-startup": [
+      97
+    ],
+    "windows-player-build": "passed",
+    "player-smoke": [
+      268
+    ],
+    "player-ugui": [
+      14
+    ],
+    "player-lifecycle": [
+      44
+    ],
+    "player-startup": [
+      97
+    ]
+  },
+  "shopAssertionsPerHost": [
+    "PASS: Groups pending shop subscriptions are not holds",
+    "PASS: Config reads typed shop rows and forward references",
+    "PASS: Config owns loaded shop icons",
+    "PASS: Config swaps the entire catalog immediately",
+    "PASS: Config preserves V2 and icons on Duplicate",
+    "PASS: Config preserves V2 and icons on Missing",
+    "PASS: Config preserves V2 and icons on Broken",
+    "PASS: Config ignores old icons across rapid swaps",
+    "PASS: Config closes pending shop without late writes",
+    "PASS: Groups reopened shop owns only current icons",
+    "PASS: Config releases icons on page exit and reopen",
+    "PASS: Shop batch holds two pending reads and queues six",
+    "PASS: Shop batch uses CsAsync for limited icon dispatch",
+    "PASS: Shop batch continues after a missing icon without a phantom hold",
+    "PASS: Shop batch retry releases the old copies and owns all eight icons",
+    "PASS: Shop batch serial mode peaks at one",
+    "PASS: Shop batch four slots complete with independent icon holds",
+    "PASS: Shop batch cancellation stops queued work and releases partial results",
+    "PASS: Shop batch exit isolates late callbacks from the reopened catalog"
+  ],
+  "rawEvidence": {
+    "editor": {
+      "logSha256": "1641afa91cc4d778e66770449cf27d0d102913f83384616c2b2230214807104b",
+      "reportSha256": "05bf1bf33f7e13bef501daed712827351907000d128fee80fc67a7ec2707e2db",
+      "shopPassLines": [
+        1234,
+        1248,
+        1262,
+        1276,
+        1290,
+        1304,
+        1318,
+        1332,
+        1346,
+        1360,
+        1374,
+        1388,
+        1402,
+        1416,
+        1430,
+        1444,
+        1458,
+        1472,
+        1486
+      ],
+      "legacyPackage": {
+        "afterCancelLine": 3283,
+        "http404Lines": [
+          3502,
+          3515,
+          3528,
+          3541
+        ],
+        "failurePassLine": 3554
+      }
+    },
+    "player": {
+      "logSha256": "6c0274a2fffdec235dbfcc8d3b4f7edcf183bfd7aac0259d52eb1e81886fe486",
+      "reportSha256": "329e5d8fe4914aa4d6b1057a31ed09999b86628fd2e1652a00a6661e5f599be9",
+      "shopPassLines": [
+        371,
+        385,
+        399,
+        413,
+        427,
+        441,
+        455,
+        469,
+        483,
+        497,
+        511,
+        525,
+        539,
+        553,
+        567,
+        581,
+        595,
+        609,
+        623
+      ],
+      "legacyPackage": {
+        "afterCancelLine": 2400,
+        "http404Lines": [
+          2619,
+          2632,
+          2645,
+          2658
+        ],
+        "failurePassLine": 2671
+      }
+    }
+  },
+  "importRecovery": {
+    "run": "c5006975512b4e0a8fa8880755c75d2e",
+    "writes": 2,
+    "restores": 1,
+    "cleaned": true
+  },
+  "android": {
+    "abi": "arm64-v8a",
+    "backend": "IL2CPP",
+    "bytes": 44232037,
+    "apkSha256": "acbea98d1bd22b62938a2647e423ed0677082be6a96e3e02846bd4a42e78e5a1",
+    "fixtureCount": 96,
+    "signatureVerified": true,
+    "toluaSha256": "1006b49397102183294ca0cb07f3f30c2ca9f1357062e707897e656e88861537",
+    "rewardGuardSha256": "8aecc8daf48a004e61314d7cf53e46c5ccbe4ebbcb60e0a4d99f186c3d5dbf68"
+  },
+  "deviceRun": "NotRun",
+  "reportSHA256": {
+    "android.json": "3aeeded61a178aa2ccbac9ad80eebd327cd95d2aefc2dd5b9247364c445bbe3a",
+    "audio.json": "1f467884fcec7711a691b231adf16be864716889bfa4ee5e42ab9f1d85eb60a3",
+    "import.json": "8d467fc92cd971cb9f220683d77de0d2c9eb56d9a6776755e96fde4cd125404c",
+    "leases.json": "ed86386872e4c14a97ddbdceec66a853467e1d43b4c4152a63cc38e3b9f6ab03",
+    "lifecycle.json": "fae0ec5c85d22c345a1655ce91d08d00c32d095719cac73a0db3669b942534a7",
+    "middleware.json": "7610a58d395cff375588ca2c6c7806c4976203ad9ad7e0e35974fce102a4b26b",
+    "motion.json": "8ed6e26482c383949a12250532f099ade9e24dc63a5825c512fc6fe0d6c5346a",
+    "performance.json": "4dea1f0a0584ff404a7552c19129acb2c08f66daac171858f177084757231a9c",
+    "pursuit.json": "e7aca4e4630b4a7ed2090c8685d1796024e8147c45d539712cf35168799c2466",
+    "results.json": "45554b690257c8fecee336226211727c96748d83bfa28d4f4e45a2b3c03157c0",
+    "settlement.json": "413ab895f6c911c677dcfde9aa409d28b5a5e30cad9a2795e5720bc87d35e6e0"
+  },
+  "firstAttempt": {
+    "attempt": 1,
+    "job": 161791119150,
+    "artifactId": 18059482326,
+    "archiveSHA256": "3c41f9e9bef70ee4c4257aa2fa50915b7485105dd6667f6468bf1fc06fcb3290",
+    "conclusion": "failure",
+    "stage": "editor-smoke",
+    "exitCode": 1,
+    "startedUtc": "2026-12-28T14:47:41.2731350+00:00",
+    "logSHA256": "96fd44b5eeaa1000aae0eca905bcd262e68088400c731d20f6e20f8b58bd7007",
+    "loggedPasses": 105,
+    "shopBatchPasses": 8,
+    "lastPass": "[Showcase smoke] PASS: Legacy PackageSystem cancels a partial transfer and preserves the installed cache",
+    "retry404Line": 3501,
+    "watchdogLine": 3514,
+    "watchdog": "Smoke watchdog timeout (100s plus observed hot update progress)."
+  },
+  "androidImport": {
+    "package": "com.gonglei.ggframework.ggclient.recovery",
+    "version": "0.1.0-preview.3",
+    "commit": "284b9b17d03226c0cd9bedf2b5a51b06eb379ca0",
+    "matchedTrackedFiles": 19,
+    "matchedGitDescriptors": 26,
+    "importExitCodes": [
+      1,
+      0
+    ],
+    "gitError": "Recv failure: Connection was reset",
+    "upmErrorLogSHA256": "2be0ae7dc925271fc2c063ac93e31a9443f7fcce979be48156c5d66e8eef54e5",
+    "importLogSHA256": [
+      "ae5eec0754bbfed38947f9714133233f3b5718d33bd03f51e0f7438877709d43",
+      "ab28cf737084a9c27a38805ac9ec89c0947a9d421f956040db9a734fe6c5b3fe"
+    ]
+  }
+}
