@@ -1,0 +1,189 @@
+{
+  "run": {
+    "id": 52299077021,
+    "event": "push",
+    "head_branch": "main",
+    "head_sha": "58e01da9bf55a6bc45e460049ed781680bce1b38",
+    "run_attempt": 1,
+    "conclusion": "success",
+    "run_started_at": "2026-12-28T12:53:31Z",
+    "updated_at": "2026-12-28T14:19:32Z"
+  },
+  "jobs": [
+    {
+      "id": 161766220608,
+      "name": "Validate Unity CI Contract",
+      "conclusion": "success",
+      "started_at": "2026-12-28T13:38:01Z",
+      "completed_at": "2026-12-28T13:38:22Z"
+    },
+    {
+      "id": 161766474648,
+      "name": "Unity Regression",
+      "conclusion": "success",
+      "started_at": "2026-12-28T13:46:39Z",
+      "completed_at": "2026-12-28T14:19:31Z"
+    }
+  ],
+  "artifact": {
+    "id": 18055949728,
+    "name": "unity-regression-58e01da9bf55a6bc45e460049ed781680bce1b38",
+    "size_in_bytes": 62929,
+    "digest": "sha256:78ad3eae5f3e764b163edf30a8a00432684de248e8af07ef9b528ce8f81082b3",
+    "expires_at": "2027-01-11T14:19:17Z"
+  },
+  "revision": "58e01da9bf55a6bc45e460049ed781680bce1b38",
+  "unity": "6000.7.0f1",
+  "stages": {
+    "sample-bundles": "passed",
+    "core-editmode": [
+      326,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "optional-audio-playmode": [
+      15
+    ],
+    "editor-smoke": [
+      261
+    ],
+    "editor-lifecycle": [
+      44,
+      44,
+      44,
+      3
+    ],
+    "editor-startup": [
+      97
+    ],
+    "windows-player-build": "passed",
+    "player-smoke": [
+      260
+    ],
+    "player-ugui": [
+      14
+    ],
+    "player-lifecycle": [
+      44
+    ],
+    "player-startup": [
+      97
+    ]
+  },
+  "downloadAssertionsPerHost": 8,
+  "importRecovery": {
+    "run": "57de5338dd574d18bb828b0f9493daef",
+    "unity": "6000.7.0f1",
+    "folderGuid": "dae1f0a7d6ba9c642aed9f3ade64a94a",
+    "rejectedWidth": 8,
+    "rejectedHeight": 4,
+    "writes": 2,
+    "restores": 1,
+    "cleaned": true,
+    "samples": [
+      {
+        "stage": "original",
+        "guid": "053ea4f5d43e8b9478d4b1e63f76f9e4",
+        "sha256": "d0c71ce843d27eb5e3c629e45f1e9ba52ac6c9ef18e9643445b874c9c9340c9a",
+        "pixel": "FF0000FF",
+        "width": 4,
+        "height": 4,
+        "linked": true
+      },
+      {
+        "stage": "rejected",
+        "guid": "053ea4f5d43e8b9478d4b1e63f76f9e4",
+        "sha256": "d0c71ce843d27eb5e3c629e45f1e9ba52ac6c9ef18e9643445b874c9c9340c9a",
+        "pixel": "FF0000FF",
+        "width": 4,
+        "height": 4,
+        "linked": true
+      },
+      {
+        "stage": "replaced",
+        "guid": "053ea4f5d43e8b9478d4b1e63f76f9e4",
+        "sha256": "d288ef5f9ae448f26382891a71fc3c17922d8b3c19dad0288338da45dee526b9",
+        "pixel": "00FF00FF",
+        "width": 4,
+        "height": 4,
+        "linked": true
+      },
+      {
+        "stage": "restored",
+        "guid": "053ea4f5d43e8b9478d4b1e63f76f9e4",
+        "sha256": "d0c71ce843d27eb5e3c629e45f1e9ba52ac6c9ef18e9643445b874c9c9340c9a",
+        "pixel": "FF0000FF",
+        "width": 4,
+        "height": 4,
+        "linked": true
+      },
+      {
+        "stage": "reopened",
+        "guid": "053ea4f5d43e8b9478d4b1e63f76f9e4",
+        "sha256": "d0c71ce843d27eb5e3c629e45f1e9ba52ac6c9ef18e9643445b874c9c9340c9a",
+        "pixel": "FF0000FF",
+        "width": 4,
+        "height": 4,
+        "linked": true
+      },
+      {
+        "stage": "published",
+        "guid": "053ea4f5d43e8b9478d4b1e63f76f9e4",
+        "sha256": "d288ef5f9ae448f26382891a71fc3c17922d8b3c19dad0288338da45dee526b9",
+        "pixel": "00FF00FF",
+        "width": 4,
+        "height": 4,
+        "linked": true
+      }
+    ],
+    "revision": "58e01da9bf55a6bc45e460049ed781680bce1b38",
+    "startedUtc": "2026-12-28T14:09:06.728063+00:00",
+    "finishedUtc": "2026-12-28T14:10:40.938122+00:00"
+  },
+  "android": {
+    "abi": "arm64-v8a",
+    "backend": "IL2CPP",
+    "bytes": 44208343,
+    "apkSha256": "c71b62925c964737962cd60ac9594739914fe7d01ac474f3425a21df7219679c",
+    "fixtureCount": 96,
+    "signatureVerified": true,
+    "toluaSha256": "1006b49397102183294ca0cb07f3f30c2ca9f1357062e707897e656e88861537",
+    "rewardGuardSha256": "8aecc8daf48a004e61314d7cf53e46c5ccbe4ebbcb60e0a4d99f186c3d5dbf68"
+  },
+  "deviceRun": "NotRun",
+  "reportSHA256": {
+    "android.json": "bf64cdfcfda98ddb5ab277e59835e84c5d5386839014a266dde76baadb0e581b",
+    "audio.json": "789434e7a609ec10992898a4c830e0b7e89cbef6d7996d19d9a2a6279bfb8ad1",
+    "import.json": "a1a46cac8f1bfa02da87acd2d53c756b6385fef18c777695bb7e92cd14070388",
+    "leases.json": "0b7a3b8fb0713849f11a7bf632431615c58da6dde89f8e4f8f3017e4236ca15d",
+    "lifecycle.json": "1dea414dba09229d005610a72a040911d8d91dac3081f57c0785d402a48a13c5",
+    "middleware.json": "efdeb61445e52760297e1162185a6e34c00cf5d76b6a5c6f716cbfc4d51b1c1c",
+    "motion.json": "e3999e95a08cc925cb68868bb1516ca7782271cf2312c4383a0261a9d18e18d6",
+    "performance.json": "7c0e078ab3b51f0bf85b52501cb215fcbf7ae099a21c4a5da7890df8fbbcb161",
+    "pursuit.json": "53d431969d7bf37b09b588ffd1d20419ada95c53856163d5095bab7ddc72f7fd",
+    "results.json": "73dc52dd50f195cb70d61cd33dd3b87a17b5849c9f163284c6e702c1f62f67f4",
+    "settlement.json": "8f441be94ab2e14b842ab3669afc1f5e15b559034ae0d83c40a0b46a1253bcab"
+  },
+  "downloadTrace": {
+    "editor": {
+      "priorPassLine": 2109,
+      "protocolErrorLine": 2123,
+      "cleanupPassLine": 2136,
+      "httpStatus": 404,
+      "logSha256": "688578648991f439cde3ae081f57a04290f809372a536eb47119522633804d1b",
+      "reportSha256": "a527cee28987077b3c1b9b165c5c0d3755c112657d080ff0a4010a812f714afb"
+    },
+    "player": {
+      "priorPassLine": 1228,
+      "protocolErrorLine": 1242,
+      "cleanupPassLine": 1255,
+      "httpStatus": 404,
+      "logSha256": "199cb89712e5f8d47c53d9a4976c8f5cea4566af94248e3e8901fe9e27d1d63e",
+      "reportSha256": "bcb75e7bdb09e8223070bad2650cd540e1a5c931a83d8d3a09def5acd642367c"
+    }
+  },
+  "packageLockGitSHA256": "c838516eae9cacbc7167c998138e1a826252335fa7c3e980ab056258dfb79b1d"
+}
