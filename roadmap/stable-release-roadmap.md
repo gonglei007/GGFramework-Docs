@@ -16,7 +16,7 @@
 
 [稳定性演练的 Demo 锁](https://github.com/gonglei007/GGFramework-Demo/blob/2f7206ed1f9b4910c24d08a093508dea06e01c24/unity_project/Packages/packages-lock.json)对应 `2f7206e`。[稳定性演练](startup-stability-verification.md)七轮共通过 77 个阶段，25 包安装快照相同。演练切换的是 Demo 提交，三包仍为上表预览版本。正式三包的安装与回退证据待补。
 
-[签前复验](r4-preparation-verification.md)使用 Core 1.0.0-pre.2 和另两包 1.0.0-pre.1。随包说明和变更记录已补，独立宿主、两条下游测试线和升级后 Demo 11 阶段通过。Demo 09ae540 沿用同一依赖锁追加 Player 渠道会话隔离验证通过。[公网 HTTPS 时序复验](transport-https-verification.md)最终 8/8，保留此前超时与连接重置。正式验收继续核对目标网络。最终批准文件会改变归档摘要，以下正式验证仍须执行。
+[签前复验](r4-preparation-verification.md)使用 Core 1.0.0-pre.2 和另两包 1.0.0-pre.1。随包说明和变更记录已补，独立宿主、两条下游测试线和升级后 Demo 11 阶段通过。Demo 09ae540 沿用同一依赖锁追加 Player 渠道会话隔离验证通过。[公网 HTTPS 时序复验](transport-https-verification.md)最终 8/8，保留此前超时与连接重置。后续[15 秒观察超期复验](transport-observer-verification.md)改用 Transport 1.0.0-pre.2，完成通知兜底、独立迁移、Demo 70c0c9a 组合通过。新旧包公网合计 24/75，观察超期 0/75，正式验收继续核对目标网络。最终批准文件会改变归档摘要，以下正式验证仍须执行。
 
 ## 分阶段路线
 

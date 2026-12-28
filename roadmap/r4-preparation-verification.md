@@ -1,5 +1,7 @@
 # 首批三包 R4 签前复验
 
+> 后续验证见[15 秒观察超期复验](transport-observer-verification.md)。Transport pre.2 修复已完成请求在通知缺失时持续挂起的问题。历史样本无法追溯定因，本页保留 pre.1 的实测结果。
+
 2026-12-28 · **技术演练通过，外部 HTTPS 有重试。三包仍为 R3（60%）。** 本轮只生成本地演练包。未加入未经确认的许可或署名，未修改预览标签、正式版本号、下游清单或 Demo 主线锁，未公开分发。
 
 [11 项决策及签署栏](first-wave-r4-signoff.md) · [正式验收清单](release-acceptance-checklist.md#首批剩余放行项) · [剩余任务](project-milestone-backlog.md#首批三个包) · [逐文件清单、锁与报告摘要](evidence/r4-preparation/results.json)

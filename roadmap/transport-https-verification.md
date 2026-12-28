@@ -1,5 +1,7 @@
 # GGNetwork Transport 公网 HTTPS 超时复验
 
+> 后续验证见[15 秒观察超期复验](transport-observer-verification.md)。Transport pre.2 修复已完成请求在通知缺失时持续挂起的问题。历史样本无法追溯定因，本页保留 pre.1 的实测结果。
+
 2026-12-28 · **最终两条 Unity 线 × 两站点 × 两轮均通过。外部链路稳定性仍待跟踪。** 这轮把异常定位到连接建立阶段，并修正验收程序的归因和留证方式。未发现需要修改 Transport 运行时的证据。原始五次失败中有一次仍无法判定底层原因。
 
 [原始五次失败](r4-preparation-verification.md#https-失败记录) · [逐轮数据和日志摘要](evidence/transport-https-timing.json) · [验收程序与复现命令](https://github.com/gonglei007/GGFramework-GGNetwork/tree/91d17301417432ebae8d5bf5d1733118ada7edc7/Tests~/TransportAcceptance) · [发布门槛](release-acceptance-checklist.md#首批剩余放行项)
