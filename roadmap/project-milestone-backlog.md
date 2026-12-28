@@ -41,7 +41,7 @@
 
 ## 首批三个包
 
-2026-12-28 · [HTTP 503 重试验收](http-retry-verification.md)已覆盖延迟、断连、并发与回退。继续跟踪热更新登录、构建时文件替换和大厅清理失败，保留首次失败记录与同提交复跑结果。
+2026-12-28 · [HTTP 503 重试验收](http-retry-verification.md)已覆盖延迟、断连、并发与回退。[后续三项稳定性复验](startup-stability-verification.md)已通过。下一步按[剩余放行项](release-acceptance-checklist.md#首批剩余放行项)推进。并发导入和进程退出仍需跟踪。
 
 2026-12-27 · [发布前稳定性复验](stability-verification.md)已覆盖机械盘启动、旧版退出确认、含音频的 Demo 组合与回退。首批仍需完成 [R4 签核单](first-wave-r4-signoff.md) 和 [正式分发复验](stability-verification.md#剩余放行项)。后续使用当前 11 阶段及相应 Player 专项，保留早期九阶段记录的原始范围。
 

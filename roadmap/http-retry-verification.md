@@ -67,5 +67,5 @@ Windows x64、Unity 6000.7.0f1，工程位于机械盘。每轮使用真实 Unit
 - 早期对照 `8c17451` 在并发负载下先后遇到 Player 热更新第 107 项后等待超时、Editor 下载 v3 Bundle 超时。原版从头复跑通过 11 阶段与 D3D11。另一次诊断构建停在文件替换，重新构建后才开始计数。
 - 本轮首次升级通过 Editor HTTP 检查后，Editor 启动测试的大厅释放后清理断言失败。同一日志另有 Unity 搜索索引越界，未能证明因果。保留失败报告，验收从头复跑，未放宽清理条件。复跑与再升级时该断言均通过。
 - 回退初次在热更新登录阶段出现 Curl 56 和 `Missing held login`，尚未执行到 503。第二次在 `ReleasePublisher.ReplaceCurrent` 替换文件时失败，未生成 Player。第三次从第一阶段重新执行通过。两份失败记录均未算入通过数。
-- 回退会恢复旧的 1.5 秒读取限制及误报行为。保留[四个请求分片及截断测试](https://github.com/gonglei007/GGFramework-Demo/blob/ff560df02e93429ef3ce6c1fc6db61d9af1e85c7/unity_project/Assets/FrameworkShowcase/Tests/Editor/ShowcaseHttpTests.cs)，后续若有失败，先区分接入前耗时、读写错误与客户端回调。继续跟踪热更新和大厅清理的偶发失败。
+- 回退会恢复旧的 1.5 秒读取限制及误报行为。保留[四个请求分片及截断测试](https://github.com/gonglei007/GGFramework-Demo/blob/ff560df02e93429ef3ce6c1fc6db61d9af1e85c7/unity_project/Assets/FrameworkShowcase/Tests/Editor/ShowcaseHttpTests.cs)，后续若有失败，先区分接入前耗时、读写错误与客户端回调。[后续登录、替换与清理复验](startup-stability-verification.md)已记录受控故障与升级回退。
 - 本轮不改变首批包正式发布准备度。[剩余放行项](stability-verification.md#剩余放行项)包括 R4 签核、GGUI 实体键鼠及 R5 公开分发复验。Android 真机与真实渠道 SDK 证据另列。
