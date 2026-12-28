@@ -47,11 +47,13 @@
 
 ### P0 可直接推进
 
-| 任务 | 验收条件 |
+[签前复验已完成](r4-preparation-verification.md)。对照 [Demo 预览锁](https://github.com/gonglei007/GGFramework-Demo/blob/2f7206ed1f9b4910c24d08a093508dea06e01c24/unity_project/Packages/packages-lock.json) 的 7bb636f、87067bb、12fa7c7，分别由 f56685f、a4f939a、74a885e 重建本地演练包。下列结果仅适用于本轮摘要。
+
+| 已完成 | 复验结果与仍需跟进的风险 |
 | --- | --- |
-| 建立逐包对照 | 按主线和实际导出分别记录来源。Core preview.3（7bb636f）核 19 个类型，Transport preview.6（87067bb）核 8 个类型，UGUI/TMP preview.6（12fa7c7）从 40 个可见类型核对稳定接入面。按签核单列明变化和迁移方式。 |
-| 补齐归档准备 | 按包整理权利来源、文件白名单、许可及声明位置。Transport 和 GGUI 导出补 CHANGELOG，GGUI 安装示例清除过期 preview.5 引用。等待授权后再加入许可正文。 |
-| 准备回退与专项 | 保存 [Demo 预览锁](https://github.com/gonglei007/GGFramework-Demo/blob/2f7206ed1f9b4910c24d08a093508dea06e01c24/unity_project/Packages/packages-lock.json)，区分旧宿主迁移和当前组合回退。备齐 GGResource Loading 独立宿主、两条 HTTP 路径、历史 Prefab 和实体输入验收场景。继续记录并发导入与子进程退出异常。 |
+| 随包文件和 API | 177 个文件、三份 SHA-256 和 19 / 8 / 40 个类型已核对。CHANGELOG 与安装说明已补。保留 GGUI 旧全局入口迁移要求。批准后补许可、声明和正式入口。 |
+| 独立宿主和下游 | 三包干净安装、旧版迁移及回退通过，独立下游含 Loading 和分段传输，63/63、78/78。公网 HTTPS 5 次超时后复测通过，正式验收保留首败及重测证据。 |
+| 隔离 Demo | 三包首次升级 11/11、D3D11 及六项专项通过，回退与再升级核对 84 条依赖。09ae540 追加 Player 渠道专项已通过。最终包仍需四轮完整回归，继续跟踪冷导入、并发与子进程退出。 |
 
 ### P0 需你确认或协调
 

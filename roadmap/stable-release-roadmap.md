@@ -8,13 +8,15 @@
 
 | 顺序及拟用正式标签 | 当前代码和 Demo 预览锁 | 拟承诺的接口与待补证据 |
 | --- | --- | --- |
-| 1 · Core · `v1.0.0` | 主线 `d955b31` 与 `0.4.0-preview.3`（`7bb636f`）的 Runtime、Tests 一致。 | [19 个公开类型](first-wave-r4-signoff.md#core-100)。保留基础运行时、代次、预算、队列和 GZip。补 0.3.0 独立迁移、当前组合回退和 Demo 外的 Loading 消费验证。 |
-| 2 · Transport · `transport-v1.0.0` | 主线 `f7ac625`，导出 `0.1.0-preview.6`（`87067bb`）。 | [8 个公开类型](first-wave-r4-signoff.md#ggnetwork-transport-100)。原六类加 RangeTransport、TransferFailure。验证两条 HTTP 路径和 GGHotUpdate 分段传输。preview.5 仅作旧宿主迁移。 |
-| 3 · UGUI/TMP · `ugui-v1.0.0` | 主线 `3f86e93`，导出 `0.1.0-preview.6`（`12fa7c7`）。 | [40 个可见类型中的约定接入面](first-wave-r4-signoff.md#ggui-uguitmp-100)。显式 UIHost、窗口租约、页面、覆盖层及绑定。复验 preview.4 和 preview.6 Prefab、多宿主、模态焦点与实体输入。 |
+| 1 · Core · `v1.0.0` | 主线 `f56685f` 与 `0.4.0-preview.3`（`7bb636f`）的 Runtime 一致，测试已适配 2021.3。 | [19 个公开类型](first-wave-r4-signoff.md#core-100)。保留基础运行时、代次、预算、队列和 GZip。最终包复验 0.3.0 独立迁移、当前组合回退和 Demo 外的 Loading 消费验证。 |
+| 2 · Transport · `transport-v1.0.0` | 主线 `a4f939a`，Demo 锁 `0.1.0-preview.6`（`87067bb`）。 | [8 个公开类型](first-wave-r4-signoff.md#ggnetwork-transport-100)。原六类加 RangeTransport、TransferFailure。验证两条 HTTP 路径和 GGHotUpdate 分段传输。preview.5 仅作旧宿主迁移。 |
+| 3 · UGUI/TMP · `ugui-v1.0.0` | 主线 `74a885e`，Demo 锁 `0.1.0-preview.6`（`12fa7c7`）。 | [40 个可见类型中的约定接入面](first-wave-r4-signoff.md#ggui-uguitmp-100)。显式 UIHost、窗口租约、页面、覆盖层及绑定。复验 preview.4 和 preview.6 Prefab、多宿主、模态焦点与实体输入。 |
 
 [2026-12-09 原路线图与历史基线](https://github.com/gonglei007/GGFramework-Docs/blob/b92ee3d3401b0165cafeac4831717df760fa9282/roadmap/stable-release-roadmap.md)和 [12 月 11 日 P0](first-wave-p0-recheck.md)保留当时的安装、旧版标签与九阶段证据。三份本地 1.0.0 归档缺随包许可，Transport 和 UGUI/TMP 还分别基于 preview.5、preview.4，必须重新出包。
 
-[最新 Demo 锁](https://github.com/gonglei007/GGFramework-Demo/blob/2f7206ed1f9b4910c24d08a093508dea06e01c24/unity_project/Packages/packages-lock.json)对应 `2f7206e`。[稳定性演练](startup-stability-verification.md)七轮共通过 77 个阶段，25 包安装快照相同。演练切换的是 Demo 提交，三包仍为上表预览版本。正式三包的安装与回退证据待补。
+[稳定性演练的 Demo 锁](https://github.com/gonglei007/GGFramework-Demo/blob/2f7206ed1f9b4910c24d08a093508dea06e01c24/unity_project/Packages/packages-lock.json)对应 `2f7206e`。[稳定性演练](startup-stability-verification.md)七轮共通过 77 个阶段，25 包安装快照相同。演练切换的是 Demo 提交，三包仍为上表预览版本。正式三包的安装与回退证据待补。
+
+[签前复验](r4-preparation-verification.md)使用 Core 1.0.0-pre.2 和另两包 1.0.0-pre.1。随包说明和变更记录已补，独立宿主、两条下游测试线和升级后 Demo 11 阶段通过。Demo 09ae540 沿用同一依赖锁追加 Player 渠道会话隔离验证通过。公网 HTTPS 有 5 次超时，重试通过。最终批准文件会改变归档摘要，以下正式验证仍须执行。
 
 ## 分阶段路线
 

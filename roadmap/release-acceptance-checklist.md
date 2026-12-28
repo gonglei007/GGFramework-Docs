@@ -24,7 +24,20 @@
 - [x] [框架 27 包清单](../architecture/framework-architecture.json)与宿主安装范围已区分。HttpDNS 与 Auth GGNetwork 都依赖 Transport preview.6。Channels → Session → Core，Session 声明 Core 0.4.0-preview.3。
 - [x] 核对[建议承诺与可见 API](first-wave-r4-signoff.md#c2-首发-api-与支持范围)。12 月早期的 RC、九阶段及本地 1.0.0 验收只覆盖当时的归档，以下事项需要最终分发物的新证据。
 
+### R4 签前技术准备
+
+2026-12-28 · [完整记录](r4-preparation-verification.md) · [归档与报告摘要](evidence/r4-preparation/results.json)。本节只勾选本地演练结果。
+
+- [x] 从 f56685f、a4f939a、74a885e 重建演练包，核对 74 / 24 / 79 个文件、元数据、依赖和三份 SHA-256。补随包说明和变更记录。授权文件待确认。
+- [x] 反射对照早期 RC。Core 19 类不变，Transport 8 类含两个新增类型，GGUI 40 类移除 LegacyDefault，已记录显式 UIHost 迁移。
+- [x] Core 三条线各 115/115，Transport、GGUI 两条线各完成独立安装和旧版升级回退。三包干净安装 Player 各线均有两轮通过。保留[五次 HTTPS 超时](r4-preparation-verification.md#https-失败记录)。
+- [x] 下游 63/63、78/78，含 Loading 和 RangeTransport。另测 UIHost 初始化、重试与释放，各线 4/4。Demo 自动化覆盖 D1–D3 的消费路径。
+- [x] 隔离 Demo 首次升级 11/11、D3D11 和六项专项通过。预览起点、回退及再升级验证导入与锁。实体键鼠未执行。
+- [x] [Demo 09ae540 追加复验](r4-preparation-verification.md#追加验证渠道会话隔离)沿用演练锁重建 Player，D3D11、原六项及渠道初始化和登录中断专项通过。正式演练时同步保留渠道报告。
+
 ### R4 逐包验收与签署
+
+以下按最终批准的 1.0.0 归档重新核验，签前演练不抵扣正式验收项。
 
 - [ ] **L1–L3**　分别登记权利人、版权行、贡献及再分发凭据。MIT 待确认。核对批准的 LICENSE.md、清单 license、第三方声明、README、CHANGELOG 与实际随包文件。
 - [ ] **A1–A3**　维护人逐包确认稳定成员、迁移边界与支持矩阵。建议 Windows 编辑器和 x64 Mono Player 覆盖 Unity 6000.3.13f1、6000.7.0f1，Core 另测 2021.3.45f1。

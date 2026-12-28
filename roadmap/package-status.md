@@ -112,9 +112,9 @@ Demo 的清单版本与公开预览版相同，但 `1d0365a` 还包含[单个租
 
 ## 首批候选
 
-**2026-12-28 · R3（60%）。** [早期本地 1.0.0 归档](first-wave-1.0.0-distribution-verification.md)已通过当时的九阶段测试。[最新 Demo](startup-stability-verification.md)锁定 Core 0.4.0-preview.3、Transport 与 UGUI/TMP 0.1.0-preview.6。正式包仍需按[修订路线图](stable-release-roadmap.md)重新构建和验收。建议 Core → Transport → UGUI/TMP 逐包放行，授权、API、支持范围与签署均待确认，GGUI 实体键鼠待验。
+**2026-12-28 · R3（60%）。** [早期本地 1.0.0 归档](first-wave-1.0.0-distribution-verification.md)已通过当时的九阶段测试。[稳定性演练 Demo](startup-stability-verification.md)锁定 Core 0.4.0-preview.3、Transport 与 UGUI/TMP 0.1.0-preview.6。正式包仍需按[修订路线图](stable-release-roadmap.md)重新构建和验收。建议 Core → Transport → UGUI/TMP 逐包放行，授权、API、支持范围与签署均待确认，GGUI 实体键鼠待验。
 
-[Core 验收](core-rc2-verification.md) · [Transport 验收](transport-rc1-verification.md) · [UGUI/TMP 验收](ugui-rc1-verification.md) · [放行签核单](first-wave-r4-signoff.md)
+[签前复验](r4-preparation-verification.md) · [Core 验收](core-rc2-verification.md) · [Transport 验收](transport-rc1-verification.md) · [UGUI/TMP 验收](ugui-rc1-verification.md) · [放行签核单](first-wave-r4-signoff.md)
 
 ## 维护说明
 

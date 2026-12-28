@@ -17,11 +17,11 @@ static class Inventory
     record Export(string Script, string Hash, string Root, Func<string,bool> Include);
     static readonly Dictionary<string, Export> Exports = new()
     {
-        ["GGFramework.GGNetwork.Runtime"] = new("transport", "20465b4eda5f4add50196b5a5b9870b393dd9c57",
+        ["GGFramework.GGNetwork.Runtime"] = new("transport", "ace37319e9095508ca51ca78c3c3d77213a7c2a5",
             Network + "HTTP/", path => path == "HttpRequestDriver.cs" || Regex.IsMatch(path, "^Raw/[^/]+[.]cs$")),
         ["GGFramework.GGNetwork.HttpDns"] = new("httpdns", "7ddcd0f1aa3980bc5b90167cb6caa969605b430d",
             Network + "HTTPDNS/Runtime/", path => path is "HttpDnsResolver.cs" or "RawHttpDnsProvider.cs"),
-        ["GGFramework.GGUI.Runtime"] = new("hosted", "74966d5dbc0c905668a6b25f99f8b1112cdc0482", UI,
+        ["GGFramework.GGUI.Runtime"] = new("hosted", "edbe64c34bd99299d243630034dc516bb31e3e33", UI,
             path => path.StartsWith("Abstraction/", StringComparison.Ordinal) || path.StartsWith("Hosting/", StringComparison.Ordinal) || path.StartsWith("Implementation/UGUI/", StringComparison.Ordinal)
                 || path is "UIBase.cs" or "UIComponent.cs" or "UIDialog.cs" or "UILoading.cs" or "UIPage.cs"
                     or "UIWaiting.cs" or "UIWindow.cs" or "Adaptors/TextAdaptor.cs" or "Bridge/IFunction.cs"

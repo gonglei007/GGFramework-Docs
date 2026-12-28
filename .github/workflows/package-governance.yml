@@ -28,6 +28,7 @@ jobs:
           dotnet-version: '10.0.x'
       - name: Exercise API, migration and duplicate detection
         run: |
+          python3 tools/check_first_wave.py
           node --test tools/test-package-names.mjs tools/test-source-copies.mjs
           dotnet run --project tools/api -- --test
       - name: Show API changes even when baselines were regenerated

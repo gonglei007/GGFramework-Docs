@@ -1,0 +1,1135 @@
+{
+  "date": "2026-12-28",
+  "scope": "Local rehearsal only",
+  "licenseApproved": false,
+  "signed": false,
+  "physicalInput": "NotRun",
+  "packages": {
+    "Core": {
+      "archive": "com.gonglei.ggframework.core-1.0.0-pre.2.tgz",
+      "sha256": "b298fb7aa3b24833bb7bfd21f40194062ec6401092931a9d1fdc954b125c6c8f",
+      "name": "com.gonglei.ggframework.core",
+      "version": "1.0.0-pre.2",
+      "dependencies": {},
+      "guids": 36,
+      "files": {
+        "CHANGELOG.md": "2bf491cebbc85d8a14b95706e225b44bafcd8e6b71af719691202649d72bf4cf",
+        "CHANGELOG.md.meta": "7594c745829e04485226bbd30dccc9cb3710efbb689dde20bb30383f795c93d3",
+        "Documentation~/generation-token.md": "082a2e96877224ad8cb849c611152ca4b632b0a3c38a7e54321e2739494ce646",
+        "Documentation~/preview-0.4.0-validation.json": "36209a395fc18b24394716a89ac83b3d42b2300a6475f5d94549c20d6564d40a",
+        "Documentation~/preview-0.4.0-validation.md": "729be9b5d62389987ef9ec08e83b8249a61f305dec2258326fe7e902405dca00",
+        "Documentation~/resource-management.md": "62eafb8dd640d4dfb4b82013f786ddc6149b332c9f8bd3f7337331687005ae9e",
+        "README.md": "88d5a8caf161c6189679077fef292304d721547936ad222dd8b79bcce4daf150",
+        "README.md.meta": "ccd7c791da055fbcf6e402d67ee6e9dfc3cddfa3b9fc82afdc5673876797305c",
+        "Runtime.meta": "918d772f51c5526c040d8630fa92d596ae2828b6aaaed30ad1a1874251f19d98",
+        "Runtime/BudgetedResourceCache.cs": "e7961d81f9825ef68ca1857c413c5b2cc74bb6bd76e69fa75b97955d33761655",
+        "Runtime/BudgetedResourceCache.cs.meta": "374ca156b1ec075677eab9141759add65372c5ba7dfe596f164b73725547a082",
+        "Runtime/CoroutineUtil.cs": "27a697f403becf87324ce4d67def46ac12ff64ef11b4ebff3e7528be32d288b9",
+        "Runtime/CoroutineUtil.cs.meta": "c9027e683bf85d1e414b9abf39e62bd26149fb0de82c7246bad9f97ad23a4a6b",
+        "Runtime/EventBus.cs": "fab14897323bb9e810a18d116ab7e0409e29aabbab99a2a4ab07062dc27890dc",
+        "Runtime/EventBus.cs.meta": "6b0853a3231099c42e23e8e8a79b97fe7d6dada5deaec0e3be824b2add655190",
+        "Runtime/FormatUtil.cs": "fdfff064a7cb4a5e5bad223f695114b4d4c24517ccd7f7e35761f3695cfc527e",
+        "Runtime/FormatUtil.cs.meta": "8e52bc21d3adf5a5e4c308a050e1123b614b1ec155e7f9dfb9ac392810740c4a",
+        "Runtime/GGFramework.Core.Runtime.asmdef": "bd19675bc35bea8686347cc4ad46e787b1ee5c97a2f76527b81e2dab8693fbd5",
+        "Runtime/GGFramework.Core.Runtime.asmdef.meta": "927318c443346cac7e1c8ae64ed133de2aac7cb3b63e1a1e1f0b59d6393896f2",
+        "Runtime/GZipText.cs": "c2a8226298de054778bff742ec4ae1530e2eb187227d9f8252efe18df60a9c99",
+        "Runtime/GZipText.cs.meta": "77d698d0e0dcc1fd162d30222894d9b7481946ccd85dbda39d20ade97890c696",
+        "Runtime/GenerationScope.cs": "0852fd3769bf45f78c72dc3944b38c6f125e8249b2c5f2d9cfe3fb563c67e17a",
+        "Runtime/GenerationScope.cs.meta": "a96d90a9143a24dd5300c4740f4ee4df12861b751e1971db5402599f7cca7e43",
+        "Runtime/MainThreadDispatcher.cs": "81868c6a62898e1d6dc96fdb19b8f58c7f908f0a54e579ef37f81f1d6cc99926",
+        "Runtime/MainThreadDispatcher.cs.meta": "3b41806f3a2579f3d041f05bbcf071855f4b66f29ebe3a9a65fe3324ac3fe722",
+        "Runtime/NetUtil.cs": "025bc667b676b6bc37d73c7e90e9a94da657f40547fdb8d28353f7b2c665c631",
+        "Runtime/NetUtil.cs.meta": "48e795fbc52cce5f912eaacf3b04e6a1c69f7de99660e723e571f0028a3a107c",
+        "Runtime/ObjectPool.cs": "47253b46f1d89739cc5314aa63933d3f8690edb6cef2db887f13b78ba1120451",
+        "Runtime/ObjectPool.cs.meta": "227a8619ee488ab5a19b34280da50048c7376f222aa5b5d749afcff5f7ac9c45",
+        "Runtime/PersistentPathResolver.cs": "ab950e5c1d790ca6add0c74dc0c2598a57fba247bdd8470bd862f7626d03bbc7",
+        "Runtime/PersistentPathResolver.cs.meta": "9071eade0e62d16d208af35b20109f8c84549faf755f9ff7f35517fc1473d3cf",
+        "Runtime/ResourceRequestQueue.cs": "04af4f1171305247601ae0e9740dce53e806438210eb77264027ffd80a1ea034",
+        "Runtime/ResourceRequestQueue.cs.meta": "cd0f644ecd71be1df947d7fb923fcbd0475a396ba3e3dc617a780b633e77ac4b",
+        "Runtime/Singleton.cs": "23c5619195af7e29d8e06618f7e0a183129d0c94af8b0a832bdc031236d063e4",
+        "Runtime/Singleton.cs.meta": "fcbfc3a189eb3c04cfc996a54e87cb2d4125e141fcaabb23a2fc481e92da3af0",
+        "Runtime/StateMachine.cs": "e9b7137db632d425bc1c5dd1ea12177f26090905c869479039db513590e47737",
+        "Runtime/StateMachine.cs.meta": "bb4da4214be431ee579e0fcd82fe602686a048635ee355e1742a3e1ca211408f",
+        "Runtime/TaskSystem.cs": "603095432e0d5184d576b8949846f22c9eaf6863f92b9c3f83d23b2a2a1a44a2",
+        "Runtime/TaskSystem.cs.meta": "a4c5464bd65cbe9ad7126d6a98993ffc0ab1b9d149a929304d9269213b2fc4e2",
+        "Tests.meta": "0d1700f0b2c0dc362ae3fb4f113295170261da7819511c008a18a3f645ff49b3",
+        "Tests/CoreStructureTests.cs": "bdb370841232448d22b07ecb129609caa93c221be7ba5dafde1cf7cc559a9178",
+        "Tests/CoreStructureTests.cs.meta": "ce7fb6914a1c37df069685a46581973adde954c96145dc9298fa84ad04ac26f7",
+        "Tests/EventBusTests.cs": "d698ca837da6af6d24764c7df8ea90be296d775e73d3f415ed2d4ad7a7761293",
+        "Tests/EventBusTests.cs.meta": "320c687d8f575cac3c19ebe5dd0125aafe837f366b12785258e9f678ce79efd1",
+        "Tests/FormatUtilTests.cs": "e1d10775a322641cbb7d92cc7b6d7d3f985dfb16a6a09e8deabecbae956ac384",
+        "Tests/FormatUtilTests.cs.meta": "3a1c88ec4e55781d2a564c3424a4abd1b14a52bb713c10d3f8ee53bf4210f227",
+        "Tests/GGFramework.Core.Tests.asmdef": "b35f2494e43803fb5a0b96e3a03920531b9b1d894aaaad1792f3f8d212ca3b29",
+        "Tests/GGFramework.Core.Tests.asmdef.meta": "bcb69a194e2d6d9d5da75914707bbdcfd78d10401fb5b6e1b758983ba432da30",
+        "Tests/GTaskTests.cs": "3d4aeaed58251beb1a93dc8fac1c42a4865a104fc66fb3228647ae0af852b13a",
+        "Tests/GTaskTests.cs.meta": "9050a9b3152b2ddaec51ae83593b74652daee6e5260ae55ae70fe9b0bd51b97f",
+        "Tests/GZipTextTests.cs": "a085b8c0a4ee50fd712fbb500f1684578128e6b0887f8a7233c6c729f6b1792a",
+        "Tests/GZipTextTests.cs.meta": "9f62d36447b5ecea231532c9795a2c1e64348762c46447cf89dcac7e69015f56",
+        "Tests/GenerationScopeTests.cs": "ddcc0df3de902e55a88859705b6dfd2b6686a02c02940f7991425a4b87937a91",
+        "Tests/GenerationScopeTests.cs.meta": "24e8508d7111a7899ecb3b0a1bc3b0943c48f5808184a5de600adbf6c3e1c048",
+        "Tests/MainThreadDispatcherTests.cs": "e79439cb7415925b49fa2ac84c91def29b6b5d81f53eac598d665a1a477af3fc",
+        "Tests/MainThreadDispatcherTests.cs.meta": "7a7def6ac5ece924449db87157d720548a6b19636b082ab5a342aabf51014195",
+        "Tests/NetUtilTests.cs": "b425e290d2889725bf445200c840995d63825ab3b8284eebf30ff1feaf545c5a",
+        "Tests/NetUtilTests.cs.meta": "cfeb7a9082a940108d7d0483de355675d5ad8b24fe53e84fbda70330c0829524",
+        "Tests/ObjectPoolTests.cs": "53a1abd712fd25430f8bf0ce0d9ce7dfa7f69fe489f4c3976a4d5650a6280eff",
+        "Tests/ObjectPoolTests.cs.meta": "dcff07f4e00dbc7ca0573f21fec688f908456233c805f52e85fc7804146d1985",
+        "Tests/PersistentPathResolverTests.cs": "e6428cd6214e0cce46ede68cd4fd1b8ce6fd53c18b8dcc111a90cb0ef312f0b6",
+        "Tests/PersistentPathResolverTests.cs.meta": "ef7808a82fe38113a778ee78ab0034b5bf9e17c963b5503907e8b7610653e71d",
+        "Tests/ResourceManagementScenarios.cs": "6c276cce803541e653d748eeb5af3c1683e1f4fb2c0d3d1a5e45918160a1f0a7",
+        "Tests/ResourceManagementScenarios.cs.meta": "48c44b94bf15ceeb12d1291864ada775704d71fb110047ac6939b685ef702200",
+        "Tests/ResourceManagementTests.cs": "a76e3efb22f7730ecc1c86ebe1c2af059d546f83ab1ae251cebec291fb5a4d20",
+        "Tests/ResourceManagementTests.cs.meta": "3c179653a80429ffe627b7459ea0f12bc5a863860a43bff276032e9a0d0056e3",
+        "Tests/SingletonLifetimeTests.cs": "152998cd46b6ae1e18df35d094fe16037fe8ae046bedc594c2e121ef151868de",
+        "Tests/SingletonLifetimeTests.cs.meta": "bbe941a8044dd172c6df9a2346a7fb47fec432e821456f458339965653cf9699",
+        "Tests/StateMachineTests.cs": "1f3ee13c2a084b09a3940dc0d8b121038287d9b07323689b63b13a382e600243",
+        "Tests/StateMachineTests.cs.meta": "217d8f07b800886117ca64b6def385062731c88ed6d4d49fe30ed68037575d1f",
+        "Tests/TaskSystemTests.cs": "73acd58c12413b15f73daebac9993c3e600678ed67458467c47a587130fd0063",
+        "Tests/TaskSystemTests.cs.meta": "ce5dff61d7e27fc948700f2e1f48e2e1b1626838fb083e81e7d29f91b684804a",
+        "package.json": "4c519fdb16b39bcf028e65a86de0310ee37e1babae6b84f938f8eb0939172e15",
+        "package.json.meta": "a4cd2f35a17ce02991ee9b4983157c6560429d45884a86c5216889eaf67ca0d2"
+      },
+      "commit": "f56685fcf2b640893acf2e7f18a7168a40e51ead",
+      "types": 19,
+      "preview": "0.4.0-preview.3",
+      "apiSha256": "77afb47aeeeb9f5281308327caf46c6849d97110e92ec979281a9e1a1b930837",
+      "reflectionSha256": "8c8552ecc0ae7eaaead039b3051dad47119d15d47ba80f333a99dc85cddaa3e4"
+    },
+    "GGNetwork": {
+      "archive": "com.gonglei.ggframework.ggnetwork.transport-1.0.0-pre.1.tgz",
+      "sha256": "c83cca5072df11529da26bcf82665045359431e2bbd46bc179a78125610bdd22",
+      "name": "com.gonglei.ggframework.ggnetwork.transport",
+      "version": "1.0.0-pre.1",
+      "dependencies": {
+        "com.unity.modules.unitywebrequest": "1.0.0"
+      },
+      "guids": 13,
+      "files": {
+        "CHANGELOG.md": "8246d7431f9798f9b931a52fd2e1154dc0ae769ed5c987065774fd1e32f720f1",
+        "CHANGELOG.md.meta": "2f851ed3773a4fcb4634c6770018c6d7dab86662de8951ca1f269bca5121dbd6",
+        "README.md": "5cf0d064e81f720afd796dceb7c4c79f2e84bc689b9ab4b766bfa33e6e45d350",
+        "README.md.meta": "90f77310d3f66820dd38bc1a8c0448bdf5427ed4034cbfeb320c67b9dd50718f",
+        "Runtime.meta": "2a51fd8e0e603636a3f10f2ee9eda0670ca302fa1263c944f53645ff9a53ef44",
+        "Runtime/GGFramework.GGNetwork.Runtime.asmdef": "28e47bb7783aac951abec6dbc3ababb3dc070fa133de1ca35e20f17582b239b3",
+        "Runtime/GGFramework.GGNetwork.Runtime.asmdef.meta": "5474dd9dc8d75021bc240aaca82b650d1b5f62892f3d29b836da54648660c849",
+        "Runtime/HttpRequestDriver.cs": "a8d76f739b9739047d7d864389a4f1304f2dc12d245a2bc519b2b9ebd659e6c4",
+        "Runtime/HttpRequestDriver.cs.meta": "1c9275835e30f3c231d1fa135c18fdf15c4554cb1308f399c31be7fd48a9c4a3",
+        "Runtime/Raw.meta": "342e36eac47822c395779e6bd83b279ac682107ceb8eb983fb76c18d89ab24a1",
+        "Runtime/Raw/FileDownloadClient.cs": "be82ba5fc178701e50b7768d0a82286a330574e89019b1cf121e22a03e9c75e3",
+        "Runtime/Raw/FileDownloadClient.cs.meta": "600d0871c35bf098e93b289b03627f87a2a3e11c16a7b72a40e5c6fb9cd7ad8f",
+        "Runtime/Raw/RangeTransport.cs": "e1a5059fbc5f259ad58356a26fb0a482751758fba60cf2e17be34638b0579680",
+        "Runtime/Raw/RangeTransport.cs.meta": "fa88d6f1da20586e6173f0cbaaec6054587eebda19e0ff2de57b64767211cc78",
+        "Runtime/Raw/RawHttpClient.cs": "eaac0add526619c4745429fe5226364c0bf5b3534d15d8db3e3ac1cc3936b1a1",
+        "Runtime/Raw/RawHttpClient.cs.meta": "8975bf7562256a61d2faaa397c4c1b2aaa060b95766c92784a8fdda344950222",
+        "Runtime/Raw/RawHttpExchange.cs": "68d75c412f0be3cc3c8e905e31883e784a07eafd6a831652bbf3235b4234cb31",
+        "Runtime/Raw/RawHttpExchange.cs.meta": "f8eec9e455da60cefebe0093e446430492eb301a7573bd0535306daba36a56e3",
+        "Runtime/Raw/RawHttpRequest.cs": "debd3a2b4cfd2047d13078cd86f138cca0ee7227186d3a0d8c37e4375bd13888",
+        "Runtime/Raw/RawHttpRequest.cs.meta": "585746d6c766e7d71a3d227ca4089d9a012165cfefd69c59aa8af115ca716e72",
+        "Runtime/Raw/RawHttpResponse.cs": "3d2fff06984842d187d26fc17997d46cae768bfbd2b303137acd0e876f271e81",
+        "Runtime/Raw/RawHttpResponse.cs.meta": "cf6fd84eadeda806f38aecf9dfd1e4a43cb7caf99b23ddcf28b1a626811402a2",
+        "package.json": "6848579e9f71a09794ce123b1ba18db7ed5baee9e32663aa63339f39e0522bbf",
+        "package.json.meta": "2b1367a425848d6bcefc4d9805dae3330341ffeb278803334c41b11029dc7566"
+      },
+      "commit": "a4f939ad0f520a99e5339b7f51752322c0f0d0bf",
+      "types": 8,
+      "sourcePaths": {
+        "CHANGELOG.md": "Packaging/CHANGELOG-transport.md",
+        "CHANGELOG.md.meta": "Packaging/CHANGELOG-transport.md.meta",
+        "README.md": "Packaging/README-transport.md",
+        "README.md.meta": "Packaging/README-transport.md.meta",
+        "Runtime.meta": "GGNetwork/Assets/Scripts/GGNetwork/HTTP.meta",
+        "Runtime/GGFramework.GGNetwork.Runtime.asmdef": "Packaging/GGFramework.GGNetwork.Runtime.asmdef",
+        "Runtime/GGFramework.GGNetwork.Runtime.asmdef.meta": "Packaging/GGFramework.GGNetwork.Runtime.asmdef.meta",
+        "Runtime/HttpRequestDriver.cs": "GGNetwork/Assets/Scripts/GGNetwork/HTTP/HttpRequestDriver.cs",
+        "Runtime/HttpRequestDriver.cs.meta": "GGNetwork/Assets/Scripts/GGNetwork/HTTP/HttpRequestDriver.cs.meta",
+        "Runtime/Raw.meta": "GGNetwork/Assets/Scripts/GGNetwork/HTTP/Raw.meta",
+        "Runtime/Raw/FileDownloadClient.cs": "GGNetwork/Assets/Scripts/GGNetwork/HTTP/Raw/FileDownloadClient.cs",
+        "Runtime/Raw/FileDownloadClient.cs.meta": "GGNetwork/Assets/Scripts/GGNetwork/HTTP/Raw/FileDownloadClient.cs.meta",
+        "Runtime/Raw/RangeTransport.cs": "GGNetwork/Assets/Scripts/GGNetwork/HTTP/Raw/RangeTransport.cs",
+        "Runtime/Raw/RangeTransport.cs.meta": "GGNetwork/Assets/Scripts/GGNetwork/HTTP/Raw/RangeTransport.cs.meta",
+        "Runtime/Raw/RawHttpClient.cs": "GGNetwork/Assets/Scripts/GGNetwork/HTTP/Raw/RawHttpClient.cs",
+        "Runtime/Raw/RawHttpClient.cs.meta": "GGNetwork/Assets/Scripts/GGNetwork/HTTP/Raw/RawHttpClient.cs.meta",
+        "Runtime/Raw/RawHttpExchange.cs": "GGNetwork/Assets/Scripts/GGNetwork/HTTP/Raw/RawHttpExchange.cs",
+        "Runtime/Raw/RawHttpExchange.cs.meta": "GGNetwork/Assets/Scripts/GGNetwork/HTTP/Raw/RawHttpExchange.cs.meta",
+        "Runtime/Raw/RawHttpRequest.cs": "GGNetwork/Assets/Scripts/GGNetwork/HTTP/Raw/RawHttpRequest.cs",
+        "Runtime/Raw/RawHttpRequest.cs.meta": "GGNetwork/Assets/Scripts/GGNetwork/HTTP/Raw/RawHttpRequest.cs.meta",
+        "Runtime/Raw/RawHttpResponse.cs": "GGNetwork/Assets/Scripts/GGNetwork/HTTP/Raw/RawHttpResponse.cs",
+        "Runtime/Raw/RawHttpResponse.cs.meta": "GGNetwork/Assets/Scripts/GGNetwork/HTTP/Raw/RawHttpResponse.cs.meta",
+        "package.json": "Packaging/transport-package.json",
+        "package.json.meta": "Packaging/transport-package.json.meta"
+      },
+      "preview": "0.1.0-preview.6",
+      "apiSha256": "39312ac7d89359254a9ad0813f21e905898ad57875c9d01e12cd8380a9fa8681",
+      "reflectionSha256": "39312ac7d89359254a9ad0813f21e905898ad57875c9d01e12cd8380a9fa8681"
+    },
+    "GGUI": {
+      "archive": "com.gonglei.ggframework.ggui.ugui-1.0.0-pre.1.tgz",
+      "sha256": "17d5b52e518a6e7bfefd5a6f736924b77ee91a909319fc86aec075971dff6540",
+      "name": "com.gonglei.ggframework.ggui.ugui",
+      "version": "1.0.0-pre.1",
+      "dependencies": {
+        "com.unity.ugui": "2.0.0",
+        "com.unity.modules.animation": "1.0.0"
+      },
+      "guids": 44,
+      "files": {
+        "CHANGELOG.md": "a0d23b33057297c29c526ff63e7a08f6142fbe0f2b7e761e992f71ea4967b259",
+        "CHANGELOG.md.meta": "ca938a4759a94f3d638b44ea2f24f7dc433f5ba01a9ddf6c20a8c551325c1e48",
+        "README.md": "d337d90a4628b6b0fde7183e24aff374b15536065535be26662eb12a4a1652bd",
+        "README.md.meta": "b23b9a03fdf869d9ad258a246f091abbe678e8f0b51515363ad2ae64312adc4f",
+        "Runtime.meta": "0df737501dda918f20bd729bcd9199c4194ad0c8296394bb7c7e576a622d52be",
+        "Runtime/Abstraction.meta": "55b052b5cb1aecd60d70205803d46df20993cb3995c5e422752321760018001b",
+        "Runtime/Abstraction/IUIButton.cs": "e373ee7c8dd7dc42c734f72d2956bf4d2b782d4fba151ac4e623aed3fcf53b1c",
+        "Runtime/Abstraction/IUIButton.cs.meta": "40641e1e554dd5bb3a49ebd50296c5425b33b03a9dc9b96389a675c3edb6870c",
+        "Runtime/Abstraction/IUIImplementation.cs": "bea53ad5996489ecfaeae31335ee64c6d41f90bf98a354f83ddee80105d09473",
+        "Runtime/Abstraction/IUIImplementation.cs.meta": "5b52870cfed2ef975c649968a64e7df05f9cab80d9dffa35204d063b4dd18b8c",
+        "Runtime/Abstraction/IUILayerOrdering.cs": "0c99c7b2d2bcd68863a2c5339b194f4905ba50ae3ff69d2a621f57ac9affc563",
+        "Runtime/Abstraction/IUILayerOrdering.cs.meta": "e7fe24445317b861a852a11d2043f4cf53ddf954a142720f0f822cf9b841f029",
+        "Runtime/Abstraction/IUILayoutGroup.cs": "bccea63d32a057221fd9e3d4e8ea6b08a7e2d4a8fdb50450ab7282a0abe1df1b",
+        "Runtime/Abstraction/IUILayoutGroup.cs.meta": "938e457f02a7583544a33c17869a325b2d0e8f394710f244f4ab5cbcdf51edaa",
+        "Runtime/Abstraction/IUIProgressBar.cs": "7267c06a96528834275f2e2a980767bf6ff5a6254dd90c20106c62335c00e453",
+        "Runtime/Abstraction/IUIProgressBar.cs.meta": "f5d8202bc644b55ebe5db2145ae3b1ba571156ea89b59aa67a37647308f495bb",
+        "Runtime/Abstraction/IUIText.cs": "f36e5d47f9460abfe3e186483cac326284dce7b72d58e036d1f840814cec5db3",
+        "Runtime/Abstraction/IUIText.cs.meta": "4cd7c2d533ea863a71fd552ee7d3ceda8d18bab097f1357fb90cb9e507c63be8",
+        "Runtime/Abstraction/IUITweener.cs": "794de7f2a21e109bd796c271bfb735f7a0bf3bd17f676de06390ed046b0cd7bd",
+        "Runtime/Abstraction/IUITweener.cs.meta": "24849741fcd675e0027bb7230cd2ed8be9b8c5cb53496176344ea627bcb1d8be",
+        "Runtime/Adaptors.meta": "48d501c5f4d6d045eb14ffc389c3c77b290bf78b0a307fdb53fcfa11fc2d7321",
+        "Runtime/Adaptors/TextAdaptor.cs": "a47b0824a2b004212fb25b329e15b6899846306342e94e1dcc05e8d979abbaca",
+        "Runtime/Adaptors/TextAdaptor.cs.meta": "985b542a3c6fc39f1f91dc0f9452fd39534f99c66c7a4bdbdcf43c4d5be7613a",
+        "Runtime/Bridge.meta": "c6c9dae8288cc7adac879fe8141977e5f38bea57dd16f93222d61ea9ab48e992",
+        "Runtime/Bridge/IFunction.cs": "da3e6569c1cfe308e3633ce50e7f58d98a10d87bf90ea3cc6a14c4ac3b3b6ddb",
+        "Runtime/Bridge/IFunction.cs.meta": "adad72a023a51839c132041f7e948a40f37cabba73a44ffbe9fe2618f38f9b60",
+        "Runtime/GGFramework.GGUI.Runtime.asmdef": "f0dc8c386bfb34a1edbde899367a0bc2eef7657b5b7c50a19a696cb366bc7f4e",
+        "Runtime/GGFramework.GGUI.Runtime.asmdef.meta": "2e6b01054c336f904dabb6268ba9781e81e7d6dd2e8c7d400e41a6c64bdb272c",
+        "Runtime/Hosting.meta": "319370242fdd94f32bf577428a38a4989dbb087c5029ca510d0f71a13a104e3c",
+        "Runtime/Hosting/UIHost.cs": "c163d380cf78d22f266eec1f5b361dc539407bcad94cf84569a07f66adacbc5f",
+        "Runtime/Hosting/UIHost.cs.meta": "8f7b37b362470facb04ea1ae0102b37bfaf699d47722f28a9417506d9278164e",
+        "Runtime/Hosting/UIImplementationResolver.cs": "da0c29337658ea13eafed69f024ba140b9749f154679836278492e8147fee097",
+        "Runtime/Hosting/UIImplementationResolver.cs.meta": "5c7daef244481859ea10828eec7d691fe105bf2952863e9e238033d39383bd15",
+        "Runtime/Implementation.meta": "1147a8f6ecf74001382af5e3fb049bc22febf363c2b25f19acd1b57140759d10",
+        "Runtime/Implementation/UGUI.meta": "7031dd2002cd135c85f002cb3d9a25e64ac0ee3672c5e21889c3551143a011c2",
+        "Runtime/Implementation/UGUI/ModalFocusScope.cs": "a2edb0def163a137375678be237012d9de3ca9173667e4577b6cdb3ee490247d",
+        "Runtime/Implementation/UGUI/ModalFocusScope.cs.meta": "9dd3474898887f1090453752d0d50d1158ead6e88a42fc32fd26264fc7bec89a",
+        "Runtime/Implementation/UGUI/SpatialNavigation.cs": "458925dd2cd4349ca1f3d2300be58ff83b2b9b6366721542f238119f40827210",
+        "Runtime/Implementation/UGUI/SpatialNavigation.cs.meta": "907d87f31d1fe59cd72c5646daa7f9f3ae3ffd7cbb7617cc4a0aa19791542a40",
+        "Runtime/Implementation/UGUI/UGUIButtonMotion.cs": "28e892fee05987a70f71638549efe3a9047a33ee11796c0f85adb03eb212613d",
+        "Runtime/Implementation/UGUI/UGUIButtonMotion.cs.meta": "6ca0d3c40f0dadfbf41b64a9ea7f76860810d2b6802f9f319cdcfe9fdf72d171",
+        "Runtime/Implementation/UGUI/UGUIButtonVisual.cs": "cb41ee924a70f2530aaeca6a77485f4891a60b76f67ab82eeb96bb131cb46c3a",
+        "Runtime/Implementation/UGUI/UGUIButtonVisual.cs.meta": "49b32501de002b6dd32953a526c9c2a36e1429ac5938bff26d03da111f17c825",
+        "Runtime/Implementation/UGUI/UGUIClickRelay.cs": "410ff2abfacd37894e05481bc1ce618ce5ddf036ac07da2b60ff9c55582460fc",
+        "Runtime/Implementation/UGUI/UGUIClickRelay.cs.meta": "da97ec114f20deea7ee5a83e35bd029a3b55c523f93c868f99f33a6dabdb872d",
+        "Runtime/Implementation/UGUI/UGUIControls.cs": "87315b8f132c0bd27d4e743508a5e617ef013ef73bdb401d84a37b45330e58a9",
+        "Runtime/Implementation/UGUI/UGUIControls.cs.meta": "88c6a0b22befb05941d9a5448467495a1bdf8b092ff962c27866759f18aea8c8",
+        "Runtime/Implementation/UGUI/UGUIFade.cs": "377ce587bb9a7c293e179ac1f44e8d0014998c741d0c0cb028c540d4e6d66aa9",
+        "Runtime/Implementation/UGUI/UGUIFade.cs.meta": "3a033b733e8e88f4257b7128544ec99ce45e6b1542e73c4e841d54caa103da18",
+        "Runtime/Implementation/UGUI/UGUIFocusRing.cs": "795fea695f54fd1fcd50dc7f49136025594b210bdcbecff96f2d3eb4f34f49ee",
+        "Runtime/Implementation/UGUI/UGUIFocusRing.cs.meta": "49e02c9a6548f2d297def6580d753df00116b27c6c646f61365a319b45f71b58",
+        "Runtime/Implementation/UGUI/UGUIHoldGesture.cs": "26ae71a261769ebacd678c71ea266aa402530fe4659d04d542fd9196e7cf3e3b",
+        "Runtime/Implementation/UGUI/UGUIHoldGesture.cs.meta": "6ab3ca7606ab375dad888880263fac0275fd75184954f7682b1abb0ed1997b22",
+        "Runtime/Implementation/UGUI/UGUIImplementation.cs": "b2b577f9a2b2c31036f843ff951633100b7f8d1f39c5c7a0a8a8e154b2c23f33",
+        "Runtime/Implementation/UGUI/UGUIImplementation.cs.meta": "37c4757218d20a952543f7de256dbe2f944a2f9a8ad49bd8a27539c6c2ff9a16",
+        "Runtime/Implementation/UGUI/ViewportGeometry.cs": "2822f1c50b78c97ce1dcf8a36f81598e7afd2c820652aa2616211d56e2df7c5a",
+        "Runtime/Implementation/UGUI/ViewportGeometry.cs.meta": "a1e5e378b2a18020a3d6438509a9501d107cacac500af17509f1b22f9083c197",
+        "Runtime/Systems.meta": "1f742acbb3783823ae1b0392a6e4ed251845f26c617814f7ecf81e930e81a687",
+        "Runtime/Systems/UISystem.cs": "53b2ad52edd518f6610abf0789ab31b1673e07b83204b2c96b9a0b7b3bf4d0de",
+        "Runtime/Systems/UISystem.cs.meta": "f5db7ec711fa785314e0de003c7b20adfa1dceb8e30093cccc860ca08aaaf574",
+        "Runtime/UIBase.cs": "6048ff48fcffadd64832c2dbeb37e0ab669bb8c101adc92546c60f8a5a9a913e",
+        "Runtime/UIBase.cs.meta": "278fdc453750df39533f5021265a2b3b5f622dd9deba3f4dc7924cb3c4a9d145",
+        "Runtime/UIComponent.cs": "d9c262bb60f496f7e3d325c7cfbdf0707c6863df913ca9a271f2abd683208fb3",
+        "Runtime/UIComponent.cs.meta": "f8f6f7d6a96cad2090c278b65d7cc11d1d74ee5f2006e8e622c049225858b962",
+        "Runtime/UIDialog.cs": "50a0dad9608f5bbbdbefb134402f999e00f7dac9c6d7114e6241954396cdaf4f",
+        "Runtime/UIDialog.cs.meta": "60909dd61ce4424cace970f90d42ff8ce569e4e82dd5215c8e9b1bf6ea4797a4",
+        "Runtime/UILoading.cs": "4e7ddf590c2492f4f2be7ae0254d24b25828e52e1e437327f3b29930c23c9dbf",
+        "Runtime/UILoading.cs.meta": "b50ad7a381d8a571207867312fe248861c76fa322dae89dffba442b01753a853",
+        "Runtime/UIPage.cs": "a4b142ad2fd0d43dc9f20e7219f992ed78f479e9d5d1274ca38e9c1192384c6c",
+        "Runtime/UIPage.cs.meta": "38094aa9ba6b04a83e2dd814d41c74f482a92239cec5cc959273f4529f8a1646",
+        "Runtime/UIWaiting.cs": "5b00f753b1acf4a11239287b07735407a0385529913ca7f0fe349d3e5bc6e1fc",
+        "Runtime/UIWaiting.cs.meta": "e38eed46f50409a2d5a0946ff9ef5c373357b7807ea4cb3f7c7ccfc32d0c56db",
+        "Runtime/UIWindow.cs": "29299ef10442414f897b9f6a2ef238e3e5e780a0bb96e0772dc26eb52a4a6f12",
+        "Runtime/UIWindow.cs.meta": "41af38fc75648bfded028811cb5cd3237c1adb945429e7251aa1e6643b1f30b0",
+        "Runtime/Utils.meta": "fbaac604ef146321b56ff56abc36ae3c337b7298d2242979da115662c85117f3",
+        "Runtime/Utils/UIAnimationClipEvent.cs": "b14b350a73709ffb0a5dd19b7bb5a0d948b1e91f019de54cee99c79f018c8231",
+        "Runtime/Utils/UIAnimationClipEvent.cs.meta": "7913aa590fe61838f96bebe4c4f68cca5009e49f0d5e843223bfd42fa7638f1e",
+        "package.json": "c89ebc34174ed85a60bc41be59a4eea9ead82ccc469f9f4e8e78b3dff316bef3",
+        "package.json.meta": "5373a69b5c3de6f3f256b7bc3b3779f197b13a0eb61a203c361bb55241fe7b57"
+      },
+      "commit": "74a885eabe8e0bab270341920151d78f16165253",
+      "types": 40,
+      "sourcePaths": {
+        "CHANGELOG.md": "Packaging/CHANGELOG-hosted.md",
+        "CHANGELOG.md.meta": "Packaging/CHANGELOG-hosted.md.meta",
+        "README.md": "Packaging/README-hosted.md",
+        "README.md.meta": "Packaging/README-hosted.md.meta",
+        "Runtime.meta": "GGUI/Assets/Scripts/GGUI.meta",
+        "Runtime/Abstraction.meta": "GGUI/Assets/Scripts/GGUI/Abstraction.meta",
+        "Runtime/Abstraction/IUIButton.cs": "GGUI/Assets/Scripts/GGUI/Abstraction/IUIButton.cs",
+        "Runtime/Abstraction/IUIButton.cs.meta": "GGUI/Assets/Scripts/GGUI/Abstraction/IUIButton.cs.meta",
+        "Runtime/Abstraction/IUIImplementation.cs": "GGUI/Assets/Scripts/GGUI/Abstraction/IUIImplementation.cs",
+        "Runtime/Abstraction/IUIImplementation.cs.meta": "GGUI/Assets/Scripts/GGUI/Abstraction/IUIImplementation.cs.meta",
+        "Runtime/Abstraction/IUILayerOrdering.cs": "GGUI/Assets/Scripts/GGUI/Abstraction/IUILayerOrdering.cs",
+        "Runtime/Abstraction/IUILayerOrdering.cs.meta": "GGUI/Assets/Scripts/GGUI/Abstraction/IUILayerOrdering.cs.meta",
+        "Runtime/Abstraction/IUILayoutGroup.cs": "GGUI/Assets/Scripts/GGUI/Abstraction/IUILayoutGroup.cs",
+        "Runtime/Abstraction/IUILayoutGroup.cs.meta": "GGUI/Assets/Scripts/GGUI/Abstraction/IUILayoutGroup.cs.meta",
+        "Runtime/Abstraction/IUIProgressBar.cs": "GGUI/Assets/Scripts/GGUI/Abstraction/IUIProgressBar.cs",
+        "Runtime/Abstraction/IUIProgressBar.cs.meta": "GGUI/Assets/Scripts/GGUI/Abstraction/IUIProgressBar.cs.meta",
+        "Runtime/Abstraction/IUIText.cs": "GGUI/Assets/Scripts/GGUI/Abstraction/IUIText.cs",
+        "Runtime/Abstraction/IUIText.cs.meta": "GGUI/Assets/Scripts/GGUI/Abstraction/IUIText.cs.meta",
+        "Runtime/Abstraction/IUITweener.cs": "GGUI/Assets/Scripts/GGUI/Abstraction/IUITweener.cs",
+        "Runtime/Abstraction/IUITweener.cs.meta": "GGUI/Assets/Scripts/GGUI/Abstraction/IUITweener.cs.meta",
+        "Runtime/Adaptors.meta": "GGUI/Assets/Scripts/GGUI/Adaptors.meta",
+        "Runtime/Adaptors/TextAdaptor.cs": "GGUI/Assets/Scripts/GGUI/Adaptors/TextAdaptor.cs",
+        "Runtime/Adaptors/TextAdaptor.cs.meta": "GGUI/Assets/Scripts/GGUI/Adaptors/TextAdaptor.cs.meta",
+        "Runtime/Bridge.meta": "GGUI/Assets/Scripts/GGUI/Bridge.meta",
+        "Runtime/Bridge/IFunction.cs": "GGUI/Assets/Scripts/GGUI/Bridge/IFunction.cs",
+        "Runtime/Bridge/IFunction.cs.meta": "GGUI/Assets/Scripts/GGUI/Bridge/IFunction.cs.meta",
+        "Runtime/GGFramework.GGUI.Runtime.asmdef": "Packaging/GGFramework.GGUI.Runtime.asmdef",
+        "Runtime/GGFramework.GGUI.Runtime.asmdef.meta": "Packaging/GGFramework.GGUI.Runtime.asmdef.meta",
+        "Runtime/Hosting.meta": "GGUI/Assets/Scripts/GGUI/Hosting.meta",
+        "Runtime/Hosting/UIHost.cs": "GGUI/Assets/Scripts/GGUI/Hosting/UIHost.cs",
+        "Runtime/Hosting/UIHost.cs.meta": "GGUI/Assets/Scripts/GGUI/Hosting/UIHost.cs.meta",
+        "Runtime/Hosting/UIImplementationResolver.cs": "GGUI/Assets/Scripts/GGUI/Hosting/UIImplementationResolver.cs",
+        "Runtime/Hosting/UIImplementationResolver.cs.meta": "GGUI/Assets/Scripts/GGUI/Hosting/UIImplementationResolver.cs.meta",
+        "Runtime/Implementation.meta": "GGUI/Assets/Scripts/GGUI/Implementation.meta",
+        "Runtime/Implementation/UGUI.meta": "GGUI/Assets/Scripts/GGUI/Implementation/UGUI.meta",
+        "Runtime/Implementation/UGUI/ModalFocusScope.cs": "GGUI/Assets/Scripts/GGUI/Implementation/UGUI/ModalFocusScope.cs",
+        "Runtime/Implementation/UGUI/ModalFocusScope.cs.meta": "GGUI/Assets/Scripts/GGUI/Implementation/UGUI/ModalFocusScope.cs.meta",
+        "Runtime/Implementation/UGUI/SpatialNavigation.cs": "GGUI/Assets/Scripts/GGUI/Implementation/UGUI/SpatialNavigation.cs",
+        "Runtime/Implementation/UGUI/SpatialNavigation.cs.meta": "GGUI/Assets/Scripts/GGUI/Implementation/UGUI/SpatialNavigation.cs.meta",
+        "Runtime/Implementation/UGUI/UGUIButtonMotion.cs": "GGUI/Assets/Scripts/GGUI/Implementation/UGUI/UGUIButtonMotion.cs",
+        "Runtime/Implementation/UGUI/UGUIButtonMotion.cs.meta": "GGUI/Assets/Scripts/GGUI/Implementation/UGUI/UGUIButtonMotion.cs.meta",
+        "Runtime/Implementation/UGUI/UGUIButtonVisual.cs": "GGUI/Assets/Scripts/GGUI/Implementation/UGUI/UGUIButtonVisual.cs",
+        "Runtime/Implementation/UGUI/UGUIButtonVisual.cs.meta": "GGUI/Assets/Scripts/GGUI/Implementation/UGUI/UGUIButtonVisual.cs.meta",
+        "Runtime/Implementation/UGUI/UGUIClickRelay.cs": "GGUI/Assets/Scripts/GGUI/Implementation/UGUI/UGUIClickRelay.cs",
+        "Runtime/Implementation/UGUI/UGUIClickRelay.cs.meta": "GGUI/Assets/Scripts/GGUI/Implementation/UGUI/UGUIClickRelay.cs.meta",
+        "Runtime/Implementation/UGUI/UGUIControls.cs": "GGUI/Assets/Scripts/GGUI/Implementation/UGUI/UGUIControls.cs",
+        "Runtime/Implementation/UGUI/UGUIControls.cs.meta": "GGUI/Assets/Scripts/GGUI/Implementation/UGUI/UGUIControls.cs.meta",
+        "Runtime/Implementation/UGUI/UGUIFade.cs": "GGUI/Assets/Scripts/GGUI/Implementation/UGUI/UGUIFade.cs",
+        "Runtime/Implementation/UGUI/UGUIFade.cs.meta": "GGUI/Assets/Scripts/GGUI/Implementation/UGUI/UGUIFade.cs.meta",
+        "Runtime/Implementation/UGUI/UGUIFocusRing.cs": "GGUI/Assets/Scripts/GGUI/Implementation/UGUI/UGUIFocusRing.cs",
+        "Runtime/Implementation/UGUI/UGUIFocusRing.cs.meta": "GGUI/Assets/Scripts/GGUI/Implementation/UGUI/UGUIFocusRing.cs.meta",
+        "Runtime/Implementation/UGUI/UGUIHoldGesture.cs": "GGUI/Assets/Scripts/GGUI/Implementation/UGUI/UGUIHoldGesture.cs",
+        "Runtime/Implementation/UGUI/UGUIHoldGesture.cs.meta": "GGUI/Assets/Scripts/GGUI/Implementation/UGUI/UGUIHoldGesture.cs.meta",
+        "Runtime/Implementation/UGUI/UGUIImplementation.cs": "GGUI/Assets/Scripts/GGUI/Implementation/UGUI/UGUIImplementation.cs",
+        "Runtime/Implementation/UGUI/UGUIImplementation.cs.meta": "GGUI/Assets/Scripts/GGUI/Implementation/UGUI/UGUIImplementation.cs.meta",
+        "Runtime/Implementation/UGUI/ViewportGeometry.cs": "GGUI/Assets/Scripts/GGUI/Implementation/UGUI/ViewportGeometry.cs",
+        "Runtime/Implementation/UGUI/ViewportGeometry.cs.meta": "GGUI/Assets/Scripts/GGUI/Implementation/UGUI/ViewportGeometry.cs.meta",
+        "Runtime/Systems.meta": "GGUI/Assets/Scripts/GGUI/Systems.meta",
+        "Runtime/Systems/UISystem.cs": "GGUI/Assets/Scripts/GGUI/Systems/UISystem.cs",
+        "Runtime/Systems/UISystem.cs.meta": "GGUI/Assets/Scripts/GGUI/Systems/UISystem.cs.meta",
+        "Runtime/UIBase.cs": "GGUI/Assets/Scripts/GGUI/UIBase.cs",
+        "Runtime/UIBase.cs.meta": "GGUI/Assets/Scripts/GGUI/UIBase.cs.meta",
+        "Runtime/UIComponent.cs": "GGUI/Assets/Scripts/GGUI/UIComponent.cs",
+        "Runtime/UIComponent.cs.meta": "GGUI/Assets/Scripts/GGUI/UIComponent.cs.meta",
+        "Runtime/UIDialog.cs": "GGUI/Assets/Scripts/GGUI/UIDialog.cs",
+        "Runtime/UIDialog.cs.meta": "GGUI/Assets/Scripts/GGUI/UIDialog.cs.meta",
+        "Runtime/UILoading.cs": "GGUI/Assets/Scripts/GGUI/UILoading.cs",
+        "Runtime/UILoading.cs.meta": "GGUI/Assets/Scripts/GGUI/UILoading.cs.meta",
+        "Runtime/UIPage.cs": "GGUI/Assets/Scripts/GGUI/UIPage.cs",
+        "Runtime/UIPage.cs.meta": "GGUI/Assets/Scripts/GGUI/UIPage.cs.meta",
+        "Runtime/UIWaiting.cs": "GGUI/Assets/Scripts/GGUI/UIWaiting.cs",
+        "Runtime/UIWaiting.cs.meta": "GGUI/Assets/Scripts/GGUI/UIWaiting.cs.meta",
+        "Runtime/UIWindow.cs": "GGUI/Assets/Scripts/GGUI/UIWindow.cs",
+        "Runtime/UIWindow.cs.meta": "GGUI/Assets/Scripts/GGUI/UIWindow.cs.meta",
+        "Runtime/Utils.meta": "GGUI/Assets/Scripts/GGUI/Utils.meta",
+        "Runtime/Utils/UIAnimationClipEvent.cs": "GGUI/Assets/Scripts/GGUI/Utils/UIAnimationClipEvent.cs",
+        "Runtime/Utils/UIAnimationClipEvent.cs.meta": "GGUI/Assets/Scripts/GGUI/Utils/UIAnimationClipEvent.cs.meta",
+        "package.json": "Packaging/hosted-package.json",
+        "package.json.meta": "Packaging/hosted-package.json.meta"
+      },
+      "preview": "0.1.0-preview.6",
+      "apiSha256": "8b9cc15ba59205ed1c5e9833ef5adced3e8fa50e8fde7943fb0c72545fa82c2b",
+      "reflectionSha256": "7a776757186596baa44a2e79a2a8a038961a2b48ba0a53ed6f56021cc7e13ed7"
+    }
+  },
+  "independent": {
+    "C21": {
+      "unity": "2021.3.45f1",
+      "editMode": {
+        "hash": "8014ee3996721409aaeb38f85e4a616b96ba3d38fbaa958cc00b39d0a95f30c9",
+        "passed": 115,
+        "suites": {
+          "GGFramework.Core.Tests.dll": 115
+        }
+      },
+      "runs": {
+        "player-build": {
+          "version": "1.0.0-pre.2",
+          "reportSha256": "15300699bd2377b2607e169be0e70cbd8652e43d5f7934b2a124012d9335cc6e",
+          "lockSha256": "a77a9442bb3985141d3f69374b70dda65ce44456bbef1a2ac3a786d928b1c5f5",
+          "players": [
+            {
+              "checks": 20,
+              "sha256": "5a680248cee0fb2bc612215f3b75b0ceb5a99968db2189e06dddd2f4ef55a990"
+            },
+            {
+              "checks": 20,
+              "sha256": "5a680248cee0fb2bc612215f3b75b0ceb5a99968db2189e06dddd2f4ef55a990"
+            }
+          ],
+          "exeSha256": "dddd0c8eccfbe7d248a7f37d24142ec7f1dd9e24571f853b3d83b4cba6da9e27"
+        },
+        "baseline": {
+          "version": "0.3.0",
+          "reportSha256": "ef8715bef9ea4730ed3a38c853a962ad02384f4cccb506deae4acc5c91f649f5",
+          "lockSha256": "77cb8655832596b41bb3f4420bb2361c21994ad5ca44fadf7660b20d3ba6f1eb",
+          "fingerprintSha256": "c95ec01b84a57ab16649899fc4aa97209516406557277a76d4260089674520aa"
+        },
+        "upgrade": {
+          "version": "1.0.0-pre.2",
+          "reportSha256": "ae8c78ccda404799cedb4fe73a8b4465c80d64751a64fdfa98a173e1832f6ec9",
+          "lockSha256": "a77a9442bb3985141d3f69374b70dda65ce44456bbef1a2ac3a786d928b1c5f5",
+          "fingerprintSha256": "c95ec01b84a57ab16649899fc4aa97209516406557277a76d4260089674520aa"
+        },
+        "rollback": {
+          "version": "0.3.0",
+          "reportSha256": "c3c4336f30faa36097d04b03f3a8b5e3bc30102b527fb24f2e6cbd60922df9fc",
+          "lockSha256": "77cb8655832596b41bb3f4420bb2361c21994ad5ca44fadf7660b20d3ba6f1eb",
+          "fingerprintSha256": "c95ec01b84a57ab16649899fc4aa97209516406557277a76d4260089674520aa"
+        }
+      }
+    },
+    "C63": {
+      "unity": "6000.3.13f1",
+      "editMode": {
+        "hash": "81e0e92feaa73590605e7d13fce141a02d43f2e26b7921dc0436b1f29b7f4d16",
+        "passed": 115,
+        "suites": {
+          "GGFramework.Core.Tests.dll": 115
+        }
+      },
+      "runs": {
+        "player-build": {
+          "version": "1.0.0-pre.2",
+          "reportSha256": "e88ab84a1634dd81ce95beefb65ce077e3dbbb65ddf5992669ea07fc41e5366f",
+          "lockSha256": "186413107eefde0ac3ecb3790c9aae556c2a4839797ea983fdf19f2318bf56ee",
+          "players": [
+            {
+              "checks": 20,
+              "sha256": "b4b27eff78b934d185905a37284d6236978be7ed916bdf416bf66f164cc1b4ac"
+            },
+            {
+              "checks": 20,
+              "sha256": "b4b27eff78b934d185905a37284d6236978be7ed916bdf416bf66f164cc1b4ac"
+            }
+          ],
+          "exeSha256": "47b23bfad0dbb1200a41daae299396c49924b87c0222e2e4258687a3505334a0"
+        },
+        "baseline": {
+          "version": "0.3.0",
+          "reportSha256": "1c08e240320c759cef2b6ebabd63b5e380f3d0079138d6fa121923b1638027fd",
+          "lockSha256": "026fc7942890bac2d923445e28425ae7b0b2973729af2cb41f6051160121b05b",
+          "fingerprintSha256": "79b5cea4aea98d6c54593bc0ba314a49deb80e82a061c88feb8008229a55dc40"
+        },
+        "upgrade": {
+          "version": "1.0.0-pre.2",
+          "reportSha256": "e97ab51db1a8efa5d6749fe9673fe4ad9629b79fffa4ff8387b2dacee7dd652a",
+          "lockSha256": "186413107eefde0ac3ecb3790c9aae556c2a4839797ea983fdf19f2318bf56ee",
+          "fingerprintSha256": "79b5cea4aea98d6c54593bc0ba314a49deb80e82a061c88feb8008229a55dc40"
+        },
+        "rollback": {
+          "version": "0.3.0",
+          "reportSha256": "231df6226851fb801736741c4eaedf562cbf5d58cee7d0cf9bb76105cba1b839",
+          "lockSha256": "026fc7942890bac2d923445e28425ae7b0b2973729af2cb41f6051160121b05b",
+          "fingerprintSha256": "79b5cea4aea98d6c54593bc0ba314a49deb80e82a061c88feb8008229a55dc40"
+        }
+      }
+    },
+    "C67": {
+      "unity": "6000.7.0f1",
+      "editMode": {
+        "hash": "e95a7d8bea913c66ccad15e9f802818adee9e49e87100bdc41e382f12bb1ac25",
+        "passed": 115,
+        "suites": {
+          "GGFramework.Core.Tests.dll": 115
+        }
+      },
+      "runs": {
+        "player-build": {
+          "version": "1.0.0-pre.2",
+          "reportSha256": "4d1f939f2a5611fb001e3a73728d21d1a76db673a7221720e9debe303516ddb0",
+          "lockSha256": "bc4ed303f375506fae111157a9e087482da946830841d24b84313144a5db0e86",
+          "players": [
+            {
+              "checks": 20,
+              "sha256": "26746b726b6d4470575afe3d7b8f0d4065bd614b3e255881d7e0c2e9c6cd61af"
+            },
+            {
+              "checks": 20,
+              "sha256": "26746b726b6d4470575afe3d7b8f0d4065bd614b3e255881d7e0c2e9c6cd61af"
+            }
+          ],
+          "exeSha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab"
+        },
+        "baseline": {
+          "version": "0.3.0",
+          "reportSha256": "78ac3c2c7b6b31755fd84eb1eae038d597f31562aa80447bb64a3b43b9c65818",
+          "lockSha256": "389f079449f476bdf0e896ff3c7326b75bdf9d97b432ef685668e8d4f9415bf9",
+          "fingerprintSha256": "8e2a2de4959c61175763abfd1ef023f88de573adf5a7aefa8966aedb9d7a0018"
+        },
+        "upgrade": {
+          "version": "1.0.0-pre.2",
+          "reportSha256": "5d5945145e445b49f063da9a282cd1916b1a8ffa50fcbcde21e2a188709e0242",
+          "lockSha256": "bc4ed303f375506fae111157a9e087482da946830841d24b84313144a5db0e86",
+          "fingerprintSha256": "8e2a2de4959c61175763abfd1ef023f88de573adf5a7aefa8966aedb9d7a0018"
+        },
+        "rollback": {
+          "version": "0.3.0",
+          "reportSha256": "41ba7febf14bf0eebc5426032e637c5982f172c3d472ee8b5a838e5e7525c51e",
+          "lockSha256": "389f079449f476bdf0e896ff3c7326b75bdf9d97b432ef685668e8d4f9415bf9",
+          "fingerprintSha256": "8e2a2de4959c61175763abfd1ef023f88de573adf5a7aefa8966aedb9d7a0018"
+        }
+      }
+    },
+    "N63": {
+      "unity": "6000.3.13f1",
+      "runs": {
+        "clean": {
+          "version": "1.0.0-pre.1",
+          "reportSha256": "1fba05d4cb9f3a40462763d255e8230138fc06eecf31187a3e25119257bcccbb",
+          "lockSha256": "f433b91cc1cd157175b58526c843893a71be7fa720a101b0ef7e93790f0cebd3",
+          "fingerprintSha256": "10f77f8360f985ff89fb4053fbe7ee709c59ab581c448c46b7026a91be3b0075",
+          "players": [
+            {
+              "checks": 30,
+              "sha256": "5031e752f7b1408c6e86b3d94c8eb9fc27c750bed3c36c8120688c6f5bda7814"
+            },
+            {
+              "checks": 30,
+              "sha256": "5031e752f7b1408c6e86b3d94c8eb9fc27c750bed3c36c8120688c6f5bda7814"
+            }
+          ],
+          "exeSha256": "47b23bfad0dbb1200a41daae299396c49924b87c0222e2e4258687a3505334a0",
+          "https": "example.com"
+        },
+        "baseline": {
+          "version": "0.1.0-preview.5",
+          "reportSha256": "e77034b3453606bd23698dec1506829e3868c36cfecc40f32f599b5ff7cf8c3f",
+          "lockSha256": "07c05c732d8a95e72ac2537dc9ea43cb547732635c86b7dd0b17bb280860ff58",
+          "fingerprintSha256": "c3c03e21ad98594225be89e236e4909130bf6fb38f3548d7e8ed70870463c772",
+          "players": [
+            {
+              "checks": 30,
+              "sha256": "5031e752f7b1408c6e86b3d94c8eb9fc27c750bed3c36c8120688c6f5bda7814"
+            }
+          ],
+          "exeSha256": "47b23bfad0dbb1200a41daae299396c49924b87c0222e2e4258687a3505334a0",
+          "https": "example.org"
+        },
+        "upgrade": {
+          "version": "1.0.0-pre.1",
+          "reportSha256": "1e430f32721dd8b91311cfbdfa07dee0f62d207a969cff34f2878fbfe00dd18b",
+          "lockSha256": "f433b91cc1cd157175b58526c843893a71be7fa720a101b0ef7e93790f0cebd3",
+          "fingerprintSha256": "c3c03e21ad98594225be89e236e4909130bf6fb38f3548d7e8ed70870463c772",
+          "players": [
+            {
+              "checks": 30,
+              "sha256": "5031e752f7b1408c6e86b3d94c8eb9fc27c750bed3c36c8120688c6f5bda7814"
+            }
+          ],
+          "exeSha256": "47b23bfad0dbb1200a41daae299396c49924b87c0222e2e4258687a3505334a0",
+          "https": "example.org"
+        },
+        "rollback": {
+          "version": "0.1.0-preview.5",
+          "reportSha256": "8f44371dcddb4fdae081ab0d044ee86fd6c7a9e620f1305716e754839c577fc0",
+          "lockSha256": "07c05c732d8a95e72ac2537dc9ea43cb547732635c86b7dd0b17bb280860ff58",
+          "fingerprintSha256": "c3c03e21ad98594225be89e236e4909130bf6fb38f3548d7e8ed70870463c772",
+          "players": [
+            {
+              "checks": 30,
+              "sha256": "5031e752f7b1408c6e86b3d94c8eb9fc27c750bed3c36c8120688c6f5bda7814"
+            }
+          ],
+          "exeSha256": "47b23bfad0dbb1200a41daae299396c49924b87c0222e2e4258687a3505334a0",
+          "https": "example.org"
+        }
+      }
+    },
+    "N67": {
+      "unity": "6000.7.0f1",
+      "runs": {
+        "clean": {
+          "version": "1.0.0-pre.1",
+          "reportSha256": "992cd75d1b2ac6eb74425f748780435c87c86679b3ca28ebebc95dfed21e77c3",
+          "lockSha256": "f433b91cc1cd157175b58526c843893a71be7fa720a101b0ef7e93790f0cebd3",
+          "fingerprintSha256": "82b0ecd98710c52096449b44e6c9cb434fa62982d7bed503e267f714ccf785cb",
+          "players": [
+            {
+              "checks": 30,
+              "sha256": "c366d96a95795f43d9673ba2b468aa1a85d0d1cba9d749a70fef085d6cf30662"
+            },
+            {
+              "checks": 30,
+              "sha256": "c366d96a95795f43d9673ba2b468aa1a85d0d1cba9d749a70fef085d6cf30662"
+            }
+          ],
+          "exeSha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab",
+          "https": "example.org"
+        },
+        "baseline": {
+          "version": "0.1.0-preview.5",
+          "reportSha256": "ad20496dc6bf5a512ba2bd7ff449c2612747ed0118ef16513bed257850c6a4f3",
+          "lockSha256": "07c05c732d8a95e72ac2537dc9ea43cb547732635c86b7dd0b17bb280860ff58",
+          "fingerprintSha256": "6317f83053d957d35a570e4393d3a1284c49dab0b952c33e62c64bf6b340f1a3",
+          "players": [
+            {
+              "checks": 30,
+              "sha256": "c366d96a95795f43d9673ba2b468aa1a85d0d1cba9d749a70fef085d6cf30662"
+            }
+          ],
+          "exeSha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab",
+          "https": "example.org"
+        },
+        "upgrade": {
+          "version": "1.0.0-pre.1",
+          "reportSha256": "e5a3fac3f785d1d8a3e9dcec9f1d21c109c675636547f3040bb99c303c2e166d",
+          "lockSha256": "f433b91cc1cd157175b58526c843893a71be7fa720a101b0ef7e93790f0cebd3",
+          "fingerprintSha256": "6317f83053d957d35a570e4393d3a1284c49dab0b952c33e62c64bf6b340f1a3",
+          "players": [
+            {
+              "checks": 30,
+              "sha256": "c366d96a95795f43d9673ba2b468aa1a85d0d1cba9d749a70fef085d6cf30662"
+            }
+          ],
+          "exeSha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab",
+          "https": "example.org"
+        },
+        "rollback": {
+          "version": "0.1.0-preview.5",
+          "reportSha256": "1ac5cc12c4c5ee15469aeec611ded51ba3e84ef45c63421ba1719a00053f0d56",
+          "lockSha256": "07c05c732d8a95e72ac2537dc9ea43cb547732635c86b7dd0b17bb280860ff58",
+          "fingerprintSha256": "6317f83053d957d35a570e4393d3a1284c49dab0b952c33e62c64bf6b340f1a3",
+          "players": [
+            {
+              "checks": 30,
+              "sha256": "c366d96a95795f43d9673ba2b468aa1a85d0d1cba9d749a70fef085d6cf30662"
+            }
+          ],
+          "exeSha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab",
+          "https": "example.org"
+        }
+      }
+    },
+    "U63": {
+      "unity": "6000.3.13f1",
+      "runs": {
+        "clean": {
+          "version": "1.0.0-pre.1",
+          "reportSha256": "4ebac3d0b631ecae6daf6f0b3acf84961583927d98f9e0587d4d030ed0d14ba1",
+          "lockSha256": "66249756f9a9f7b911f055afa8990d96d0983749915c76d289bde7812ab7c69e",
+          "fingerprintSha256": "3d072a2e284e64ea09fd4ba2b3fdd64ccff5fa2bbd1571dbb70e50c145d66c9b",
+          "ugui": "2.0.0",
+          "players": [
+            {
+              "checks": 52,
+              "sha256": "ec52496a6abddaa05001c57afdca8e5a374ac813d640d44d2537a2f68b188e93"
+            },
+            {
+              "checks": 52,
+              "sha256": "ec52496a6abddaa05001c57afdca8e5a374ac813d640d44d2537a2f68b188e93"
+            }
+          ],
+          "exeSha256": "47b23bfad0dbb1200a41daae299396c49924b87c0222e2e4258687a3505334a0"
+        },
+        "baseline": {
+          "version": "0.1.0-preview.4",
+          "reportSha256": "13dd9958c13a3122beeae1ee5099f564fa7fc5fe4a1f74d0be73cfdb85c1bb78",
+          "lockSha256": "efbf635280f8acf2f27962cfe32ca1ab549f477f5b2e8957d8f70f04a976056a",
+          "fingerprintSha256": "dc637aad9bfa01a050960e5afb887bae77482471d54a618fa122e7cf8d9359ad",
+          "ugui": "2.0.0",
+          "players": [
+            {
+              "checks": 52,
+              "sha256": "ec52496a6abddaa05001c57afdca8e5a374ac813d640d44d2537a2f68b188e93"
+            }
+          ],
+          "exeSha256": "47b23bfad0dbb1200a41daae299396c49924b87c0222e2e4258687a3505334a0"
+        },
+        "upgrade": {
+          "version": "1.0.0-pre.1",
+          "reportSha256": "b0b9fa98b42a2f30abd170c22012ecfd9745b2dbd0bfdfa36a33a92d05d953ac",
+          "lockSha256": "66249756f9a9f7b911f055afa8990d96d0983749915c76d289bde7812ab7c69e",
+          "fingerprintSha256": "dc637aad9bfa01a050960e5afb887bae77482471d54a618fa122e7cf8d9359ad",
+          "ugui": "2.0.0",
+          "players": [
+            {
+              "checks": 52,
+              "sha256": "ec52496a6abddaa05001c57afdca8e5a374ac813d640d44d2537a2f68b188e93"
+            }
+          ],
+          "exeSha256": "47b23bfad0dbb1200a41daae299396c49924b87c0222e2e4258687a3505334a0"
+        },
+        "rollback": {
+          "version": "0.1.0-preview.4",
+          "reportSha256": "df99d46bec7fb7931ad6b4058fc1393119f7e2379211b109c4d517d0cdfb883e",
+          "lockSha256": "efbf635280f8acf2f27962cfe32ca1ab549f477f5b2e8957d8f70f04a976056a",
+          "fingerprintSha256": "dc637aad9bfa01a050960e5afb887bae77482471d54a618fa122e7cf8d9359ad",
+          "ugui": "2.0.0",
+          "players": [
+            {
+              "checks": 52,
+              "sha256": "ec52496a6abddaa05001c57afdca8e5a374ac813d640d44d2537a2f68b188e93"
+            }
+          ],
+          "exeSha256": "47b23bfad0dbb1200a41daae299396c49924b87c0222e2e4258687a3505334a0"
+        }
+      }
+    },
+    "U67": {
+      "unity": "6000.7.0f1",
+      "runs": {
+        "clean": {
+          "version": "1.0.0-pre.1",
+          "reportSha256": "ec7e874d690acba4d7e7dfb55c2c1a0390e1976296e2bbf3e32118a27c62b1de",
+          "lockSha256": "cfc67f5e402f2b9115f273c9db64d377aecd06b134af0c2c907d53625a4ffe6f",
+          "fingerprintSha256": "1691114fc68bce3a75cb71f977b13ba6d375549ae84af73d606424e272e03440",
+          "ugui": "2.7.0",
+          "players": [
+            {
+              "checks": 52,
+              "sha256": "479890ab1213dce9ec1bb5496611dc4f3eb89bed5f866824cddc2843c8c581f9"
+            },
+            {
+              "checks": 52,
+              "sha256": "479890ab1213dce9ec1bb5496611dc4f3eb89bed5f866824cddc2843c8c581f9"
+            }
+          ],
+          "exeSha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab"
+        },
+        "baseline": {
+          "version": "0.1.0-preview.4",
+          "reportSha256": "77a065b466e615f7295a7e77d7f306717894e82d167ed4a714c65ac3c76654ac",
+          "lockSha256": "06312ee0304edfe119c928dbf05ef2478c7593c9311f22a676feee86a34880a6",
+          "fingerprintSha256": "d080b288430a60697f8af27289e12151aab89df122efa8cb651f6e6ed75045df",
+          "ugui": "2.7.0",
+          "players": [
+            {
+              "checks": 52,
+              "sha256": "479890ab1213dce9ec1bb5496611dc4f3eb89bed5f866824cddc2843c8c581f9"
+            }
+          ],
+          "exeSha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab"
+        },
+        "upgrade": {
+          "version": "1.0.0-pre.1",
+          "reportSha256": "650d84525553dd859cecb4e915de03a99f559247fb9cd7d363f4ab79095efc89",
+          "lockSha256": "cfc67f5e402f2b9115f273c9db64d377aecd06b134af0c2c907d53625a4ffe6f",
+          "fingerprintSha256": "d080b288430a60697f8af27289e12151aab89df122efa8cb651f6e6ed75045df",
+          "ugui": "2.7.0",
+          "players": [
+            {
+              "checks": 52,
+              "sha256": "479890ab1213dce9ec1bb5496611dc4f3eb89bed5f866824cddc2843c8c581f9"
+            }
+          ],
+          "exeSha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab"
+        },
+        "rollback": {
+          "version": "0.1.0-preview.4",
+          "reportSha256": "351245bb9545a83995efab2286f23adf092394e7fa94393b9cbc231dfafc1ded",
+          "lockSha256": "06312ee0304edfe119c928dbf05ef2478c7593c9311f22a676feee86a34880a6",
+          "fingerprintSha256": "d080b288430a60697f8af27289e12151aab89df122efa8cb651f6e6ed75045df",
+          "ugui": "2.7.0",
+          "players": [
+            {
+              "checks": 52,
+              "sha256": "479890ab1213dce9ec1bb5496611dc4f3eb89bed5f866824cddc2843c8c581f9"
+            }
+          ],
+          "exeSha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab"
+        }
+      }
+    },
+    "U67p6": {
+      "unity": "6000.7.0f1",
+      "runs": {
+        "baseline": {
+          "version": "0.1.0-preview.6",
+          "reportSha256": "7d97bc8757abf5f3dddfe09d014fce6304a6a919bf8ea9185b2bab7b1ea8b363",
+          "lockSha256": "fa368a0edbaa16555aff1df07e3fa43ffc95d669c538544f74c366be1cd5b5be",
+          "fingerprintSha256": "fc9c4b953b13150b6deb1e51ea92fbb9e47e45b53afe2dd13c3147d598a9a1c0",
+          "ugui": "2.7.0",
+          "players": [
+            {
+              "checks": 52,
+              "sha256": "479890ab1213dce9ec1bb5496611dc4f3eb89bed5f866824cddc2843c8c581f9"
+            }
+          ],
+          "exeSha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab"
+        },
+        "upgrade": {
+          "version": "1.0.0-pre.1",
+          "reportSha256": "45f2e444782137935db55c11ff0c6f5919c588f61354d33c82cf9baae4a622df",
+          "lockSha256": "cfc67f5e402f2b9115f273c9db64d377aecd06b134af0c2c907d53625a4ffe6f",
+          "fingerprintSha256": "fc9c4b953b13150b6deb1e51ea92fbb9e47e45b53afe2dd13c3147d598a9a1c0",
+          "ugui": "2.7.0",
+          "players": [
+            {
+              "checks": 52,
+              "sha256": "479890ab1213dce9ec1bb5496611dc4f3eb89bed5f866824cddc2843c8c581f9"
+            }
+          ],
+          "exeSha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab"
+        },
+        "rollback": {
+          "version": "0.1.0-preview.6",
+          "reportSha256": "07095061a553051011fa58da24132dacafb8bee42ce418d55e23d1731c019e1d",
+          "lockSha256": "fa368a0edbaa16555aff1df07e3fa43ffc95d669c538544f74c366be1cd5b5be",
+          "fingerprintSha256": "fc9c4b953b13150b6deb1e51ea92fbb9e47e45b53afe2dd13c3147d598a9a1c0",
+          "ugui": "2.7.0",
+          "players": [
+            {
+              "checks": 52,
+              "sha256": "479890ab1213dce9ec1bb5496611dc4f3eb89bed5f866824cddc2843c8c581f9"
+            }
+          ],
+          "exeSha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab"
+        }
+      }
+    }
+  },
+  "consumers": {
+    "6000.3.13f1": {
+      "hash": "ebcd82e90013e79630f64ab1dffb9d84017e65ca46b08c4e0c15c36fdf63f32a",
+      "passed": 63,
+      "suites": {
+        "GGFramework.GGClient.Runtime.Tests.dll": 16,
+        "GGFramework.GGRendering.Effects.Tests.dll": 6,
+        "GGFramework.GGResource.Groups.Tests.dll": 20,
+        "GGFramework.GGResource.Loading.Tests.dll": 5,
+        "GGFramework.GGUser.Channels.Tests.dll": 7,
+        "R4.Tests.dll": 9
+      },
+      "sources": {
+        "com.gonglei.ggframework.ggresource.loading": {
+          "revision": "0265c13c0452558528062a124bb1bd9d6a4c137c",
+          "version": "0.1.3"
+        },
+        "com.gonglei.ggframework.ggresource.groups": {
+          "revision": "0265c13c0452558528062a124bb1bd9d6a4c137c",
+          "version": "0.1.0-preview.5"
+        },
+        "com.gonglei.ggframework.ggnetwork.httpdns": {
+          "revision": "ed9f389e242d3e37dd4d2ecb4e4f65d6dc7d622d",
+          "version": "0.1.0-preview.3"
+        },
+        "com.gonglei.ggframework.gguser.session": {
+          "revision": "11f54c9868ec22b79da4397eb2da60d5f55f695b",
+          "version": "0.1.0-preview.2"
+        },
+        "com.gonglei.ggframework.gguser.channels": {
+          "revision": "11f54c9868ec22b79da4397eb2da60d5f55f695b",
+          "version": "0.1.0-preview.2"
+        },
+        "com.gonglei.ggframework.gguser.auth": {
+          "revision": "11f54c9868ec22b79da4397eb2da60d5f55f695b",
+          "version": "0.1.0-preview.2"
+        },
+        "com.gonglei.ggframework.gguser.auth.ggnetwork": {
+          "revision": "11f54c9868ec22b79da4397eb2da60d5f55f695b",
+          "version": "0.1.0-preview.2"
+        },
+        "com.gonglei.ggframework.ggclient.runtime": {
+          "revision": "284b9b17d03226c0cd9bedf2b5a51b06eb379ca0",
+          "version": "0.1.3"
+        },
+        "com.gonglei.ggframework.ggrendering.effects": {
+          "revision": "8ff4633987af61246d7bf88c4bab05da9c8b25a3",
+          "version": "0.1.0-preview.2"
+        }
+      },
+      "lockSha256": "6059da173511db9df3cc263c2312caccb06bba54e667d6c3105e3706fecf1821"
+    },
+    "6000.7.0f1": {
+      "hash": "d65fdac02ca88920fd78043dd1953bdd12dbade5439f9bf8449de9faa3190945",
+      "passed": 78,
+      "suites": {
+        "GGFramework.GGClient.Runtime.Tests.dll": 16,
+        "GGFramework.GGClient.Startup.Tests.dll": 12,
+        "GGFramework.GGRendering.Effects.Tests.dll": 6,
+        "GGFramework.GGResource.Groups.Tests.dll": 20,
+        "GGFramework.GGResource.Loading.Tests.dll": 5,
+        "GGFramework.GGResource.Versioning.Tests.dll": 3,
+        "GGFramework.GGUser.Channels.Tests.dll": 7,
+        "R4.Tests.dll": 9
+      },
+      "sources": {
+        "com.gonglei.ggframework.ggresource.loading": {
+          "revision": "0265c13c0452558528062a124bb1bd9d6a4c137c",
+          "version": "0.1.3"
+        },
+        "com.gonglei.ggframework.ggresource.groups": {
+          "revision": "0265c13c0452558528062a124bb1bd9d6a4c137c",
+          "version": "0.1.0-preview.5"
+        },
+        "com.gonglei.ggframework.ggnetwork.httpdns": {
+          "revision": "ed9f389e242d3e37dd4d2ecb4e4f65d6dc7d622d",
+          "version": "0.1.0-preview.3"
+        },
+        "com.gonglei.ggframework.gguser.session": {
+          "revision": "11f54c9868ec22b79da4397eb2da60d5f55f695b",
+          "version": "0.1.0-preview.2"
+        },
+        "com.gonglei.ggframework.gguser.channels": {
+          "revision": "11f54c9868ec22b79da4397eb2da60d5f55f695b",
+          "version": "0.1.0-preview.2"
+        },
+        "com.gonglei.ggframework.gguser.auth": {
+          "revision": "11f54c9868ec22b79da4397eb2da60d5f55f695b",
+          "version": "0.1.0-preview.2"
+        },
+        "com.gonglei.ggframework.gguser.auth.ggnetwork": {
+          "revision": "11f54c9868ec22b79da4397eb2da60d5f55f695b",
+          "version": "0.1.0-preview.2"
+        },
+        "com.gonglei.ggframework.ggclient.runtime": {
+          "revision": "284b9b17d03226c0cd9bedf2b5a51b06eb379ca0",
+          "version": "0.1.3"
+        },
+        "com.gonglei.ggframework.ggrendering.effects": {
+          "revision": "8ff4633987af61246d7bf88c4bab05da9c8b25a3",
+          "version": "0.1.0-preview.2"
+        },
+        "com.gonglei.ggframework.ggclient.startup": {
+          "revision": "284b9b17d03226c0cd9bedf2b5a51b06eb379ca0",
+          "version": "0.1.0-preview.2"
+        },
+        "com.gonglei.ggframework.gghotupdate": {
+          "revision": "fe774dcd30c834811e5b369133f3331c419489f3",
+          "version": "0.1.0-preview.10"
+        },
+        "com.gonglei.ggframework.ggresource.versioning": {
+          "revision": "fe774dcd30c834811e5b369133f3331c419489f3",
+          "version": "0.1.0-preview.1"
+        }
+      },
+      "lockSha256": "cfe9be81f2c400c218acaa36a55fc872f3c2fbd2e3437087a48fa6b15ea9c877"
+    }
+  },
+  "httpsFailures": [
+    {
+      "host": "N63",
+      "stage": "baseline",
+      "failure": "status=verified HTTPS using default certificate handler 0 Request timeout",
+      "sha256": "6dcf1e33ade41ddb4d3ca39a0868d6a0ec90bfe79e5ed717951df41c87baa9f1"
+    },
+    {
+      "host": "N63org",
+      "stage": "upgrade",
+      "failure": "status=verified HTTPS using default certificate handler 0 Request timeout",
+      "sha256": "6dcf1e33ade41ddb4d3ca39a0868d6a0ec90bfe79e5ed717951df41c87baa9f1"
+    },
+    {
+      "host": "N67",
+      "stage": "clean",
+      "failure": "status=verified HTTPS using default certificate handler 0 Request timeout",
+      "sha256": "3f72d00ab940534370610d5d9048ce4025a500992df90b819434a57e7713af78"
+    },
+    {
+      "host": "N67",
+      "stage": "clean",
+      "failure": "status=timeout HTTPS",
+      "sha256": "259e5142b1898775e29783e45f2ce569b4d12cb06cb654ec3620c739de0c5be3"
+    },
+    {
+      "host": "N67",
+      "stage": "clean",
+      "failure": "status=verified HTTPS using default certificate handler 0 Request timeout",
+      "sha256": "3f72d00ab940534370610d5d9048ce4025a500992df90b819434a57e7713af78"
+    }
+  ],
+  "demo": {
+    "commit": "2f7206ed1f9b4910c24d08a093508dea06e01c24",
+    "unity": "6000.7.0f1",
+    "lockSha256": {
+      "baseline": "23fddd3654c07be9d42c1106d8b4ff299e277fe7a481c334606e4d3e65ae5e95",
+      "up": "8bedce5932787bc2563aeba97f00f8d4365ac0c04da92451dcd20703bbddb23b",
+      "rollback": "318dd0476652553ffeef36cfc5547ff5e0a1cd0073531ab9a37d60ea3fd51c51",
+      "again": "8bedce5932787bc2563aeba97f00f8d4365ac0c04da92451dcd20703bbddb23b"
+    },
+    "lockLfSha256": {
+      "baseline": "318dd0476652553ffeef36cfc5547ff5e0a1cd0073531ab9a37d60ea3fd51c51",
+      "up": "8bedce5932787bc2563aeba97f00f8d4365ac0c04da92451dcd20703bbddb23b",
+      "rollback": "318dd0476652553ffeef36cfc5547ff5e0a1cd0073531ab9a37d60ea3fd51c51",
+      "again": "8bedce5932787bc2563aeba97f00f8d4365ac0c04da92451dcd20703bbddb23b"
+    },
+    "resultsSha256": "f8ff531de84ab05c3b795f66ec4eb9fe179a6d5ed2893afb5a709a476a52e6ee",
+    "stages": [
+      {
+        "name": "sample-bundles",
+        "exit": 0,
+        "results": []
+      },
+      {
+        "name": "core-editmode",
+        "exit": 0,
+        "results": [
+          326,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "name": "optional-audio-playmode",
+        "exit": 0,
+        "results": [
+          15
+        ]
+      },
+      {
+        "name": "editor-smoke",
+        "exit": 0,
+        "results": [
+          261
+        ]
+      },
+      {
+        "name": "editor-lifecycle",
+        "exit": 0,
+        "results": [
+          44,
+          44,
+          44,
+          3
+        ]
+      },
+      {
+        "name": "editor-startup",
+        "exit": 0,
+        "results": [
+          91
+        ]
+      },
+      {
+        "name": "windows-player-build",
+        "exit": 0,
+        "results": []
+      },
+      {
+        "name": "player-smoke",
+        "exit": 0,
+        "results": [
+          260
+        ]
+      },
+      {
+        "name": "player-ugui",
+        "exit": 0,
+        "results": [
+          14
+        ]
+      },
+      {
+        "name": "player-lifecycle",
+        "exit": 0,
+        "results": [
+          44
+        ]
+      },
+      {
+        "name": "player-startup",
+        "exit": 0,
+        "results": [
+          91
+        ]
+      }
+    ],
+    "playerSha256": {
+      "performance": "98be0ac90210009ac419af103305d71ee0ac67a9511e004e91f5ec7c82117aad",
+      "settlement": "ce2ca48a1e7d6e8031c0a40b5cb8758b489d119b1f73b665ed0e026748c829b4",
+      "motion": "c9c00752f9201a2800f139707c74daea70df11e85abcd79b48a427ff38a2b1b7",
+      "pursuit": "09fa4cffc391d23a2f2d397ce2acaee2772e87351c9f64a44de12857c03dc77d",
+      "audio": "ae7a3c42b238e1ffd5a2fb7d7879cf6bdbada778752c0593b9a276e32baf0060",
+      "lifecycle": "5501d90f73310df7499af10c685e3c51a561725e10ec18ad8201a68fe3dfef07",
+      "leases": "65c8fc9661527565f4c5f640f4418cb119bd722c75aecf2e62faade6f5e5ee21"
+    }
+  },
+  "ownership": {
+    "6000.3.13f1": {
+      "hash": "a892b4eeb0ccb88d0c7819fa4f11377393c7e72a429bf212878e1da2d74c9d56",
+      "passed": 4,
+      "suites": {
+        "HostProbe.Tests.dll": 4
+      },
+      "lockSha256": "45bc71af880ccd21a2aebf77a25719341b286ed359485ad1e4dfcfa748b3a691",
+      "ugui": "2.0.0"
+    },
+    "6000.7.0f1": {
+      "hash": "7c7300beb7a15a3b66473e59ca90e665188c6653903b926e488f4c554cbb07ed",
+      "passed": 4,
+      "suites": {
+        "HostProbe.Tests.dll": 4
+      },
+      "lockSha256": "396c5fb1e8534c3e9e55a637e29bc99721328a86663bad08a41fe2511febc3a7",
+      "ugui": "2.7.0"
+    }
+  },
+  "supplement": {
+    "commit": "09ae540587e616fdbe484326f3c84096d4715e83",
+    "unity": "6000.7.0f1",
+    "graphics": "Direct3D11",
+    "lockSha256": "8bedce5932787bc2563aeba97f00f8d4365ac0c04da92451dcd20703bbddb23b",
+    "playerSha256": {
+      "middleware": "597a6a0b5802105407a39656626e90d2188bb407e0f9254435c8fa226531fd9e",
+      "performance": "6a05fca69d310509a0854271dbeb661cf42dcabf6048a86e97d457baaf73c404",
+      "settlement": "122cc4a595e2952851e8fca4b5b06ad7b11f24d3368e83327e2871b114e90a04",
+      "motion": "f57f629af4313efa2d1f3813b2603d90a954c7ef665c6e372a2e79894c0f8ab2",
+      "pursuit": "78ceb3fa999aab8278b7b1bd960169cb0fdc1f1c59a2d60259a036c53f0e2cd7",
+      "audio": "c37b1ca6923d9aa1c2e505f2aa827ed39c9b4d24195a4143ea78d418f5aee071",
+      "lifecycle": "8bb0539a388baa6083b2d5a923258f8e41ecd37ce4fa4232a25e4cf98a48d128",
+      "leases": "fc5ae06d0caac88c321d24eab26edfeca8716b0cd56c5fd46a033b517f5899c4"
+    },
+    "channelTrials": [
+      {
+        "exitAt": "Initializing",
+        "previousEvents": "",
+        "events": "InitializationFailed,Initialized,LoginSucceeded",
+        "identity": "current",
+        "starts": 2,
+        "logins": 1,
+        "previousStarts": 1,
+        "previousLogins": 0,
+        "disposed": 2,
+        "destroyed": 2,
+        "posted": 4,
+        "pumped": 4,
+        "queued": 0,
+        "busyRejected": true,
+        "failedCleanly": true,
+        "retryIsolated": true,
+        "lateIsolated": true,
+        "duplicateIsolated": true,
+        "workers": true,
+        "ownerOnly": true,
+        "closed": true,
+        "detached": true
+      },
+      {
+        "exitAt": "LoggingIn",
+        "previousEvents": "Initialized",
+        "events": "InitializationFailed,Initialized,LoginSucceeded",
+        "identity": "current",
+        "starts": 2,
+        "logins": 1,
+        "previousStarts": 1,
+        "previousLogins": 1,
+        "disposed": 2,
+        "destroyed": 2,
+        "posted": 5,
+        "pumped": 5,
+        "queued": 0,
+        "busyRejected": true,
+        "failedCleanly": true,
+        "retryIsolated": true,
+        "lateIsolated": true,
+        "duplicateIsolated": true,
+        "workers": true,
+        "ownerOnly": true,
+        "closed": true,
+        "detached": true
+      }
+    ]
+  }
+}

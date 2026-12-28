@@ -1,0 +1,113 @@
+CoroutineUtil
+  Void .ctor()
+  Void DoCoroutine(System.Collections.IEnumerator, System.Action)
+GGFramework.Core.BudgetedResourceCache`2
+  Void .ctor(Int64, System.Action`1[TValue], System.Collections.Generic.IEqualityComparer`1[TKey])
+  Boolean TryGet(TKey, TValue ByRef)
+  Void Add(TKey, TValue, Int64, Boolean)
+  Void Clear()
+  Void Trim(Int64)
+  Void TrimToBudget()
+  Void UnpinAll()
+  Int32 Count
+  Int32 Evictions
+  Int64 BudgetBytes
+  Int64 PinnedBytes
+  Int64 TotalBytes
+GGFramework.Core.EventBus
+  Void .ctor()
+  Int32 SubscriberCount[T]()
+  Void Clear()
+  Void Publish[T](T)
+  Void Subscribe[T](System.Action`1[T])
+  Void Unsubscribe[T](System.Action`1[T])
+GGFramework.Core.FormatUtil
+  Int64 UnixTimestampMs()
+  System.String DataSize(Double)
+  System.String Md5Hex(System.String)
+GGFramework.Core.GZipText
+  Byte[] Compress(System.String)
+  System.String Decompress(Byte[])
+  System.String DecompressBase64(System.String)
+GGFramework.Core.GameObjectPool
+  Void .ctor(UnityEngine.GameObject, UnityEngine.Transform, Int32, Int32)
+  UnityEngine.GameObject Get()
+  Void Clear()
+  Void Release(UnityEngine.GameObject)
+  Int32 CountInactive
+GGFramework.Core.GenerationScope
+  Void .ctor()
+  GGFramework.Core.GenerationToken Advance()
+  GGFramework.Core.GenerationToken Capture()
+  Void Dispose()
+GGFramework.Core.GenerationToken
+  Boolean IsCurrent
+GGFramework.Core.MainThreadDispatcher
+  Void .ctor()
+  Void Enqueue(System.Action)
+  Void Initialize()
+  Void Post(System.Action)
+  Void ProcessQueue()
+  Boolean IsMainThread
+  GGFramework.Core.MainThreadDispatcher Instance
+  Int32 PendingCount
+GGFramework.Core.NetUtil
+  System.String HostFromUrl(System.String)
+  System.String ResolveHostAddress(System.String, Int32)
+  System.String Sign(System.String, System.String)
+  System.String UnknownAddress
+GGFramework.Core.PersistentPathResolver
+  Boolean FileExists(System.String, System.String)
+  Boolean IsDirectoryWritable(System.String)
+  System.String Best
+  System.String External
+  System.String Internal
+  System.String[] Candidates
+GGFramework.Core.Pool`1
+  Void .ctor(System.Func`1[T], System.Action`1[T], System.Action`1[T], Int32, Int32)
+  T Get()
+  Void Clear()
+  Void Release(T)
+  Int32 CountInactive
+GGFramework.Core.ResourceRequestQueue`2
+  Void .ctor(Int32, System.Collections.Generic.IEqualityComparer`1[TKey])
+  Boolean Complete(Lease)
+  Boolean IsCurrent(Lease)
+  Lease GetOrCreate(TKey, System.Func`1[TRequest])
+  Lease[] CancelAll()
+  Void Pump(System.Action`1[GGFramework.Core.ResourceRequestQueue`2+Lease[TKey,TRequest]])
+  Int32 ActiveCount
+  Int32 CancelledCount
+  Int32 MaxConcurrency
+  Int32 PeakActiveCount
+  Int32 PendingCount
+GGFramework.Core.ResourceRequestQueue`2+Lease
+  TKey Key
+  TRequest Value
+GGFramework.Core.StateMachine`1
+  Void .ctor()
+  Boolean ChangeState(TState)
+  Void AddTransitionGuard(TState, TState, System.Func`1[System.Boolean])
+  Void Clear()
+  Void Configure(TState, System.Action, System.Action, System.Action`1[System.Single])
+  Void Update(Single)
+  Boolean HasState
+  TState Current
+  System.Action`2[TState,TState] StateChanged
+GGFramework.GGTask.GTask
+  Void .ctor(System.Threading.ThreadStart)
+  Void Dispose()
+  Void Start(System.Action)
+GGFramework.GGTask.TaskSystem
+  Void .ctor()
+  System.Threading.Tasks.Task`1[System.Boolean] TimeTask(System.Threading.Tasks.Task)
+  Void Init()
+  Void QueueJob(System.Func`1[System.Type])
+  Int32 TaskNumber
+  System.Int32 TaskTimeout
+SingletonLifetime
+  System.Boolean IsQuitting
+Singleton`1
+  Void .ctor()
+  Void OnDestroy()
+  T Instance
