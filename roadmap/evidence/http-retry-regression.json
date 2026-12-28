@@ -1,0 +1,2575 @@
+{
+  "date": "2026-12-28",
+  "controlBase": "8c174515e9a48f72d4753925a0e21bd6e39d4eb6",
+  "baseline": "88bc51b492ee542394caf604cbc0229ae23570ad",
+  "candidate": "ff560df02e93429ef3ce6c1fc6db61d9af1e85c7",
+  "httpSourceBlobs": {
+    "unity_project/Assets/FrameworkShowcase/ShowcaseSmoke.cs": {
+      "before": "f53d5401523775aa9293bf8a85bfbfe6dc9637a5",
+      "after": "b5ee283d4537911092b5f10e7a6fc940a9e56d1d"
+    },
+    "unity_project/Assets/FrameworkShowcase/ShowcaseServer.cs": {
+      "before": "f7a9e12ae7c3e483fdd55df031a8b8877e205c62",
+      "after": "6734ca86ae7d75e5fe810687515a5291a8fc499a"
+    },
+    "unity_project/Assets/FrameworkShowcase/FrameworkShowcase.Http.cs": {
+      "before": "2cbbb2b32868c5398ee990d1e75eb4c8e3a469b9",
+      "after": "08e1855c6944257fd80f7f27d0ee751f5884d38b"
+    }
+  },
+  "injected": {
+    "old-first": {
+      "sha256": "8108ccfdc889706b7f53316cd4957480dcc4f7530ec1ec095d20c65b6ad5a743",
+      "attempt": [
+        "server id=0 accept=1494 line=-1 headers=-1 expect=0 body=-1 write=-1 sent=-1 end=3013 error=TimedOut",
+        "client id=2 route=unavailable retry=1 start=1481 send=1483 callback=3770 end=3770 status=0 result=ConnectionError/IOException dialog=1"
+      ],
+      "checks": "TimeoutException",
+      "curl": [
+        "52"
+      ]
+    },
+    "old-header": {
+      "sha256": "6ed5460e0e122ff9c68a19749e04193aac25d025e2a7d99ee52c46e2f3caaaff",
+      "attempt": [
+        "server id=2 accept=1370 line=1370 headers=-1 expect=0 body=-1 write=-1 sent=-1 end=2886 error=TimedOut",
+        "client id=2 route=unavailable retry=1 start=1337 send=1340 callback=3474 end=3474 status=0 result=ConnectionError/IOException dialog=1"
+      ],
+      "checks": "TimeoutException",
+      "curl": [
+        "52",
+        "42"
+      ]
+    },
+    "old-1800": {
+      "sha256": "5f7455e4e79207995c88740ba6896122712ba334031114d36b65428b095b0c74",
+      "attempt": [
+        "server id=2 accept=2368 line=2368 headers=2368 expect=0 body=-1 write=-1 sent=-1 end=3887 error=TimedOut",
+        "client id=2 route=unavailable retry=1 start=2359 send=2361 callback=4171 end=4172 status=0 result=ConnectionError/IOException dialog=1"
+      ],
+      "checks": "TimeoutException",
+      "curl": [
+        "52",
+        "35",
+        "42"
+      ]
+    },
+    "old-2100": {
+      "sha256": "02530fabe916bccd8fab9ccf7492bd9332e0a7355b4bd0ba00337dde59c9ac22",
+      "attempt": [
+        "server id=2 accept=1334 line=1334 headers=1334 expect=0 body=-1 write=-1 sent=-1 end=2847 error=TimedOut",
+        "client id=2 route=unavailable retry=1 start=1325 send=1326 callback=3441 end=3441 status=0 result=ConnectionError/IOException dialog=1"
+      ],
+      "checks": "TimeoutException",
+      "curl": [
+        "52"
+      ]
+    },
+    "old-abort": {
+      "sha256": "e5e88eaedf131338b11be9dc602b179e7addec35c977fa8da78dbbe11e6ca019",
+      "attempt": [
+        "server id=2 accept=1781 line=1782 headers=1785 expect=0 body=1785 write=1785 sent=1785 end=1786 error=none",
+        "client id=2 route=unavailable retry=1 start=1739 send=1741 callback=1836 end=1837 status=0 result=ConnectionError/IOException dialog=1"
+      ],
+      "checks": "TimeoutException",
+      "curl": [
+        "56"
+      ]
+    },
+    "candidate-first": {
+      "sha256": "687231ac1b730b814289c7eb1c5fcf5f891ed79a5f9b9d329584aab6519a63a5",
+      "attempt": [
+        "server id=2 accept=1518 line=3618 headers=3618 expect=0 body=3618 write=3618 sent=3618 end=3618 error=none",
+        "client id=2 route=unavailable retry=1 start=1505 send=1506 callback=3625 end=3625 status=503 result=ProtocolError current=1 dialog=1"
+      ],
+      "checks": "100/100",
+      "curl": []
+    },
+    "candidate-header": {
+      "sha256": "ed4b6ca9a82729575309a9b2cfadc080f4ba1e303784c6ecaf0b20cf97b33a37",
+      "attempt": [
+        "server id=2 accept=1632 line=1632 headers=3732 expect=0 body=3732 write=3732 sent=3732 end=3732 error=none",
+        "client id=2 route=unavailable retry=1 start=1620 send=1621 callback=3737 end=3737 status=503 result=ProtocolError current=1 dialog=1"
+      ],
+      "checks": "100/100",
+      "curl": []
+    },
+    "candidate-1800": {
+      "sha256": "f35459b03b8a730ff5933e2f30d8d84b254cf24ce2940f3ecb0ec33229d7275c",
+      "attempt": [
+        "server id=2 accept=1427 line=1427 headers=1428 expect=0 body=3228 write=3228 sent=3228 end=3228 error=none",
+        "client id=2 route=unavailable retry=1 start=1417 send=1419 callback=3231 end=3231 status=503 result=ProtocolError current=1 dialog=1"
+      ],
+      "checks": "100/100",
+      "curl": []
+    },
+    "candidate-2100": {
+      "sha256": "c406e00a6f2adf51af7d6eff5c66332ce29bd41807dfd07d7d345ea6ecf95000",
+      "attempt": [
+        "server id=2 accept=1360 line=1360 headers=1361 expect=0 body=3460 write=3460 sent=3461 end=3461 error=none",
+        "client id=2 route=unavailable retry=1 start=1351 send=1352 callback=3465 end=3465 status=503 result=ProtocolError current=1 dialog=1"
+      ],
+      "checks": "100/100",
+      "curl": []
+    },
+    "candidate-abort": {
+      "sha256": "2ae3df045600d937150ab60aebb01a352ef87dfe298b88304b682bb416bef29f",
+      "attempt": [
+        "server id=2 accept=1494 line=1495 headers=1495 expect=0 body=1495 write=1495 sent=1495 end=1495 error=none",
+        "client id=2 route=unavailable retry=1 start=1470 send=1472 callback=1514 end=1515 status=0 result=ConnectionError/IOException current=1 dialog=1"
+      ],
+      "checks": "ConnectionError, manual retry available",
+      "curl": [
+        "56",
+        "42"
+      ]
+    }
+  },
+  "naturalBefore": {
+    "control": {
+      "runs": 1,
+      "manual": 100,
+      "responses": 200,
+      "expectContinue": 0,
+      "retryMs": {
+        "min": 6,
+        "p50": 13,
+        "p95": 19,
+        "max": 582
+      },
+      "sendToAccept": {
+        "min": 2,
+        "p50": 9,
+        "p95": 12,
+        "max": 22
+      },
+      "acceptToHeaders": {
+        "min": 0,
+        "p50": 1,
+        "p95": 1,
+        "max": 1
+      },
+      "headersToBody": {
+        "min": 0,
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "sentToCallback": {
+        "min": 0,
+        "p50": 3,
+        "p95": 8,
+        "max": 561
+      },
+      "logs": [
+        {
+          "sha256": "a0100ec20e2b655c4b7a25722ffe6a037eb5507f7f3e3ede9f1e33c0e69d341e",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 6,
+            "p50": 13,
+            "p95": 19,
+            "max": 582
+          }
+        }
+      ]
+    },
+    "controlB": {
+      "runs": 2,
+      "manual": 200,
+      "responses": 400,
+      "expectContinue": 0,
+      "retryMs": {
+        "min": 5,
+        "p50": 10,
+        "p95": 22,
+        "max": 57
+      },
+      "sendToAccept": {
+        "min": 1,
+        "p50": 3,
+        "p95": 15,
+        "max": 48
+      },
+      "acceptToHeaders": {
+        "min": 0,
+        "p50": 0,
+        "p95": 1,
+        "max": 10
+      },
+      "headersToBody": {
+        "min": 0,
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "sentToCallback": {
+        "min": 1,
+        "p50": 4,
+        "p95": 9,
+        "max": 32
+      },
+      "logs": [
+        {
+          "sha256": "5eafceb7f3672625a0b3891c66416f4fefcfc11f697e26cb7b5c61baec2c3822",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 8,
+            "p50": 17,
+            "p95": 28,
+            "max": 57
+          }
+        },
+        {
+          "sha256": "5a987981bf3fdf6b0cb1e0d2dc7dbbce2fed8d946681d0c76537f9bd7014380b",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 5,
+            "p50": 7,
+            "p95": 9,
+            "max": 35
+          }
+        }
+      ]
+    },
+    "controlPlayer2": {
+      "runs": 8,
+      "manual": 800,
+      "responses": 1600,
+      "expectContinue": 0,
+      "retryMs": {
+        "min": 1,
+        "p50": 11,
+        "p95": 12,
+        "max": 53
+      },
+      "sendToAccept": {
+        "min": 1,
+        "p50": 10,
+        "p95": 11,
+        "max": 52
+      },
+      "acceptToHeaders": {
+        "min": 0,
+        "p50": 0,
+        "p95": 1,
+        "max": 38
+      },
+      "headersToBody": {
+        "min": 0,
+        "p50": 0,
+        "p95": 0,
+        "max": 1
+      },
+      "sentToCallback": {
+        "min": 0,
+        "p50": 0,
+        "p95": 1,
+        "max": 2
+      },
+      "logs": [
+        {
+          "sha256": "c89d7a37ba4537486147abf341a2593ee0cdea749c1aaed9eec79448a5813567",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 11,
+            "p95": 12,
+            "max": 12
+          }
+        },
+        {
+          "sha256": "e4224522bf76b38236f225090c6654d20bbc49e2bf7f021e45ded1c4fda063e1",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 11,
+            "p95": 12,
+            "max": 12
+          }
+        },
+        {
+          "sha256": "dba1bbbd10e846b0f2dcc865704bc467ebecf202fa9fde70cab3c21e1a42abfe",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 10,
+            "p95": 12,
+            "max": 21
+          }
+        },
+        {
+          "sha256": "af78fa93923964fafe7cffa1c29e01a5a5834019820224bb33ed11f0c03499e0",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 4,
+            "p50": 11,
+            "p95": 13,
+            "max": 53
+          }
+        },
+        {
+          "sha256": "dbe7b7482c27a70c6b69635192c14ae9276c55a784e2f35a0907ba068a43dd61",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 3,
+            "p50": 11,
+            "p95": 12,
+            "max": 13
+          }
+        },
+        {
+          "sha256": "271be3e4fc027c80d80ebd48a13ebd9e000aed8d9f1e603d1f3acb33276b7cd9",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 3,
+            "p50": 11,
+            "p95": 12,
+            "max": 49
+          }
+        },
+        {
+          "sha256": "18296d236bf68627651b06f3b83efe3d3e3383abb71240eee236684f00ebdd0f",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 11,
+            "p95": 12,
+            "max": 13
+          }
+        },
+        {
+          "sha256": "f6b24273b1698169766a536266cbeb173a8a6b7e6b38b7f8781005d93e898975",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 10,
+            "p95": 12,
+            "max": 21
+          }
+        }
+      ]
+    },
+    "loadA": {
+      "runs": 20,
+      "manual": 2000,
+      "responses": 4000,
+      "expectContinue": 0,
+      "retryMs": {
+        "min": 1,
+        "p50": 11,
+        "p95": 33,
+        "max": 3021
+      },
+      "sendToAccept": {
+        "min": 1,
+        "p50": 10,
+        "p95": 21,
+        "max": 3016
+      },
+      "acceptToHeaders": {
+        "min": 0,
+        "p50": 0,
+        "p95": 3,
+        "max": 1238
+      },
+      "headersToBody": {
+        "min": 0,
+        "p50": 0,
+        "p95": 0,
+        "max": 1
+      },
+      "sentToCallback": {
+        "min": 0,
+        "p50": 0,
+        "p95": 1,
+        "max": 81
+      },
+      "logs": [
+        {
+          "sha256": "e8e1965f17674e57063d97734b87b9dad817e8f226813748444c18a7c2085bde",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 8,
+            "p50": 11,
+            "p95": 51,
+            "max": 1218
+          }
+        },
+        {
+          "sha256": "f47ac44c81e0d010a290e51b1e39550663ebf3c2b1c379402168ee5dd6eb859a",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 11,
+            "p95": 12,
+            "max": 19
+          }
+        },
+        {
+          "sha256": "c21effd731f7b4aadd9b5464b0408525fb71c23ba1e4c9f505d45f295043bbd4",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 6,
+            "p50": 12,
+            "p95": 45,
+            "max": 549
+          }
+        },
+        {
+          "sha256": "4e7fd7b2288844bae643ace673a9718acfef5fdd5358a32fa5b766c34d3f3a03",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 10,
+            "p50": 11,
+            "p95": 54,
+            "max": 261
+          }
+        },
+        {
+          "sha256": "6a313cb247e4b452e11bf5cb340da375bf369435f43e530e3629a5ebf42e52d6",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 5,
+            "p50": 12,
+            "p95": 56,
+            "max": 301
+          }
+        },
+        {
+          "sha256": "4ef3c70a58dcf3ff9c0c15d9f0dbbde73166ba594d65f58cf6387465fdb25d60",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 3,
+            "p50": 12,
+            "p95": 44,
+            "max": 98
+          }
+        },
+        {
+          "sha256": "4fdf326de51a844df3de0556c0959ec86f9a06800d5ac0793384450715ff3ee2",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 11,
+            "p95": 12,
+            "max": 13
+          }
+        },
+        {
+          "sha256": "5f7766adad8d78ec38d83d76ff21afe57f8cd2d743c1f6fa636be5be46b35306",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 3,
+            "p50": 11,
+            "p95": 12,
+            "max": 20
+          }
+        },
+        {
+          "sha256": "6e46f3a7e081d07e2b089dcd368cc4fa04afbb70564ad067905c2d0cf5aaee18",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 10,
+            "p95": 12,
+            "max": 22
+          }
+        },
+        {
+          "sha256": "1c671c2ec7c437ce7434f3b2ae798174fa3f443c48e283d0a85220d32cf42e56",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 11,
+            "p95": 12,
+            "max": 38
+          }
+        },
+        {
+          "sha256": "960186eb605e79bb54ec799ed3cee70dbeabe656597f63091bc9e949509b43c3",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 10,
+            "p95": 12,
+            "max": 28
+          }
+        },
+        {
+          "sha256": "402474d8823132104f3d00de248c39f23a5c96903c724532b9fbc663e72a93b2",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 11,
+            "p95": 12,
+            "max": 13
+          }
+        },
+        {
+          "sha256": "31e05a5cc0deef9163d254d6c733844b59dc30b0f339fd4e6b428cbf7c4b28d5",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 3,
+            "p50": 11,
+            "p95": 20,
+            "max": 22
+          }
+        },
+        {
+          "sha256": "14b1f07a1cdeabd88f6f4148921fda0143f9f3723aa3b6bda9a05844a4c7a1f7",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 3,
+            "p50": 11,
+            "p95": 14,
+            "max": 39
+          }
+        },
+        {
+          "sha256": "82ff87b78675a668a3480a8aed665327fa528fa42e6ac0cee52e4751494a643d",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 11,
+            "p95": 17,
+            "max": 50
+          }
+        },
+        {
+          "sha256": "531ea2f6c58c1ec42bba246b84c18e2ba10f9099382462e05ea5d16926e11a74",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 7,
+            "p50": 12,
+            "p95": 155,
+            "max": 3021
+          }
+        },
+        {
+          "sha256": "dccbb977bb4844f8bdc36f942cad96d8d7d479f5d093bd71aba461f0133def62",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 10,
+            "p50": 12,
+            "p95": 42,
+            "max": 81
+          }
+        },
+        {
+          "sha256": "6d9642eb7b5ea49190e92b67b4b6cb53b3ae1204e8b3be96aa518dfee6922f5a",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 5,
+            "p50": 11,
+            "p95": 13,
+            "max": 34
+          }
+        },
+        {
+          "sha256": "ddda1cd5a6bce424c8a4586f1337f8c901d570579ae178ce399f6e80487ead98",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 7,
+            "p50": 11,
+            "p95": 22,
+            "max": 116
+          }
+        },
+        {
+          "sha256": "48a4f09cdf2014b9af20db01174bab65fc2b2a52bb1f0adc833cf547a63590e9",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 11,
+            "p95": 12,
+            "max": 29
+          }
+        }
+      ]
+    }
+  },
+  "toolTests": 54,
+  "previousBaselineFailures": [
+    {
+      "stage": "player-smoke",
+      "reason": "Hot update timed out after 107 checks",
+      "failureSha256": "456dd6b8c57836e46b63e3a3bb8acbb0f6ae885c9d0f82f7eb533352dfe5145c",
+      "reportSha256": "b711de8b028149d73ce70bf1aa1c7443622096fb3c1bbcb0a8847c1b4fd6f150"
+    },
+    {
+      "stage": "editor-smoke",
+      "reason": "/hot-update/v3/bundle",
+      "failureSha256": "d3d1489268ecec0269877bb457118ae1f27522414f39d6a013e69a6d773a64bb",
+      "reportSha256": "1522bac962e94ed672f637d2a02cfba7e55bfed569ce7f850fe3f18597f83eda"
+    }
+  ],
+  "localWindowsUtcPlus8": {
+    "loadA.log": {
+      "start": "2026-12-28T09:38:37",
+      "end": "2026-12-28T09:40:44"
+    },
+    "first-baseline/private/windows-player-build.log": {
+      "start": "2026-12-28T09:38:07",
+      "end": "2026-12-28T09:40:36"
+    },
+    "androidA/private/android.log": {
+      "start": "2026-12-28T09:38:24",
+      "end": "2026-12-28T09:47:22"
+    },
+    "coldC/bundles.log": {
+      "start": "2026-12-28T10:10:21",
+      "end": "2026-12-28T10:14:45"
+    },
+    "loadB.log": {
+      "start": "2026-12-28T10:36:06",
+      "end": "2026-12-28T10:39:17"
+    },
+    "buildStress.log": {
+      "start": "2026-12-28T10:42:36",
+      "end": "2026-12-28T10:43:46"
+    },
+    "pairedBuild/build.log": {
+      "start": "2026-12-28T10:35:49",
+      "end": "2026-12-28T10:37:41"
+    },
+    "latest/verify-rollback/private/sample-bundles.log": {
+      "start": "2026-12-28T10:44:09",
+      "end": "2026-12-28T10:44:23"
+    },
+    "androidB/private/android.log": {
+      "start": "2026-12-28T10:31:23",
+      "end": "2026-12-28T10:36:45"
+    },
+    "latest/verify-upgrade/private/windows-player-build.log": {
+      "start": "2026-12-28T10:24:01",
+      "end": "2026-12-28T10:24:45"
+    },
+    "latest/verify-rollback/private/windows-player-build.log": {
+      "start": "2026-12-28T10:48:55",
+      "end": "2026-12-28T10:49:27"
+    },
+    "latest/verify-reupgrade/private/windows-player-build.log": {
+      "start": "2026-12-28T10:57:09",
+      "end": "2026-12-28T10:57:40"
+    }
+  },
+  "demo": [
+    {
+      "commit": "88bc51b492ee542394caf604cbc0229ae23570ad",
+      "unity": "6000.7.0f1",
+      "reportSha256": "c3895fc78bdba31c3dfa28e0e4596639d554af4264102730c69c612803d5fc80",
+      "stages": [
+        {
+          "stage": "sample-bundles",
+          "start": "2026-12-28T02:00:17.1674050+00:00",
+          "end": "2026-12-28T02:01:37.2623164+00:00",
+          "exit": 0,
+          "reports": []
+        },
+        {
+          "stage": "core-editmode",
+          "start": "2026-12-28T02:01:48.1183486+00:00",
+          "end": "2026-12-28T02:02:37.0302319+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "total": 319,
+              "passed": 319,
+              "rawReportSha256": "0471eaa314cbbd529a56fc45e59551916a81b9ef11e7971eae2c2a343fb589c7"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "214542cd97e01f6d8711fcd63e2843e830c0e65e36eb2d01cca4fa1f1a6a85c8"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "909680f8221ddac8894b600fce2fc05dd529483b45c9eade8e95bc32a5af0152"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "f4e6dd0aa3595ee93df96bbcbb7193253f1aad03ae84a0c621626177229b0fa3"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "603f33f5791b0d74bd47388791179344621d1fdb3de1514551c231b1e3292176"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "3adbcfac8a76bcc84c38a58a2bbc41ba7f67cacf06692b83ecd839abdf9a3144"
+            }
+          ]
+        },
+        {
+          "stage": "optional-audio-playmode",
+          "start": "2026-12-28T02:02:47.4550229+00:00",
+          "end": "2026-12-28T02:03:06.0554783+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "total": 15,
+              "passed": 15,
+              "rawReportSha256": "70a635da387528b0600338fc8a4c354d383e53cda393886100513064019e15af"
+            }
+          ]
+        },
+        {
+          "stage": "editor-smoke",
+          "start": "2026-12-28T02:03:16.4527508+00:00",
+          "end": "2026-12-28T02:05:04.4624340+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 254,
+              "rawReportSha256": "268d85e7d7508572d03670652e372e9e7055ef0abe0e9d19a16f54506d9de663"
+            }
+          ]
+        },
+        {
+          "stage": "editor-lifecycle",
+          "start": "2026-12-28T02:05:14.8714829+00:00",
+          "end": "2026-12-28T02:05:35.2084347+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+            },
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+            },
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "4bafc09b5a26c5c65190168cfe745703c74472c97967fce201cbe14fbcc60fa2"
+            },
+            {
+              "passedAssertions": 3,
+              "rawReportSha256": "126a83e9bee48cc3eefa416d30290afd6cd873f1ae1203ea20cdd3ca2aebe9d8"
+            }
+          ]
+        },
+        {
+          "stage": "editor-startup",
+          "start": "2026-12-28T02:05:45.5827684+00:00",
+          "end": "2026-12-28T02:06:22.3809290+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 90,
+              "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+            }
+          ]
+        },
+        {
+          "stage": "windows-player-build",
+          "start": "2026-12-28T02:06:32.8064859+00:00",
+          "end": "2026-12-28T02:07:27.8936964+00:00",
+          "exit": 0,
+          "reports": []
+        },
+        {
+          "stage": "player-smoke",
+          "start": "2026-12-28T02:07:38.2779297+00:00",
+          "end": "2026-12-28T02:09:02.5454209+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 253,
+              "rawReportSha256": "99121a7019a8bb7d9d4f0813f9a75d61f781eb79823551e69a50f5ca40957c91"
+            }
+          ]
+        },
+        {
+          "stage": "player-ugui",
+          "start": "2026-12-28T02:09:02.5484159+00:00",
+          "end": "2026-12-28T02:09:06.8112385+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 14,
+              "rawReportSha256": "d41a37b6577f00da2cb51c438d250e8b778f7d6e251f2ecc57c93e0d87489c35"
+            }
+          ]
+        },
+        {
+          "stage": "player-lifecycle",
+          "start": "2026-12-28T02:09:06.8139802+00:00",
+          "end": "2026-12-28T02:09:11.0988567+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "a17b89555088d61fa3ecb3cfceda1479a5bbdf7f134ab30e8ca807650975cf14"
+            }
+          ]
+        },
+        {
+          "stage": "player-startup",
+          "start": "2026-12-28T02:09:11.1031434+00:00",
+          "end": "2026-12-28T02:09:26.8945840+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 90,
+              "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+            }
+          ]
+        }
+      ],
+      "stage": "baseline",
+      "installedSha256": "48a9ad266487358b57646f0620cc08203c19ad8be6f052a49f8c97f742a60061",
+      "lockSha256": "318dd0476652553ffeef36cfc5547ff5e0a1cd0073531ab9a37d60ea3fd51c51",
+      "performanceSha256": "d1d03246345470e70a0787968a498d29710eda08ed45699177d4c2f7cc6ec7bd",
+      "graphics": "Direct3D 11.0 [level 11.1]",
+      "httpEditorTests": []
+    },
+    {
+      "commit": "ff560df02e93429ef3ce6c1fc6db61d9af1e85c7",
+      "unity": "6000.7.0f1",
+      "reportSha256": "39a101cf4d361e98d7df1ad055c07e50a37b366b5adb397eb485ac05536e1979",
+      "stages": [
+        {
+          "stage": "sample-bundles",
+          "start": "2026-12-28T02:18:42.0186592+00:00",
+          "end": "2026-12-28T02:19:01.2954658+00:00",
+          "exit": 0,
+          "reports": []
+        },
+        {
+          "stage": "core-editmode",
+          "start": "2026-12-28T02:19:12.1953173+00:00",
+          "end": "2026-12-28T02:20:07.7512749+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "total": 323,
+              "passed": 323,
+              "rawReportSha256": "5476cd03639159b9483143f2278066e2c1382ffb126ab56c5e89d3c2201c6367"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "214542cd97e01f6d8711fcd63e2843e830c0e65e36eb2d01cca4fa1f1a6a85c8"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "909680f8221ddac8894b600fce2fc05dd529483b45c9eade8e95bc32a5af0152"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "f4e6dd0aa3595ee93df96bbcbb7193253f1aad03ae84a0c621626177229b0fa3"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "603f33f5791b0d74bd47388791179344621d1fdb3de1514551c231b1e3292176"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "54fc7af02df4cc1e62f34bd27e65df19e1af5ca3baa935f5e031944231b83c78"
+            }
+          ]
+        },
+        {
+          "stage": "optional-audio-playmode",
+          "start": "2026-12-28T02:20:18.0928152+00:00",
+          "end": "2026-12-28T02:20:35.9367243+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "total": 15,
+              "passed": 15,
+              "rawReportSha256": "0f5df21b8bd4fab8fee24ececa81f20dd3779b05fb11299e6e6bb5cfcdea20f9"
+            }
+          ]
+        },
+        {
+          "stage": "editor-smoke",
+          "start": "2026-12-28T02:20:46.2564821+00:00",
+          "end": "2026-12-28T02:22:35.6958337+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 255,
+              "rawReportSha256": "b08c9209e1caad5391f8d917dfa5ea679eec64846d4c71e8b0ece967d6d3abcb"
+            }
+          ]
+        },
+        {
+          "stage": "editor-lifecycle",
+          "start": "2026-12-28T02:22:46.0469539+00:00",
+          "end": "2026-12-28T02:23:07.6064837+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+            },
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+            },
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "4bafc09b5a26c5c65190168cfe745703c74472c97967fce201cbe14fbcc60fa2"
+            },
+            {
+              "passedAssertions": 3,
+              "rawReportSha256": "126a83e9bee48cc3eefa416d30290afd6cd873f1ae1203ea20cdd3ca2aebe9d8"
+            }
+          ]
+        },
+        {
+          "stage": "editor-startup",
+          "start": "2026-12-28T02:23:17.8954909+00:00",
+          "end": "2026-12-28T02:23:51.5085710+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 90,
+              "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+            }
+          ]
+        },
+        {
+          "stage": "windows-player-build",
+          "start": "2026-12-28T02:24:01.8324985+00:00",
+          "end": "2026-12-28T02:24:45.3606347+00:00",
+          "exit": 0,
+          "reports": []
+        },
+        {
+          "stage": "player-smoke",
+          "start": "2026-12-28T02:24:56.0202527+00:00",
+          "end": "2026-12-28T02:26:46.0538266+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 254,
+              "rawReportSha256": "7d7d5c9dca61e69363b6f3f671769adaf9c936a7d06d41b3fa982dbb83d008f7"
+            }
+          ]
+        },
+        {
+          "stage": "player-ugui",
+          "start": "2026-12-28T02:26:46.0572360+00:00",
+          "end": "2026-12-28T02:26:49.9831085+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 14,
+              "rawReportSha256": "d41a37b6577f00da2cb51c438d250e8b778f7d6e251f2ecc57c93e0d87489c35"
+            }
+          ]
+        },
+        {
+          "stage": "player-lifecycle",
+          "start": "2026-12-28T02:26:49.9859970+00:00",
+          "end": "2026-12-28T02:26:53.9174020+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "a17b89555088d61fa3ecb3cfceda1479a5bbdf7f134ab30e8ca807650975cf14"
+            }
+          ]
+        },
+        {
+          "stage": "player-startup",
+          "start": "2026-12-28T02:26:53.9206512+00:00",
+          "end": "2026-12-28T02:27:23.3911773+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 90,
+              "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+            }
+          ]
+        }
+      ],
+      "stage": "upgrade",
+      "installedSha256": "48a9ad266487358b57646f0620cc08203c19ad8be6f052a49f8c97f742a60061",
+      "lockSha256": "318dd0476652553ffeef36cfc5547ff5e0a1cd0073531ab9a37d60ea3fd51c51",
+      "performanceSha256": "a3483f9b3312a22a1027cab4a306db21430e18bb623780d05ecee9a60eb9f8f9",
+      "graphics": "Direct3D 11.0 [level 11.1]",
+      "httpEditorTests": [
+        "OnlyCompletePostsReachUnavailable(0)",
+        "OnlyCompletePostsReachUnavailable(34)",
+        "OnlyCompletePostsReachUnavailable(-1)",
+        "OnlyCompletePostsReachUnavailable(-2)"
+      ],
+      "editor-smoke": {
+        "logSha256": "b3acdcbb1cecc6bcb9d4c130764b5c1c555e0bc0ff76a3e22fc7001aa892a1f6",
+        "records": [
+          "server id=3 accept=93626 line=93626 headers=93626 expect=0 body=93626 write=93626 sent=93626 end=93626 error=none",
+          "client id=3 route=unavailable retry=0 start=93624 send=93624 callback=93632 end=93632 status=503 result=ProtocolError current=1 dialog=1",
+          "server id=4 accept=93642 line=93642 headers=93642 expect=0 body=93642 write=93642 sent=93642 end=93642 error=none",
+          "client id=4 route=unavailable retry=1 start=93640 send=93640 callback=93647 end=93647 status=503 result=ProtocolError current=1 dialog=1"
+        ]
+      },
+      "player-smoke": {
+        "logSha256": "f8b3b9bcd33bbe602973b6f854b5197a61c04eddf3db5d9c6d878efa327d00b6",
+        "records": [
+          "server id=3 accept=96461 line=96461 headers=96461 expect=0 body=96461 write=96461 sent=96461 end=96462 error=none",
+          "client id=3 route=unavailable retry=0 start=96460 send=96460 callback=96462 end=96462 status=503 result=ProtocolError current=1 dialog=1",
+          "server id=4 accept=96463 line=96463 headers=96463 expect=0 body=96463 write=96463 sent=96463 end=96463 error=none",
+          "client id=4 route=unavailable retry=1 start=96462 send=96462 callback=96464 end=96464 status=503 result=ProtocolError current=1 dialog=1"
+        ]
+      }
+    },
+    {
+      "commit": "88bc51b492ee542394caf604cbc0229ae23570ad",
+      "unity": "6000.7.0f1",
+      "reportSha256": "10eec1564cedb0447ba977815c9e33065ba579563574e3916031f8b9193e63d3",
+      "stages": [
+        {
+          "stage": "sample-bundles",
+          "start": "2026-12-28T02:44:09.8011669+00:00",
+          "end": "2026-12-28T02:44:23.6451033+00:00",
+          "exit": 0,
+          "reports": []
+        },
+        {
+          "stage": "core-editmode",
+          "start": "2026-12-28T02:44:34.0649205+00:00",
+          "end": "2026-12-28T02:45:15.9637337+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "total": 319,
+              "passed": 319,
+              "rawReportSha256": "ca1d3f29420747aa0959a2452f2aad9c8bed0cb735fe40ca687d97c43954ae4a"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "214542cd97e01f6d8711fcd63e2843e830c0e65e36eb2d01cca4fa1f1a6a85c8"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "909680f8221ddac8894b600fce2fc05dd529483b45c9eade8e95bc32a5af0152"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "f4e6dd0aa3595ee93df96bbcbb7193253f1aad03ae84a0c621626177229b0fa3"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "603f33f5791b0d74bd47388791179344621d1fdb3de1514551c231b1e3292176"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "134c682bfeef639ebb2cb275674e731e7f683be85bc4ca3b452b2dd1ac7e002b"
+            }
+          ]
+        },
+        {
+          "stage": "optional-audio-playmode",
+          "start": "2026-12-28T02:45:26.3052264+00:00",
+          "end": "2026-12-28T02:45:42.3981513+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "total": 15,
+              "passed": 15,
+              "rawReportSha256": "b7bc42f58c29d0deea15728703a67225cd839e394de3454db57b0538a2b71311"
+            }
+          ]
+        },
+        {
+          "stage": "editor-smoke",
+          "start": "2026-12-28T02:45:52.7331485+00:00",
+          "end": "2026-12-28T02:47:31.0171308+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 254,
+              "rawReportSha256": "268d85e7d7508572d03670652e372e9e7055ef0abe0e9d19a16f54506d9de663"
+            }
+          ]
+        },
+        {
+          "stage": "editor-lifecycle",
+          "start": "2026-12-28T02:47:41.3850773+00:00",
+          "end": "2026-12-28T02:48:01.0138980+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+            },
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+            },
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "4bafc09b5a26c5c65190168cfe745703c74472c97967fce201cbe14fbcc60fa2"
+            },
+            {
+              "passedAssertions": 3,
+              "rawReportSha256": "126a83e9bee48cc3eefa416d30290afd6cd873f1ae1203ea20cdd3ca2aebe9d8"
+            }
+          ]
+        },
+        {
+          "stage": "editor-startup",
+          "start": "2026-12-28T02:48:11.3249894+00:00",
+          "end": "2026-12-28T02:48:45.3047656+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 90,
+              "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+            }
+          ]
+        },
+        {
+          "stage": "windows-player-build",
+          "start": "2026-12-28T02:48:55.6322559+00:00",
+          "end": "2026-12-28T02:49:27.5854985+00:00",
+          "exit": 0,
+          "reports": []
+        },
+        {
+          "stage": "player-smoke",
+          "start": "2026-12-28T02:49:37.9315684+00:00",
+          "end": "2026-12-28T02:50:52.4727820+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 253,
+              "rawReportSha256": "99121a7019a8bb7d9d4f0813f9a75d61f781eb79823551e69a50f5ca40957c91"
+            }
+          ]
+        },
+        {
+          "stage": "player-ugui",
+          "start": "2026-12-28T02:50:52.4758758+00:00",
+          "end": "2026-12-28T02:50:56.6428432+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 14,
+              "rawReportSha256": "d41a37b6577f00da2cb51c438d250e8b778f7d6e251f2ecc57c93e0d87489c35"
+            }
+          ]
+        },
+        {
+          "stage": "player-lifecycle",
+          "start": "2026-12-28T02:50:56.6457762+00:00",
+          "end": "2026-12-28T02:51:01.1184927+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "a17b89555088d61fa3ecb3cfceda1479a5bbdf7f134ab30e8ca807650975cf14"
+            }
+          ]
+        },
+        {
+          "stage": "player-startup",
+          "start": "2026-12-28T02:51:01.1219793+00:00",
+          "end": "2026-12-28T02:51:16.8306800+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 90,
+              "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+            }
+          ]
+        }
+      ],
+      "stage": "rollback",
+      "installedSha256": "48a9ad266487358b57646f0620cc08203c19ad8be6f052a49f8c97f742a60061",
+      "lockSha256": "318dd0476652553ffeef36cfc5547ff5e0a1cd0073531ab9a37d60ea3fd51c51",
+      "performanceSha256": "028df551c8235fe0a47dc904046a18f93aea1d70bb48beb3fdaf018354f27241",
+      "graphics": "Direct3D 11.0 [level 11.1]",
+      "httpEditorTests": []
+    },
+    {
+      "commit": "ff560df02e93429ef3ce6c1fc6db61d9af1e85c7",
+      "unity": "6000.7.0f1",
+      "reportSha256": "629c99cbb7c206699eee5e141324d7478d9bcc9b5970f853ff947c269b131930",
+      "stages": [
+        {
+          "stage": "sample-bundles",
+          "start": "2026-12-28T02:51:54.2274657+00:00",
+          "end": "2026-12-28T02:52:28.7525703+00:00",
+          "exit": 0,
+          "reports": []
+        },
+        {
+          "stage": "core-editmode",
+          "start": "2026-12-28T02:52:39.3602328+00:00",
+          "end": "2026-12-28T02:53:28.6846697+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "total": 323,
+              "passed": 323,
+              "rawReportSha256": "adaf7f9c675ea9691cd1631b7a7f41f538bad2903f149cb7ed18744097eb7e37"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "214542cd97e01f6d8711fcd63e2843e830c0e65e36eb2d01cca4fa1f1a6a85c8"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "909680f8221ddac8894b600fce2fc05dd529483b45c9eade8e95bc32a5af0152"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "f4e6dd0aa3595ee93df96bbcbb7193253f1aad03ae84a0c621626177229b0fa3"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "603f33f5791b0d74bd47388791179344621d1fdb3de1514551c231b1e3292176"
+            },
+            {
+              "passedAssertions": 2,
+              "rawReportSha256": "09e3689ab00486f673dfff42c579bbc1eca54dc82bb44213a122176ba76543e8"
+            }
+          ]
+        },
+        {
+          "stage": "optional-audio-playmode",
+          "start": "2026-12-28T02:53:38.9871780+00:00",
+          "end": "2026-12-28T02:53:55.3277564+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "total": 15,
+              "passed": 15,
+              "rawReportSha256": "e20ffc51097d523ac8973e0af5c368fbd74e030e67f3ba102419b6e9b7094ca0"
+            }
+          ]
+        },
+        {
+          "stage": "editor-smoke",
+          "start": "2026-12-28T02:54:05.6625165+00:00",
+          "end": "2026-12-28T02:55:44.3548677+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 255,
+              "rawReportSha256": "b08c9209e1caad5391f8d917dfa5ea679eec64846d4c71e8b0ece967d6d3abcb"
+            }
+          ]
+        },
+        {
+          "stage": "editor-lifecycle",
+          "start": "2026-12-28T02:55:54.6781678+00:00",
+          "end": "2026-12-28T02:56:14.6100629+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+            },
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+            },
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "4bafc09b5a26c5c65190168cfe745703c74472c97967fce201cbe14fbcc60fa2"
+            },
+            {
+              "passedAssertions": 3,
+              "rawReportSha256": "126a83e9bee48cc3eefa416d30290afd6cd873f1ae1203ea20cdd3ca2aebe9d8"
+            }
+          ]
+        },
+        {
+          "stage": "editor-startup",
+          "start": "2026-12-28T02:56:24.9212105+00:00",
+          "end": "2026-12-28T02:56:59.4863316+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 90,
+              "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+            }
+          ]
+        },
+        {
+          "stage": "windows-player-build",
+          "start": "2026-12-28T02:57:09.8122035+00:00",
+          "end": "2026-12-28T02:57:40.2288299+00:00",
+          "exit": 0,
+          "reports": []
+        },
+        {
+          "stage": "player-smoke",
+          "start": "2026-12-28T02:57:50.8947225+00:00",
+          "end": "2026-12-28T02:59:03.7286304+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 254,
+              "rawReportSha256": "7d7d5c9dca61e69363b6f3f671769adaf9c936a7d06d41b3fa982dbb83d008f7"
+            }
+          ]
+        },
+        {
+          "stage": "player-ugui",
+          "start": "2026-12-28T02:59:03.7314278+00:00",
+          "end": "2026-12-28T02:59:07.9197903+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 14,
+              "rawReportSha256": "d41a37b6577f00da2cb51c438d250e8b778f7d6e251f2ecc57c93e0d87489c35"
+            }
+          ]
+        },
+        {
+          "stage": "player-lifecycle",
+          "start": "2026-12-28T02:59:07.9225335+00:00",
+          "end": "2026-12-28T02:59:11.9113819+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 44,
+              "rawReportSha256": "a17b89555088d61fa3ecb3cfceda1479a5bbdf7f134ab30e8ca807650975cf14"
+            }
+          ]
+        },
+        {
+          "stage": "player-startup",
+          "start": "2026-12-28T02:59:11.9144169+00:00",
+          "end": "2026-12-28T02:59:27.6224661+00:00",
+          "exit": 0,
+          "reports": [
+            {
+              "passedAssertions": 90,
+              "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+            }
+          ]
+        }
+      ],
+      "stage": "reupgrade",
+      "installedSha256": "48a9ad266487358b57646f0620cc08203c19ad8be6f052a49f8c97f742a60061",
+      "lockSha256": "318dd0476652553ffeef36cfc5547ff5e0a1cd0073531ab9a37d60ea3fd51c51",
+      "performanceSha256": "2916596c8513bcb9a045baa9b399951a17c46546b995a73075975fae1d6f5a6e",
+      "graphics": "Direct3D 11.0 [level 11.1]",
+      "httpEditorTests": [
+        "OnlyCompletePostsReachUnavailable(0)",
+        "OnlyCompletePostsReachUnavailable(34)",
+        "OnlyCompletePostsReachUnavailable(-1)",
+        "OnlyCompletePostsReachUnavailable(-2)"
+      ],
+      "editor-smoke": {
+        "logSha256": "a6c141250845a4069355ae3172cf4e09183b668e4535937cdf198c2e97132f45",
+        "records": [
+          "server id=3 accept=83659 line=83659 headers=83660 expect=0 body=83660 write=83660 sent=83660 end=83660 error=none",
+          "client id=3 route=unavailable retry=0 start=83658 send=83658 callback=83666 end=83666 status=503 result=ProtocolError current=1 dialog=1",
+          "server id=4 accept=83676 line=83676 headers=83676 expect=0 body=83676 write=83676 sent=83676 end=83676 error=none",
+          "client id=4 route=unavailable retry=1 start=83674 send=83674 callback=83681 end=83681 status=503 result=ProtocolError current=1 dialog=1"
+        ]
+      },
+      "player-smoke": {
+        "logSha256": "3f5119383357fd435fe4d09c6592c3d9215822d1bb16268bb6b2ff410cd11e92",
+        "records": [
+          "server id=3 accept=70611 line=70611 headers=70611 expect=0 body=70611 write=70611 sent=70611 end=70611 error=none",
+          "client id=3 route=unavailable retry=0 start=70610 send=70610 callback=70611 end=70611 status=503 result=ProtocolError current=1 dialog=1",
+          "server id=4 accept=70613 line=70613 headers=70613 expect=0 body=70613 write=70613 sent=70613 end=70613 error=none",
+          "client id=4 route=unavailable retry=1 start=70612 send=70612 callback=70613 end=70613 status=503 result=ProtocolError current=1 dialog=1"
+        ]
+      }
+    }
+  ],
+  "firstUpgradeFailure": {
+    "stage": "editor-startup",
+    "assertion": "Lobby still clears effects, cache, event listeners and pooled objects after a release failure",
+    "failureSha256": "e1e5c62a01ad291e8a4f288a052d86446e2b1e29c37dc3fd8284b1a57bb2d033",
+    "logSha256": "0a1d6baf6d00ae8d1d9acf2b601285e9c7ce65e7eff57b5be4cec644d1943357"
+  },
+  "earlierControlRerun": "95bc72cb87e8a34a35569d1a35babb67c62ed8c9aad8ff1c21c8d2084188a861",
+  "packages": {
+    "manifestSha256": "2a8bf6132be28149c46f63955124351418d260aa579841191c4c23a628d74633",
+    "lockSha256": "318dd0476652553ffeef36cfc5547ff5e0a1cd0073531ab9a37d60ea3fd51c51",
+    "internalEdges": 15,
+    "files": 237,
+    "differences": []
+  },
+  "firstRollbackFailure": {
+    "stage": "editor-smoke",
+    "error": "Missing held login",
+    "failureSha256": "e0285f82d041f630e3c4bc707250628347f93998089bf18841dba62f863667b8",
+    "logSha256": "b795cec283c5ce24312fc1326ccbec6516c1ba6180fa4e6ae592427e2263ffd1"
+  },
+  "matched": {
+    "buildPassed": true,
+    "buildLogSha256": "8fccdbb432b76bbd04ebe7e6aea3a7c9fcbb59bd7c5acacda1ab0c6237033cf9",
+    "buildLogTimeLocal": {
+      "start": "2026-12-28T11:00:27",
+      "end": "2026-12-28T11:00:45"
+    },
+    "insideBuild": [
+      2,
+      3,
+      4
+    ],
+    "launchesLocal": [
+      [
+        "1",
+        "2026-12-28T11:00:27",
+        "2026-12-28T11:00:31"
+      ],
+      [
+        "2",
+        "2026-12-28T11:00:31",
+        "2026-12-28T11:00:34"
+      ],
+      [
+        "3",
+        "2026-12-28T11:00:34",
+        "2026-12-28T11:00:38"
+      ],
+      [
+        "4",
+        "2026-12-28T11:00:38",
+        "2026-12-28T11:00:42"
+      ],
+      [
+        "5",
+        "2026-12-28T11:00:42",
+        "2026-12-28T11:00:46"
+      ],
+      [
+        "6",
+        "2026-12-28T11:00:46",
+        "2026-12-28T11:00:50"
+      ],
+      [
+        "7",
+        "2026-12-28T11:00:50",
+        "2026-12-28T11:00:53"
+      ],
+      [
+        "8",
+        "2026-12-28T11:00:53",
+        "2026-12-28T11:00:56"
+      ],
+      [
+        "9",
+        "2026-12-28T11:00:56",
+        "2026-12-28T11:01:00"
+      ],
+      [
+        "10",
+        "2026-12-28T11:01:00",
+        "2026-12-28T11:01:03"
+      ],
+      [
+        "11",
+        "2026-12-28T11:01:03",
+        "2026-12-28T11:01:07"
+      ],
+      [
+        "12",
+        "2026-12-28T11:01:07",
+        "2026-12-28T11:01:11"
+      ],
+      [
+        "13",
+        "2026-12-28T11:01:11",
+        "2026-12-28T11:01:15"
+      ],
+      [
+        "14",
+        "2026-12-28T11:01:15",
+        "2026-12-28T11:01:19"
+      ],
+      [
+        "15",
+        "2026-12-28T11:01:19",
+        "2026-12-28T11:01:22"
+      ],
+      [
+        "16",
+        "2026-12-28T11:01:22",
+        "2026-12-28T11:01:26"
+      ],
+      [
+        "17",
+        "2026-12-28T11:01:26",
+        "2026-12-28T11:01:30"
+      ],
+      [
+        "18",
+        "2026-12-28T11:01:30",
+        "2026-12-28T11:01:34"
+      ],
+      [
+        "19",
+        "2026-12-28T11:01:34",
+        "2026-12-28T11:01:38"
+      ],
+      [
+        "20",
+        "2026-12-28T11:01:38",
+        "2026-12-28T11:01:41"
+      ]
+    ]
+  },
+  "secondRollbackFailure": {
+    "stage": "windows-player-build",
+    "failureSha256": "50960bbfc40cb03b40daa15539cfaf344b9f6cdcd8bcce59d81477a103107561",
+    "logSha256": "4f493397b236f2c03963984c5189d3bf3660b5edbb16d690491e945b3721d29d"
+  },
+  "buildStress": {
+    "buildPassed": false,
+    "buildLogSha256": "4f493397b236f2c03963984c5189d3bf3660b5edbb16d690491e945b3721d29d",
+    "buildLogTimeLocal": {
+      "start": "2026-12-28T10:42:35",
+      "end": "2026-12-28T10:42:48"
+    },
+    "insideBuild": [
+      1,
+      2,
+      3
+    ],
+    "launchesLocal": [
+      [
+        "1",
+        "2026-12-28T10:42:36",
+        "2026-12-28T10:42:40"
+      ],
+      [
+        "2",
+        "2026-12-28T10:42:40",
+        "2026-12-28T10:42:43"
+      ],
+      [
+        "3",
+        "2026-12-28T10:42:43",
+        "2026-12-28T10:42:46"
+      ],
+      [
+        "4",
+        "2026-12-28T10:42:46",
+        "2026-12-28T10:42:49"
+      ],
+      [
+        "5",
+        "2026-12-28T10:42:49",
+        "2026-12-28T10:42:52"
+      ],
+      [
+        "6",
+        "2026-12-28T10:42:52",
+        "2026-12-28T10:42:56"
+      ],
+      [
+        "7",
+        "2026-12-28T10:42:56",
+        "2026-12-28T10:42:59"
+      ],
+      [
+        "8",
+        "2026-12-28T10:42:59",
+        "2026-12-28T10:43:03"
+      ],
+      [
+        "9",
+        "2026-12-28T10:43:03",
+        "2026-12-28T10:43:07"
+      ],
+      [
+        "10",
+        "2026-12-28T10:43:07",
+        "2026-12-28T10:43:11"
+      ],
+      [
+        "11",
+        "2026-12-28T10:43:11",
+        "2026-12-28T10:43:14"
+      ],
+      [
+        "12",
+        "2026-12-28T10:43:14",
+        "2026-12-28T10:43:17"
+      ],
+      [
+        "13",
+        "2026-12-28T10:43:17",
+        "2026-12-28T10:43:20"
+      ],
+      [
+        "14",
+        "2026-12-28T10:43:20",
+        "2026-12-28T10:43:24"
+      ],
+      [
+        "15",
+        "2026-12-28T10:43:24",
+        "2026-12-28T10:43:28"
+      ],
+      [
+        "16",
+        "2026-12-28T10:43:28",
+        "2026-12-28T10:43:32"
+      ],
+      [
+        "17",
+        "2026-12-28T10:43:32",
+        "2026-12-28T10:43:35"
+      ],
+      [
+        "18",
+        "2026-12-28T10:43:35",
+        "2026-12-28T10:43:39"
+      ],
+      [
+        "19",
+        "2026-12-28T10:43:39",
+        "2026-12-28T10:43:43"
+      ],
+      [
+        "20",
+        "2026-12-28T10:43:43",
+        "2026-12-28T10:43:46"
+      ]
+    ]
+  },
+  "naturalAfter": {
+    "coldC": {
+      "runs": 3,
+      "manual": 300,
+      "responses": 600,
+      "expectContinue": 0,
+      "retryMs": {
+        "min": 5,
+        "p50": 7,
+        "p95": 12,
+        "max": 45
+      },
+      "sendToAccept": {
+        "min": 1,
+        "p50": 2,
+        "p95": 4,
+        "max": 14
+      },
+      "acceptToHeaders": {
+        "min": 0,
+        "p50": 0,
+        "p95": 1,
+        "max": 10
+      },
+      "headersToBody": {
+        "min": 0,
+        "p50": 0,
+        "p95": 0,
+        "max": 1
+      },
+      "sentToCallback": {
+        "min": 0,
+        "p50": 4,
+        "p95": 7,
+        "max": 36
+      },
+      "logs": [
+        {
+          "sha256": "f87c05880adc1ccffeaee9c68104ff59dcabf499be9c7ac36a1de762082fbf84",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 5,
+            "p50": 7,
+            "p95": 9,
+            "max": 39
+          }
+        },
+        {
+          "sha256": "210263498e2022e555956bbe4a86c7195ee224a97cb0223f62b34b7032632498",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 6,
+            "p50": 7,
+            "p95": 14,
+            "max": 45
+          }
+        },
+        {
+          "sha256": "ab7bbcac418b3ed67a90e67215647dd0a5adc86cc603c2d51036cc44cfe93192",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 5,
+            "p50": 8,
+            "p95": 12,
+            "max": 38
+          }
+        }
+      ]
+    },
+    "loadB": {
+      "runs": 28,
+      "manual": 2800,
+      "responses": 5600,
+      "expectContinue": 0,
+      "retryMs": {
+        "min": 1,
+        "p50": 11,
+        "p95": 13,
+        "max": 762
+      },
+      "sendToAccept": {
+        "min": 0,
+        "p50": 10,
+        "p95": 11,
+        "max": 762
+      },
+      "acceptToHeaders": {
+        "min": 0,
+        "p50": 0,
+        "p95": 1,
+        "max": 27
+      },
+      "headersToBody": {
+        "min": 0,
+        "p50": 0,
+        "p95": 0,
+        "max": 1
+      },
+      "sentToCallback": {
+        "min": 0,
+        "p50": 0,
+        "p95": 1,
+        "max": 23
+      },
+      "logs": [
+        {
+          "sha256": "87b8428121e32099354fb61b431bed6991aba9e0d425698da098c5a742115876",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 5,
+            "p50": 11,
+            "p95": 12,
+            "max": 93
+          }
+        },
+        {
+          "sha256": "b3b03840bb1087e1d4e725206abb1e2c2b0c5887572737d9bbb9fd2319ab2001",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 11,
+            "p95": 15,
+            "max": 762
+          }
+        },
+        {
+          "sha256": "fe1efccdb60a71927797098f2c73408afc97b6a0452576ae88ccafd671d4a326",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 2,
+            "p95": 11,
+            "max": 30
+          }
+        },
+        {
+          "sha256": "8298d5ea01b38c7ec0544008c81fbd729b0d1917f7fa588934a3636982a9bdc5",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 10,
+            "p95": 12,
+            "max": 37
+          }
+        },
+        {
+          "sha256": "6e4219a9416d3425692a0d428bc4bba31ee67aa8d7b6d8a7200beb45b49a9aed",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 11,
+            "p95": 12,
+            "max": 24
+          }
+        },
+        {
+          "sha256": "28bb8c6f2e7b9c5c3f2655dfe811b78ca5c85f16627acea75edf14f3287ff3d1",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 9,
+            "p50": 11,
+            "p95": 21,
+            "max": 26
+          }
+        },
+        {
+          "sha256": "01beea614b8d6ec5264992be31020f32d8632c103a180ad56c38b36b9c00e0cc",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 10,
+            "p95": 21,
+            "max": 34
+          }
+        },
+        {
+          "sha256": "8fc6677aedd8fa29750172440f4e06c9514cda21d85d7ff7028f9b625a93fa9d",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 5,
+            "p50": 11,
+            "p95": 12,
+            "max": 29
+          }
+        },
+        {
+          "sha256": "0054e207e7f512f5d834b5500c851ca298f4c526ba64d3e70700195f19f36551",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 10,
+            "p95": 12,
+            "max": 24
+          }
+        },
+        {
+          "sha256": "3fcbb37d73f247851aaffb829205ddf5b2bf16c3212a51471fdfad318b57d40d",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 11,
+            "p95": 12,
+            "max": 12
+          }
+        },
+        {
+          "sha256": "43b82c9a9230a31df199d14608be5da407d8512cdf860063e316c486ce74066a",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 11,
+            "p95": 12,
+            "max": 27
+          }
+        },
+        {
+          "sha256": "a81be5e7fd5afc9011c48e0cba8b349717a34d6d4b056e6c16faf81f7fccd8d1",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 10,
+            "p95": 12,
+            "max": 21
+          }
+        },
+        {
+          "sha256": "ea3f2649d4547c4024d0c82d971bddad51cc5abf1981408f3d66ed355324d9c5",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 3,
+            "p50": 11,
+            "p95": 12,
+            "max": 40
+          }
+        },
+        {
+          "sha256": "9b60f80b4be36a20232906bc041f68321468c4127a670984019a313267354e20",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 3,
+            "p50": 11,
+            "p95": 12,
+            "max": 22
+          }
+        },
+        {
+          "sha256": "43e38e16d7aa6167aa9202688ca5364c19f85395942c1091623491934735e5c1",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 10,
+            "p95": 12,
+            "max": 13
+          }
+        },
+        {
+          "sha256": "d589943baebca471f26f3c95a620f0dcf83f1d43c8aeb2a8192e1cf7bbc14072",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 11,
+            "p95": 12,
+            "max": 21
+          }
+        },
+        {
+          "sha256": "8d3a464739fbf4059c0f97de669a3ff6d49debd4582856131b867af4084c9a93",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 9,
+            "p50": 11,
+            "p95": 12,
+            "max": 31
+          }
+        },
+        {
+          "sha256": "8f6dc0b537902f0493ee4a557f48c05205eda82843738979b8a0b481ed820098",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 5,
+            "p50": 11,
+            "p95": 12,
+            "max": 47
+          }
+        },
+        {
+          "sha256": "f656f67c4d5a622ec9b2231c842cc2baa654db5cb18853d235597f180a56278b",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 11,
+            "p95": 13,
+            "max": 22
+          }
+        },
+        {
+          "sha256": "eed0ae038c97c717d73a5948fee51b356308b054ab8f09bcfdba54201c52b689",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 10,
+            "p95": 12,
+            "max": 22
+          }
+        },
+        {
+          "sha256": "9c721539fd969c4a83891418924012438c0e145cfabf3b0204bc41dbec9c1e9e",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 11,
+            "p95": 22,
+            "max": 25
+          }
+        },
+        {
+          "sha256": "8f7c353e6cf522e5cbc3f9de4363e81bb3834e9189a3862a656517f382fb67db",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 11,
+            "p95": 20,
+            "max": 22
+          }
+        },
+        {
+          "sha256": "e3a04d04d031d7f01b4d132d2575f4c0dc0b9c40f7cedd2c41bad2b05c7d3620",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 11,
+            "p95": 21,
+            "max": 33
+          }
+        },
+        {
+          "sha256": "f5c51413afbbe3e021734e3c103ed5dc1858df8cb48ad48f62a0c0ea9991f56a",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 11,
+            "p95": 12,
+            "max": 22
+          }
+        },
+        {
+          "sha256": "21044485e761a6367756256af4b887fe9e0948ea4b88cffbe25550fba0588d8d",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 11,
+            "p95": 12,
+            "max": 22
+          }
+        },
+        {
+          "sha256": "7fb27477cf8f018e555b68ccabfa0b64da1d16db7fb61afc4b56ec319eefb128",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 11,
+            "p95": 12,
+            "max": 23
+          }
+        },
+        {
+          "sha256": "22d2605554a1523592834b1c922dabbd3c235274914bff2451e6697292c7cea9",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 4,
+            "p50": 11,
+            "p95": 12,
+            "max": 21
+          }
+        },
+        {
+          "sha256": "6b11b2b74c7ccc6d60d04b2d3db7707c1fdbef60e01453d5dd79282c717597cd",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 11,
+            "p95": 13,
+            "max": 30
+          }
+        }
+      ]
+    },
+    "buildStress": {
+      "runs": 20,
+      "manual": 2000,
+      "responses": 4000,
+      "expectContinue": 0,
+      "retryMs": {
+        "min": 1,
+        "p50": 11,
+        "p95": 21,
+        "max": 38
+      },
+      "sendToAccept": {
+        "min": 0,
+        "p50": 10,
+        "p95": 11,
+        "max": 37
+      },
+      "acceptToHeaders": {
+        "min": 0,
+        "p50": 0,
+        "p95": 10,
+        "max": 12
+      },
+      "headersToBody": {
+        "min": 0,
+        "p50": 0,
+        "p95": 0,
+        "max": 1
+      },
+      "sentToCallback": {
+        "min": 0,
+        "p50": 0,
+        "p95": 1,
+        "max": 5
+      },
+      "logs": [
+        {
+          "sha256": "191fecf364f5b50252ded23fc47e3fa952cc15a0a6120c7c395e0171762664e2",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 3,
+            "p50": 11,
+            "p95": 15,
+            "max": 26
+          }
+        },
+        {
+          "sha256": "563422b62f17bc109df73b4f7165a4ff14b3bbb9ceadcf3b535d8b6c711351f6",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 10,
+            "p95": 13,
+            "max": 38
+          }
+        },
+        {
+          "sha256": "5571f1272de56bd217a078af0da7282fb4a6f08bb8f8ec18b684e168b23ca913",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 11,
+            "p95": 12,
+            "max": 33
+          }
+        },
+        {
+          "sha256": "ef8c660e0b82036d1ed205513c522179142deedee51b03378644750b99f31875",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 10,
+            "p95": 12,
+            "max": 22
+          }
+        },
+        {
+          "sha256": "fbe702f9086b0485c56913c7d5c89cf18204934ad3170ac8761d006ea9735192",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 8,
+            "p50": 11,
+            "p95": 21,
+            "max": 28
+          }
+        },
+        {
+          "sha256": "5c767cab3f168ea5aef0f55bbc7b4f5a0f0339459f46b7a547fd164988a2360c",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 11,
+            "p95": 21,
+            "max": 23
+          }
+        },
+        {
+          "sha256": "a735505e09ec0d80ccbcf778bd4a6c7e92fa42d9532f00242336c5fc32d5053a",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 11,
+            "p95": 20,
+            "max": 22
+          }
+        },
+        {
+          "sha256": "78d1774ef5cb6328c7b6783a0354e0ebe68b1e19a189053ef30c44b0975ea3ac",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 11,
+            "p95": 21,
+            "max": 30
+          }
+        },
+        {
+          "sha256": "a7327e0a8f2df12ae0044146b2c928b9a71b13aefeb9be84a0f110b2f339b63f",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 11,
+            "p95": 20,
+            "max": 23
+          }
+        },
+        {
+          "sha256": "126fc414c7023413300e53092da2b404eeaeace833acd7d1d8a93935eee0b824",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 7,
+            "p50": 11,
+            "p95": 12,
+            "max": 20
+          }
+        },
+        {
+          "sha256": "532118592c72ed60f1a10799f9e3356920c46a6bc0724a0dfa08503852d1560c",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 11,
+            "p95": 20,
+            "max": 22
+          }
+        },
+        {
+          "sha256": "90f7b834a831a036655158f6943987804a5dcbc76dc8df97ae0e5d7029f3f705",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 10,
+            "p95": 11,
+            "max": 21
+          }
+        },
+        {
+          "sha256": "76dabb16d343f66d885bb90128615b2968deeca8b9b54519f76774c4a9e2dff9",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 10,
+            "p95": 20,
+            "max": 22
+          }
+        },
+        {
+          "sha256": "85e8be21ae5175f53af82c6b812e1d6cf0055bfb12fc797d14179734c485091d",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 3,
+            "p50": 11,
+            "p95": 12,
+            "max": 33
+          }
+        },
+        {
+          "sha256": "bf7d6050cd0413de604575ff15fe9d72c1b9336936fd040022d622f45279cd0a",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 11,
+            "p95": 13,
+            "max": 26
+          }
+        },
+        {
+          "sha256": "1977e8ed629b7611f6d451f33dfa68daf8ff3d80b9c8d09bdc6894685fd4323f",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 6,
+            "p50": 11,
+            "p95": 21,
+            "max": 22
+          }
+        },
+        {
+          "sha256": "d90446df260f2f28bd450f53d38d405531a13099a68eee2b7456931abd126ade",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 3,
+            "p50": 11,
+            "p95": 21,
+            "max": 26
+          }
+        },
+        {
+          "sha256": "9d5659d7357f00ae641e9bfb87fc285edcc6948be04f0bd9890a4df163ec601d",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 11,
+            "p95": 21,
+            "max": 33
+          }
+        },
+        {
+          "sha256": "cf7449e2f5ea93f2714dacebc097d3e22367c092870aa3223638b0657422adfa",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 10,
+            "p95": 13,
+            "max": 22
+          }
+        },
+        {
+          "sha256": "b083fb0e79f0295e1840e5a71a492ff029fea181347f302818362205d9e19186",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 10,
+            "p95": 21,
+            "max": 27
+          }
+        }
+      ]
+    },
+    "matched": {
+      "runs": 20,
+      "manual": 2000,
+      "responses": 4000,
+      "expectContinue": 0,
+      "retryMs": {
+        "min": 1,
+        "p50": 11,
+        "p95": 20,
+        "max": 44
+      },
+      "sendToAccept": {
+        "min": 1,
+        "p50": 10,
+        "p95": 11,
+        "max": 37
+      },
+      "acceptToHeaders": {
+        "min": 0,
+        "p50": 0,
+        "p95": 4,
+        "max": 23
+      },
+      "headersToBody": {
+        "min": 0,
+        "p50": 0,
+        "p95": 0,
+        "max": 1
+      },
+      "sentToCallback": {
+        "min": 0,
+        "p50": 0,
+        "p95": 1,
+        "max": 22
+      },
+      "logs": [
+        {
+          "sha256": "5dca78a52a0f42970a528a4b0cfb5f1d0507e92a4a3d8948f675f6e67086f4da",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 11,
+            "p95": 12,
+            "max": 21
+          }
+        },
+        {
+          "sha256": "98c03a41ee0fe33d01d4a8591670a15d2e3c5d0d316d3c97e43cb6b598f47a35",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 11,
+            "p95": 12,
+            "max": 20
+          }
+        },
+        {
+          "sha256": "ef3a727cb41974a7862d1405794f2ce9e06a89e3f1facafce3d381c458993ce4",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 4,
+            "p50": 11,
+            "p95": 12,
+            "max": 38
+          }
+        },
+        {
+          "sha256": "c3b786f4553419128fb3c0d18cff8f522024f8e136a75ded2cd9a5aa36c2977f",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 11,
+            "p95": 12,
+            "max": 28
+          }
+        },
+        {
+          "sha256": "e1e3ea53ea80db213b81fb9ba4699e6c6fe92af7616ca1b6b1c9e1d7dd87ace7",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 11,
+            "p95": 12,
+            "max": 12
+          }
+        },
+        {
+          "sha256": "2163233157df45ed55ea12f44cddfe0e790bdd7dcf277d0a0adb4279f7e9cfff",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 10,
+            "p95": 12,
+            "max": 23
+          }
+        },
+        {
+          "sha256": "22caaf07c80803901cac8942fe949bf2df9462630eb8ee126bd71e03c094b71c",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 7,
+            "p50": 11,
+            "p95": 12,
+            "max": 22
+          }
+        },
+        {
+          "sha256": "25d68571818915d0a4e080aae5eac5de44c00def11c92544fd1cb2d29c9e43c5",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 10,
+            "p95": 12,
+            "max": 30
+          }
+        },
+        {
+          "sha256": "a7f557071db27f9e84e52bc179fdcee063be9c34cc437f50eade7b09d382d623",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 10,
+            "p95": 12,
+            "max": 22
+          }
+        },
+        {
+          "sha256": "e1b2321d9af788a9e90889de26cca255aadc35c01fb90bd8747415156df8145f",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 6,
+            "p50": 11,
+            "p95": 20,
+            "max": 23
+          }
+        },
+        {
+          "sha256": "752b2dfb681613737bf84fdd52c5b12308ac2f78ade324cb8339ed78af2dab17",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 7,
+            "p50": 11,
+            "p95": 20,
+            "max": 35
+          }
+        },
+        {
+          "sha256": "bf24ca744e2f3bb16368b0d67aad99efe5bab184e2046e04a8e3505fed8191b7",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 11,
+            "p95": 20,
+            "max": 23
+          }
+        },
+        {
+          "sha256": "759633b5a7e5b585f56350e8b157d0341ade34d7685743146638df2056156185",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 10,
+            "p95": 20,
+            "max": 21
+          }
+        },
+        {
+          "sha256": "d413c0ca86cd7a8ab198289ad466d36fe733996192cc56da201f04b6c4546373",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 11,
+            "p95": 12,
+            "max": 21
+          }
+        },
+        {
+          "sha256": "4fd0fef6536ba1f4c5b1c774994cbe6d2e90eaa5d7a75c65464563c8a14f02c3",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 11,
+            "p95": 20,
+            "max": 22
+          }
+        },
+        {
+          "sha256": "19ecb5b7109b47bedfe191a67e6092a6723c600d881614c172585bfd2da64c52",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 11,
+            "p95": 21,
+            "max": 44
+          }
+        },
+        {
+          "sha256": "3bc042d5e2011326e4c7cc2eb2b055fa9418a059e47ff5943b76fbb033150787",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 9,
+            "p50": 10,
+            "p95": 21,
+            "max": 27
+          }
+        },
+        {
+          "sha256": "49bd727ca08e6aeb5f11e6de543fa6ca5af522e82d146eabb9e5930250ee5dc7",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 2,
+            "p50": 11,
+            "p95": 21,
+            "max": 22
+          }
+        },
+        {
+          "sha256": "666bc6e513fd49f3225ecfcf97530db4858514c56706d05b91caf11e82494a6c",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 7,
+            "p50": 11,
+            "p95": 21,
+            "max": 34
+          }
+        },
+        {
+          "sha256": "f720da68564c019ddb7b5ee8b65b08ff139e01a29a8ebd0fdf514e5abba2c40a",
+          "expectContinue": 0,
+          "retryMs": {
+            "min": 1,
+            "p50": 10,
+            "p95": 21,
+            "max": 29
+          }
+        }
+      ]
+    }
+  },
+  "playerChecks": {
+    "settlement": "20ccdb155ffadf35dcaf74c1824521a3325c464f2565c3147fab98a32d8c848e",
+    "motion": "01320d0892347288535626f4077b52ddfb06999b91a153d19ac12a970ba6cb0e",
+    "pursuit": "bbcec53ecf08c648669b2e64ed997d0f8986a1ef20e9b89e25962b2987da9904",
+    "audio": "4273c7e15662842ce13860d09a2a9fbcc807fb6582a17d8def6a4c77036483e7",
+    "lifecycle": "49c6c30f22fca51572f1d816b5d468c20100152ba7c6e73cba90aa488610a012"
+  },
+  "android": {
+    "schemaVersion": 1,
+    "repository": "gonglei007/GGFramework-Demo",
+    "commit": "ff560df02e93429ef3ce6c1fc6db61d9af1e85c7",
+    "unityVersion": "6000.7.0f1",
+    "build": {
+      "abi": "arm64-v8a",
+      "backend": "IL2CPP",
+      "metadata": "assets/bin/Data/Managed/Metadata/global-metadata.dat",
+      "fixtureCount": 96,
+      "package": "com.gonglei.ggframework.demo.regression",
+      "launcher": "com.unity3d.player.UnityPlayerActivity",
+      "toluaSha256": "1006b49397102183294ca0cb07f3f30c2ca9f1357062e707897e656e88861537",
+      "rewardGuardSha256": "8aecc8daf48a004e61314d7cf53e46c5ccbe4ebbcb60e0a4d99f186c3d5dbf68",
+      "apkSha256": "9e487bb484fd480979915ac7304e0d1f9815a0df1bbd407ef345bcf4a34762ac",
+      "bytes": 44122003,
+      "signatureVerified": true
+    },
+    "deviceRun": {
+      "result": "NotRun"
+    },
+    "finishedUtc": "2026-12-28T02:36:52.262042+00:00"
+  },
+  "remote": {
+    "runId": 52213851236,
+    "jobId": 161463971828,
+    "commit": "ff560df02e93429ef3ce6c1fc6db61d9af1e85c7",
+    "publicSha256": {
+      "android.json": "380b02cb168901233263255c58834c7ebd69321213065d9a45649b6bd4804dfd",
+      "audio.json": "076ac3cc213279d40b48adab0a2c3b16d2bdd3c9f4d5a0f9cab1f309d17b3dd7",
+      "lifecycle.json": "1d3ae7ed7b5004ba488b0e8414e9725f80f238c7f28195dccac9c6eee3511345",
+      "motion.json": "40a53c72a5caed438c18e8c9c1f225ee9b34908ec97d26d113fde04f0b32218f",
+      "performance.json": "68e903d79351021a338c26972c6ce21645f07164c1c17b58d1c5925b5af09169",
+      "pursuit.json": "77da91eca088aafb784a04dea441845be1a9eee457bf4b63a6de97e5ba13e778",
+      "results.json": "47425c80cb650093b4c196f6c669e5e023f8c5ee65cfd15bf99d0098a67603b0",
+      "settlement.json": "5b736669016aa73cd7a8210de9cf9200449bb4df43ecf1ca81d4537276207075"
+    },
+    "http": {
+      "editor-smoke": {
+        "logSha256": "79a21470f7f515c135bbd3493daf4643d4904f351e825112ff23bb13141965c4",
+        "records": [
+          "server id=3 accept=66451 line=66451 headers=66452 expect=0 body=66452 write=66452 sent=66452 end=66452 error=none",
+          "client id=3 route=unavailable retry=0 start=66450 send=66450 callback=66458 end=66458 status=503 result=ProtocolError current=1 dialog=1",
+          "server id=4 accept=66468 line=66468 headers=66468 expect=0 body=66468 write=66468 sent=66468 end=66468 error=none",
+          "client id=4 route=unavailable retry=1 start=66466 send=66466 callback=66473 end=66473 status=503 result=ProtocolError current=1 dialog=1"
+        ],
+        "retryMs": 7
+      },
+      "player-smoke": {
+        "logSha256": "1a3d31c494f382092d0ecda7281144a1458ead70584f0c498ef9ef1ed0a674e9",
+        "records": [
+          "server id=3 accept=48513 line=48513 headers=48513 expect=0 body=48513 write=48513 sent=48513 end=48513 error=none",
+          "client id=3 route=unavailable retry=0 start=48511 send=48512 callback=48513 end=48513 status=503 result=ProtocolError current=1 dialog=1",
+          "server id=4 accept=48515 line=48515 headers=48515 expect=0 body=48515 write=48515 sent=48515 end=48515 error=none",
+          "client id=4 route=unavailable retry=1 start=48514 send=48514 callback=48515 end=48515 status=503 result=ProtocolError current=1 dialog=1"
+        ],
+        "retryMs": 1
+      }
+    },
+    "apkSha256": "1587b649fdd32585030b5aa584752516176020cf88d383ac9628c5ff891da7a9",
+    "artifact": {
+      "id": 18019366206,
+      "name": "unity-regression-ff560df02e93429ef3ce6c1fc6db61d9af1e85c7",
+      "digest": "sha256:40fcd03abd1f26f66830fb9dd9137914f5034347f439baa16e7d3c1a5c21322e",
+      "matchesUploadLog": true
+    },
+    "summary": "桌面 11 阶段、D3D11 和五项 Player 专项通过。Editor 和 Player 的手动重试分别耗时 7 ms 与 1 ms，各增加一次请求。Android 开发包检查通过。上传日志中的 SHA-256 与 GitHub 归档记录一致，八份报告的文件摘要见机器记录。"
+  }
+}
