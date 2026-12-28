@@ -1,0 +1,706 @@
+{
+  "revision": "9ca10209afc5823552e29404c2c4fc3217e913cf",
+  "base": "628d75d459d0e46142021027a3ed6c418df30bb8",
+  "unity": "6000.7.0f1",
+  "scriptTests": 74,
+  "stages": {
+    "sample-bundles": "passed",
+    "core-editmode": [
+      330,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "optional-audio-playmode": [
+      15
+    ],
+    "editor-smoke": [
+      269
+    ],
+    "editor-lifecycle": [
+      44,
+      44,
+      44,
+      3
+    ],
+    "editor-startup": [
+      97
+    ],
+    "windows-player-build": "passed",
+    "player-smoke": [
+      268
+    ],
+    "player-ugui": [
+      14
+    ],
+    "player-lifecycle": [
+      44
+    ],
+    "player-startup": [
+      97
+    ]
+  },
+  "guardTests": [
+    "GGFramework.Demo.Tests.SmokeDeadlineTests.CumulativeHotTimeIsCreditedOnceAndCapped",
+    "GGFramework.Demo.Tests.SmokeDeadlineTests.LateStageAndLateHotProgressCannotReviveExpiredRun",
+    "GGFramework.Demo.Tests.SmokeDeadlineTests.NoProgressAndRepeatedChecksDoNotRenew",
+    "GGFramework.Demo.Tests.SmokeDeadlineTests.ProgressCanCrossOriginalDeadlineButCannotRenewForever"
+  ],
+  "scopeTrials": [
+    {
+      "first": "memory",
+      "second": "file",
+      "ignored": 3,
+      "errors": 0,
+      "releases": 3,
+      "isolated": true,
+      "invalidated": true,
+      "replaced": true,
+      "stopped": true
+    },
+    {
+      "first": "file",
+      "second": "memory",
+      "ignored": 3,
+      "errors": 1,
+      "releases": 3,
+      "isolated": true,
+      "invalidated": true,
+      "replaced": true,
+      "stopped": true
+    }
+  ],
+  "timingColumns": [
+    "phase",
+    "totalMs",
+    "phaseMs",
+    "gapMs",
+    "checks",
+    "delta",
+    "leftMs",
+    "hotMs"
+  ],
+  "local": {
+    "reportSHA256": {
+      "android.json": "b2ef15ecbea5f4888030a46d97be08fadcba9ad822555b19ba1c1a72a50636a2",
+      "audio.json": "2d27a3aca437c947c4f32d48ab3ec170734ac006a91fb384c42e575f1128d159",
+      "import.json": "c91aad9839b79a867327cc3efd58c293657f1d5fe203f8a0bd225f56eccccc81",
+      "leases.json": "56e769262233e738efa39ec4c48f6d5e581cbd1d7e8a1f871ec9dfe51ae31de6",
+      "lifecycle.json": "d9e9e0036995d94126877b7483ebe54f0270c080391eb9902129ea0bd754d85b",
+      "middleware.json": "8a87cea93a0c6be5f3090fbfd555b29c82256f11c289ef16340107348812f351",
+      "motion.json": "2462a58a0b893ebe75c93e0027340f2dbb96aadea3479e94f145bd078378b015",
+      "performance.json": "9dcae357cc989a119d9564f12b3cd79df9c8bf0e271871b4410d1c365e09d13b",
+      "pursuit.json": "56d938977dc96caebd8d90c837512ffbcd94004a64c7c51389747b11e91f7538",
+      "results.json": "d0735cab617f8c8f8c6612fedafccf5a71a17cd3d86bf4026ed1261a9154689f",
+      "scopes.json": "777773282b9e6354d76be27b67a87e4d82a2b453ac13c640bb452ab7932eb8c4",
+      "settlement.json": "5e7336c338d3c11442d7fd1acabc497ec91656389780b48484f9fce1373eba3f"
+    },
+    "android": {
+      "abi": "arm64-v8a",
+      "backend": "IL2CPP",
+      "bytes": 44235485,
+      "apkSha256": "bc5ef19e0273f7461a82a29382a7c53348efd1c40b63c7de80cacc10cd5cbf56",
+      "fixtureCount": 96,
+      "signatureVerified": true,
+      "toluaSha256": "1006b49397102183294ca0cb07f3f30c2ca9f1357062e707897e656e88861537",
+      "rewardGuardSha256": "8aecc8daf48a004e61314d7cf53e46c5ccbe4ebbcb60e0a4d99f186c3d5dbf68"
+    },
+    "deviceRun": "NotRun",
+    "timing": [
+      ["play-mode", 1470, 1470, 1470, 0, 0, 98530, 0],
+      ["core", 2709, 1239, 1154, 6, 6, 97291, 0],
+      ["optional-core", 3627, 918, 78, 18, 12, 99082, 0],
+      ["shop", 12128, 8501, 103, 37, 19, 91499, 0],
+      ["effects", 15775, 3647, 37, 55, 18, 96353, 0],
+      ["resources", 15818, 43, 13, 64, 9, 99957, 0],
+      ["bundles", 15870, 52, 33, 66, 2, 99948, 0],
+      ["groups", 15927, 57, 13, 70, 4, 99943, 0],
+      ["files", 18074, 2147, 965, 78, 8, 97853, 0],
+      ["dns", 18167, 93, 25, 83, 5, 99907, 0],
+      ["legacy-http", 19817, 1650, 503, 91, 8, 98350, 0],
+      ["legacy-download", 30037, 10220, 1108, 96, 5, 89780, 0],
+      ["legacy-package", 42667, 12630, 23, 101, 5, 87370, 0],
+      ["hot-update", 75066, 32399, 3446, 216, 115, 99706, 32106],
+      ["budget", 75140, 73, 37, 227, 11, 99927, 32106],
+      ["navigation", 75265, 125, 43, 235, 8, 99875, 32106],
+      ["channel", 75300, 34, 16, 242, 7, 99966, 32106],
+      ["auth", 75623, 323, 15, 249, 7, 99677, 32106],
+      ["ownership", 75848, 225, 22, 254, 5, 99775, 32106],
+      ["websocket", 77605, 1758, 16, 261, 7, 98242, 32106],
+      ["http", 78050, 445, 18, 268, 7, 99555, 32106],
+      ["lua", 78056, 6, 6, 269, 1, 99994, 32106],
+      ["complete", 78057, 1, 1, 269, 0, 99999, 32106]
+    ]
+  },
+  "candidateCI": {
+    "run": {
+      "id": 52338749070,
+      "event": "push",
+      "head_branch": "codex/editor-smoke-progress-9ca1020",
+      "head_sha": "9ca10209afc5823552e29404c2c4fc3217e913cf",
+      "run_attempt": 1,
+      "conclusion": "success",
+      "run_started_at": "2026-12-28T16:38:16Z",
+      "updated_at": "2026-12-28T17:10:05Z"
+    },
+    "jobs": [
+      {
+        "id": 161876269522,
+        "name": "Validate Unity CI Contract",
+        "conclusion": "success",
+        "started_at": "2026-12-28T16:38:22Z",
+        "completed_at": "2026-12-28T16:38:41Z"
+      },
+      {
+        "id": 161876518041,
+        "name": "Unity Regression",
+        "conclusion": "success",
+        "started_at": "2026-12-28T16:39:31Z",
+        "completed_at": "2026-12-28T17:10:04Z"
+      }
+    ],
+    "artifact": {
+      "id": 18069408598,
+      "name": "unity-regression-9ca10209afc5823552e29404c2c4fc3217e913cf",
+      "size_in_bytes": 66028,
+      "digest": "sha256:97c36525750ddb96c4f3a78cedbc5fe0298b01a80c352a08c8f9cc7b5c3cf55a",
+      "expires_at": "2027-01-11T17:09:48Z"
+    },
+    "reportSHA256": {
+      "android.json": "f66dc2ed3cbd41380007f466bc33536440aad2a06bbe10704cb006923cab04f8",
+      "audio.json": "31234aee122c7025ae9b4a29731a38b0c942dbb7238e4da8d78c68b6f5a551a3",
+      "import.json": "61aa37c9bc17cbd8cee4e96ff7f4e4d2091a108b28fb288edd4ca46c1cfccd6c",
+      "leases.json": "3370175a4154f96d9599469dc9978c441a53e4bc9119a59dae1ef894a401a31b",
+      "lifecycle.json": "d24409b25c3af0451c82b4794ebd27d349a9c652d4fecd8503dc26820d24fd1b",
+      "middleware.json": "aa1a737709c0221fa1a5f4b383729add6935ab6b3ec8278c4a8e2b1fe8c644f8",
+      "motion.json": "e9fde0fe1e931ef0d809cb8658ff5fdb117063d13995b0a17e42f40f2a34a554",
+      "performance.json": "edea31ad60552bb4e01910cdceffd2418cbf8333eda9e977fa733bbaa4229e85",
+      "pursuit.json": "8f4db62e455c44ad2643582910f002911b96ebd5b1a00cf12027ad5381d74fa3",
+      "results.json": "7fd82c4a02fc57b304d33e11df4ca00918733823f58174381273cab603755730",
+      "scopes.json": "1f74b1cf3f02242c4e787469aaa9cae058fa81b3be6166a0aa476db171f3e406",
+      "settlement.json": "3fb5edb672332b48cb87ad6344cc89a52a2fd3c6e0f3d39e7320612a72a7a676"
+    },
+    "android": {
+      "abi": "arm64-v8a",
+      "backend": "IL2CPP",
+      "bytes": 44235493,
+      "apkSha256": "0932ebf83fe795537f0ffd707fb19c98396571ad028ef2807272078b972b900b",
+      "fixtureCount": 96,
+      "signatureVerified": true,
+      "toluaSha256": "1006b49397102183294ca0cb07f3f30c2ca9f1357062e707897e656e88861537",
+      "rewardGuardSha256": "8aecc8daf48a004e61314d7cf53e46c5ccbe4ebbcb60e0a4d99f186c3d5dbf68"
+    },
+    "deviceRun": "NotRun",
+    "timing": [
+      ["play-mode", 1798, 1798, 1798, 0, 0, 98202, 0],
+      ["core", 3340, 1542, 1443, 6, 6, 96660, 0],
+      ["optional-core", 4270, 930, 83, 18, 12, 99070, 0],
+      ["shop", 12996, 8726, 105, 37, 19, 91274, 0],
+      ["effects", 16846, 3850, 87, 55, 18, 96150, 0],
+      ["resources", 16921, 76, 24, 64, 9, 99924, 0],
+      ["bundles", 17029, 107, 77, 66, 2, 99893, 0],
+      ["groups", 17098, 69, 17, 70, 4, 99931, 0],
+      ["files", 19368, 2270, 1101, 78, 8, 97730, 0],
+      ["dns", 19454, 86, 23, 83, 5, 99914, 0],
+      ["legacy-http", 21148, 1694, 501, 91, 8, 98306, 0],
+      ["legacy-download", 31377, 10229, 1097, 96, 5, 89771, 0],
+      ["legacy-package", 43985, 12607, 23, 101, 5, 87393, 0],
+      ["hot-update", 79235, 35250, 4740, 216, 115, 99695, 34946],
+      ["budget", 79333, 98, 51, 227, 11, 99902, 34946],
+      ["navigation", 79566, 233, 97, 235, 8, 99767, 34946],
+      ["channel", 79622, 56, 29, 242, 7, 99944, 34946],
+      ["auth", 80071, 449, 25, 249, 7, 99551, 34946],
+      ["ownership", 80325, 255, 29, 254, 5, 99745, 34946],
+      ["websocket", 82056, 1731, 15, 261, 7, 98269, 34946],
+      ["http", 82452, 396, 13, 268, 7, 99604, 34946],
+      ["lua", 82456, 4, 4, 269, 1, 99996, 34946],
+      ["complete", 82457, 1, 1, 269, 0, 99999, 34946]
+    ]
+  },
+  "mainCI": {
+    "run": {
+      "id": 52344613316,
+      "event": "push",
+      "head_branch": "main",
+      "head_sha": "9ca10209afc5823552e29404c2c4fc3217e913cf",
+      "run_attempt": 1,
+      "conclusion": "success",
+      "run_started_at": "2026-12-28T17:11:09Z",
+      "updated_at": "2026-12-28T17:39:08Z"
+    },
+    "jobs": [
+      {
+        "id": 161896382780,
+        "name": "Validate Unity CI Contract",
+        "conclusion": "success",
+        "started_at": "2026-12-28T17:11:21Z",
+        "completed_at": "2026-12-28T17:11:39Z"
+      },
+      {
+        "id": 161896687252,
+        "name": "Unity Regression",
+        "conclusion": "success",
+        "started_at": "2026-12-28T17:12:00Z",
+        "completed_at": "2026-12-28T17:39:07Z"
+      }
+    ],
+    "artifact": {
+      "id": 18070919686,
+      "name": "unity-regression-9ca10209afc5823552e29404c2c4fc3217e913cf",
+      "size_in_bytes": 65311,
+      "digest": "sha256:d7ac1f60d9a20ffaf6be2f5debb0d3c18dacf0d483f2543c724f1c17f1ad029d",
+      "expires_at": "2027-01-11T17:38:53Z"
+    },
+    "reportSHA256": {
+      "android.json": "ad5530d4a9415d58149ab455f42f61454367ba39e3e2f9d57d53bf5b95906c75",
+      "audio.json": "50488b33d84ab78789a23a833be93c5c38300c7667d994aee50c8be9446b2a65",
+      "import.json": "4935145c573cc9765cf065edf1a65d640b9210b5e8bf8b25b2518e5f1ec14c39",
+      "leases.json": "f028771b85720d84f77c8de78ba094ee890afc0a58210f9310d3f9fddbec697b",
+      "lifecycle.json": "b62747bf85142cd24fe5d6d6ca6b85e2a53517fe7a08dd165cb1f379462e6ca2",
+      "middleware.json": "9f05a47285406919d0a24f29b167191f37f669f2fe22641d5f436bb7da11beff",
+      "motion.json": "c6e23d6888c7b2e5cfdbb3dc7a6cf6c1fbf5577b6c3eaef96dc65807d664ddf3",
+      "performance.json": "846e662b2932a8f692043d762f6a8665c3f38d85b4c98ae31148f356a2230912",
+      "pursuit.json": "85e786f2167a3f0372dd8fb92c6baddcaac7885c2c6c273fb1f9f660dbff4890",
+      "results.json": "c486330fef0b53ebf658c33d7fca7aa04d86a3cd91391f601b22c04971c843c5",
+      "scopes.json": "bd5609f9893e9d44ab5193f3e0b5efdf16893f987185a6d5969949c3760182a6",
+      "settlement.json": "09a4feb8711ed5f75c439cae7c9dc15e79f4467b54eec24d626d5996ef4df04b"
+    },
+    "android": {
+      "abi": "arm64-v8a",
+      "backend": "IL2CPP",
+      "bytes": 44235493,
+      "apkSha256": "66899bddca59320307681f8575384506c0370c6e76bf760e9ce8099f05a0e2de",
+      "fixtureCount": 96,
+      "signatureVerified": true,
+      "toluaSha256": "1006b49397102183294ca0cb07f3f30c2ca9f1357062e707897e656e88861537",
+      "rewardGuardSha256": "8aecc8daf48a004e61314d7cf53e46c5ccbe4ebbcb60e0a4d99f186c3d5dbf68"
+    },
+    "deviceRun": "NotRun",
+    "timing": [
+      ["play-mode", 1249, 1249, 1249, 0, 0, 98751, 0],
+      ["core", 13607, 12358, 12255, 6, 6, 86393, 0],
+      ["optional-core", 14523, 916, 78, 18, 12, 99084, 0],
+      ["shop", 23008, 8484, 78, 37, 19, 91516, 0],
+      ["effects", 27765, 4757, 613, 55, 18, 95243, 0],
+      ["resources", 27808, 43, 13, 64, 9, 99957, 0],
+      ["bundles", 27924, 117, 99, 66, 2, 99883, 0],
+      ["groups", 27977, 52, 12, 70, 4, 99948, 0],
+      ["files", 30045, 2068, 906, 78, 8, 97932, 0],
+      ["dns", 30110, 65, 17, 83, 5, 99935, 0],
+      ["legacy-http", 31618, 1508, 369, 91, 8, 98492, 0],
+      ["legacy-download", 41624, 10006, 914, 96, 5, 89994, 0],
+      ["legacy-package", 54203, 12580, 21, 101, 5, 87420, 0],
+      ["hot-update", 79569, 25365, 1633, 216, 115, 99802, 25168],
+      ["budget", 79623, 54, 29, 227, 11, 99946, 25168],
+      ["navigation", 79738, 116, 42, 235, 8, 99884, 25168],
+      ["channel", 79768, 30, 14, 242, 7, 99970, 25168],
+      ["auth", 80007, 239, 12, 249, 7, 99761, 25168],
+      ["ownership", 80200, 193, 15, 254, 5, 99807, 25168],
+      ["websocket", 81888, 1688, 11, 261, 7, 98312, 25168],
+      ["http", 82272, 384, 9, 268, 7, 99616, 25168],
+      ["lua", 82276, 4, 4, 269, 1, 99996, 25168],
+      ["complete", 82276, 0, 0, 269, 0, 100000, 25168]
+    ]
+  },
+  "stress": {
+    "base": "41fa7ffe3a9de27b4f7af95ea73a144423e45221",
+    "fixedSource": "2d91683845c9dad2fd67a73ed368e2f4bdb08d61",
+    "delayMsPerBoundary": 7000,
+    "delayedTransitionsTo": [
+      "optional-core",
+      "shop",
+      "effects",
+      "resources",
+      "bundles",
+      "groups",
+      "files",
+      "dns",
+      "legacy-http",
+      "legacy-download",
+      "legacy-package"
+    ],
+    "loadBuilds": [
+      {
+        "id": 1,
+        "revision": "41fa7ffe3a9de27b4f7af95ea73a144423e45221",
+        "result": "Gradle plugin resolution failed"
+      },
+      {
+        "id": 2,
+        "revision": "2d91683845c9dad2fd67a73ed368e2f4bdb08d61",
+        "result": "Gradle plugin resolution failed"
+      },
+      {
+        "id": 3,
+        "revision": "caa8f810c4d93912448b59ba81090f77a58bcc0e",
+        "result": "Verified against its original checkout"
+      }
+    ],
+    "runs": [
+      {
+        "scenario": "cold-before",
+        "name": "smoke1",
+        "start": "2026-12-28T15:41:25.7928663+00:00",
+        "end": "2026-12-28T15:44:16.8583662+00:00",
+        "code": 0,
+        "checks": 269,
+        "wallMs": 145850,
+        "creditedHotMs": 92431,
+        "ordinaryMs": 53419,
+        "remainingMs": 46581,
+        "peakGapMs": 6526,
+        "lastPhase": "complete",
+        "verifiedAtBoundary": 269,
+        "logSha256": "a5b45c1445b45fe4c04427cae568200327331ae847233709aa78462a3a4e3f01",
+        "reportSha256": "05bf1bf33f7e13bef501daed712827351907000d128fee80fc67a7ec2707e2db",
+        "concurrentAndroid": [
+          {
+            "load": 1,
+            "overlapSeconds": 171.1
+          }
+        ],
+        "phaseMs": {
+          "play-mode": 1924,
+          "core": 6837,
+          "optional-core": 1037,
+          "shop": 8703,
+          "effects": 3759,
+          "resources": 51,
+          "bundles": 145,
+          "groups": 63,
+          "files": 2490,
+          "dns": 96,
+          "legacy-http": 1685,
+          "legacy-download": 10376,
+          "legacy-package": 12718,
+          "hot-update": 93022,
+          "budget": 75,
+          "navigation": 181,
+          "channel": 42,
+          "auth": 292,
+          "ownership": 210,
+          "websocket": 1732,
+          "http": 405,
+          "lua": 4,
+          "complete": 1
+        }
+      },
+      {
+        "scenario": "cold-before",
+        "name": "smoke2",
+        "start": "2026-12-28T15:44:22.8749740+00:00",
+        "end": "2026-12-28T15:47:14.4050554+00:00",
+        "code": 0,
+        "checks": 269,
+        "wallMs": 145048,
+        "creditedHotMs": 91327,
+        "ordinaryMs": 53721,
+        "remainingMs": 46279,
+        "peakGapMs": 5784,
+        "lastPhase": "complete",
+        "verifiedAtBoundary": 269,
+        "logSha256": "10c5204c3d09bc783d14c1cead502785fe8858738222f331d437e4a6041dcb42",
+        "reportSha256": "05bf1bf33f7e13bef501daed712827351907000d128fee80fc67a7ec2707e2db",
+        "concurrentAndroid": [
+          {
+            "load": 1,
+            "overlapSeconds": 171.5
+          }
+        ],
+        "phaseMs": {
+          "play-mode": 2199,
+          "core": 5934,
+          "optional-core": 985,
+          "shop": 8730,
+          "effects": 3722,
+          "resources": 69,
+          "bundles": 87,
+          "groups": 132,
+          "files": 2328,
+          "dns": 80,
+          "legacy-http": 1823,
+          "legacy-download": 11400,
+          "legacy-package": 12786,
+          "hot-update": 91921,
+          "budget": 58,
+          "navigation": 146,
+          "channel": 34,
+          "auth": 275,
+          "ownership": 203,
+          "websocket": 1728,
+          "http": 406,
+          "lua": 4,
+          "complete": 1
+        }
+      },
+      {
+        "scenario": "ctrl-before",
+        "name": "smoke1",
+        "start": "2026-12-28T15:47:26.4906776+00:00",
+        "end": "2026-12-28T15:51:59.3119056+00:00",
+        "code": 1,
+        "checks": 0,
+        "wallMs": 105467,
+        "creditedHotMs": 0,
+        "ordinaryMs": 105467,
+        "remainingMs": -5467,
+        "peakGapMs": 20317,
+        "lastPhase": "dns",
+        "verifiedAtBoundary": 78,
+        "logSha256": "04822e6071e6feae4f10132c3cd9459c63533c57ffa73fe2c13865d9477b8f08",
+        "reportSha256": "84aa1a14082f04d70f7f1bb2686797e8c4f3182ced55355f6c8c7d25166710b7",
+        "concurrentAndroid": [
+          {
+            "load": 1,
+            "overlapSeconds": 272.8
+          }
+        ],
+        "phaseMs": {
+          "play-mode": 2102,
+          "core": 10773,
+          "optional-core": 27847,
+          "shop": 19887,
+          "effects": 11358,
+          "resources": 7310,
+          "bundles": 7596,
+          "groups": 7357,
+          "files": 11162,
+          "dns": 74
+        }
+      },
+      {
+        "scenario": "ctrl-before",
+        "name": "smoke2",
+        "start": "2026-12-28T15:52:05.5324152+00:00",
+        "end": "2026-12-28T15:54:51.0355054+00:00",
+        "code": 1,
+        "checks": 0,
+        "wallMs": 103978,
+        "creditedHotMs": 0,
+        "ordinaryMs": 103978,
+        "remainingMs": -3978,
+        "peakGapMs": 19608,
+        "lastPhase": "dns",
+        "verifiedAtBoundary": 78,
+        "logSha256": "da48b8371515006439ec2845f64161da1d263af455d7dea9ccaead216f3eb057",
+        "reportSha256": "84aa1a14082f04d70f7f1bb2686797e8c4f3182ced55355f6c8c7d25166710b7",
+        "concurrentAndroid": [
+          {
+            "load": 1,
+            "overlapSeconds": 165.5
+          }
+        ],
+        "phaseMs": {
+          "play-mode": 1838,
+          "core": 26701,
+          "optional-core": 8052,
+          "shop": 16459,
+          "effects": 18534,
+          "resources": 7178,
+          "bundles": 8153,
+          "groups": 7129,
+          "files": 9795,
+          "dns": 141
+        }
+      },
+      {
+        "scenario": "cold-after",
+        "name": "smoke1",
+        "start": "2026-12-28T16:04:53.5670708+00:00",
+        "end": "2026-12-28T16:08:49.8652977+00:00",
+        "code": 0,
+        "checks": 269,
+        "wallMs": 153939,
+        "creditedHotMs": 92745,
+        "ordinaryMs": 61194,
+        "remainingMs": 99999,
+        "peakGapMs": 13262,
+        "lastPhase": "complete",
+        "verifiedAtBoundary": 269,
+        "logSha256": "a1be5be2ac2a0f96d844d854478113683e5603608b2c5b34f1ec1b6bf6eb819d",
+        "reportSha256": "05bf1bf33f7e13bef501daed712827351907000d128fee80fc67a7ec2707e2db",
+        "concurrentAndroid": [
+          {
+            "load": 2,
+            "overlapSeconds": 236.3
+          }
+        ],
+        "phaseMs": {
+          "play-mode": 2667,
+          "core": 13721,
+          "optional-core": 993,
+          "shop": 8672,
+          "effects": 3830,
+          "resources": 46,
+          "bundles": 77,
+          "groups": 53,
+          "files": 2057,
+          "dns": 69,
+          "legacy-http": 1597,
+          "legacy-download": 10400,
+          "legacy-package": 12766,
+          "hot-update": 93460,
+          "budget": 109,
+          "navigation": 240,
+          "channel": 65,
+          "auth": 529,
+          "ownership": 267,
+          "websocket": 1833,
+          "http": 480,
+          "lua": 6,
+          "complete": 1
+        }
+      },
+      {
+        "scenario": "cold-after",
+        "name": "smoke2",
+        "start": "2026-12-28T16:08:55.9315207+00:00",
+        "end": "2026-12-28T16:13:00.8357631+00:00",
+        "code": 0,
+        "checks": 269,
+        "wallMs": 139489,
+        "creditedHotMs": 76730,
+        "ordinaryMs": 62759,
+        "remainingMs": 99999,
+        "peakGapMs": 10336,
+        "lastPhase": "complete",
+        "verifiedAtBoundary": 269,
+        "logSha256": "afe8f456ab9f6851fee33d71e1d3a461cfe0a2ac7b75920bfbe4358b8d70a498",
+        "reportSha256": "05bf1bf33f7e13bef501daed712827351907000d128fee80fc67a7ec2707e2db",
+        "concurrentAndroid": [
+          {
+            "load": 2,
+            "overlapSeconds": 135.0
+          },
+          {
+            "load": 3,
+            "overlapSeconds": 81.3
+          }
+        ],
+        "phaseMs": {
+          "play-mode": 3042,
+          "core": 4797,
+          "optional-core": 10639,
+          "shop": 9124,
+          "effects": 4008,
+          "resources": 68,
+          "bundles": 196,
+          "groups": 82,
+          "files": 2329,
+          "dns": 93,
+          "legacy-http": 1688,
+          "legacy-download": 10261,
+          "legacy-package": 12652,
+          "hot-update": 77570,
+          "budget": 57,
+          "navigation": 136,
+          "channel": 31,
+          "auth": 251,
+          "ownership": 202,
+          "websocket": 1736,
+          "http": 517,
+          "lua": 7,
+          "complete": 1
+        }
+      },
+      {
+        "scenario": "ctrl-after",
+        "name": "smoke1",
+        "start": "2026-12-28T16:13:11.4552279+00:00",
+        "end": "2026-12-28T16:17:22.8875813+00:00",
+        "code": 0,
+        "checks": 269,
+        "wallMs": 196975,
+        "creditedHotMs": 68000,
+        "ordinaryMs": 128975,
+        "remainingMs": 71025,
+        "peakGapMs": 7040,
+        "lastPhase": "complete",
+        "verifiedAtBoundary": 269,
+        "logSha256": "4c6943aeb2ec980ca699d4cb151183822d6c881a8bbdb51d5bca2ba1374b93af",
+        "reportSha256": "05bf1bf33f7e13bef501daed712827351907000d128fee80fc67a7ec2707e2db",
+        "concurrentAndroid": [
+          {
+            "load": 3,
+            "overlapSeconds": 251.4
+          }
+        ],
+        "phaseMs": {
+          "play-mode": 1306,
+          "core": 10989,
+          "optional-core": 7949,
+          "shop": 15705,
+          "effects": 11346,
+          "resources": 7110,
+          "bundles": 7284,
+          "groups": 7078,
+          "files": 9618,
+          "dns": 7067,
+          "legacy-http": 9071,
+          "legacy-download": 17646,
+          "legacy-package": 12622,
+          "hot-update": 68690,
+          "budget": 89,
+          "navigation": 291,
+          "channel": 61,
+          "auth": 480,
+          "ownership": 286,
+          "websocket": 1799,
+          "http": 483,
+          "lua": 6,
+          "complete": 1
+        }
+      },
+      {
+        "scenario": "ctrl-after",
+        "name": "smoke2",
+        "start": "2026-12-28T16:17:28.9457882+00:00",
+        "end": "2026-12-28T16:21:41.5730964+00:00",
+        "code": 0,
+        "checks": 269,
+        "wallMs": 223083,
+        "creditedHotMs": 95583,
+        "ordinaryMs": 127500,
+        "remainingMs": 72500,
+        "peakGapMs": 7027,
+        "lastPhase": "complete",
+        "verifiedAtBoundary": 269,
+        "logSha256": "82edeeace7a5d5c1a7a4cf6e3391c376456d9d207bfecd4db6c8dd400029d442",
+        "reportSha256": "05bf1bf33f7e13bef501daed712827351907000d128fee80fc67a7ec2707e2db",
+        "concurrentAndroid": [
+          {
+            "load": 3,
+            "overlapSeconds": 252.6
+          }
+        ],
+        "phaseMs": {
+          "play-mode": 1300,
+          "core": 8161,
+          "optional-core": 7916,
+          "shop": 15830,
+          "effects": 10676,
+          "resources": 7057,
+          "bundles": 7098,
+          "groups": 7115,
+          "files": 9864,
+          "dns": 7068,
+          "legacy-http": 9460,
+          "legacy-download": 18144,
+          "legacy-package": 12668,
+          "hot-update": 97278,
+          "budget": 65,
+          "navigation": 580,
+          "channel": 43,
+          "auth": 330,
+          "ownership": 249,
+          "websocket": 1778,
+          "http": 398,
+          "lua": 4,
+          "complete": 1
+        }
+      }
+    ]
+  }
+}

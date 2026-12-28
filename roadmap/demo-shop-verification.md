@@ -8,6 +8,8 @@
 
 ## 首轮中断与复验
 
+后续的[计时修复与并发复验](demo-smoke-watchdog-verification.md)记录了新旧判定的对照结果。以下为 41fa7ff 当时的行为。
+
 [首次运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52310390281/attempts/1)完成资源包、Core 与音频阶段。Editor 日志已记录 105 条通过信息，其中含全部 8 条新增商城检查。旧版 PackageSystem 取消下载的断言通过后，第 3501 行记录了预期的 HTTP 404 重试，第 3514 行触发 [Editor 冒烟看门狗](https://github.com/gonglei007/GGFramework-Demo/blob/41fa7ffe3a9de27b4f7af95ea73a144423e45221/unity_project/Assets/FrameworkShowcase/Editor/ShowcaseTools.cs#L196)。阶段退出码为 1，外层 CI 进程未超时。
 
 看门狗给普通流程 100 秒，按已观察到的热更新进度另计时间。触发时尚未完成[旧版包下载失败检查](https://github.com/gonglei007/GGFramework-Demo/blob/41fa7ffe3a9de27b4f7af95ea73a144423e45221/unity_project/Assets/FrameworkShowcase/HotUpdate/ShowcaseSmoke.LegacyPackageDownloads.cs#L77)。首轮同机有另一项 Android 构建。第二轮执行 Editor 冒烟时该构建已退出。两轮均有 UnityEditor.Search.SearchDatabase 索引越界日志，第二轮仍执行完全部断言。现有证据可定位到总时限耗尽，无法单独归因于并发、索引异常或下载回调丢失。

@@ -4,6 +4,13 @@
 
 本清单可按包复制为候选发布记录。首发范围和现有证据见[发布路线图](stable-release-roadmap.md)。勾选项表示已有可定位证据；正式放行以**同一候选的记录和发布组合**为准。记录超出承诺范围的平台或功能时，填写「不适用」并说明原因。
 
+## Demo Editor 冒烟计时与并发构建
+
+2026-12-29 · [9ca1020 验收记录](demo-smoke-watchdog-verification.md) · [时序证据](evidence/demo-smoke-watchdog.json) · [主线 Unity CI](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52344613316)
+
+- [x] 慢盘冷导入后并发构建。自然负载新旧各 2/2 通过。额外注入相同停顿，旧版 2 次超时，修复后 2/2 通过。
+- [x] 本地、远端验收分支和主线同一提交。桌面 11/11、Editor 269、Player 268、看门狗 4 项边界测试、D3D11、8 项 Player 专项、导入恢复与 Android 构建检查通过。两份远端归档各核对 12 份报告。
+
 ## Demo 商城图标批次与取消清理
 
 2026-12-28 · [Demo 41fa7ff 验收记录](demo-shop-verification.md) · [两轮证据](evidence/demo-shop-ci.json) · [远端 Unity CI](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52310390281/attempts/2)
