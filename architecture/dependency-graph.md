@@ -107,12 +107,14 @@ Demo 适配器调用 `Resources.LoadAsync<GameObject>` 作为 Groups 的读取�
 ```mermaid
 flowchart LR
     Settings["Demo StartupSettings.json"] -->|"更新源、超时、重试、回退和大厅"| Host["Demo 默认首场景<br/>ClientStartup.unity"]
+    Host -.->|"可选 · 串行初始化"| Async["CsAsync<br/>0.1.0-preview.1"]
     Host -->|"提供启动阶段"| Startup["ClientStartup"]
     Startup -->|"代次令牌"| Core["Core"]
     Host -->|"下载清单与 Bundle"| Transport["GGNetwork Transport"]
     Host -->|"校验、选版与加载"| Resource["GGResource Version Store / Native Bundle Loader"]
     Startup -->|"当前成功结果可领取交接"| Host
     Host -->|"传递大厅数据与释放责任"| Lobby["Demo 体验大厅"]
+    Lobby -.->|"可选 · 页面限流与取消"| Async
     Lobby -->|"SessionContext.Own 交接"| Runtime["ClientRuntime<br/>runtime-v0.1.3"]
     Runtime -->|"代次令牌"| Core
     Lobby -->|"管理持有期"| Scopes["Demo · 资源作用域"]
@@ -243,6 +245,18 @@ Git 包的解析版本取自锁定提交中的 `package.json`。版本链接指�
 | GGUser Session | `com.gonglei.ggframework.gguser.session` | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGUser/blob/a5af63f08d8e0991881077d2596774a21e53c51e/GGUser/Packages/com.gonglei.ggframework.gguser.session/package.json) | [`a5af63f`](https://github.com/gonglei007/GGFramework-GGUser/commit/a5af63f08d8e0991881077d2596774a21e53c51e) | 直接安装 · `session-v0.1.0-preview.2` |
 | GGUser 可选启动适配 | `com.gonglei.ggframework.gguser.startup` | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGUser/blob/a5af63f08d8e0991881077d2596774a21e53c51e/Startup/package.json) | [`a5af63f`](https://github.com/gonglei007/GGFramework-GGUser/commit/a5af63f08d8e0991881077d2596774a21e53c51e) | 直接安装 · `startup-v0.1.0-preview.2` |
 <!-- demo-dependencies:end -->
+
+### CsAsync 可选编排
+
+[CsAsync](https://github.com/gonglei007/CsAsync/blob/master/README.zh-CN.md#ggframework-demo) 是独立的 C# 库，Unity 包可单独安装。Demo 在宿主层直接引用它，Core、GGClient 和 GGUI 都不需要安装它。上方自动同步的表格仅收录 `com.gonglei.ggframework.*`，下面单列这个外部包在 [Demo 70c0c9a 锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/70c0c9a92bdc5985938bddecbef84650eb84819b/unity_project/Packages/packages-lock.json)中的版本。
+
+| UPM 包 ID | 解析版本 | 发布标签 | 锁定提交 |
+| --- | --- | --- | --- |
+| `com.gonglei.csasync` | [0.1.0-preview.1](https://github.com/gonglei007/CsAsync/blob/ea1a65365a822fab68c40e3d864da93a4cb1dd8a/Packages/com.gonglei.csasync/package.json) | [unity-v0.1.0-preview.1](https://github.com/gonglei007/CsAsync/releases/tag/unity-v0.1.0-preview.1) | [ea1a653](https://github.com/gonglei007/CsAsync/commit/ea1a65365a822fab68c40e3d864da93a4cb1dd8a) |
+
+**体验入口**　在 Demo 启动页选择 **Start offline + CsAsync · serial tasks**。GGClient 负责启动、取消与大厅交接。Demo 在初始化阶段用 `Waterfall` 依次读取配置、校验初始金币、生成摘要。进入 **CsAsync 编排** 后点击 **暂留首批回调**，等到 **2/4** 再从主页切到背包。[体验与卸载步骤](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md#csasync-异步编排) · [切页时如何取消](runtime-paths.md#谁调用谁拥有在哪里结束)
+
+**远端验收**　[70c0c9a 的 GitHub Actions 第 2 次运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52277331504/attempts/2)使用 Unity 6000.7.0f1，桌面 **11/11 阶段通过**。Editor 和 Windows Player 启动与运行期各 **97/97**。两端第 8～13 项分别验证串行交接、并发上限、切页隔离、结果顺序、主线程单次更新和离开标签取消，[各 6/6](https://github.com/gonglei007/GGFramework-Demo/blob/b2db7749e5cfdebf2f2dcd21a703b910ff81ff77/documents/showcase-verification.md#70c0c9a-远端验收)。同一作业另行检查了 Android ARM64 IL2CPP 开发包的 96 项测试资源、原生库导出和签名，构建检查通过，真机未运行。
 
 ### I1 资源生命周期验收
 
