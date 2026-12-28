@@ -1,0 +1,1990 @@
+{
+  "date": "2026-12-28",
+  "archiveSha256": "c83cca5072df11529da26bcf82665045359431e2bbd46bc179a78125610bdd22",
+  "previousFailures": [
+    {
+      "host": "N63",
+      "stage": "baseline",
+      "failure": "status=verified HTTPS using default certificate handler 0 Request timeout",
+      "sha256": "6dcf1e33ade41ddb4d3ca39a0868d6a0ec90bfe79e5ed717951df41c87baa9f1",
+      "connectTimeoutMs": 12001,
+      "playerLogSha256": "aa63db3a589f2426002d462188cdea3c3e5711c676fc29660ed2d48a89d3717c"
+    },
+    {
+      "host": "N63org",
+      "stage": "upgrade",
+      "failure": "status=verified HTTPS using default certificate handler 0 Request timeout",
+      "sha256": "6dcf1e33ade41ddb4d3ca39a0868d6a0ec90bfe79e5ed717951df41c87baa9f1",
+      "connectTimeoutMs": 12000,
+      "playerLogSha256": "4dab4b11173e36d1354132e6a26c853325dc8a68f3966599e7ecdebbc6064688"
+    },
+    {
+      "host": "N67",
+      "stage": "clean",
+      "failure": "status=verified HTTPS using default certificate handler 0 Request timeout",
+      "sha256": "3f72d00ab940534370610d5d9048ce4025a500992df90b819434a57e7713af78",
+      "connectTimeoutMs": 12001,
+      "playerLogSha256": "3012e8232fea084d72316cce5fe1435e0de3a9b682c978dce380ce0f1021ec76"
+    },
+    {
+      "host": "N67",
+      "stage": "clean",
+      "failure": "status=timeout HTTPS",
+      "sha256": "259e5142b1898775e29783e45f2ce569b4d12cb06cb654ec3620c739de0c5be3",
+      "connectTimeoutMs": null,
+      "playerLogSha256": "5b6216153d7b7b7eb7f3eca9c23729f9385aa57a0a1c4d59a1f0d03b7f3810e4"
+    },
+    {
+      "host": "N67",
+      "stage": "clean",
+      "failure": "status=verified HTTPS using default certificate handler 0 Request timeout",
+      "sha256": "3f72d00ab940534370610d5d9048ce4025a500992df90b819434a57e7713af78",
+      "connectTimeoutMs": 12001,
+      "playerLogSha256": "f26f768ccd6efe4ba8afb688bd072af4e750654d7076d6dd09963f87d1eb9c9e"
+    }
+  ],
+  "builds": {
+    "6000.3.13f1": {
+      "dllSha256": "55c1a99c7011b28e3ba613820ddf54cd2b14e73b5bb81dcdb94c09a79d15fda2",
+      "lockSha256": "f433b91cc1cd157175b58526c843893a71be7fa720a101b0ef7e93790f0cebd3",
+      "apiSha256": "39312ac7d89359254a9ad0813f21e905898ad57875c9d01e12cd8380a9fa8681"
+    },
+    "6000.7.0f1": {
+      "dllSha256": "a2ee6a277c946cb950a1a32625f8b19c61fc13e7223e481b9e64cb7f35c1b786",
+      "lockSha256": "f433b91cc1cd157175b58526c843893a71be7fa720a101b0ef7e93790f0cebd3",
+      "apiSha256": "39312ac7d89359254a9ad0813f21e905898ad57875c9d01e12cd8380a9fa8681"
+    }
+  },
+  "curlBaseline": {
+    "samples": 24,
+    "passed": 24,
+    "maxSeconds": 2.736371
+  },
+  "originalPlayer": [
+    {
+      "id": "0-N63-False",
+      "passed": false,
+      "status": "status=verified HTTPS using default certificate handler 0 Request timeout",
+      "reportSha256": "6dcf1e33ade41ddb4d3ca39a0868d6a0ec90bfe79e5ed717951df41c87baa9f1"
+    },
+    {
+      "id": "0-N63-True",
+      "passed": false,
+      "status": "status=verified HTTPS using default certificate handler 0 Request timeout",
+      "reportSha256": "6dcf1e33ade41ddb4d3ca39a0868d6a0ec90bfe79e5ed717951df41c87baa9f1"
+    },
+    {
+      "id": "0-N67-False",
+      "passed": false,
+      "status": "status=verified HTTPS using default certificate handler 0 Request timeout",
+      "reportSha256": "3f72d00ab940534370610d5d9048ce4025a500992df90b819434a57e7713af78"
+    },
+    {
+      "id": "0-N67-True",
+      "passed": true,
+      "status": "status=complete",
+      "reportSha256": "c366d96a95795f43d9673ba2b468aa1a85d0d1cba9d749a70fef085d6cf30662"
+    },
+    {
+      "id": "1-N63-False",
+      "passed": false,
+      "status": "status=verified HTTPS using default certificate handler 0 Request timeout",
+      "reportSha256": "6dcf1e33ade41ddb4d3ca39a0868d6a0ec90bfe79e5ed717951df41c87baa9f1"
+    },
+    {
+      "id": "1-N63-True",
+      "passed": false,
+      "status": "status=verified HTTPS using default certificate handler 0 Request timeout",
+      "reportSha256": "6dcf1e33ade41ddb4d3ca39a0868d6a0ec90bfe79e5ed717951df41c87baa9f1"
+    },
+    {
+      "id": "1-N67-False",
+      "passed": true,
+      "status": "status=complete",
+      "reportSha256": "c366d96a95795f43d9673ba2b468aa1a85d0d1cba9d749a70fef085d6cf30662"
+    },
+    {
+      "id": "1-N67-True",
+      "passed": true,
+      "status": "status=complete",
+      "reportSha256": "c366d96a95795f43d9673ba2b468aa1a85d0d1cba9d749a70fef085d6cf30662"
+    }
+  ],
+  "pairedBefore": [
+    {
+      "id": "trials/0-6000.7.0f1-False",
+      "site": "example.com",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798452793736,
+      "sendMs": 3,
+      "transportMs": 12010,
+      "http": 0,
+      "passed": false,
+      "maxFrameGapMs": 10,
+      "reportSha256": "9bfe1ba5d529d5fe6b551f3e1b75831f04e7fc4907bf3327b4ce818d883da82c",
+      "logSha256": "72e67b21f54287bdc170ddc7e155e2e8b10db91f60e7283ed4670d780be33693",
+      "errors": [
+        28,
+        28
+      ],
+      "reset": false,
+      "nativeMs": 12010,
+      "nativeHttp": 0,
+      "curl": {
+        "exit": 28,
+        "proxy": 1,
+        "startOffsetMs": 4,
+        "http": 0,
+        "namelookup": 0.052,
+        "connect": 0.653,
+        "appconnect": 0.0,
+        "starttransfer": 12007.274,
+        "total": 12007.278
+      }
+    },
+    {
+      "id": "trials/0-6000.7.0f1-True",
+      "site": "example.com",
+      "unity": "6000.7.0f1",
+      "mode": "noProxyOverride",
+      "utcMs": 1798452779879,
+      "sendMs": 3,
+      "transportMs": 12011,
+      "http": 0,
+      "passed": false,
+      "maxFrameGapMs": 5,
+      "reportSha256": "9bfe1ba5d529d5fe6b551f3e1b75831f04e7fc4907bf3327b4ce818d883da82c",
+      "logSha256": "fcb677ef690fd46f6aca2c57777a28ab6138bf5100912255e7213f677b9c9908",
+      "errors": [
+        28,
+        28
+      ],
+      "reset": false,
+      "nativeMs": 12010,
+      "nativeHttp": 0,
+      "curl": {
+        "exit": 0,
+        "proxy": 0,
+        "startOffsetMs": 4,
+        "http": 200,
+        "namelookup": 2181.954,
+        "connect": 2365.908,
+        "appconnect": 2559.262,
+        "starttransfer": 2750.318,
+        "total": 2750.508
+      }
+    },
+    {
+      "id": "trials/1-6000.7.0f1-False",
+      "site": "example.org",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798452821426,
+      "sendMs": 3,
+      "transportMs": 4563,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 3,
+      "reportSha256": "e776b5bb24881a6ae84af7dc37f13bb873cf180975e5b7ffeff1700808851c75",
+      "logSha256": "bfd582720ae9ab25edad6ab79b29e0c14408dcc22dafa62fa245857b4a8efbf7",
+      "nativeMs": 4562,
+      "nativeHttp": 200,
+      "curl": {
+        "exit": 0,
+        "proxy": 1,
+        "startOffsetMs": 2,
+        "http": 200,
+        "namelookup": 0.052,
+        "connect": 0.706,
+        "appconnect": 4717.956,
+        "starttransfer": 5834.535,
+        "total": 5834.592
+      }
+    },
+    {
+      "id": "trials/1-6000.7.0f1-True",
+      "site": "example.org",
+      "unity": "6000.7.0f1",
+      "mode": "noProxyOverride",
+      "utcMs": 1798452807611,
+      "sendMs": 3,
+      "transportMs": 12011,
+      "http": 0,
+      "passed": false,
+      "maxFrameGapMs": 4,
+      "reportSha256": "9bfe1ba5d529d5fe6b551f3e1b75831f04e7fc4907bf3327b4ce818d883da82c",
+      "logSha256": "402d8d71de464401f697bd1c1b55121cd7ca9f77547e893a77c2817551757116",
+      "errors": [
+        28,
+        28
+      ],
+      "reset": false,
+      "nativeMs": 12017,
+      "nativeHttp": 0,
+      "curl": {
+        "exit": 0,
+        "proxy": 0,
+        "startOffsetMs": 3,
+        "http": 200,
+        "namelookup": 2178.83,
+        "connect": 2372.958,
+        "appconnect": 2632.901,
+        "starttransfer": 3791.581,
+        "total": 3791.647
+      }
+    },
+    {
+      "id": "trials/2-6000.3.13f1-False",
+      "site": "example.org",
+      "unity": "6000.3.13f1",
+      "mode": "inherited",
+      "utcMs": 1798453033876,
+      "sendMs": 3,
+      "transportMs": 12009,
+      "http": 0,
+      "passed": false,
+      "maxFrameGapMs": 58,
+      "reportSha256": "f9a3c4efafe3aadc6d78c7c4a2aa42da06830668dd6fef377b5411dfff510570",
+      "logSha256": "a9691fc539ce76b999dd75d80257480619a2d78ae0a8c55caee15feae27565a0",
+      "errors": [
+        28,
+        28
+      ],
+      "reset": false,
+      "nativeMs": 12015,
+      "nativeHttp": 0,
+      "curl": {
+        "exit": 28,
+        "proxy": 1,
+        "startOffsetMs": 2,
+        "http": 0,
+        "namelookup": 0.06,
+        "connect": 0.659,
+        "appconnect": 0.0,
+        "starttransfer": 12003.666,
+        "total": 12003.67
+      }
+    },
+    {
+      "id": "trials/2-6000.3.13f1-True",
+      "site": "example.org",
+      "unity": "6000.3.13f1",
+      "mode": "noProxyOverride",
+      "utcMs": 1798453019909,
+      "sendMs": 3,
+      "transportMs": 12011,
+      "http": 0,
+      "passed": false,
+      "maxFrameGapMs": 30,
+      "reportSha256": "f9a3c4efafe3aadc6d78c7c4a2aa42da06830668dd6fef377b5411dfff510570",
+      "logSha256": "470724157d8ffff6daa1d18911e71705a976b70a832fa2b7a23617573f7023af",
+      "errors": [
+        28,
+        28
+      ],
+      "reset": false,
+      "nativeMs": 12012,
+      "nativeHttp": 0,
+      "curl": {
+        "exit": 0,
+        "proxy": 0,
+        "startOffsetMs": 3,
+        "http": 200,
+        "namelookup": 0.0,
+        "connect": 269.673,
+        "appconnect": 539.224,
+        "starttransfer": 802.973,
+        "total": 803.038
+      }
+    },
+    {
+      "id": "trials/2-6000.7.0f1-False",
+      "site": "example.com",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798452852162,
+      "sendMs": 3,
+      "transportMs": 8107,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 5,
+      "reportSha256": "e776b5bb24881a6ae84af7dc37f13bb873cf180975e5b7ffeff1700808851c75",
+      "logSha256": "20ae94c68f195df56de4705fbf3f3da12eeb961df03a74c298c41588a0e392d0",
+      "nativeMs": 8149,
+      "nativeHttp": 200,
+      "curl": {
+        "exit": 0,
+        "proxy": 1,
+        "startOffsetMs": 2,
+        "http": 200,
+        "namelookup": 0.054,
+        "connect": 0.727,
+        "appconnect": 7320.825,
+        "starttransfer": 8129.034,
+        "total": 8129.088
+      }
+    },
+    {
+      "id": "trials/2-6000.7.0f1-True",
+      "site": "example.com",
+      "unity": "6000.7.0f1",
+      "mode": "noProxyOverride",
+      "utcMs": 1798452836887,
+      "sendMs": 3,
+      "transportMs": 12010,
+      "http": 0,
+      "passed": false,
+      "maxFrameGapMs": 5,
+      "reportSha256": "9bfe1ba5d529d5fe6b551f3e1b75831f04e7fc4907bf3327b4ce818d883da82c",
+      "logSha256": "97b66598005d8cd8b241c8abec5173e551651b5071f9aec901e44072636d2158",
+      "errors": [
+        28,
+        28
+      ],
+      "reset": false,
+      "nativeMs": 12009,
+      "nativeHttp": 0,
+      "curl": {
+        "exit": 0,
+        "proxy": 0,
+        "startOffsetMs": 11,
+        "http": 200,
+        "namelookup": 17.208,
+        "connect": 210.435,
+        "appconnect": 486.055,
+        "starttransfer": 735.392,
+        "total": 735.444
+      }
+    },
+    {
+      "id": "trials/3-6000.3.13f1-False",
+      "site": "example.com",
+      "unity": "6000.3.13f1",
+      "mode": "inherited",
+      "utcMs": 1798453090797,
+      "sendMs": 3,
+      "transportMs": 7145,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 36,
+      "reportSha256": "356a9d63c2e728a0c81fe87283794a219b52e90c0d0cba1744cbdbf4e7c4b7d6",
+      "logSha256": "c8a16c051718a78aa5aaea72279633f44268d47dceb090a5f9299db9a8f1e08f",
+      "nativeMs": 7145,
+      "nativeHttp": 200,
+      "curl": {
+        "exit": 0,
+        "proxy": 1,
+        "startOffsetMs": 10,
+        "http": 200,
+        "namelookup": 0.083,
+        "connect": 1.011,
+        "appconnect": 5635.429,
+        "starttransfer": 5793.271,
+        "total": 5793.33
+      }
+    },
+    {
+      "id": "trials/3-6000.3.13f1-True",
+      "site": "example.com",
+      "unity": "6000.3.13f1",
+      "mode": "noProxyOverride",
+      "utcMs": 1798453077000,
+      "sendMs": 5,
+      "transportMs": 12020,
+      "http": 0,
+      "passed": false,
+      "maxFrameGapMs": 76,
+      "reportSha256": "f9a3c4efafe3aadc6d78c7c4a2aa42da06830668dd6fef377b5411dfff510570",
+      "logSha256": "aa0bfa6d6e4aa98016f2c9e7b9103f1d201aee4d61d1276111afae794166f03e",
+      "errors": [
+        28,
+        28
+      ],
+      "reset": false,
+      "nativeMs": 12021,
+      "nativeHttp": 0,
+      "curl": {
+        "exit": 0,
+        "proxy": 0,
+        "startOffsetMs": 6,
+        "http": 200,
+        "namelookup": 2267.958,
+        "connect": 2463.919,
+        "appconnect": 2698.624,
+        "starttransfer": 2899.706,
+        "total": 2899.758
+      }
+    },
+    {
+      "id": "trials/3-6000.7.0f1-False",
+      "site": "example.org",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798453062971,
+      "sendMs": 5,
+      "transportMs": 12012,
+      "http": 0,
+      "passed": false,
+      "maxFrameGapMs": 29,
+      "reportSha256": "9bfe1ba5d529d5fe6b551f3e1b75831f04e7fc4907bf3327b4ce818d883da82c",
+      "logSha256": "60d91e238f5c2eb60eee41de9f35b7a2c6635a935bb6ab18703d4f7540485ea1",
+      "errors": [
+        28,
+        28
+      ],
+      "reset": false,
+      "nativeMs": 12020,
+      "nativeHttp": 0,
+      "curl": {
+        "exit": 28,
+        "proxy": 1,
+        "startOffsetMs": 10,
+        "http": 0,
+        "namelookup": 0.074,
+        "connect": 0.94,
+        "appconnect": 0.0,
+        "starttransfer": 12009.792,
+        "total": 12009.798
+      }
+    },
+    {
+      "id": "trials/3-6000.7.0f1-True",
+      "site": "example.org",
+      "unity": "6000.7.0f1",
+      "mode": "noProxyOverride",
+      "utcMs": 1798453049006,
+      "sendMs": 4,
+      "transportMs": 12011,
+      "http": 0,
+      "passed": false,
+      "maxFrameGapMs": 9,
+      "reportSha256": "9bfe1ba5d529d5fe6b551f3e1b75831f04e7fc4907bf3327b4ce818d883da82c",
+      "logSha256": "e204e46710a0460745bb59ff7d4c32430e25ed4f763af831fccb47f7d8cfaa65",
+      "errors": [
+        28,
+        28
+      ],
+      "reset": false,
+      "nativeMs": 12018,
+      "nativeHttp": 0,
+      "curl": {
+        "exit": 0,
+        "proxy": 0,
+        "startOffsetMs": 3,
+        "http": 200,
+        "namelookup": 13.588,
+        "connect": 232.032,
+        "appconnect": 441.588,
+        "starttransfer": 642.142,
+        "total": 642.195
+      }
+    },
+    {
+      "id": "trials/4-6000.3.13f1-False",
+      "site": "example.org",
+      "unity": "6000.3.13f1",
+      "mode": "inherited",
+      "utcMs": 1798453135974,
+      "sendMs": 3,
+      "transportMs": 2026,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 4,
+      "reportSha256": "356a9d63c2e728a0c81fe87283794a219b52e90c0d0cba1744cbdbf4e7c4b7d6",
+      "logSha256": "b24d049201ca06655277e7e3cd6e51166a3ccf6d4d632e7f464cf1322bcd6b97",
+      "nativeMs": 2025,
+      "nativeHttp": 200,
+      "curl": {
+        "exit": 0,
+        "proxy": 1,
+        "startOffsetMs": 3,
+        "http": 200,
+        "namelookup": 0.056,
+        "connect": 0.691,
+        "appconnect": 2334.482,
+        "starttransfer": 2535.095,
+        "total": 2537.783
+      }
+    },
+    {
+      "id": "trials/4-6000.3.13f1-True",
+      "site": "example.org",
+      "unity": "6000.3.13f1",
+      "mode": "noProxyOverride",
+      "utcMs": 1798453122518,
+      "sendMs": 3,
+      "transportMs": 6122,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 14,
+      "reportSha256": "356a9d63c2e728a0c81fe87283794a219b52e90c0d0cba1744cbdbf4e7c4b7d6",
+      "logSha256": "dc754a8dd1cf53c4b53b77a6cca95fcd5a9192e3b5d69a08592c91458e65bed0",
+      "nativeMs": 6123,
+      "nativeHttp": 200,
+      "curl": {
+        "exit": 0,
+        "proxy": 0,
+        "startOffsetMs": 5,
+        "http": 200,
+        "namelookup": 2159.472,
+        "connect": 2347.927,
+        "appconnect": 2553.358,
+        "starttransfer": 2759.001,
+        "total": 2759.07
+      }
+    },
+    {
+      "id": "trials/4-6000.7.0f1-False",
+      "site": "example.com",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798453113862,
+      "sendMs": 3,
+      "transportMs": 1344,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 8,
+      "reportSha256": "e776b5bb24881a6ae84af7dc37f13bb873cf180975e5b7ffeff1700808851c75",
+      "logSha256": "dd978ce83def79dad3d415df7458dff58230364f464e44239531c377cb3c7e9a",
+      "nativeMs": 1349,
+      "nativeHttp": 200,
+      "curl": {
+        "exit": 35,
+        "proxy": 1,
+        "startOffsetMs": 3,
+        "http": 0,
+        "namelookup": 0.054,
+        "connect": 0.694,
+        "appconnect": 0.0,
+        "starttransfer": 5760.17,
+        "total": 5760.174
+      }
+    },
+    {
+      "id": "trials/4-6000.7.0f1-True",
+      "site": "example.com",
+      "unity": "6000.7.0f1",
+      "mode": "noProxyOverride",
+      "utcMs": 1798453105155,
+      "sendMs": 3,
+      "transportMs": 1551,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 4,
+      "reportSha256": "e776b5bb24881a6ae84af7dc37f13bb873cf180975e5b7ffeff1700808851c75",
+      "logSha256": "1fc6e14fb5ea5611b2a8f886bd2424416f9cd2956bbb4808a24956326598b93d",
+      "nativeMs": 1552,
+      "nativeHttp": 200,
+      "curl": {
+        "exit": 0,
+        "proxy": 0,
+        "startOffsetMs": 9,
+        "http": 200,
+        "namelookup": 19.885,
+        "connect": 222.649,
+        "appconnect": 436.226,
+        "starttransfer": 651.643,
+        "total": 651.695
+      }
+    },
+    {
+      "id": "trials/5-6000.3.13f1-False",
+      "site": "example.com",
+      "unity": "6000.3.13f1",
+      "mode": "inherited",
+      "utcMs": 1798453192376,
+      "sendMs": 3,
+      "transportMs": 12008,
+      "http": 0,
+      "passed": false,
+      "maxFrameGapMs": 49,
+      "reportSha256": "f9a3c4efafe3aadc6d78c7c4a2aa42da06830668dd6fef377b5411dfff510570",
+      "logSha256": "d893e0d29212b85df219aad9469cd19aadf3a9e9f4ed5d93641cd1d557e45f01",
+      "errors": [
+        28,
+        28
+      ],
+      "reset": false,
+      "nativeMs": 12015,
+      "nativeHttp": 0,
+      "curl": {
+        "exit": 28,
+        "proxy": 1,
+        "startOffsetMs": 4,
+        "http": 0,
+        "namelookup": 0.052,
+        "connect": 0.663,
+        "appconnect": 0.0,
+        "starttransfer": 12010.79,
+        "total": 12010.793
+      }
+    },
+    {
+      "id": "trials/5-6000.3.13f1-True",
+      "site": "example.com",
+      "unity": "6000.3.13f1",
+      "mode": "noProxyOverride",
+      "utcMs": 1798453173395,
+      "sendMs": 3,
+      "transportMs": 9145,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 12,
+      "reportSha256": "356a9d63c2e728a0c81fe87283794a219b52e90c0d0cba1744cbdbf4e7c4b7d6",
+      "logSha256": "8f389031e1988c5bba5c50b451526f3e96ae3c6e293d51d8bef2950ba91b5fc0",
+      "nativeMs": 9146,
+      "nativeHttp": 200,
+      "curl": {
+        "exit": 0,
+        "proxy": 0,
+        "startOffsetMs": 9,
+        "http": 200,
+        "namelookup": 0.0,
+        "connect": 205.043,
+        "appconnect": 430.096,
+        "starttransfer": 621.832,
+        "total": 621.92
+      }
+    },
+    {
+      "id": "trials/5-6000.7.0f1-False",
+      "site": "example.org",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798453159612,
+      "sendMs": 6,
+      "transportMs": 6500,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 7,
+      "reportSha256": "e776b5bb24881a6ae84af7dc37f13bb873cf180975e5b7ffeff1700808851c75",
+      "logSha256": "f87b68f0023bc21eb803c1ea807c37d9c1cac152cbb5cfeff75953350ab35695",
+      "nativeMs": 6500,
+      "nativeHttp": 200,
+      "curl": {
+        "exit": 0,
+        "proxy": 1,
+        "startOffsetMs": 7,
+        "http": 200,
+        "namelookup": 0.096,
+        "connect": 1.032,
+        "appconnect": 5819.632,
+        "starttransfer": 6468.463,
+        "total": 6468.538
+      }
+    },
+    {
+      "id": "trials/5-6000.7.0f1-True",
+      "site": "example.org",
+      "unity": "6000.7.0f1",
+      "mode": "noProxyOverride",
+      "utcMs": 1798453145183,
+      "sendMs": 4,
+      "transportMs": 7299,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 16,
+      "reportSha256": "e776b5bb24881a6ae84af7dc37f13bb873cf180975e5b7ffeff1700808851c75",
+      "logSha256": "a237eb7bd78c94229f9ad11cf9da9adf0cc9119f7ee49dc81991fe0a7604a790",
+      "nativeMs": 7284,
+      "nativeHttp": 200,
+      "curl": {
+        "exit": 0,
+        "proxy": 0,
+        "startOffsetMs": 4,
+        "http": 200,
+        "namelookup": 14.386,
+        "connect": 211.329,
+        "appconnect": 482.196,
+        "starttransfer": 708.196,
+        "total": 708.256
+      }
+    }
+  ],
+  "envOnly": [
+    {
+      "id": "child/0-6000.3.13f1",
+      "site": "example.com",
+      "unity": "6000.3.13f1",
+      "mode": "withoutProxyEnv",
+      "utcMs": 1798453127132,
+      "sendMs": 6,
+      "transportMs": 3032,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 7,
+      "reportSha256": "356a9d63c2e728a0c81fe87283794a219b52e90c0d0cba1744cbdbf4e7c4b7d6",
+      "logSha256": "3258fd26633939d39f2f259a53b9a8ced365b533143b6f7a9e71e396844c86be",
+      "nativeMs": 3033,
+      "nativeHttp": 200,
+      "curl": {
+        "exit": 0,
+        "proxy": 0,
+        "startOffsetMs": 7,
+        "http": 200,
+        "namelookup": 14.012,
+        "connect": 211.005,
+        "appconnect": 441.34,
+        "starttransfer": 686.121,
+        "total": 686.177
+      }
+    },
+    {
+      "id": "child/0-6000.7.0f1",
+      "site": "example.com",
+      "unity": "6000.7.0f1",
+      "mode": "withoutProxyEnv",
+      "utcMs": 1798453118424,
+      "sendMs": 5,
+      "transportMs": 1387,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 6,
+      "reportSha256": "e776b5bb24881a6ae84af7dc37f13bb873cf180975e5b7ffeff1700808851c75",
+      "logSha256": "3399ad8fa7d3f25dfc7816c83b826f0300f82cde9d2999c8ee77af43906102e7",
+      "nativeMs": 1387,
+      "nativeHttp": 200,
+      "curl": {
+        "exit": 0,
+        "proxy": 0,
+        "startOffsetMs": 2,
+        "http": 200,
+        "namelookup": 15.041,
+        "connect": 199.969,
+        "appconnect": 405.866,
+        "starttransfer": 600.047,
+        "total": 600.11
+      }
+    },
+    {
+      "id": "child/1-6000.3.13f1",
+      "site": "example.org",
+      "unity": "6000.3.13f1",
+      "mode": "withoutProxyEnv",
+      "utcMs": 1798453145849,
+      "sendMs": 5,
+      "transportMs": 1462,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 6,
+      "reportSha256": "356a9d63c2e728a0c81fe87283794a219b52e90c0d0cba1744cbdbf4e7c4b7d6",
+      "logSha256": "76c914ca7848e9ad0aa4168e8e9ca8af1a83226ec0e3457f6a5f16887a6f728b",
+      "nativeMs": 1462,
+      "nativeHttp": 200,
+      "curl": {
+        "exit": 0,
+        "proxy": 0,
+        "startOffsetMs": 2,
+        "http": 200,
+        "namelookup": 15.25,
+        "connect": 211.27,
+        "appconnect": 493.383,
+        "starttransfer": 700.657,
+        "total": 700.728
+      }
+    },
+    {
+      "id": "child/1-6000.7.0f1",
+      "site": "example.org",
+      "unity": "6000.7.0f1",
+      "mode": "withoutProxyEnv",
+      "utcMs": 1798453137571,
+      "sendMs": 5,
+      "transportMs": 983,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 6,
+      "reportSha256": "e776b5bb24881a6ae84af7dc37f13bb873cf180975e5b7ffeff1700808851c75",
+      "logSha256": "d42ddcf6038c73b6fa31a0ed4704459c493910d000cee93587120ff358ef5227",
+      "nativeMs": 982,
+      "nativeHttp": 200,
+      "curl": {
+        "exit": 0,
+        "proxy": 0,
+        "startOffsetMs": 7,
+        "http": 200,
+        "namelookup": 18.517,
+        "connect": 220.139,
+        "appconnect": 489.31,
+        "starttransfer": 753.197,
+        "total": 753.258
+      }
+    }
+  ],
+  "pairedAfter": [
+    {
+      "id": "paired-6000.3.13f1-example.com/1",
+      "site": "example.com",
+      "unity": "6000.3.13f1",
+      "mode": "inherited",
+      "utcMs": 1798453699071,
+      "sendMs": 2,
+      "transportMs": 7189,
+      "http": 0,
+      "passed": false,
+      "maxFrameGapMs": 89,
+      "reportSha256": "2b0edf17bcd434c2561e38e52cd5443d28a6fe140dea65901690b672442fc8d6",
+      "logSha256": "80ff0df765967b3c0c0806d318ba6437fdf3cbeef9c30b6d5d9af68ee66f939a",
+      "errors": [
+        35
+      ],
+      "reset": true,
+      "nativeMs": 8287,
+      "nativeHttp": 200,
+      "curl": {
+        "exit": 35,
+        "proxy": 1,
+        "startOffsetMs": 8,
+        "http": 0,
+        "namelookup": 0.048,
+        "connect": 0.741,
+        "appconnect": 0.0,
+        "starttransfer": 7274.289,
+        "total": 7274.294
+      }
+    },
+    {
+      "id": "paired-6000.3.13f1-example.com/2",
+      "site": "example.com",
+      "unity": "6000.3.13f1",
+      "mode": "inherited",
+      "utcMs": 1798453714431,
+      "sendMs": 1,
+      "transportMs": 1102,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 2,
+      "reportSha256": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955",
+      "logSha256": "4af81dded8225012fd69c54b9e4ae20117664fc4232b53cbc7a12251e87ebb40",
+      "nativeMs": 1102,
+      "nativeHttp": 200,
+      "curl": {
+        "exit": 0,
+        "proxy": 1,
+        "startOffsetMs": 6,
+        "http": 200,
+        "namelookup": 0.065,
+        "connect": 0.63,
+        "appconnect": 604.98,
+        "starttransfer": 791.423,
+        "total": 791.477
+      }
+    },
+    {
+      "id": "paired-6000.3.13f1-example.org/1",
+      "site": "example.org",
+      "unity": "6000.3.13f1",
+      "mode": "inherited",
+      "utcMs": 1798453681500,
+      "sendMs": 1,
+      "transportMs": 1161,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 3,
+      "reportSha256": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955",
+      "logSha256": "5da6ed26fb3829e8027c483ec9ff95bf4e533dc9e2a96322361a302537876f85",
+      "nativeMs": 1173,
+      "nativeHttp": 200,
+      "curl": {
+        "exit": 0,
+        "proxy": 1,
+        "startOffsetMs": 3,
+        "http": 200,
+        "namelookup": 0.074,
+        "connect": 0.888,
+        "appconnect": 767.727,
+        "starttransfer": 960.761,
+        "total": 1040.68
+      }
+    },
+    {
+      "id": "paired-6000.3.13f1-example.org/2",
+      "site": "example.org",
+      "unity": "6000.3.13f1",
+      "mode": "inherited",
+      "utcMs": 1798453690053,
+      "sendMs": 2,
+      "transportMs": 1830,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 3,
+      "reportSha256": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955",
+      "logSha256": "13573cd6ee076067a9a74b9e2112b5c9ffd8f2fa0d8a9ce3c716b361ff14c4a7",
+      "nativeMs": 1831,
+      "nativeHttp": 200,
+      "curl": {
+        "exit": 0,
+        "proxy": 1,
+        "startOffsetMs": 1,
+        "http": 200,
+        "namelookup": 0.077,
+        "connect": 0.73,
+        "appconnect": 708.601,
+        "starttransfer": 864.369,
+        "total": 864.44
+      }
+    },
+    {
+      "id": "paired-6000.7.0f1-example.com/1",
+      "site": "example.com",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798453473946,
+      "sendMs": 2,
+      "transportMs": 4871,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 8,
+      "reportSha256": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614",
+      "logSha256": "0c29160f5b75a5aad6e03be6805d9f50453943b945a64e12f83ca7bbbe364c89",
+      "nativeMs": 4871,
+      "nativeHttp": 200,
+      "curl": {
+        "exit": 0,
+        "proxy": 1,
+        "startOffsetMs": 4,
+        "http": 200,
+        "namelookup": 0.048,
+        "connect": 0.651,
+        "appconnect": 541.658,
+        "starttransfer": 726.271,
+        "total": 732.862
+      }
+    },
+    {
+      "id": "paired-6000.7.0f1-example.com/2",
+      "site": "example.com",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798453486234,
+      "sendMs": 2,
+      "transportMs": 12009,
+      "http": 0,
+      "passed": false,
+      "maxFrameGapMs": 8,
+      "reportSha256": "a1ef5f40ba1e34929c9f94392b02fa4121bf8ba9c6bb2810fff84126020b40d9",
+      "logSha256": "c0f0878111e417d989e63936642d66b0c5ff375be6fc8c6dc08d42354929bbe6",
+      "errors": [
+        28,
+        28
+      ],
+      "reset": false,
+      "nativeMs": 12022,
+      "nativeHttp": 0,
+      "curl": {
+        "exit": 35,
+        "proxy": 1,
+        "startOffsetMs": 12,
+        "http": 0,
+        "namelookup": 0.077,
+        "connect": 0.979,
+        "appconnect": 0.0,
+        "starttransfer": 9013.045,
+        "total": 9013.05
+      }
+    },
+    {
+      "id": "paired-6000.7.0f1-example.org/1",
+      "site": "example.org",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798453456207,
+      "sendMs": 3,
+      "transportMs": 1383,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 3,
+      "reportSha256": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614",
+      "logSha256": "05f533232795dcf6684fe7565f1d01c018c00aed4855d0e33fb67f888bdc92d5",
+      "nativeMs": 1428,
+      "nativeHttp": 200,
+      "curl": {
+        "exit": 0,
+        "proxy": 1,
+        "startOffsetMs": 7,
+        "http": 200,
+        "namelookup": 0.062,
+        "connect": 0.746,
+        "appconnect": 1077.886,
+        "starttransfer": 1396.802,
+        "total": 1396.877
+      }
+    },
+    {
+      "id": "paired-6000.7.0f1-example.org/2",
+      "site": "example.org",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798453464878,
+      "sendMs": 1,
+      "transportMs": 705,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 2,
+      "reportSha256": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614",
+      "logSha256": "53a558c9b00b515c33ad4f91faeffc43cca19146e176bc658920fdfd038583a9",
+      "nativeMs": 661,
+      "nativeHttp": 200,
+      "curl": {
+        "exit": 0,
+        "proxy": 1,
+        "startOffsetMs": 11,
+        "http": 200,
+        "namelookup": 0.054,
+        "connect": 0.651,
+        "appconnect": 1670.127,
+        "starttransfer": 2013.282,
+        "total": 2013.333
+      }
+    }
+  ],
+  "standard": [
+    {
+      "id": "single-6000.3.13f1/1",
+      "site": "example.org",
+      "unity": "6000.3.13f1",
+      "mode": "inherited",
+      "utcMs": 1798453722702,
+      "sendMs": 4,
+      "transportMs": 1258,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 4,
+      "reportSha256": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955",
+      "logSha256": "7e04fb25d099a8db7ca9361c70b318d80d68bab20b93e9e93c5282d663209860"
+    },
+    {
+      "id": "single-6000.3.13f1/2",
+      "site": "example.org",
+      "unity": "6000.3.13f1",
+      "mode": "inherited",
+      "utcMs": 1798453731132,
+      "sendMs": 1,
+      "transportMs": 1860,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 4,
+      "reportSha256": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955",
+      "logSha256": "554f84863b4b61be67967a7d85128910b91ec93f5e14e9e94525eb437befaf54"
+    },
+    {
+      "id": "single-6000.7.0f1/1",
+      "site": "example.org",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798453507026,
+      "sendMs": 2,
+      "transportMs": 6962,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 34,
+      "reportSha256": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614",
+      "logSha256": "ee56cbf9111db972dd9979c58dff17b222ff37e25b00ded023208d879ddc41c2"
+    },
+    {
+      "id": "single-6000.7.0f1/2",
+      "site": "example.org",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798453521361,
+      "sendMs": 2,
+      "transportMs": 1448,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 2,
+      "reportSha256": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614",
+      "logSha256": "5efa499ba48ac05798a2b75da74c940e8a7305e7934ef03cba4289297222d06a"
+    }
+  ],
+  "comOnly": [
+    {
+      "id": "solo-com-6000.3.13f1/1",
+      "site": "example.com",
+      "unity": "6000.3.13f1",
+      "mode": "inherited",
+      "utcMs": 1798453757425,
+      "sendMs": 3,
+      "transportMs": 1255,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 4,
+      "reportSha256": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955",
+      "logSha256": "fa8c6d0dd14fe30694458df59f9a0ce6b8d04f643b08cc7ed4ce1ff22558e094"
+    },
+    {
+      "id": "solo-com-6000.3.13f1/2",
+      "site": "example.com",
+      "unity": "6000.3.13f1",
+      "mode": "inherited",
+      "utcMs": 1798453765658,
+      "sendMs": 2,
+      "transportMs": 920,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 3,
+      "reportSha256": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955",
+      "logSha256": "b7bb7b0d591b30d669458d080aa361d1212747aebea3ae49d995d94ec4216a7d"
+    },
+    {
+      "id": "solo-com-6000.3.13f1/3",
+      "site": "example.com",
+      "unity": "6000.3.13f1",
+      "mode": "inherited",
+      "utcMs": 1798453773584,
+      "sendMs": 1,
+      "transportMs": 931,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 3,
+      "reportSha256": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955",
+      "logSha256": "3becc735c455c29bab7a913d67abc98bbd3d9b47380509ab6a90e57ec6391aec"
+    },
+    {
+      "id": "solo-com-6000.7.0f1/1",
+      "site": "example.com",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798453720772,
+      "sendMs": 1,
+      "transportMs": 1003,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 2,
+      "reportSha256": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614",
+      "logSha256": "6adc03f050735afdafc065dfe2b0324352a77390b30cedb841a38d47bcba89bf"
+    },
+    {
+      "id": "solo-com-6000.7.0f1/2",
+      "site": "example.com",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798453728995,
+      "sendMs": 2,
+      "transportMs": 2869,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 5,
+      "reportSha256": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614",
+      "logSha256": "07814553c4ede277c3263279a786a3b18a84c9d70b710125b9e006578b3aaea4"
+    },
+    {
+      "id": "solo-com-6000.7.0f1/3",
+      "site": "example.com",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798453740648,
+      "sendMs": 3,
+      "transportMs": 9419,
+      "http": 0,
+      "passed": false,
+      "maxFrameGapMs": 34,
+      "reportSha256": "a1ef5f40ba1e34929c9f94392b02fa4121bf8ba9c6bb2810fff84126020b40d9",
+      "logSha256": "f04c5d8d5e1c9615d9f2b7bc24e8005e1a5f1fde2024a1ec2bd81f33e677f989",
+      "errors": [
+        35
+      ],
+      "reset": true
+    }
+  ],
+  "secondBatch": [
+    {
+      "id": "recheck-6000.3.13f1-example.com/1",
+      "site": "example.com",
+      "unity": "6000.3.13f1",
+      "mode": "inherited",
+      "utcMs": 1798453921200,
+      "sendMs": 2,
+      "transportMs": 12004,
+      "http": 0,
+      "passed": false,
+      "maxFrameGapMs": 5,
+      "reportSha256": "2b0edf17bcd434c2561e38e52cd5443d28a6fe140dea65901690b672442fc8d6",
+      "logSha256": "147e44deecf49fa18ed49d08c798fac7d43305868aa90883b9286b5608026e42",
+      "errors": [
+        28
+      ],
+      "reset": false
+    },
+    {
+      "id": "recheck-6000.3.13f1-example.com/2",
+      "site": "example.com",
+      "unity": "6000.3.13f1",
+      "mode": "inherited",
+      "utcMs": 1798453940171,
+      "sendMs": 2,
+      "transportMs": 12005,
+      "http": 0,
+      "passed": false,
+      "maxFrameGapMs": 2,
+      "reportSha256": "2b0edf17bcd434c2561e38e52cd5443d28a6fe140dea65901690b672442fc8d6",
+      "logSha256": "3222508b7f38efc63763b1068da8289f9d36f307afc3204101706459fc507874",
+      "errors": [
+        28
+      ],
+      "reset": false
+    },
+    {
+      "id": "recheck-6000.3.13f1-example.org/1",
+      "site": "example.org",
+      "unity": "6000.3.13f1",
+      "mode": "inherited",
+      "utcMs": 1798453959242,
+      "sendMs": 2,
+      "transportMs": 12004,
+      "http": 0,
+      "passed": false,
+      "maxFrameGapMs": 9,
+      "reportSha256": "2b0edf17bcd434c2561e38e52cd5443d28a6fe140dea65901690b672442fc8d6",
+      "logSha256": "1d6a49ef04636eee0338f2311c97ba7a301b0bdd8c38346912851c53c9464f25",
+      "errors": [
+        28
+      ],
+      "reset": false
+    },
+    {
+      "id": "recheck-6000.3.13f1-example.org/2",
+      "site": "example.org",
+      "unity": "6000.3.13f1",
+      "mode": "inherited",
+      "utcMs": 1798453978241,
+      "sendMs": 2,
+      "transportMs": 12004,
+      "http": 0,
+      "passed": false,
+      "maxFrameGapMs": 2,
+      "reportSha256": "2b0edf17bcd434c2561e38e52cd5443d28a6fe140dea65901690b672442fc8d6",
+      "logSha256": "446343b3bfa1a96546c2f83759da7f4b3b4d81fd387bcf4477066e119a3ac8a4",
+      "errors": [
+        28
+      ],
+      "reset": false
+    },
+    {
+      "id": "recheck-6000.7.0f1-example.com/1",
+      "site": "example.com",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798453888466,
+      "sendMs": 2,
+      "transportMs": 815,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 3,
+      "reportSha256": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614",
+      "logSha256": "e0323b2bbff10f5b0a1658549aea190c2d6a08c73dd7d288b53174ee1831d41c"
+    },
+    {
+      "id": "recheck-6000.7.0f1-example.com/2",
+      "site": "example.com",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798453896471,
+      "sendMs": 1,
+      "transportMs": 757,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 1,
+      "reportSha256": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614",
+      "logSha256": "09bc53c658400b46ba5b3e75a9ca8a2035aefb46b3b491505b688db6f40bd8c8"
+    },
+    {
+      "id": "recheck-6000.7.0f1-example.org/1",
+      "site": "example.org",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798453904316,
+      "sendMs": 1,
+      "transportMs": 1166,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 2,
+      "reportSha256": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614",
+      "logSha256": "3f2f807bfe8cdced846607d69f81b7984d744951dba92d28387a6cb60548470e"
+    },
+    {
+      "id": "recheck-6000.7.0f1-example.org/2",
+      "site": "example.org",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798453913320,
+      "sendMs": 2,
+      "transportMs": 821,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 2,
+      "reportSha256": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614",
+      "logSha256": "b324b05e85dce46d3a029746e373d87b6a86e0935827373a2a515cb5bc1f2657"
+    }
+  ],
+  "simultaneous": [
+    {
+      "id": "simul/0-6000.3.13f1-False",
+      "site": "example.com",
+      "unity": "6000.3.13f1",
+      "mode": "inherited",
+      "utcMs": 1798454038438,
+      "sendMs": 1,
+      "transportMs": 1363,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 3,
+      "reportSha256": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955",
+      "logSha256": "2cba5c8c6a45f7970fb751373d8f1ac9533d5737c6aa20b53adb283639716c1b",
+      "nativeMs": 1363,
+      "nativeHttp": 200,
+      "curl": {
+        "exit": 0,
+        "proxy": 1,
+        "startOffsetMs": 2,
+        "http": 200,
+        "namelookup": 0.059,
+        "connect": 0.674,
+        "appconnect": 783.291,
+        "starttransfer": 1140.004,
+        "total": 1140.07
+      },
+      "localProxySamplesMs": []
+    },
+    {
+      "id": "simul/0-6000.3.13f1-True",
+      "site": "example.com",
+      "unity": "6000.3.13f1",
+      "mode": "withoutProxyEnv",
+      "utcMs": 1798454038438,
+      "sendMs": 1,
+      "transportMs": 1163,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 2,
+      "reportSha256": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955",
+      "logSha256": "539f5ec8577f465a01b9408e3fcd40d825588e11b77a33242a6605334c925fc6",
+      "nativeMs": 1164,
+      "nativeHttp": 200,
+      "curl": {
+        "exit": 0,
+        "proxy": 0,
+        "startOffsetMs": 3,
+        "http": 200,
+        "namelookup": 2159.949,
+        "connect": 2353.991,
+        "appconnect": 2582.414,
+        "starttransfer": 2800.939,
+        "total": 2800.988
+      },
+      "localProxySamplesMs": []
+    },
+    {
+      "id": "simul/1-6000.7.0f1-False",
+      "site": "example.com",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798454048211,
+      "sendMs": 1,
+      "transportMs": 782,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 2,
+      "reportSha256": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614",
+      "logSha256": "92ce48e69d88910ad727e0c55e3212d4a2a267046557b5434bfa767284746292",
+      "nativeMs": 1041,
+      "nativeHttp": 200,
+      "curl": {
+        "exit": 0,
+        "proxy": 1,
+        "startOffsetMs": 13,
+        "http": 200,
+        "namelookup": 0.044,
+        "connect": 0.63,
+        "appconnect": 544.217,
+        "starttransfer": 727.045,
+        "total": 727.103
+      },
+      "localProxySamplesMs": []
+    },
+    {
+      "id": "simul/1-6000.7.0f1-True",
+      "site": "example.com",
+      "unity": "6000.7.0f1",
+      "mode": "withoutProxyEnv",
+      "utcMs": 1798454048211,
+      "sendMs": 1,
+      "transportMs": 750,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 2,
+      "reportSha256": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614",
+      "logSha256": "9d6c178ef363039096cc1b8ec9d556162a49bc1c3a6cd466a50e174aaf8fbceb",
+      "nativeMs": 749,
+      "nativeHttp": 200,
+      "curl": {
+        "exit": 0,
+        "proxy": 0,
+        "startOffsetMs": 13,
+        "http": 200,
+        "namelookup": 20.546,
+        "connect": 214.437,
+        "appconnect": 474.736,
+        "starttransfer": 715.121,
+        "total": 715.178
+      },
+      "localProxySamplesMs": []
+    },
+    {
+      "id": "simul/2-6000.3.13f1-False",
+      "site": "example.org",
+      "unity": "6000.3.13f1",
+      "mode": "inherited",
+      "utcMs": 1798454056256,
+      "sendMs": 1,
+      "transportMs": 12004,
+      "http": 0,
+      "passed": false,
+      "maxFrameGapMs": 23,
+      "reportSha256": "2b0edf17bcd434c2561e38e52cd5443d28a6fe140dea65901690b672442fc8d6",
+      "logSha256": "d3f1deeef5fd432477d6c15a578163d019612c51885c15e397868592857ab638",
+      "errors": [
+        28,
+        28
+      ],
+      "reset": false,
+      "nativeMs": 12005,
+      "nativeHttp": 0,
+      "curl": {
+        "exit": 28,
+        "proxy": 1,
+        "startOffsetMs": 11,
+        "http": 0,
+        "namelookup": 0.055,
+        "connect": 0.675,
+        "appconnect": 0.0,
+        "starttransfer": 12018.329,
+        "total": 12018.332
+      },
+      "localProxySamplesMs": [
+        1388,
+        3369,
+        5447,
+        7541,
+        9545,
+        11378
+      ]
+    },
+    {
+      "id": "simul/2-6000.3.13f1-True",
+      "site": "example.org",
+      "unity": "6000.3.13f1",
+      "mode": "withoutProxyEnv",
+      "utcMs": 1798454056264,
+      "sendMs": 2,
+      "transportMs": 12005,
+      "http": 0,
+      "passed": false,
+      "maxFrameGapMs": 3,
+      "reportSha256": "2b0edf17bcd434c2561e38e52cd5443d28a6fe140dea65901690b672442fc8d6",
+      "logSha256": "afe6d796df52cd0c1487e12ab2d5092b6e69c85801bf2d2e529647f47d92ecac",
+      "errors": [
+        28,
+        28
+      ],
+      "reset": false,
+      "nativeMs": 12014,
+      "nativeHttp": 0,
+      "curl": {
+        "exit": 0,
+        "proxy": 0,
+        "startOffsetMs": 6,
+        "http": 200,
+        "namelookup": 2181.895,
+        "connect": 2374.332,
+        "appconnect": 2653.633,
+        "starttransfer": 2905.744,
+        "total": 2905.807
+      },
+      "localProxySamplesMs": [
+        1380,
+        3361,
+        5439,
+        7533,
+        9537,
+        11370
+      ]
+    },
+    {
+      "id": "simul/3-6000.7.0f1-False",
+      "site": "example.org",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798454075763,
+      "sendMs": 1,
+      "transportMs": 12004,
+      "http": 0,
+      "passed": false,
+      "maxFrameGapMs": 3,
+      "reportSha256": "a1ef5f40ba1e34929c9f94392b02fa4121bf8ba9c6bb2810fff84126020b40d9",
+      "logSha256": "bb10e16cc14fcb836957364646f98df28357d9f9d0d2d5bf8ce3baa2ac813907",
+      "errors": [
+        28,
+        28
+      ],
+      "reset": false,
+      "nativeMs": 12005,
+      "nativeHttp": 0,
+      "curl": {
+        "exit": 28,
+        "proxy": 1,
+        "startOffsetMs": 5,
+        "http": 0,
+        "namelookup": 0.05,
+        "connect": 0.68,
+        "appconnect": 0.0,
+        "starttransfer": 12009.624,
+        "total": 12009.627
+      },
+      "localProxySamplesMs": [
+        1188,
+        2843,
+        4324,
+        5756,
+        7091,
+        8434,
+        9834,
+        11135
+      ]
+    },
+    {
+      "id": "simul/3-6000.7.0f1-True",
+      "site": "example.org",
+      "unity": "6000.7.0f1",
+      "mode": "withoutProxyEnv",
+      "utcMs": 1798454075737,
+      "sendMs": 1,
+      "transportMs": 12895,
+      "http": 0,
+      "passed": false,
+      "maxFrameGapMs": 2,
+      "reportSha256": "a1ef5f40ba1e34929c9f94392b02fa4121bf8ba9c6bb2810fff84126020b40d9",
+      "logSha256": "a818132dd417a6009f744209f3cb463d8dc412a7c6443fdcde4fc3e40ce1ac08",
+      "errors": [
+        28,
+        28
+      ],
+      "reset": false,
+      "nativeMs": 12896,
+      "nativeHttp": 0,
+      "curl": {
+        "exit": 0,
+        "proxy": 0,
+        "startOffsetMs": 22,
+        "http": 200,
+        "namelookup": 37.068,
+        "connect": 229.473,
+        "appconnect": 487.913,
+        "starttransfer": 763.875,
+        "total": 763.93
+      },
+      "localProxySamplesMs": [
+        1214,
+        2869,
+        4350,
+        5782,
+        7117,
+        8460,
+        9860,
+        11161
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "id": "negative-6000.3.13f1/paired",
+      "site": "loopback",
+      "unity": "6000.3.13f1",
+      "mode": "inherited",
+      "utcMs": 1798453662155,
+      "sendMs": 2,
+      "transportMs": 12007,
+      "http": 0,
+      "passed": false,
+      "maxFrameGapMs": 9,
+      "reportSha256": "2b0edf17bcd434c2561e38e52cd5443d28a6fe140dea65901690b672442fc8d6",
+      "logSha256": "83bbf93f34d0ca153b17f078a528f10097e5ad1581ea71a66d99d97ae179d692",
+      "errors": [
+        28,
+        28
+      ],
+      "reset": false,
+      "nativeMs": 12007,
+      "nativeHttp": 0,
+      "curl": {
+        "exit": 28,
+        "proxy": 0,
+        "startOffsetMs": 3,
+        "http": 0,
+        "namelookup": 0.039,
+        "connect": 0.939,
+        "appconnect": 0.0,
+        "starttransfer": 12011.759,
+        "total": 12011.763
+      },
+      "arrivalOffsetsMs": [
+        3,
+        46
+      ]
+    },
+    {
+      "id": "negative-6000.3.13f1/solo",
+      "site": "loopback",
+      "unity": "6000.3.13f1",
+      "mode": "inherited",
+      "utcMs": 1798453636868,
+      "sendMs": 2,
+      "transportMs": 12409,
+      "http": 0,
+      "passed": false,
+      "maxFrameGapMs": 49,
+      "reportSha256": "2b0edf17bcd434c2561e38e52cd5443d28a6fe140dea65901690b672442fc8d6",
+      "logSha256": "ba86602c3279472100fa5c1db8ad2a21ab81537fbf1421d6ce97e50c559fa919",
+      "errors": [
+        28
+      ],
+      "reset": false,
+      "arrivalOffsetsMs": [
+        7
+      ]
+    },
+    {
+      "id": "negative-6000.7.0f1/paired",
+      "site": "loopback",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798453571359,
+      "sendMs": 1,
+      "transportMs": 12006,
+      "http": 0,
+      "passed": false,
+      "maxFrameGapMs": 5,
+      "reportSha256": "a1ef5f40ba1e34929c9f94392b02fa4121bf8ba9c6bb2810fff84126020b40d9",
+      "logSha256": "37dcfacffec95462569368194dc41e56790fc9347cd68116154eeb20c5beeaca",
+      "errors": [
+        28,
+        28
+      ],
+      "reset": false,
+      "nativeMs": 12007,
+      "nativeHttp": 0,
+      "curl": {
+        "exit": 28,
+        "proxy": 0,
+        "startOffsetMs": 10,
+        "http": 0,
+        "namelookup": 0.053,
+        "connect": 0.772,
+        "appconnect": 0.0,
+        "starttransfer": 12012.567,
+        "total": 12012.571
+      },
+      "arrivalOffsetsMs": [
+        3,
+        52
+      ]
+    },
+    {
+      "id": "negative-6000.7.0f1/solo",
+      "site": "loopback",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798453551267,
+      "sendMs": 3,
+      "transportMs": 12039,
+      "http": 0,
+      "passed": false,
+      "maxFrameGapMs": 10,
+      "reportSha256": "a1ef5f40ba1e34929c9f94392b02fa4121bf8ba9c6bb2810fff84126020b40d9",
+      "logSha256": "70cda55ddba424262b48851d9e34a363563990ea472f11303e78e45d6ab6b514",
+      "errors": [
+        28
+      ],
+      "reset": false,
+      "arrivalOffsetsMs": [
+        32
+      ]
+    }
+  ],
+  "independent": [
+    {
+      "id": "independent-6000.3.13f1-example.com/1",
+      "site": "example.com",
+      "unity": "6000.3.13f1",
+      "mode": "inherited",
+      "utcMs": 1798454218855,
+      "sendMs": 2,
+      "transportMs": 1093,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 2,
+      "reportSha256": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955",
+      "logSha256": "e640ec5a8a45d6f6781043252c6956d075eef8c3309112239831fce79cbccd00",
+      "curl": {
+        "exit": 0,
+        "proxy": 1,
+        "startOffsetMs": 5,
+        "http": 200,
+        "namelookup": 0.065,
+        "connect": 0.713,
+        "appconnect": 504.107,
+        "starttransfer": 674.58,
+        "total": 684.634
+      }
+    },
+    {
+      "id": "independent-6000.3.13f1-example.com/2",
+      "site": "example.com",
+      "unity": "6000.3.13f1",
+      "mode": "inherited",
+      "utcMs": 1798454226886,
+      "sendMs": 1,
+      "transportMs": 8166,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 2,
+      "reportSha256": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955",
+      "logSha256": "7d08a20ee4ca5074598629de75bb911945e91ad7be5dba64f2c968f290cfa99b",
+      "curl": {
+        "exit": 0,
+        "proxy": 1,
+        "startOffsetMs": 5,
+        "http": 200,
+        "namelookup": 0.051,
+        "connect": 0.63,
+        "appconnect": 531.805,
+        "starttransfer": 720.318,
+        "total": 720.941
+      }
+    },
+    {
+      "id": "independent-6000.3.13f1-example.org/1",
+      "site": "example.org",
+      "unity": "6000.3.13f1",
+      "mode": "inherited",
+      "utcMs": 1798454171999,
+      "sendMs": 3,
+      "transportMs": 6743,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 11,
+      "reportSha256": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955",
+      "logSha256": "643f1940548c5afd2734f2d7e7b91c2562dadc3962d1c452a4b33ce4a82de9e8",
+      "curl": {
+        "exit": 0,
+        "proxy": 1,
+        "startOffsetMs": 6,
+        "http": 200,
+        "namelookup": 0.075,
+        "connect": 0.924,
+        "appconnect": 5725.864,
+        "starttransfer": 5905.172,
+        "total": 5907.877
+      }
+    },
+    {
+      "id": "independent-6000.3.13f1-example.org/2",
+      "site": "example.org",
+      "unity": "6000.3.13f1",
+      "mode": "inherited",
+      "utcMs": 1798454186184,
+      "sendMs": 3,
+      "transportMs": 5649,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 43,
+      "reportSha256": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955",
+      "logSha256": "3b90a1d9af0f18bce1dfc16f1f6aa0b1e7fc97d000e412a8bd0417cb0c5288d6",
+      "curl": {
+        "exit": 0,
+        "proxy": 1,
+        "startOffsetMs": 17,
+        "http": 200,
+        "namelookup": 0.067,
+        "connect": 0.968,
+        "appconnect": 3503.279,
+        "starttransfer": 4543.527,
+        "total": 4543.58
+      }
+    },
+    {
+      "id": "independent-6000.7.0f1-example.com/1",
+      "site": "example.com",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798454242088,
+      "sendMs": 1,
+      "transportMs": 1035,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 1,
+      "reportSha256": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614",
+      "logSha256": "a28dadd0d248568e929c59812e3b46432e56d99bc3832db2907db3eb0161ec0c",
+      "curl": {
+        "exit": 0,
+        "proxy": 1,
+        "startOffsetMs": 3,
+        "http": 200,
+        "namelookup": 0.05,
+        "connect": 0.562,
+        "appconnect": 568.674,
+        "starttransfer": 779.57,
+        "total": 779.623
+      }
+    },
+    {
+      "id": "independent-6000.7.0f1-example.com/2",
+      "site": "example.com",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798454250080,
+      "sendMs": 2,
+      "transportMs": 2910,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 2,
+      "reportSha256": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614",
+      "logSha256": "d95ec4aa65e18a79829292088f43edd51bd04f72273013d915b950fd35cef82d",
+      "curl": {
+        "exit": 0,
+        "proxy": 1,
+        "startOffsetMs": 4,
+        "http": 200,
+        "namelookup": 0.053,
+        "connect": 0.708,
+        "appconnect": 477.942,
+        "starttransfer": 637.442,
+        "total": 637.498
+      }
+    },
+    {
+      "id": "independent-6000.7.0f1-example.org/1",
+      "site": "example.org",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798454199132,
+      "sendMs": 2,
+      "transportMs": 2972,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 2,
+      "reportSha256": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614",
+      "logSha256": "a3497ffcc60efa1881664c41bd2e1626738c23ed421fbd113ab3906c621be89a",
+      "curl": {
+        "exit": 0,
+        "proxy": 1,
+        "startOffsetMs": 3,
+        "http": 200,
+        "namelookup": 0.061,
+        "connect": 0.754,
+        "appconnect": 2149.675,
+        "starttransfer": 2312.857,
+        "total": 2319.402
+      }
+    },
+    {
+      "id": "independent-6000.7.0f1-example.org/2",
+      "site": "example.org",
+      "unity": "6000.7.0f1",
+      "mode": "inherited",
+      "utcMs": 1798454209142,
+      "sendMs": 2,
+      "transportMs": 918,
+      "http": 200,
+      "passed": true,
+      "maxFrameGapMs": 10,
+      "reportSha256": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614",
+      "logSha256": "55beebde3ae4a6a37bb04b52b3889d8d78e567f68ab70166cf9396a5a6b4591b",
+      "curl": {
+        "exit": 0,
+        "proxy": 1,
+        "startOffsetMs": 11,
+        "http": 200,
+        "namelookup": 0.069,
+        "connect": 1.048,
+        "appconnect": 2591.447,
+        "starttransfer": 2762.11,
+        "total": 2775.265
+      }
+    }
+  ],
+  "netcheck": {
+    "commit": "a4f939ad0f520a99e5339b7f51752322c0f0d0bf",
+    "stages": {
+      "network-editmode": [
+        197
+      ]
+    },
+    "files": {
+      "results.json": "06c7d6d01e43109b2e1fc7c89177cf32be99555a0f0c4b7cafdb66ec14115c52"
+    }
+  },
+  "regression": {
+    "commit": "09ae540587e616fdbe484326f3c84096d4715e83",
+    "stages": {
+      "sample-bundles": [],
+      "core-editmode": [
+        326,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "optional-audio-playmode": [
+        15
+      ],
+      "editor-smoke": [
+        261
+      ],
+      "editor-lifecycle": [
+        44,
+        44,
+        44,
+        3
+      ],
+      "editor-startup": [
+        91
+      ],
+      "windows-player-build": [],
+      "player-smoke": [
+        260
+      ],
+      "player-ugui": [
+        14
+      ],
+      "player-lifecycle": [
+        44
+      ],
+      "player-startup": [
+        91
+      ]
+    },
+    "files": {
+      "audio.json": "4d5959a2f856797a4f00e14e918b512c7dc8c05106bd7c66580d4bfab42aea29",
+      "leases.json": "e414d75016675bd51ce98bca9e2137ec27982ebec137631693aff9a4491efe5a",
+      "lifecycle.json": "5d448b423f81aa9714ecb5ad80e33d99a20c8efb9e046d52a6c18178cb1757f3",
+      "middleware.json": "9ea0dac0d331fa74083519c8b8feef6eb599e5400c41296d84354f9ae41826a1",
+      "motion.json": "5eac7a382ba0f23693caf420069635e436a27767cec345b524e59937b29ee0e2",
+      "performance.json": "054bd301ccdb3d409c9ab930973066f5076bc7e18c1e7428ee3ec3b25928158d",
+      "pursuit.json": "85a41506dbe20df291837ef484f96e5fe235a39fad39d7ea7a52d1baa3882527",
+      "results.json": "39e93b2d0e2836790fa4cb738c2147cba4f0a6d4dab2ed5427b96832219c866f",
+      "settlement.json": "f3c37ed3f5d14b6b66178ac512ba43dceca7827b27f9209bb7f68ba423ce3174"
+    }
+  },
+  "downstream": {
+    "6000.3.13f1": {
+      "passed": 63,
+      "xmlSha256": "102ea15dd7a8a3f8ac1e354f3e91a08f021b500faa9b72bc94910876508a887e"
+    },
+    "6000.7.0f1": {
+      "passed": 78,
+      "xmlSha256": "0695d3251dd821dbcbf6a32f94e948985fee7a6be8973763fba68ed1d4b03b50"
+    }
+  }
+}
