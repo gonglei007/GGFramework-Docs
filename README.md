@@ -421,6 +421,7 @@ Demo 默认从 ClientStartup 选择离线或联机。联机大厅接管 GGUser �
 
 ### 开发指南
 
+- [热更新岗位手册](guides/hot-update/README.md)按九个岗位讲解内容制作、版本集构建、验收、发布和故障处理，附截图与[交接模板](guides/hot-update/10-forms.md)。 [PDF 合订本](guides/hot-update/handbook-preview.10.pdf) · [离线包与岗位分册](guides/hot-update/handbook-preview.10.zip)
 - [Demo 开发者体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md)涵盖资源分组与预算、HTTP、WebSocket、HttpDNS、UI 导航、代次令牌、SDK、游戏服认证、Lua、音频和存档。
 - [客户端启动体验](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md)展示启动资源交接、初始化失败清理、更新回退和旧回调隔离。
 - 各模块的 API、安装步骤与独立示例见[模块仓库索引](#模块仓库索引)。
