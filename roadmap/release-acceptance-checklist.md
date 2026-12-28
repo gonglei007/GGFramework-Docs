@@ -4,6 +4,14 @@
 
 本清单可按包复制为候选发布记录。首发范围和现有证据见[发布路线图](stable-release-roadmap.md)。勾选项表示已有可定位证据；正式放行以**同一候选的记录和发布组合**为准。记录超出承诺范围的平台或功能时，填写「不适用」并说明原因。
 
+## Demo 下载失败与 Editor 导入恢复
+
+2026-12-28 · [Demo 58e01da 验收记录](demo-download-import-verification.md) · [逐项证据](evidence/demo-download-import.json)
+
+- [x] 保留主线 85 条依赖锁，Editor 和 Player 各 8 条下载断言通过。空正文 404 路由只收到一次请求，失败回调一次，旧文件完好，临时分片已清理。
+- [x] 两次独立 Editor 会话通过 6 个检查点，尺寸拒绝、异常回滚、重开和重试后，纹理 GUID 与预制体绑定均保持一致。
+- [x] 桌面 11/11、D3D11、7 项 Player 专项及 Android ARM64 IL2CPP 开发包检查通过。Android 真机与 GGUI 实体输入未覆盖。
+
 ## 热更新登录、文件替换与大厅清理
 
 2026-12-28 · [故障复现、修复与首次失败记录](startup-stability-verification.md) · [报告摘要](evidence/startup-stability-regression.json)

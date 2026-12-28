@@ -1,0 +1,177 @@
+{
+  "revision": "58e01da9bf55a6bc45e460049ed781680bce1b38",
+  "base": "b2db7749e5cfdebf2f2dcd21a703b910ff81ff77",
+  "tree": "c9fb744206e49211ec330f77473eb34a5118fc56",
+  "unity": "6000.7.0f1",
+  "lock": {
+    "sha256GitBlob": "c838516eae9cacbc7167c998138e1a826252335fa7c3e980ab056258dfb79b1d",
+    "sources": {
+      "git": 26,
+      "builtin": 47,
+      "registry": 12
+    },
+    "transport": {
+      "commit": "87067bb990c117f3ac656421df4d5353e82c03c8",
+      "version": "0.1.0-preview.6",
+      "clientSha256": "be82ba5fc178701e50b7768d0a82286a330574e89019b1cf121e22a03e9c75e3"
+    }
+  },
+  "stages": {
+    "sample-bundles": "passed",
+    "core-editmode": [
+      326,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "optional-audio-playmode": [
+      15
+    ],
+    "editor-smoke": [
+      261
+    ],
+    "editor-lifecycle": [
+      44,
+      44,
+      44,
+      3
+    ],
+    "editor-startup": [
+      97
+    ],
+    "windows-player-build": "passed",
+    "player-smoke": [
+      260
+    ],
+    "player-ugui": [
+      14
+    ],
+    "player-lifecycle": [
+      44
+    ],
+    "player-startup": [
+      97
+    ]
+  },
+  "downloadTrace": {
+    "editor": {
+      "priorPassLine": 2110,
+      "protocolErrorLine": 2124,
+      "httpStatus": 404,
+      "cleanupPassLine": 2137,
+      "logSha256": "906545df515e89798674d5ad6e36fb5cecb198638ba5003d3416b442ece7d633"
+    },
+    "player": {
+      "priorPassLine": 1228,
+      "protocolErrorLine": 1242,
+      "httpStatus": 404,
+      "cleanupPassLine": 1255,
+      "logSha256": "b0b68f775da81280147e704de53bf62a2887c67bab06f2470a3eae8e20149bc8"
+    }
+  },
+  "downloadAssertionsPerHost": [
+    "PASS: File download streams and commits the complete large payload",
+    "PASS: Active file download accepted cancellation",
+    "PASS: File download cancels an active transfer and removes its temporary file",
+    "PASS: Waiting file download accepted cancellation",
+    "PASS: File download cancels during retry wait without another request",
+    "PASS: File download failure preserves the original file and removes its temporary file",
+    "PASS: File download owner disposes its active transfer",
+    "PASS: File download owner closes independently and can reopen the same destination"
+  ],
+  "importRecovery": {
+    "run": "0a50da9bde0141f493158d4384fb7d8c",
+    "unity": "6000.7.0f1",
+    "folderGuid": "e586fac1b3312f845bc3ed00f380b7c7",
+    "rejectedWidth": 8,
+    "rejectedHeight": 4,
+    "writes": 2,
+    "restores": 1,
+    "cleaned": true,
+    "samples": [
+      {
+        "stage": "original",
+        "guid": "d673292f93148854ca8aac0d9e73f098",
+        "sha256": "d0c71ce843d27eb5e3c629e45f1e9ba52ac6c9ef18e9643445b874c9c9340c9a",
+        "pixel": "FF0000FF",
+        "width": 4,
+        "height": 4,
+        "linked": true
+      },
+      {
+        "stage": "rejected",
+        "guid": "d673292f93148854ca8aac0d9e73f098",
+        "sha256": "d0c71ce843d27eb5e3c629e45f1e9ba52ac6c9ef18e9643445b874c9c9340c9a",
+        "pixel": "FF0000FF",
+        "width": 4,
+        "height": 4,
+        "linked": true
+      },
+      {
+        "stage": "replaced",
+        "guid": "d673292f93148854ca8aac0d9e73f098",
+        "sha256": "d288ef5f9ae448f26382891a71fc3c17922d8b3c19dad0288338da45dee526b9",
+        "pixel": "00FF00FF",
+        "width": 4,
+        "height": 4,
+        "linked": true
+      },
+      {
+        "stage": "restored",
+        "guid": "d673292f93148854ca8aac0d9e73f098",
+        "sha256": "d0c71ce843d27eb5e3c629e45f1e9ba52ac6c9ef18e9643445b874c9c9340c9a",
+        "pixel": "FF0000FF",
+        "width": 4,
+        "height": 4,
+        "linked": true
+      },
+      {
+        "stage": "reopened",
+        "guid": "d673292f93148854ca8aac0d9e73f098",
+        "sha256": "d0c71ce843d27eb5e3c629e45f1e9ba52ac6c9ef18e9643445b874c9c9340c9a",
+        "pixel": "FF0000FF",
+        "width": 4,
+        "height": 4,
+        "linked": true
+      },
+      {
+        "stage": "published",
+        "guid": "d673292f93148854ca8aac0d9e73f098",
+        "sha256": "d288ef5f9ae448f26382891a71fc3c17922d8b3c19dad0288338da45dee526b9",
+        "pixel": "00FF00FF",
+        "width": 4,
+        "height": 4,
+        "linked": true
+      }
+    ],
+    "revision": "58e01da9bf55a6bc45e460049ed781680bce1b38",
+    "startedUtc": "2026-12-28T12:52:05.851120+00:00",
+    "finishedUtc": "2026-12-28T12:52:56.756492+00:00"
+  },
+  "android": {
+    "abi": "arm64-v8a",
+    "backend": "IL2CPP",
+    "bytes": 44208335,
+    "apkSha256": "4e1f4ab9da17907056291e5094cee772cd0a58041dfb2023307ae4e8ee18c9eb",
+    "fixtureCount": 96,
+    "signatureVerified": true,
+    "toluaSha256": "1006b49397102183294ca0cb07f3f30c2ca9f1357062e707897e656e88861537",
+    "rewardGuardSha256": "8aecc8daf48a004e61314d7cf53e46c5ccbe4ebbcb60e0a4d99f186c3d5dbf68"
+  },
+  "deviceRun": "NotRun",
+  "localReportSHA256": {
+    "audio.json": "07c77dfcc874da93020f709e563988e6446de21f305c895ca0a47c04f957ca45",
+    "import.json": "3a47c4f376cc90f0c2d6ac4d8906f8171ee2d6e5a72b226cc6c6ff74c22b9f9f",
+    "leases.json": "57f1d26756ca7a466db3e09dbe53a5761eb9fcbeb969de8c5e2fb95998fdba14",
+    "lifecycle.json": "0da7721acbec924aa1cc43131f98bfa95e6e47b5321a9f20f775ec04a6b95a39",
+    "middleware.json": "5d1d5dfa44a808402392b3c23815920b8642fe025dc071906de377288d2ccf3b",
+    "motion.json": "8360d88752beac1a0823285283b38d75d972e531ecee3618f2775ea1be82ed2c",
+    "performance.json": "6b0177b5521cb424b2d9ed9b7c55c927965edf97f3beeede4c1074dda89be8bc",
+    "pursuit.json": "e11bb2bbd071c47bd7726d3cd6a21f0551ad5239ba79f29ac8a697c5d85c6ab2",
+    "results.json": "a261fe5e7c69560e98a80c0ba8135ce80391409c7a192dccbc06417538e301b7",
+    "settlement.json": "d50dfbe2bc655a0452249de857d76008c89e2a9e0ca973763f097d33beb496b3",
+    "android.json": "eacbc09451e11d2ac226f3afe938c1137c24edd496da01e2a39cd0015020013b"
+  }
+}
