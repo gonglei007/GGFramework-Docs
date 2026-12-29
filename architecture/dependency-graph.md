@@ -115,7 +115,7 @@ flowchart LR
     Startup -->|"当前成功结果可领取交接"| Host
     Host -->|"每次启动独立持有预加载副本"| Groups
     Host -->|"交接预加载结果与释放责任"| Lobby["Demo 体验大厅"]
-    Lobby -.->|"可选 · 页面限流与取消"| Async
+    Lobby -.->|"可选 · 页面、商店与切场限流"| Async
     Lobby -->|"SessionContext.Own 交接"| Runtime["ClientRuntime<br/>runtime-v0.1.3"]
     Runtime -->|"代次令牌"| Core
     Lobby -->|"管理持有期"| Scopes["Demo · 资源作用域"]
@@ -123,7 +123,7 @@ flowchart LR
     Scopes -->|"全局与账号"| Runtime
     Scopes -->|"候选与当前场景"| Flow
     Scopes -->|"可见页切换"| Navigation["GGUI 页面栈"]
-    Lobby -->|"练习场景切换"| Flow["ClientFlow<br/>flow-v0.1.0-preview.3"]
+    Lobby -->|"切场提交与失败回滚"| Flow["ClientFlow<br/>flow-v0.1.0-preview.3"]
     Lobby -->|"资料重试与联机恢复分别协调"| Recovery["ClientRecovery<br/>recovery-v0.1.0-preview.3"]
     Flow --> Runtime
     Recovery --> Runtime
@@ -275,6 +275,20 @@ Git 包的解析版本取自锁定提交中的 `package.json`。版本链接指�
 | Unity 协程回退 | 6/6 | 103/103 | 103/103 |
 
 完整依赖多出的 6 项只检查专用串行启动按钮和编排面板。两套组合都保留普通启动、预加载和商店图标批次。[完整报告与复跑记录](https://github.com/gonglei007/GGFramework-Demo/blob/fe0f5c6d4b35b73b38204223d6f10bdd31d2814f/documents/showcase-verification.md#20627fe-远端验收)
+
+#### 场景切换与回滚
+
+[Demo 4af05c3 的锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/4af05c33f7fc07c2c1237366a93ed3c8f72487b9/unity_project/Packages/packages-lock.json)仍固定 `com.gonglei.csasync` 到 `unity-v0.1.0-preview.1`。[共享调度层](https://github.com/gonglei007/GGFramework-Demo/blob/4af05c33f7fc07c2c1237366a93ed3c8f72487b9/unity_project/Assets/FrameworkShowcase/LimitedBatch.cs)为大厅、商店和切场安排并发读取。安装 CsAsync 后，Demo 通过 `RunLimitedAsync` 调用它，移除后自动走 Unity 协程。两条路径都支持并发 1、2、4，名额保留到结果交付。GGClient 和 GGResource Groups 都无需依赖 CsAsync。
+
+从 **GGFramework → Demo → Play Showcase** 离线或联机进入大厅，打开 **客户端运行期**，先点 **进入训练场**。[完整体验步骤](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md#场景资源预加载) · [资源归属与释放](runtime-paths.md#谁调用谁拥有在哪里结束)
+
+| 操作 | ClientFlow 如何处理候选场景 |
+|---|---|
+| 点 **模拟切场失败** | 必要图标缺失，回滚并释放候选，训练场继续持有共享模板。 |
+| 选并发 **2**，勾选 **暂留 2/5**，进入补给站，再点 **取消切换** | 2 项已交付，2 项占用名额，1 项排队。取消后停止排队并释放候选，迟到结果不能写入重试批次。 |
+| 选并发 **4**，勾选 **缺少装饰**，重进补给站 | 可选星标缺失，补给站接管其余 4 项。提交后释放训练场独占的纹理副本，共享模板仍由补给站持有。 |
+
+[4af05c3 第 3 次运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52465221726/attempts/3)带包通过 11/11 个桌面阶段，无包通过 6/6。Editor 和 Windows Player 的启动与运行期检查带包各 121/121，协程各 115/115，四份报告的[切场断言](https://github.com/gonglei007/GGFramework-Demo/blob/2d6d6a3b4024832648b5b905becff62a3ef80b3a/documents/showcase-verification.md#4af05c3-切场断言)均为 12/12。后续 [7225af4 的暂留时序修复](https://github.com/gonglei007/GGFramework-Demo/blob/7225af46ca15a2ebe6928c16a57e990c4aae046e/unity_project/Assets/FrameworkShowcase/FrameworkShowcase.RoomLoad.cs#L85-L96)单独在本地验证，详见[复测轮次和结果](../roadmap/release-acceptance-checklist.md#demo-场景切换与回滚)。
 
 #### 配置商店图标批次
 

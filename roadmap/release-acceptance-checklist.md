@@ -4,6 +4,21 @@
 
 本清单可按包复制为候选发布记录。首发范围和现有证据见[发布路线图](stable-release-roadmap.md)。勾选项表示已有可定位证据；正式放行以**同一候选的记录和发布组合**为准。记录超出承诺范围的平台或功能时，填写「不适用」并说明原因。
 
+## Demo 场景切换与回滚
+
+2026-12-29 · [Demo 4af05c3 远端验收](https://github.com/gonglei007/GGFramework-Demo/blob/2d6d6a3b4024832648b5b905becff62a3ef80b3a/documents/showcase-verification.md#4af05c3-远端验收) · [GitHub Actions 第 3 次运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52465221726/attempts/3) · [体验与依赖](../architecture/dependency-graph.md#场景切换与回滚)
+
+- [x] 带包通过 11/11 个桌面阶段，Editor 和 Windows Player 启动与运行期各 121/121。无包通过 6/6，两端各 115/115。两种组合的 Editor 冒烟各通过 269 项，Windows Player 各通过 268 项。
+- [x] 四份报告的[切场断言](https://github.com/gonglei007/GGFramework-Demo/blob/2d6d6a3b4024832648b5b905becff62a3ef80b3a/documents/showcase-verification.md#4af05c3-切场断言)均为 12/12，每条恰好通过一次。覆盖并发与进度、必要项失败回滚、可选项降级、取消重试、成功交接、共享模板保留、换号清理和迟到回调隔离。
+- [x] [Android ARM64 IL2CPP 开发包](https://github.com/gonglei007/GGFramework-Demo/blob/2d6d6a3b4024832648b5b905becff62a3ef80b3a/documents/showcase-verification.md#4af05c3-android-apk-检查)通过构建、96 项测试资源、原生库导出和签名检查。真机运行状态为 `NotRun`。
+
+**[7225af4 时序修复独立复测](https://github.com/gonglei007/GGFramework-Demo/blob/2d6d6a3b4024832648b5b905becff62a3ef80b3a/documents/showcase-verification.md#7225af4-时序修复独立复测)**　`4af05c3` 第 2 次运行的带包 Player 在第 107 条断言失败。缓存结果可能早于第 4 个任务到达主线程。[后续修复](https://github.com/gonglei007/GGFramework-Demo/blob/7225af46ca15a2ebe6928c16a57e990c4aae046e/unity_project/Assets/FrameworkShowcase/FrameworkShowcase.RoomLoad.cs#L85-L96)仅在启用暂留时等待首批任务占满名额，保留峰值为 4 的断言。第 3 次远端运行仍使用 `4af05c3`，未包含此修复。下表记录两个隔离克隆只加入这 4 行修复后的本地结果。
+
+| 本地组合 | Editor 启动与运行期 | Windows Player 启动与运行期 | 每轮切场 |
+|---|---|---|---|
+| CsAsync | 1 轮，121/121 | 连续 6 轮，每轮 121/121 | 12/12 |
+| Unity 协程 | 1 轮，115/115 | 连续 3 轮，每轮 115/115 | 12/12 |
+
 ## Demo 大厅资源预加载与交接
 
 2026-12-29 · [Demo 20627fe 远端验收](https://github.com/gonglei007/GGFramework-Demo/blob/fe0f5c6d4b35b73b38204223d6f10bdd31d2814f/documents/showcase-verification.md#20627fe-远端验收) · [GitHub Actions 第 3 次运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52442267715/attempts/3) · [接入与体验](../architecture/dependency-graph.md#大厅资源预加载)
