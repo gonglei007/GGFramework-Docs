@@ -33,3 +33,13 @@ GGClient 的 Gpu 独立执行局部及总预算。GGResourceMemory.Textures 计�
 Windows 64 位通过 [PDH](https://learn.microsoft.com/en-us/windows/win32/api/pdh/nf-pdh-pdhgetformattedcounterarrayw) 异步读取本进程专用和共享用量。可设置 DedicatedLimitBytes，让专用读数超限时立即请求清理空闲 GPU 资源。未设置或读数不可用时仍按资源预算工作。[Unity 图形驱动估算](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Profiling.Profiler.GetAllocatedMemoryForGraphicsDriver.html) 只作辅助显示。回收数表示账户解除持有的字节数，驱动可能延迟释放或复用空间。
 
 [监控面板和压力测试](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/memory-monitor.md) 给出示例预算、对象范围及手动验收步骤。
+
+## 移动端统一预算
+
+Android 和 iOS Player 由 GGClient 自动启用 UnifiedMemory，在一份总预算内给普通内存与图形资源分配 60% 和 40% 的软上限。模块只登记自己持有的对象。两个组有重叠时，按各自上限约束，避免把它们相加当作物理内存。Windows 专用显存保护逻辑不用于移动端。
+
+- Android 在后台读取 [Debug.MemoryInfo](https://developer.android.com/reference/android/os/Debug.MemoryInfo) 的总 PSS 与图形统计。通过 [ActivityManager.MemoryInfo](https://developer.android.com/reference/android/app/ActivityManager.MemoryInfo) 获得系统低内存标记及余量。图形归因依赖设备。
+- iOS 通过原生插件读取 phys_footprint、[应用余量](https://developer.apple.com/documentation/os/os_proc_available_memory) 和 [Metal 资源分配量](https://developer.apple.com/documentation/metal/mtldevice/currentallocatedsize)。这些读数与 Android 指标的统计口径不同。
+- 预警时两组有效上限减半，临界时仅保留受保护项。回升时使用更高的恢复阈值以减少反复切换。单独的图形超限信号仅要求 GPU 组回收。缺少平台读数时继续执行资源预算与系统低内存回调。
+
+详见 [Demo 压测与真机验收](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/memory-monitor.md)。
