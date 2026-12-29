@@ -4,6 +4,20 @@
 
 本清单可按包复制为候选发布记录。首发范围和现有证据见[发布路线图](stable-release-roadmap.md)。勾选项表示已有可定位证据；正式放行以**同一候选的记录和发布组合**为准。记录超出承诺范围的平台或功能时，填写「不适用」并说明原因。
 
+## Demo 异步任务管理
+
+2026-12-29 · Unity 6000.7.0f1 · [Demo e34e735 远端验收](https://github.com/gonglei007/GGFramework-Demo/blob/ae276be642656d422e6a85f956dfc37b4954e959/documents/showcase-verification.md#e34e735-远端验收) · [GitHub Actions 第 2 次运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52512691365/attempts/2) · [监控面板与调度规则](../architecture/dependency-graph.md#异步任务监控)
+
+| 组合 | 桌面阶段 | Editor 冒烟 | Windows Player 冒烟 | Editor 启动与运行期 | Windows Player 启动与运行期 |
+|---|---|---|---|---|---|
+| CsAsync `unity-v0.1.0-preview.1` | 11/11 | 271 | 270 | 136/136 | 136/136 |
+| 无包 · Unity 协程 | 6/6 | 271 | 270 | 130/130 | 130/130 |
+
+- [x] 四份报告均通过 [15/15 项任务管理断言](https://github.com/gonglei007/GGFramework-Demo/blob/ae276be642656d422e6a85f956dfc37b4954e959/documents/showcase-verification.md#e34e735-任务管理断言)，每项恰好一次。统一调度器名称后，130 条公共断言一致。带包多出的 6 条覆盖专用串行启动和编排页面。
+- [x] 三批真实纹理读取共享 4 个名额。关键任务优先，同级按申请顺序执行。覆盖排队和执行中取消、超时重试、重复与迟到回调、读取异常、商店句柄释放、宿主销毁及监控历史淘汰。
+- [x] [32 轮压力测试](https://github.com/gonglei007/GGFramework-Demo/blob/e34e735d4865d585f87482974d6fd1e5d5986435/unity_project/Assets/FrameworkShowcase/FrameworkShowcase.TaskVerification.cs#L139-L168)在两种组合的 Editor 和 Windows Player 中各执行一次。每轮三批并发上限分别为 1、2、4，每批 5 项，每次共 480 次模拟读取。全局峰值为 4，每轮结束时活动批次、已占名额和等待队列均归零。
+- [x] [Android ARM64 IL2CPP 开发包](https://github.com/gonglei007/GGFramework-Demo/blob/ae276be642656d422e6a85f956dfc37b4954e959/documents/showcase-verification.md#e34e735-android-apk-检查)通过构建、96 项测试资源、原生库导出和签名检查。真机运行状态为 `NotRun`。
+
 ## Demo 场景切换与回滚
 
 2026-12-29 · [Demo 4af05c3 远端验收](https://github.com/gonglei007/GGFramework-Demo/blob/2d6d6a3b4024832648b5b905becff62a3ef80b3a/documents/showcase-verification.md#4af05c3-远端验收) · [GitHub Actions 第 3 次运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52465221726/attempts/3) · [体验与依赖](../architecture/dependency-graph.md#场景切换与回滚)

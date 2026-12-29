@@ -107,7 +107,8 @@ Demo 适配器调用 `Resources.LoadAsync<GameObject>` 作为 Groups 的读取�
 ```mermaid
 flowchart LR
     Settings["Demo StartupSettings.json"] -->|"更新源、超时、重试、回退和大厅"| Host["Demo 默认首场景<br/>ClientStartup.unity"]
-    Host -.->|"可选 · 预加载限流与串行初始化"| Async["CsAsync<br/>0.1.0-preview.1"]
+    Host -.->|"可选 · 串行初始化"| Async["CsAsync<br/>0.1.0-preview.1"]
+    Host -->|"大厅预加载"| Batch["Demo · LimitedBatch"]
     Host -->|"提供启动阶段"| Startup["ClientStartup"]
     Startup -->|"代次令牌"| Core["Core"]
     Host -->|"下载清单与 Bundle"| Transport["GGNetwork Transport"]
@@ -115,7 +116,10 @@ flowchart LR
     Startup -->|"当前成功结果可领取交接"| Host
     Host -->|"每次启动独立持有预加载副本"| Groups
     Host -->|"交接预加载结果与释放责任"| Lobby["Demo 体验大厅"]
-    Lobby -.->|"可选 · 页面、商店与切场限流"| Async
+    Lobby -->|"页面、商店与切场"| Batch
+    Batch -.->|"可选调度"| Async
+    Batch -->|"无包回退"| Coroutine["Unity 协程"]
+    Batch -->|"按优先级申请"| Budget["Demo · BatchBudget<br/>全局 4 个名额"]
     Lobby -->|"SessionContext.Own 交接"| Runtime["ClientRuntime<br/>runtime-v0.1.3"]
     Runtime -->|"代次令牌"| Core
     Lobby -->|"管理持有期"| Scopes["Demo · 资源作用域"]
@@ -271,6 +275,24 @@ Git 包的解析版本取自锁定提交中的 `package.json`。版本链接指�
 **体验入口**　在 Demo 启动页选择 **Start offline + CsAsync · serial tasks**。GGClient 负责启动、取消与大厅交接。Demo 在初始化阶段用 `Waterfall` 依次借用预加载的 `Config`、校验初始金币、生成摘要。进入 **CsAsync 编排** 后点击 **暂留首批回调**，等到 **2/4** 再从主页切到背包。[体验与卸载步骤](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md#csasync-异步编排) · [切页时如何取消](runtime-paths.md#谁调用谁拥有在哪里结束)
 
 **远端验收**　[70c0c9a 的 GitHub Actions 第 2 次运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52277331504/attempts/2)使用 Unity 6000.7.0f1，桌面 **11/11 阶段通过**。Editor 和 Windows Player 启动与运行期各 **97/97**。两端第 8～13 项分别验证串行交接、并发上限、切页隔离、结果顺序、主线程单次更新和离开标签取消，[各 6/6](https://github.com/gonglei007/GGFramework-Demo/blob/b2db7749e5cfdebf2f2dcd21a703b910ff81ff77/documents/showcase-verification.md#70c0c9a-远端验收)。同一作业另行检查了 Android ARM64 IL2CPP 开发包的 96 项测试资源、原生库导出和签名，构建检查通过，真机未运行。
+
+#### 异步任务监控
+
+[Demo e34e735 的锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/e34e735d4865d585f87482974d6fd1e5d5986435/unity_project/Packages/packages-lock.json)固定 `com.gonglei.csasync` 到 `unity-v0.1.0-preview.1`。移除包后，[LimitedBatch](https://github.com/gonglei007/GGFramework-Demo/blob/e34e735d4865d585f87482974d6fd1e5d5986435/unity_project/Assets/FrameworkShowcase/LimitedBatch.cs) 为大厅预加载、商店和切场自动改用 Unity 协程。专用串行启动按钮和 **CsAsync 编排** 页面会隐藏，**异步任务监控** 仍可用。
+
+[BatchBudget](https://github.com/gonglei007/GGFramework-Demo/blob/e34e735d4865d585f87482974d6fd1e5d5986435/unity_project/Assets/FrameworkShowcase/BatchBudget.cs) 在 Demo 宿主层统一管理 **4 个资源读取名额**。批次先按各自的 1、2、4 档上限派发任务，再申请全局名额。大厅预加载和切场为关键优先级，CsAsync 示例页面为普通，商店图标为后台。空位先给高优先级，同级按申请顺序分配，已开始的读取继续执行。HTTP 下载和热更新沿用各自的调度策略。
+
+选择 **GGFramework → Demo → Play Showcase**，离线或联机进入大厅，打开 **[异步任务监控](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md#异步任务监控)**。面板显示执行数、排队数、耗时、峰值和最近 24 批的历史。
+
+| 操作 | 观察结果 |
+|---|---|
+| 点 **演练并发竞争**，等待图标、页面和切场三批出现 | 后台图标先占满 4 个名额。点 **放行一项**，关键切场先于普通页面获得空位。 |
+| 在普通页面一行点 **取消本批**，再点 **全部放行** | 页面未启动，图标和切场分别完成 6 项和 2 项。离开监控页会取消演练。 |
+| 点 **演练 3 秒超时**，保持暂留 | 历史记录显示超时。常规批次默认 60 秒，从提交开始计时，包含排队和暂留。 |
+
+取消或超时会撤销排队项，迟到结果不能改写新批次。已发出的 Unity 读取完成后才归还名额。[名额与资源句柄的释放时点](runtime-paths.md#谁调用谁拥有在哪里结束)由调度器和业务作用域分别管理。
+
+[e34e735 第 2 次运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52512691365/attempts/2)带包通过 11/11 个桌面阶段，无包通过 6/6。Editor 和 Windows Player 的启动与运行期带包各 136/136，协程各 130/130。四份报告的任务管理断言均为 15/15，每份通过 32 轮共 480 次模拟读取。[远端验收与压力测试](../roadmap/release-acceptance-checklist.md#demo-异步任务管理)
 
 #### 大厅资源预加载
 

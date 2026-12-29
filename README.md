@@ -52,6 +52,8 @@ git clone https://github.com/gonglei007/GGFramework-Demo.git
 2. 选择 **GGFramework → Demo → Play Showcase**。缺少示例清单时，菜单会自动构建示例 Bundle。
 3. 点击 **Start offline · activate v2**，从本机回环服务获取更新，跳过游戏服认证进入大厅。
 
+**[异步任务监控](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md#异步任务监控)**　在大厅点 **异步任务监控 → 演练并发竞争**，等三个批次都出现后点 **放行一项**。观察三个批次共享 4 个名额时，切场如何优先获得空位，再试取消排队批次和 **演练 3 秒超时**。CsAsync 可选，移除后面板继续使用 Unity 协程。[预算与优先级](architecture/dependency-graph.md#异步任务监控) · [e34e735 GitHub Actions](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52512691365/attempts/2) · [15 项断言与 32 轮压力测试](roadmap/release-acceptance-checklist.md#demo-异步任务管理)
+
 **大厅资源预加载**　普通离线和联机启动都会预加载 5 项资源。启动前选并发 **2**，勾选 **Hold after 2**，进度停在 **2/5** 时点 **Resume preload** 或 **Cancel → Retry from start**。在大厅的「开始体验」查看 GGClient 交接的资源摘要。移除 CsAsync 后，预加载自动切换到 Unity 协程。[体验步骤](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md#大厅资源预加载) · [依赖与交接](architecture/dependency-graph.md#大厅资源预加载) · [20627fe GitHub Actions](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52442267715/attempts/3)（带包 11/11、无包 6/6，两端预加载各 12/12）
 
 **[场景切换与回滚](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md#场景资源预加载)**　在大厅打开 **客户端运行期**，进入训练场，点 **模拟切场失败** 确认原场景仍可用。选并发 **2**，勾选 **暂留 2/5**，再进入补给站。可以取消切换，或点 **继续交付** 让新场景接管资源。CsAsync 可选，移除后自动使用协程。[交接与回滚](architecture/dependency-graph.md#场景切换与回滚) · [4af05c3 GitHub Actions](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52465221726/attempts/3) · [7225af4 独立复测](roadmap/release-acceptance-checklist.md#demo-场景切换与回滚)
