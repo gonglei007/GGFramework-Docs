@@ -1,0 +1,3 @@
+public static GGFramework.Core.Memory.MemoryAccount GGFramework.MemoryIntegration.GGUIMemory.Atlas(long budget, System.Func<UnityEngine.Texture2D> atlas)
+public static GGFramework.Core.Memory.MemoryAccount GGFramework.MemoryIntegration.GGUIMemory.Hierarchy(long budget, System.Func<GGFramework.GGUI.UISystem> get, System.Func<UnityEngine.Transform> root, System.Func<long> cachedViewBytes, System.Func<bool> idle, System.Action clearViews)
+public static class GGFramework.MemoryIntegration.GGUIMemory

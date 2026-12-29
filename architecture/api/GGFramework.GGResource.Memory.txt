@@ -1,0 +1,4 @@
+public static GGFramework.Core.Memory.MemoryAccount GGFramework.MemoryIntegration.GGResourceMemory.Assets<K, V>(long budget, System.Func<GGFramework.Core.BudgetedResourceCache<K, V>> cache, params System.Func<UnityEngine.Object>[] groupAssets)
+public static GGFramework.Core.Memory.MemoryAccount GGFramework.MemoryIntegration.GGResourceMemory.Loader(long budget, System.Func<long> cached, System.Func<long> pinned, System.Action trimUnused)
+public static GGFramework.Core.Memory.MemoryAccount GGFramework.MemoryIntegration.GGResourceMemory.Textures<T>(long budget, bool gpu, System.Func<System.Collections.Generic.IEnumerable<T>> entries, System.Func<T, UnityEngine.Texture2D> texture, System.Func<T, bool> pinned, System.Action trimUnused, params System.Func<UnityEngine.Object>[] shared)
+public static class GGFramework.MemoryIntegration.GGResourceMemory

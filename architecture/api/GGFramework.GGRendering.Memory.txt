@@ -1,0 +1,4 @@
+public static GGFramework.Core.Memory.MemoryAccount GGFramework.MemoryIntegration.GGRenderingMemory.Effects(long budget, System.Func<GGFramework.GGRendering.Effects.EffectPlayer> get, long instanceBytes, string[] uniqueKeys, System.Func<bool> canUnload, System.Action unload)
+public static GGFramework.Core.Memory.MemoryAccount GGFramework.MemoryIntegration.GGRenderingMemory.MeasuredEffects(long budget, System.Func<GGFramework.GGRendering.Effects.EffectPlayer> get, System.Func<bool> canUnload, System.Action unload, System.Func<long> exclusiveNative)
+public static GGFramework.Core.Memory.MemoryAccount GGFramework.MemoryIntegration.GGRenderingMemory.Preview(long budget, System.Func<GGFramework.GGRendering.Effects.EffectPlayer> get, System.Func<UnityEngine.RenderTexture> preview, System.Func<bool> canUnload, System.Action unload)
+public static class GGFramework.MemoryIntegration.GGRenderingMemory

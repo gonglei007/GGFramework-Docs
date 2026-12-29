@@ -141,7 +141,7 @@ GameDevMind 的[六篇实践导读](https://github.com/gonglei007/GameDevMind/bl
 
 ### 了解架构
 
-从游戏宿主到 Core，竖图展示九个仓库的分工和关键包依赖。展开下方依赖图可查看 27 个包或导出方案、6 个 Unity 宿主及各包的关键接口。
+从游戏宿主到 Core，竖图展示九个仓库的分工和关键包依赖。展开下方依赖图可查看 36 个包或导出方案、6 个 Unity 宿主及各包的关键接口。
 
 <p align="center">
   <a href="images/ggframework-architecture-mobile.png"><img src="images/ggframework-architecture-mobile.png" width="440" alt="GGFramework 竖版总体架构图，展示应用层、八个功能模块和 Core 基础设施层"></a>
@@ -164,83 +164,110 @@ config:
 flowchart TB
     subgraph Repo0["GGFramework-Core"]
         F0["core<br/>0.4.0-preview.3<br/>GenerationScope"]:::packageNode
+        F1["core.memory<br/>0.1.0<br/>MemoryAccount"]:::packageNode
     end
     subgraph Repo1["GGFramework-GGResource"]
-        F1["ggresource.groups<br/>0.1.0-preview.5<br/>AcquireAsset · Inspect"]:::packageNode
-        F2["ggresource.loading<br/>0.1.3<br/>GroupedAssetLoader"]:::packageNode
-        F3["ggresource.nativebundles<br/>0.1.0-preview.1<br/>NativeBundleLoader"]:::packageNode
-        F4["ggresource.versioning<br/>0.1.0-preview.1<br/>BundleVersionStore"]:::packageNode
-        F5["gghotupdate.editor<br/>0.1.0-preview.10<br/>ReleasePublisher"]:::packageNode
-        F6["gghotupdate<br/>0.1.0-preview.10<br/>HotUpdateManager"]:::packageNode
-        F7["gglua<br/>0.1.0-preview.1<br/>LuaPatches"]:::packageNode
-        F27["GGResource 完整工程"]:::hostNode
+        F2["ggresource.groups<br/>0.1.0-preview.5<br/>AcquireAsset · Inspect"]:::packageNode
+        F3["ggresource.loading<br/>0.1.3<br/>GroupedAssetLoader"]:::packageNode
+        F4["ggresource.nativebundles<br/>0.1.0-preview.1<br/>NativeBundleLoader"]:::packageNode
+        F5["ggresource.versioning<br/>0.1.0-preview.1<br/>BundleVersionStore"]:::packageNode
+        F6["gghotupdate.editor<br/>0.1.0-preview.10<br/>ReleasePublisher"]:::packageNode
+        F7["gghotupdate<br/>0.1.0-preview.10<br/>HotUpdateManager"]:::packageNode
+        F8["gglua<br/>0.1.0-preview.1<br/>LuaPatches"]:::packageNode
+        F9["ggresource.memory<br/>0.1.0<br/>GGResourceMemory"]:::packageNode
+        F36["GGResource 完整工程"]:::hostNode
     end
     subgraph Repo2["GGFramework-GGNetwork"]
-        F8["ggnetwork.outbox<br/>0.1.0-preview.2<br/>DurableOutbox · TryEnqueue"]:::packageNode
-        F9["ggnetwork.websocket<br/>0.1.0-preview.4<br/>WebSocketPomeloClient · RequestAsync"]:::packageNode
-        F10["ggnetwork.transport<br/>0.1.0-preview.6<br/>RawHttpClient"]:::packageNode
-        F11["ggnetwork.httpdns<br/>0.1.0-preview.3<br/>HttpDnsResolver"]:::packageNode
-        F28["GGNetwork 完整工程"]:::hostNode
+        F10["ggnetwork.outbox<br/>0.1.0-preview.2<br/>DurableOutbox · TryEnqueue"]:::packageNode
+        F11["ggnetwork.websocket<br/>0.1.0-preview.4<br/>WebSocketPomeloClient · RequestAsync"]:::packageNode
+        F12["ggnetwork.transport<br/>0.1.0-preview.6<br/>RawHttpClient"]:::packageNode
+        F13["ggnetwork.httpdns<br/>0.1.0-preview.3<br/>HttpDnsResolver"]:::packageNode
+        F14["ggnetwork.memory<br/>0.1.0<br/>GGNetworkMemory"]:::packageNode
+        F37["GGNetwork 完整工程"]:::hostNode
     end
     subgraph Repo3["GGFramework-GGUI"]
-        F12["ggui.ugui<br/>0.1.0-preview.6<br/>UIHost · Initialize"]:::packageNode
-        F29["GGUI 完整工程"]:::hostNode
+        F15["ggui.ugui<br/>0.1.0-preview.6<br/>UIHost · Initialize"]:::packageNode
+        F16["ggui.memory<br/>0.1.0<br/>GGUIMemory"]:::packageNode
+        F38["GGUI 完整工程"]:::hostNode
     end
     subgraph Repo4["GGFramework-GGUser"]
-        F13["gguser.auth.ggnetwork<br/>0.1.0-preview.2<br/>GGNetworkGameServerTransport"]:::packageNode
-        F14["gguser.auth<br/>0.1.0-preview.2<br/>GameServerSession"]:::packageNode
-        F15["gguser.channels<br/>0.1.0-preview.2<br/>ChannelSdkSession"]:::packageNode
-        F16["gguser.session<br/>0.1.0-preview.2<br/>SessionLifecycle"]:::packageNode
-        F17["gguser.startup<br/>0.1.0-preview.2<br/>GameServerStartup"]:::packageNode
-        F30["GGUser 完整工程"]:::hostNode
+        F17["gguser.auth.ggnetwork<br/>0.1.0-preview.2<br/>GGNetworkGameServerTransport"]:::packageNode
+        F18["gguser.auth<br/>0.1.0-preview.2<br/>GameServerSession"]:::packageNode
+        F19["gguser.channels<br/>0.1.0-preview.2<br/>ChannelSdkSession"]:::packageNode
+        F20["gguser.session<br/>0.1.0-preview.2<br/>SessionLifecycle"]:::packageNode
+        F21["gguser.startup<br/>0.1.0-preview.2<br/>GameServerStartup"]:::packageNode
+        F22["gguser.memory<br/>0.1.0<br/>GGUserMemory"]:::packageNode
+        F39["GGUser 完整工程"]:::hostNode
     end
     subgraph Repo5["GGFramework-GGRendering"]
-        F18["ggrendering.effects<br/>0.1.0-preview.2<br/>EffectPlayer"]:::packageNode
-        F31["GGRendering 回归宿主"]:::hostNode
+        F23["ggrendering.effects<br/>0.1.0-preview.2<br/>EffectPlayer"]:::packageNode
+        F24["ggrendering.memory<br/>0.1.0<br/>GGRenderingMemory"]:::packageNode
+        F40["GGRendering 回归宿主"]:::hostNode
     end
     subgraph Repo6["GGFramework-GGClient"]
-        F19["ggclient.flow<br/>0.1.0-preview.3<br/>ClientFlow · FlowStage.Context"]:::packageNode
-        F20["ggclient.recovery<br/>0.1.0-preview.3<br/>ClientRecovery"]:::packageNode
-        F21["ggclient.runtime<br/>0.1.3<br/>GameClient"]:::packageNode
-        F22["ggclient.startup<br/>0.1.0-preview.2<br/>StartupFlow"]:::packageNode
+        F25["ggclient.flow<br/>0.1.0-preview.3<br/>ClientFlow · FlowStage.Context"]:::packageNode
+        F26["ggclient.recovery<br/>0.1.0-preview.3<br/>ClientRecovery"]:::packageNode
+        F27["ggclient.runtime<br/>0.1.3<br/>GameClient"]:::packageNode
+        F28["ggclient.startup<br/>0.1.0-preview.2<br/>StartupFlow"]:::packageNode
+        F29["ggclient.memory<br/>0.1.0<br/>ClientMemoryMonitor"]:::packageNode
     end
     subgraph Repo7["GGFramework-GGAudio"]
-        F23["core.audio<br/>0.1.0-preview.2<br/>AudioChannels"]:::packageNode
+        F30["core.audio<br/>0.1.0-preview.2<br/>AudioChannels"]:::packageNode
+        F31["ggaudio.memory<br/>0.1.0<br/>GGAudioMemory"]:::packageNode
     end
     subgraph Repo8["GGFramework-GGData"]
-        F24["ggdata.config<br/>0.1.0-preview.1<br/>ConfigTable"]:::packageNode
-        F25["core.persistence<br/>0.1.0-preview.2<br/>CompareExchangeTextFile"]:::packageNode
-        F26["core.securestorage<br/>0.1.0-preview.1<br/>SecureDirectory"]:::packageNode
-        F32["GGData 回归宿主"]:::hostNode
+        F32["ggdata.config<br/>0.1.0-preview.1<br/>ConfigTable"]:::packageNode
+        F33["core.persistence<br/>0.1.0-preview.2<br/>CompareExchangeTextFile"]:::packageNode
+        F34["core.securestorage<br/>0.1.0-preview.1<br/>SecureDirectory"]:::packageNode
+        F35["ggdata.memory<br/>0.1.0<br/>GGDataMemory"]:::packageNode
+        F41["GGData 回归宿主"]:::hostNode
     end
-    F2 --> F0
-    F2 --> F1
-    F5 --> F6
-    F6 --> F4
-    F6 --> F10
-    F11 --> F10
-    F13 --> F14
-    F13 --> F10
-    F15 --> F16
-    F16 --> F0
-    F17 --> F22
-    F17 --> F14
-    F18 --> F0
-    F19 --> F21
-    F20 --> F21
-    F21 --> F0
-    F22 --> F0
-    F26 --> F25
-    F27 -.-> F0
-    F28 -.-> F0
-    F29 -.-> F0
-    F30 -.-> F0
-    F30 -.-> F10
-    F31 -.-> F0
-    F31 -.-> F18
-    F32 -.-> F25
-    F32 -.-> F26
-    F32 -.-> F24
+    F1 --> F0
+    F3 --> F0
+    F3 --> F2
+    F6 --> F7
+    F7 --> F5
+    F7 --> F12
+    F9 --> F0
+    F9 --> F2
+    F9 --> F1
+    F13 --> F12
+    F14 --> F12
+    F14 --> F1
+    F16 --> F15
+    F16 --> F1
+    F17 --> F18
+    F17 --> F12
+    F19 --> F20
+    F20 --> F0
+    F21 --> F28
+    F21 --> F18
+    F22 --> F19
+    F22 --> F1
+    F23 --> F0
+    F24 --> F23
+    F24 --> F1
+    F25 --> F27
+    F26 --> F27
+    F27 --> F0
+    F28 --> F0
+    F29 --> F27
+    F29 --> F1
+    F31 --> F30
+    F31 --> F1
+    F34 --> F33
+    F35 --> F32
+    F35 --> F1
+    F36 -.-> F0
+    F37 -.-> F0
+    F38 -.-> F0
+    F39 -.-> F0
+    F39 -.-> F12
+    F40 -.-> F0
+    F40 -.-> F23
+    F41 -.-> F33
+    F41 -.-> F34
+    F41 -.-> F32
     classDef packageNode fill:#e5f5f0,stroke:#28746c,color:#172f38
     classDef hostNode fill:#194a76,stroke:#102f4c,color:#fff
     style Repo0 fill:#f3f6fb,stroke:#7b8da3,color:#273954
@@ -289,10 +316,10 @@ Demo 使用 ClientRuntime `0.1.3` 和 Flow、Recovery `0.1.0-preview.3`。GameCl
 <details>
 <summary>查看 Demo 实际安装的包</summary>
 
-下图按来源仓库分组。**深蓝色**是 Demo 宿主，**浅青色**是框架包。**实线**指向包依赖并标出声明版本，**虚线**指向 Demo 直接安装的包。节点显示实际解析版本、Git 锁定提交和关键接口。Unity 内置包和第三方依赖可在锁文件中查看。
+下图按安装来源分组。**深蓝色**是 Demo 宿主，**浅青色**是框架包。**实线**指向包依赖并标出声明版本，**虚线**指向 Demo 直接使用的包。Demo 组内的九个[内存包](architecture/memory.md)随工程内嵌，节点显示所在的 Demo 提交。[版本矩阵](architecture/dependency-graph.md#demo-独立包与兼容代码)同时链接维护仓的固定源码。
 
 <!-- demo-dependencies:start -->
-锁文件快照 [`70c0c9a`](https://github.com/gonglei007/GGFramework-Demo/blob/70c0c9a92bdc5985938bddecbef84650eb84819b/unity_project/Packages/packages-lock.json)
+锁文件快照 [`94c6bdf`](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/unity_project/Packages/packages-lock.json)
 
 ```mermaid
 ---
@@ -311,84 +338,122 @@ flowchart TB
     subgraph Repo1["GGFramework-GGAudio"]
         P1["GGAudio<br/>0.1.0-preview.2 · b9d35f6<br/>AudioChannels"]:::frameworkPackage
     end
-    subgraph Repo2["GGFramework-GGData"]
-        P2["Persistence<br/>0.1.0-preview.2 · 612b956<br/>CompareExchangeTextFile"]:::frameworkPackage
-        P7["Config<br/>0.1.0-preview.1 · 594e914<br/>ConfigTable"]:::frameworkPackage
+    subgraph Repo2["GGFramework-Demo"]
+        P2["Core Memory<br/>0.1.0 · 94c6bdf<br/>MemoryAccount"]:::frameworkPackage
+        P4["GGAudio Memory<br/>0.1.0 · 94c6bdf<br/>GGAudioMemory"]:::frameworkPackage
+        P6["GGClient Memory<br/>0.1.0 · 94c6bdf<br/>ClientMemoryMonitor"]:::frameworkPackage
+        P11["GGData Memory<br/>0.1.0 · 94c6bdf<br/>GGDataMemory"]:::frameworkPackage
+        P16["GGNetwork Memory<br/>0.1.0 · 94c6bdf<br/>GGNetworkMemory"]:::frameworkPackage
+        P21["GGRendering Memory<br/>0.1.0 · 94c6bdf<br/>GGRenderingMemory"]:::frameworkPackage
+        P23["GGResource Memory<br/>0.1.0 · 94c6bdf<br/>GGResourceMemory"]:::frameworkPackage
+        P26["GGUI Memory<br/>0.1.0 · 94c6bdf<br/>GGUIMemory"]:::frameworkPackage
+        P31["GGUser Memory<br/>0.1.0 · 94c6bdf<br/>GGUserMemory"]:::frameworkPackage
     end
-    subgraph Repo3["GGFramework-GGClient"]
-        P3["ClientFlow<br/>0.1.0-preview.3 · 284b9b1<br/>ClientFlow<br/>FlowStage.Context"]:::frameworkPackage
-        P4["ClientRecovery<br/>0.1.0-preview.3 · 284b9b1<br/>ClientRecovery<br/>RetryPolicy"]:::frameworkPackage
-        P5["ClientRuntime<br/>0.1.3 · 284b9b1<br/>GameClient<br/>IClientContext<br/>ClientScope"]:::frameworkPackage
-        P6["ClientStartup<br/>0.1.0-preview.2 · 7c3f47e<br/>StartupFlow"]:::frameworkPackage
+    subgraph Repo3["GGFramework-GGData"]
+        P3["Persistence<br/>0.1.0-preview.2 · 612b956<br/>CompareExchangeTextFile"]:::frameworkPackage
+        P10["Config<br/>0.1.0-preview.1 · 594e914<br/>ConfigTable"]:::frameworkPackage
     end
-    subgraph Repo4["GGFramework-GGResource"]
-        P8["GGHotUpdate<br/>0.1.0-preview.10 · fe774dc<br/>HotUpdateManager<br/>UpdateClient"]:::frameworkPackage
-        P9["GGHotUpdate.Editor<br/>0.1.0-preview.10 · fe774dc<br/>ReleasePublisher"]:::frameworkPackage
-        P10["GGLua<br/>0.1.0-preview.1 · d97ea7c<br/>LuaPatches<br/>LuaPatchSession"]:::frameworkPackage
-        P16["Groups<br/>0.1.0-preview.5 · 0265c13<br/>AcquireAsset<br/>Inspect<br/>ListenAsset"]:::frameworkPackage
-        P17["Native AssetBundles<br/>0.1.0-preview.1 · 6668567<br/>NativeBundleLoader"]:::frameworkPackage
-        P18["Version Store<br/>0.1.0-preview.1 · fb82f48<br/>BundleVersionStore"]:::frameworkPackage
+    subgraph Repo4["GGFramework-GGClient"]
+        P5["ClientFlow<br/>0.1.0-preview.3 · 284b9b1<br/>ClientFlow<br/>FlowStage.Context"]:::frameworkPackage
+        P7["ClientRecovery<br/>0.1.0-preview.3 · 284b9b1<br/>ClientRecovery<br/>RetryPolicy"]:::frameworkPackage
+        P8["ClientRuntime<br/>0.1.3 · 284b9b1<br/>GameClient<br/>IClientContext<br/>ClientScope"]:::frameworkPackage
+        P9["ClientStartup<br/>0.1.0-preview.2 · 7c3f47e<br/>StartupFlow"]:::frameworkPackage
     end
-    subgraph Repo5["GGFramework-GGNetwork"]
-        P11["HttpDNS<br/>0.1.0-preview.3 · ed9f389<br/>HttpDnsResolver"]:::frameworkPackage
-        P12["Outbox<br/>0.1.0-preview.2 · bba683d<br/>TryEnqueue<br/>Resolve"]:::frameworkPackage
-        P13["Transport<br/>0.1.0-preview.6 · 87067bb<br/>RawHttpClient<br/>FileDownloadClient<br/>RangeTransport"]:::frameworkPackage
-        P14["WebSocket<br/>0.1.0-preview.4 · 550c588<br/>RequestAsync<br/>SubscribeJson"]:::frameworkPackage
+    subgraph Repo5["GGFramework-GGResource"]
+        P12["GGHotUpdate<br/>0.1.0-preview.10 · fe774dc<br/>HotUpdateManager<br/>UpdateClient"]:::frameworkPackage
+        P13["GGHotUpdate.Editor<br/>0.1.0-preview.10 · fe774dc<br/>ReleasePublisher"]:::frameworkPackage
+        P14["GGLua<br/>0.1.0-preview.1 · d97ea7c<br/>LuaPatches<br/>LuaPatchSession"]:::frameworkPackage
+        P22["Groups<br/>0.1.0-preview.5 · 0265c13<br/>AcquireAsset<br/>Inspect<br/>ListenAsset"]:::frameworkPackage
+        P24["Native AssetBundles<br/>0.1.0-preview.1 · 6668567<br/>NativeBundleLoader"]:::frameworkPackage
+        P25["Version Store<br/>0.1.0-preview.1 · fb82f48<br/>BundleVersionStore"]:::frameworkPackage
     end
-    subgraph Repo6["GGFramework-GGRendering"]
-        P15["Effects<br/>0.1.0-preview.2 · 1d0365a<br/>EffectPrefabLease"]:::frameworkPackage
+    subgraph Repo6["GGFramework-GGNetwork"]
+        P15["HttpDNS<br/>0.1.0-preview.3 · ed9f389<br/>HttpDnsResolver"]:::frameworkPackage
+        P17["Outbox<br/>0.1.0-preview.2 · bba683d<br/>TryEnqueue<br/>Resolve"]:::frameworkPackage
+        P18["Transport<br/>0.1.0-preview.6 · 87067bb<br/>RawHttpClient<br/>FileDownloadClient<br/>RangeTransport"]:::frameworkPackage
+        P19["WebSocket<br/>0.1.0-preview.4 · 550c588<br/>RequestAsync<br/>SubscribeJson"]:::frameworkPackage
     end
-    subgraph Repo7["GGFramework-GGUI"]
-        P19["UGUI/TMP<br/>0.1.0-preview.6 · 12fa7c7<br/>UIHost.Initialize<br/>UISystem"]:::frameworkPackage
+    subgraph Repo7["GGFramework-GGRendering"]
+        P20["Effects<br/>0.1.0-preview.2 · 1d0365a<br/>EffectPrefabLease"]:::frameworkPackage
     end
-    subgraph Repo8["GGFramework-GGUser"]
-        P20["Auth<br/>0.1.0-preview.2 · 4df2197<br/>GameServerSession<br/>IGameServerTransport"]:::frameworkPackage
-        P21["GGNetwork 认证适配<br/>0.1.0-preview.2 · a5af63f<br/>GGNetworkGameServerTransport"]:::frameworkPackage
-        P22["Channels<br/>0.1.0-preview.2 · a5af63f<br/>ChannelSdkSession"]:::frameworkPackage
-        P23["Session<br/>0.1.0-preview.2 · a5af63f<br/>SessionLifecycle<br/>SessionOperation"]:::frameworkPackage
-        P24["可选启动适配<br/>0.1.0-preview.2 · a5af63f<br/>GameServerStartup"]:::frameworkPackage
+    subgraph Repo8["GGFramework-GGUI"]
+        P27["UGUI/TMP<br/>0.1.0-preview.6 · 12fa7c7<br/>UIHost.Initialize<br/>UISystem"]:::frameworkPackage
+    end
+    subgraph Repo9["GGFramework-GGUser"]
+        P28["Auth<br/>0.1.0-preview.2 · 4df2197<br/>GameServerSession<br/>IGameServerTransport"]:::frameworkPackage
+        P29["GGNetwork 认证适配<br/>0.1.0-preview.2 · a5af63f<br/>GGNetworkGameServerTransport"]:::frameworkPackage
+        P30["Channels<br/>0.1.0-preview.2 · a5af63f<br/>ChannelSdkSession"]:::frameworkPackage
+        P32["Session<br/>0.1.0-preview.2 · a5af63f<br/>SessionLifecycle<br/>SessionOperation"]:::frameworkPackage
+        P33["可选启动适配<br/>0.1.0-preview.2 · a5af63f<br/>GameServerStartup"]:::frameworkPackage
     end
 
     Demo -.-> P0
     Demo -.-> P1
     Demo -.-> P2
+    P2 -->|"0.4.0-preview.3"| P0
     Demo -.-> P3
-    P3 -->|"0.1.3"| P5
     Demo -.-> P4
-    P4 -->|"0.1.3"| P5
+    P4 -->|"0.1.0-preview.2"| P1
+    P4 -->|"0.1.0"| P2
     Demo -.-> P5
-    P5 -->|"0.4.0-preview.3"| P0
+    P5 -->|"0.1.3"| P8
     Demo -.-> P6
-    P6 -->|"0.4.0-preview.3"| P0
+    P6 -->|"0.1.0"| P2
+    P6 -->|"0.1.3"| P8
     Demo -.-> P7
+    P7 -->|"0.1.3"| P8
     Demo -.-> P8
-    P8 -->|"0.1.0-preview.6"| P13
-    P8 -->|"0.1.0-preview.1"| P18
+    P8 -->|"0.4.0-preview.3"| P0
     Demo -.-> P9
-    P9 -->|"0.1.0-preview.10"| P8
+    P9 -->|"0.4.0-preview.3"| P0
     Demo -.-> P10
     Demo -.-> P11
-    P11 -->|"0.1.0-preview.6"| P13
+    P11 -->|"0.1.0"| P2
+    P11 -->|"0.1.0-preview.1"| P10
     Demo -.-> P12
+    P12 -->|"0.1.0-preview.6"| P18
+    P12 -->|"0.1.0-preview.1"| P25
     Demo -.-> P13
+    P13 -->|"0.1.0-preview.10"| P12
     Demo -.-> P14
     Demo -.-> P15
-    P15 -->|"0.4.0-preview.3"| P0
+    P15 -->|"0.1.0-preview.6"| P18
     Demo -.-> P16
+    P16 -->|"0.1.0"| P2
+    P16 -->|"0.1.0-preview.6"| P18
     Demo -.-> P17
     Demo -.-> P18
     Demo -.-> P19
     Demo -.-> P20
+    P20 -->|"0.4.0-preview.3"| P0
     Demo -.-> P21
-    P21 -->|"0.1.0-preview.6"| P13
+    P21 -->|"0.1.0"| P2
     P21 -->|"0.1.0-preview.2"| P20
     Demo -.-> P22
-    P22 -->|"0.1.0-preview.2"| P23
     Demo -.-> P23
     P23 -->|"0.4.0-preview.3"| P0
+    P23 -->|"0.1.0"| P2
+    P23 -->|"0.1.0-preview.5"| P22
     Demo -.-> P24
-    P24 -->|"0.1.0-preview.2"| P6
-    P24 -->|"0.1.0-preview.2"| P20
+    Demo -.-> P25
+    Demo -.-> P26
+    P26 -->|"0.1.0"| P2
+    P26 -->|"0.1.0-preview.6"| P27
+    Demo -.-> P27
+    Demo -.-> P28
+    Demo -.-> P29
+    P29 -->|"0.1.0-preview.6"| P18
+    P29 -->|"0.1.0-preview.2"| P28
+    Demo -.-> P30
+    P30 -->|"0.1.0-preview.2"| P32
+    Demo -.-> P31
+    P31 -->|"0.1.0"| P2
+    P31 -->|"0.1.0-preview.2"| P30
+    Demo -.-> P32
+    P32 -->|"0.4.0-preview.3"| P0
+    Demo -.-> P33
+    P33 -->|"0.1.0-preview.2"| P9
+    P33 -->|"0.1.0-preview.2"| P28
 
     classDef demoHost fill:#194a76,stroke:#102f4c,stroke-width:2px,color:#fff
     classDef frameworkPackage fill:#e5f5f0,stroke:#28746c,color:#172f38
@@ -401,6 +466,7 @@ flowchart TB
     style Repo6 fill:#f3f6fb,stroke:#7b8da3,color:#273954
     style Repo7 fill:#f3f6fb,stroke:#7b8da3,color:#273954
     style Repo8 fill:#f3f6fb,stroke:#7b8da3,color:#273954
+    style Repo9 fill:#f3f6fb,stroke:#7b8da3,color:#273954
     linkStyle default stroke:#647c93,stroke-width:1.35px
 ```
 <!-- demo-dependencies:end -->

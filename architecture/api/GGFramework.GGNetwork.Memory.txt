@@ -1,0 +1,2 @@
+public static GGFramework.Core.Memory.MemoryAccount GGFramework.MemoryIntegration.GGNetworkMemory.Transport(long budget, System.Func<long> retainedPayload, System.Func<long> idleCache, System.Func<bool> idle, System.Action releaseCache, params System.Func<GGFramework.GGNetwork.Transport.RawHttpClient>[] clients)
+public static class GGFramework.MemoryIntegration.GGNetworkMemory

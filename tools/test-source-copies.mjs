@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { checkExports, fingerprint, scanSources, verify } from './check-source-copies.mjs';
+import { memoryPackages, memoryManifest } from './memory-packages.mjs';
 
 const policy = { legacy: [], independent: [] };
 const src = 'namespace GG { public sealed class Store { public int Value => 1; } }';
@@ -34,6 +35,35 @@ test('pinned mode uses commit objects, reads distinct exports once and checks th
   assert.deepEqual(calls, [[source.sha, undefined], [source.exports[0].sha, 'UGUI']]);
   assert.equal(result.files.length, 1);
   assert.equal(result.mirrors, 1);
+});
+
+test('embedded mirrors require full tree equality and never hide a third copy', () => {
+  const specs = [...memoryPackages.values()];
+  const sources = specs.map(({ repo }) => ({ repo, sha: 'a'.repeat(40),
+    exports: [{ path: memoryManifest, sha: 'b'.repeat(40) }] }));
+  sources.push({ repo: 'Demo', sha: 'c'.repeat(40) });
+  const tree = (_, repo, rev, path) => {
+    assert.equal(rev, heads ? 'HEAD' : (repo === 'Demo' ? 'c' : 'b').repeat(40));
+    if (repo === 'Demo') return specs.find(s => s.folder === path)?.repo;
+    assert.equal(path, 'Memory~');
+    return repo;
+  };
+  const folder = specs[0].folder;
+  let extra = [];
+  const read = (_, repo, rev, dir) => {
+    if (repo === 'Demo') return [{repo, path: folder + '/Store.cs', text: src}, ...extra];
+    return repo === 'Core' && (dir || heads) ? [{repo, path: 'Memory~/Store.cs', text: src}] : [];
+  };
+  let heads;
+  for (heads of [false, true]) {
+    extra = [];
+    const scan = () => scanSources('.', sources, heads, read, tree);
+    assert.deepEqual(scan().files.map(f => f.id), ['Core/Memory~/Store.cs']);
+    assert.throws(() => scanSources('.', sources, heads, read,
+      (p, repo, rev, path) => path === folder ? 'changed' : tree(p, repo, rev, path)), /differs from Core/);
+    extra.push({repo:'Demo', path: folder + '-copy/Store.cs', text: src});
+    assert.throws(() => verify(scan().files, policy), /Unexpected duplicate/);
+  }
 });
 
 test('changed body, filename and namespace still collide by top-level type', () => {

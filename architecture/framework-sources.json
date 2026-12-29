@@ -1,7 +1,14 @@
 [
   {
     "repo": "Core",
-    "sha": "d955b316d454ae8f9d697f937e07246dd2b1b792"
+    "sha": "d955b316d454ae8f9d697f937e07246dd2b1b792",
+    "exports": [
+      {
+        "sha": "fa737f09437c75e089fa604e226c14bdf3534ad1",
+        "path": "Memory~/package.json",
+        "sourceFolder": "Memory~/"
+      }
+    ]
   },
   {
     "repo": "GGResource",
@@ -34,6 +41,11 @@
         "path": "GGResource/Packages/com.gonglei.ggframework.ggresource.loading/package.json",
         "sha": "0265c13c0452558528062a124bb1bd9d6a4c137c",
         "tag": "loading-v0.1.3"
+      },
+      {
+        "sha": "b00a9b23b1ec26d20f4329c55bef1096550cd746",
+        "path": "Memory~/package.json",
+        "sourceFolder": "Memory~/"
       }
     ]
   },
@@ -62,6 +74,11 @@
         "path": "GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.outbox/package.json",
         "sha": "bba683dbe648c658b215f637be02b1ff15f94732",
         "tag": "outbox-v0.1.0-preview.2"
+      },
+      {
+        "sha": "e4a2f70a7f7a065fd19ccfc19de23618304996a7",
+        "path": "Memory~/package.json",
+        "sourceFolder": "Memory~/"
       }
     ]
   },
@@ -75,6 +92,11 @@
         "tag": "ugui-v0.1.0-preview.6",
         "sha": "12fa7c74c398ea730664c0c75cd1fbb10953b403",
         "path": "UGUI/package.json"
+      },
+      {
+        "sha": "13ba62eed62f0a329d0710359bbde88a684f1c92",
+        "path": "Memory~/package.json",
+        "sourceFolder": "Memory~/"
       }
     ]
   },
@@ -82,13 +104,27 @@
     "repo": "GGUser",
     "sha": "11f54c9868ec22b79da4397eb2da60d5f55f695b",
     "host": "GGUser/Packages/manifest.json",
-    "asm": "GGUser/Assets/Scripts/GGFramework.GGUser.asmdef"
+    "asm": "GGUser/Assets/Scripts/GGFramework.GGUser.asmdef",
+    "exports": [
+      {
+        "sha": "df36c96eef27a19f9b65307e5454dc2328b295ac",
+        "path": "Memory~/package.json",
+        "sourceFolder": "Memory~/"
+      }
+    ]
   },
   {
     "repo": "GGRendering",
     "sha": "8ff4633987af61246d7bf88c4bab05da9c8b25a3",
     "host": "ci/EffectsHost/Packages/manifest.json",
-    "testHost": true
+    "testHost": true,
+    "exports": [
+      {
+        "sha": "e7ce56639ffcefc2475e2651e9c94f67e28d6168",
+        "path": "Memory~/package.json",
+        "sourceFolder": "Memory~/"
+      }
+    ]
   },
   {
     "repo": "GGClient",
@@ -108,17 +144,36 @@
         "path": "ClientRecovery/package.json",
         "sha": "284b9b17d03226c0cd9bedf2b5a51b06eb379ca0",
         "tag": "recovery-v0.1.0-preview.3"
+      },
+      {
+        "sha": "29c2718105908d32aba4f76bc44b628d36def17d",
+        "path": "Memory~/package.json",
+        "sourceFolder": "Memory~/"
       }
     ]
   },
   {
     "repo": "GGAudio",
-    "sha": "b9d35f696c182fa3a6f1f41c163b35527d47e766"
+    "sha": "b9d35f696c182fa3a6f1f41c163b35527d47e766",
+    "exports": [
+      {
+        "sha": "763333c85974802b1fe392b887f7169ba0e19021",
+        "path": "Memory~/package.json",
+        "sourceFolder": "Memory~/"
+      }
+    ]
   },
   {
     "repo": "GGData",
     "sha": "594e914e028749bb8a80cf11234a88ebeee1644b",
     "host": "Validation/Packages/manifest.json",
-    "testHost": true
+    "testHost": true,
+    "exports": [
+      {
+        "sha": "0a87d7cbbba2acb921d3d82e4897df59b046b032",
+        "path": "Memory~/package.json",
+        "sourceFolder": "Memory~/"
+      }
+    ]
   }
 ]

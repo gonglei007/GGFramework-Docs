@@ -1,0 +1,2 @@
+public static GGFramework.Core.Memory.MemoryAccount GGFramework.MemoryIntegration.GGUserMemory.Session(long budget, System.Func<GGFramework.GGUser.Channels.ChannelSdkSession> get, System.Func<string> serverId, System.Func<long> cachedProfile, System.Func<bool> idle, System.Action clearProfile)
+public static class GGFramework.MemoryIntegration.GGUserMemory

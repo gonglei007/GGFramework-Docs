@@ -22,6 +22,16 @@
     "signatures": 32
   },
   {
+    "id": "com.gonglei.ggframework.core.memory",
+    "assembly": "GGFramework.Core.Memory",
+    "namespaces": [
+      "GGFramework.Core.Memory"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.Core.Memory.txt",
+    "signatures": 42
+  },
+  {
     "id": "com.gonglei.ggframework.core.persistence",
     "assembly": "GGFramework.Core.Persistence.Runtime",
     "namespaces": [
@@ -42,6 +52,16 @@
     "signatures": 3
   },
   {
+    "id": "com.gonglei.ggframework.ggaudio.memory",
+    "assembly": "GGFramework.GGAudio.Memory",
+    "namespaces": [
+      "GGFramework.MemoryIntegration"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGAudio.Memory.txt",
+    "signatures": 4
+  },
+  {
     "id": "com.gonglei.ggframework.ggclient.flow",
     "assembly": "GGFramework.GGClient.Flow",
     "namespaces": [
@@ -50,6 +70,17 @@
     "forwardedNamespaces": [],
     "file": "GGFramework.GGClient.Flow.txt",
     "signatures": 17
+  },
+  {
+    "id": "com.gonglei.ggframework.ggclient.memory",
+    "assembly": "GGFramework.GGClient.Memory",
+    "namespaces": [
+      "GGFramework.GGClient.Memory",
+      "GGFramework.MemoryIntegration"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGClient.Memory.txt",
+    "signatures": 64
   },
   {
     "id": "com.gonglei.ggframework.ggclient.recovery",
@@ -92,6 +123,16 @@
     "signatures": 9
   },
   {
+    "id": "com.gonglei.ggframework.ggdata.memory",
+    "assembly": "GGFramework.GGData.Memory",
+    "namespaces": [
+      "GGFramework.MemoryIntegration"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGData.Memory.txt",
+    "signatures": 2
+  },
+  {
     "id": "com.gonglei.ggframework.gghotupdate",
     "assembly": "GGFramework.GGHotUpdate",
     "namespaces": [
@@ -130,6 +171,16 @@
     "forwardedNamespaces": [],
     "file": "GGFramework.GGNetwork.HttpDns.txt",
     "signatures": 20
+  },
+  {
+    "id": "com.gonglei.ggframework.ggnetwork.memory",
+    "assembly": "GGFramework.GGNetwork.Memory",
+    "namespaces": [
+      "GGFramework.MemoryIntegration"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGNetwork.Memory.txt",
+    "signatures": 2
   },
   {
     "id": "com.gonglei.ggframework.ggnetwork.outbox",
@@ -173,6 +224,16 @@
     "signatures": 31
   },
   {
+    "id": "com.gonglei.ggframework.ggrendering.memory",
+    "assembly": "GGFramework.GGRendering.Memory",
+    "namespaces": [
+      "GGFramework.MemoryIntegration"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGRendering.Memory.txt",
+    "signatures": 4
+  },
+  {
     "id": "com.gonglei.ggframework.ggresource.groups",
     "assembly": "GGFramework.GGResource.Groups",
     "namespaces": [
@@ -193,6 +254,16 @@
     "signatures": 34
   },
   {
+    "id": "com.gonglei.ggframework.ggresource.memory",
+    "assembly": "GGFramework.GGResource.Memory",
+    "namespaces": [
+      "GGFramework.MemoryIntegration"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGResource.Memory.txt",
+    "signatures": 4
+  },
+  {
     "id": "com.gonglei.ggframework.ggresource.nativebundles",
     "assembly": "GGFramework.GGResource.NativeBundles",
     "namespaces": [
@@ -211,6 +282,16 @@
     "forwardedNamespaces": [],
     "file": "GGFramework.GGResource.Versioning.txt",
     "signatures": 21
+  },
+  {
+    "id": "com.gonglei.ggframework.ggui.memory",
+    "assembly": "GGFramework.GGUI.Memory",
+    "namespaces": [
+      "GGFramework.MemoryIntegration"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGUI.Memory.txt",
+    "signatures": 3
   },
   {
     "id": "com.gonglei.ggframework.ggui.ugui",
@@ -256,6 +337,16 @@
     ],
     "file": "GGFramework.GGUser.Channels.txt",
     "signatures": 55
+  },
+  {
+    "id": "com.gonglei.ggframework.gguser.memory",
+    "assembly": "GGFramework.GGUser.Memory",
+    "namespaces": [
+      "GGFramework.MemoryIntegration"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGUser.Memory.txt",
+    "signatures": 2
   },
   {
     "id": "com.gonglei.ggframework.gguser.session",

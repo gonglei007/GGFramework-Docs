@@ -61,6 +61,33 @@
       }
     },
     {
+      "id": "com.gonglei.ggframework.core.memory",
+      "label": "GGFramework Core Memory",
+      "repo": "Core",
+      "revision": "fa737f09437c75e089fa604e226c14bdf3534ad1",
+      "tag": "",
+      "version": "0.1.0",
+      "unity": "6000.3",
+      "dependencies": {
+        "com.gonglei.ggframework.core": "0.4.0-preview.3"
+      },
+      "manifest": "https://github.com/gonglei007/GGFramework-Core/blob/fa737f09437c75e089fa604e226c14bdf3534ad1/Memory~/package.json",
+      "tree": "ec4eea26f5d8abaeebcbf8daec1bb6870f546463",
+      "assemblies": [
+        {
+          "name": "GGFramework.Core.Memory",
+          "references": [
+            "GGFramework.Core.Runtime"
+          ],
+          "source": "https://github.com/gonglei007/GGFramework-Core/blob/fa737f09437c75e089fa604e226c14bdf3534ad1/Memory~/GGFramework.Core.Memory.asmdef"
+        }
+      ],
+      "api": {
+        "name": "MemoryAccount",
+        "source": "https://github.com/gonglei007/GGFramework-Core/blob/fa737f09437c75e089fa604e226c14bdf3534ad1/Memory~/MemoryAccount.cs"
+      }
+    },
+    {
       "id": "com.gonglei.ggframework.ggresource.groups",
       "label": "GGResource Groups",
       "repo": "GGResource",
@@ -242,6 +269,37 @@
       }
     },
     {
+      "id": "com.gonglei.ggframework.ggresource.memory",
+      "label": "GGFramework GGResource Memory",
+      "repo": "GGResource",
+      "revision": "b00a9b23b1ec26d20f4329c55bef1096550cd746",
+      "tag": "",
+      "version": "0.1.0",
+      "unity": "6000.3",
+      "dependencies": {
+        "com.gonglei.ggframework.core": "0.4.0-preview.3",
+        "com.gonglei.ggframework.ggresource.groups": "0.1.0-preview.5",
+        "com.gonglei.ggframework.core.memory": "0.1.0"
+      },
+      "manifest": "https://github.com/gonglei007/GGFramework-GGResource/blob/b00a9b23b1ec26d20f4329c55bef1096550cd746/Memory~/package.json",
+      "tree": "16dda27374bbf0b5619e27cb2eeb1062446fe317",
+      "assemblies": [
+        {
+          "name": "GGFramework.GGResource.Memory",
+          "references": [
+            "GGFramework.GGResource.Groups",
+            "GGFramework.Core.Memory",
+            "GGFramework.Core.Runtime"
+          ],
+          "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/b00a9b23b1ec26d20f4329c55bef1096550cd746/Memory~/GGFramework.GGResource.Memory.asmdef"
+        }
+      ],
+      "api": {
+        "name": "GGResourceMemory",
+        "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/b00a9b23b1ec26d20f4329c55bef1096550cd746/Memory~/GGResourceMemory.cs"
+      }
+    },
+    {
       "id": "com.gonglei.ggframework.ggnetwork.outbox",
       "label": "GGNetwork Outbox",
       "repo": "GGNetwork",
@@ -337,6 +395,35 @@
       }
     },
     {
+      "id": "com.gonglei.ggframework.ggnetwork.memory",
+      "label": "GGFramework GGNetwork Memory",
+      "repo": "GGNetwork",
+      "revision": "e4a2f70a7f7a065fd19ccfc19de23618304996a7",
+      "tag": "",
+      "version": "0.1.0",
+      "unity": "6000.3",
+      "dependencies": {
+        "com.gonglei.ggframework.ggnetwork.transport": "0.1.0-preview.6",
+        "com.gonglei.ggframework.core.memory": "0.1.0"
+      },
+      "manifest": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e4a2f70a7f7a065fd19ccfc19de23618304996a7/Memory~/package.json",
+      "tree": "b271e25d1d04e4de4df0c88c5f0154865e901f60",
+      "assemblies": [
+        {
+          "name": "GGFramework.GGNetwork.Memory",
+          "references": [
+            "GGFramework.GGNetwork.Runtime",
+            "GGFramework.Core.Memory"
+          ],
+          "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e4a2f70a7f7a065fd19ccfc19de23618304996a7/Memory~/GGFramework.GGNetwork.Memory.asmdef"
+        }
+      ],
+      "api": {
+        "name": "GGNetworkMemory",
+        "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e4a2f70a7f7a065fd19ccfc19de23618304996a7/Memory~/GGNetworkMemory.cs"
+      }
+    },
+    {
       "id": "com.gonglei.ggframework.ggui.ugui",
       "label": "GGFramework GGUI UGUI",
       "repo": "GGUI",
@@ -362,6 +449,35 @@
       "api": {
         "name": "UIHost · Initialize",
         "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/12fa7c74c398ea730664c0c75cd1fbb10953b403/UGUI/Runtime/Hosting/UIHost.cs"
+      }
+    },
+    {
+      "id": "com.gonglei.ggframework.ggui.memory",
+      "label": "GGFramework GGUI Memory",
+      "repo": "GGUI",
+      "revision": "13ba62eed62f0a329d0710359bbde88a684f1c92",
+      "tag": "",
+      "version": "0.1.0",
+      "unity": "6000.3",
+      "dependencies": {
+        "com.gonglei.ggframework.ggui.ugui": "0.1.0-preview.6",
+        "com.gonglei.ggframework.core.memory": "0.1.0"
+      },
+      "manifest": "https://github.com/gonglei007/GGFramework-GGUI/blob/13ba62eed62f0a329d0710359bbde88a684f1c92/Memory~/package.json",
+      "tree": "77dffb05f279c095fdb7e6447a9efb032fc7b8df",
+      "assemblies": [
+        {
+          "name": "GGFramework.GGUI.Memory",
+          "references": [
+            "GGFramework.GGUI.Runtime",
+            "GGFramework.Core.Memory"
+          ],
+          "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/13ba62eed62f0a329d0710359bbde88a684f1c92/Memory~/GGFramework.GGUI.Memory.asmdef"
+        }
+      ],
+      "api": {
+        "name": "GGUIMemory",
+        "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/13ba62eed62f0a329d0710359bbde88a684f1c92/Memory~/GGUIMemory.cs"
       }
     },
     {
@@ -497,6 +613,35 @@
       }
     },
     {
+      "id": "com.gonglei.ggframework.gguser.memory",
+      "label": "GGFramework GGUser Memory",
+      "repo": "GGUser",
+      "revision": "df36c96eef27a19f9b65307e5454dc2328b295ac",
+      "tag": "",
+      "version": "0.1.0",
+      "unity": "6000.3",
+      "dependencies": {
+        "com.gonglei.ggframework.gguser.channels": "0.1.0-preview.2",
+        "com.gonglei.ggframework.core.memory": "0.1.0"
+      },
+      "manifest": "https://github.com/gonglei007/GGFramework-GGUser/blob/df36c96eef27a19f9b65307e5454dc2328b295ac/Memory~/package.json",
+      "tree": "0e95e55c0f85d2361c70322a4519d9596a336c16",
+      "assemblies": [
+        {
+          "name": "GGFramework.GGUser.Memory",
+          "references": [
+            "GGFramework.GGUser.Channels",
+            "GGFramework.Core.Memory"
+          ],
+          "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/df36c96eef27a19f9b65307e5454dc2328b295ac/Memory~/GGFramework.GGUser.Memory.asmdef"
+        }
+      ],
+      "api": {
+        "name": "GGUserMemory",
+        "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/df36c96eef27a19f9b65307e5454dc2328b295ac/Memory~/GGUserMemory.cs"
+      }
+    },
+    {
       "id": "com.gonglei.ggframework.ggrendering.effects",
       "label": "GGRendering Effects",
       "repo": "GGRendering",
@@ -522,6 +667,35 @@
       "api": {
         "name": "EffectPlayer",
         "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/8ff4633987af61246d7bf88c4bab05da9c8b25a3/Effects/Runtime/EffectPlayer.cs"
+      }
+    },
+    {
+      "id": "com.gonglei.ggframework.ggrendering.memory",
+      "label": "GGFramework GGRendering Memory",
+      "repo": "GGRendering",
+      "revision": "e7ce56639ffcefc2475e2651e9c94f67e28d6168",
+      "tag": "",
+      "version": "0.1.0",
+      "unity": "6000.3",
+      "dependencies": {
+        "com.gonglei.ggframework.ggrendering.effects": "0.1.0-preview.2",
+        "com.gonglei.ggframework.core.memory": "0.1.0"
+      },
+      "manifest": "https://github.com/gonglei007/GGFramework-GGRendering/blob/e7ce56639ffcefc2475e2651e9c94f67e28d6168/Memory~/package.json",
+      "tree": "bfaa7b005a7e75e9d5474cc7ae4d5121a082a074",
+      "assemblies": [
+        {
+          "name": "GGFramework.GGRendering.Memory",
+          "references": [
+            "GGFramework.GGRendering.Effects",
+            "GGFramework.Core.Memory"
+          ],
+          "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/e7ce56639ffcefc2475e2651e9c94f67e28d6168/Memory~/GGFramework.GGRendering.Memory.asmdef"
+        }
+      ],
+      "api": {
+        "name": "GGRenderingMemory",
+        "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/e7ce56639ffcefc2475e2651e9c94f67e28d6168/Memory~/GGRenderingMemory.cs"
       }
     },
     {
@@ -629,6 +803,35 @@
       }
     },
     {
+      "id": "com.gonglei.ggframework.ggclient.memory",
+      "label": "GGFramework GGClient Memory",
+      "repo": "GGClient",
+      "revision": "29c2718105908d32aba4f76bc44b628d36def17d",
+      "tag": "",
+      "version": "0.1.0",
+      "unity": "6000.3",
+      "dependencies": {
+        "com.gonglei.ggframework.ggclient.runtime": "0.1.3",
+        "com.gonglei.ggframework.core.memory": "0.1.0"
+      },
+      "manifest": "https://github.com/gonglei007/GGFramework-GGClient/blob/29c2718105908d32aba4f76bc44b628d36def17d/Memory~/package.json",
+      "tree": "c04b4dbace9136c9858947c672f0e3c6008ae26e",
+      "assemblies": [
+        {
+          "name": "GGFramework.GGClient.Memory",
+          "references": [
+            "GGFramework.GGClient.Runtime",
+            "GGFramework.Core.Memory"
+          ],
+          "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/29c2718105908d32aba4f76bc44b628d36def17d/Memory~/GGFramework.GGClient.Memory.asmdef"
+        }
+      ],
+      "api": {
+        "name": "ClientMemoryMonitor",
+        "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/29c2718105908d32aba4f76bc44b628d36def17d/Memory~/ClientMemoryMonitor.cs"
+      }
+    },
+    {
       "id": "com.gonglei.ggframework.core.audio",
       "label": "GGFramework Core Audio Channels",
       "repo": "GGAudio",
@@ -650,6 +853,35 @@
       "api": {
         "name": "AudioChannels",
         "source": "https://github.com/gonglei007/GGFramework-GGAudio/blob/b9d35f696c182fa3a6f1f41c163b35527d47e766/Runtime/AudioChannels.cs"
+      }
+    },
+    {
+      "id": "com.gonglei.ggframework.ggaudio.memory",
+      "label": "GGFramework GGAudio Memory",
+      "repo": "GGAudio",
+      "revision": "763333c85974802b1fe392b887f7169ba0e19021",
+      "tag": "",
+      "version": "0.1.0",
+      "unity": "6000.3",
+      "dependencies": {
+        "com.gonglei.ggframework.core.audio": "0.1.0-preview.2",
+        "com.gonglei.ggframework.core.memory": "0.1.0"
+      },
+      "manifest": "https://github.com/gonglei007/GGFramework-GGAudio/blob/763333c85974802b1fe392b887f7169ba0e19021/Memory~/package.json",
+      "tree": "1c3792adfe7c7e908dad924e138da8b8a4065160",
+      "assemblies": [
+        {
+          "name": "GGFramework.GGAudio.Memory",
+          "references": [
+            "GGFramework.Core.Audio.Runtime",
+            "GGFramework.Core.Memory"
+          ],
+          "source": "https://github.com/gonglei007/GGFramework-GGAudio/blob/763333c85974802b1fe392b887f7169ba0e19021/Memory~/GGFramework.GGAudio.Memory.asmdef"
+        }
+      ],
+      "api": {
+        "name": "GGAudioMemory",
+        "source": "https://github.com/gonglei007/GGFramework-GGAudio/blob/763333c85974802b1fe392b887f7169ba0e19021/Memory~/GGAudioMemory.cs"
       }
     },
     {
@@ -723,6 +955,35 @@
       "api": {
         "name": "SecureDirectory",
         "source": "https://github.com/gonglei007/GGFramework-GGData/blob/594e914e028749bb8a80cf11234a88ebeee1644b/SecureStorage/Runtime/SecureDirectory.cs"
+      }
+    },
+    {
+      "id": "com.gonglei.ggframework.ggdata.memory",
+      "label": "GGFramework GGData Memory",
+      "repo": "GGData",
+      "revision": "0a87d7cbbba2acb921d3d82e4897df59b046b032",
+      "tag": "",
+      "version": "0.1.0",
+      "unity": "6000.3",
+      "dependencies": {
+        "com.gonglei.ggframework.ggdata.config": "0.1.0-preview.1",
+        "com.gonglei.ggframework.core.memory": "0.1.0"
+      },
+      "manifest": "https://github.com/gonglei007/GGFramework-GGData/blob/0a87d7cbbba2acb921d3d82e4897df59b046b032/Memory~/package.json",
+      "tree": "99981ab6dc4aca8ea2e2a56f590ddc1e40d11041",
+      "assemblies": [
+        {
+          "name": "GGFramework.GGData.Memory",
+          "references": [
+            "GGFramework.GGData.Config.Runtime",
+            "GGFramework.Core.Memory"
+          ],
+          "source": "https://github.com/gonglei007/GGFramework-GGData/blob/0a87d7cbbba2acb921d3d82e4897df59b046b032/Memory~/GGFramework.GGData.Memory.asmdef"
+        }
+      ],
+      "api": {
+        "name": "GGDataMemory",
+        "source": "https://github.com/gonglei007/GGFramework-GGData/blob/0a87d7cbbba2acb921d3d82e4897df59b046b032/Memory~/GGDataMemory.cs"
       }
     }
   ],
@@ -1022,6 +1283,20 @@
   ],
   "relations": [
     {
+      "from": "com.gonglei.ggframework.core.memory",
+      "to": "com.gonglei.ggframework.core",
+      "kind": "package",
+      "declaration": "0.4.0-preview.3",
+      "source": "https://github.com/gonglei007/GGFramework-Core/blob/fa737f09437c75e089fa604e226c14bdf3534ad1/Memory~/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.core.memory",
+      "to": "com.gonglei.ggframework.core",
+      "kind": "assembly",
+      "declaration": "GGFramework.Core.Runtime",
+      "source": "https://github.com/gonglei007/GGFramework-Core/blob/fa737f09437c75e089fa604e226c14bdf3534ad1/Memory~/GGFramework.Core.Memory.asmdef"
+    },
+    {
       "from": "com.gonglei.ggframework.ggresource.loading",
       "to": "com.gonglei.ggframework.core",
       "kind": "package",
@@ -1155,6 +1430,48 @@
       "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/fe774dcd30c834811e5b369133f3331c419489f3/HotUpdate/Runtime/GGFramework.GGHotUpdate.asmdef"
     },
     {
+      "from": "com.gonglei.ggframework.ggresource.memory",
+      "to": "com.gonglei.ggframework.core",
+      "kind": "package",
+      "declaration": "0.4.0-preview.3",
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/b00a9b23b1ec26d20f4329c55bef1096550cd746/Memory~/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggresource.memory",
+      "to": "com.gonglei.ggframework.ggresource.groups",
+      "kind": "package",
+      "declaration": "0.1.0-preview.5",
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/b00a9b23b1ec26d20f4329c55bef1096550cd746/Memory~/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggresource.memory",
+      "to": "com.gonglei.ggframework.core.memory",
+      "kind": "package",
+      "declaration": "0.1.0",
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/b00a9b23b1ec26d20f4329c55bef1096550cd746/Memory~/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggresource.memory",
+      "to": "com.gonglei.ggframework.ggresource.groups",
+      "kind": "assembly",
+      "declaration": "GGFramework.GGResource.Groups",
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/b00a9b23b1ec26d20f4329c55bef1096550cd746/Memory~/GGFramework.GGResource.Memory.asmdef"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggresource.memory",
+      "to": "com.gonglei.ggframework.core.memory",
+      "kind": "assembly",
+      "declaration": "GGFramework.Core.Memory",
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/b00a9b23b1ec26d20f4329c55bef1096550cd746/Memory~/GGFramework.GGResource.Memory.asmdef"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggresource.memory",
+      "to": "com.gonglei.ggframework.core",
+      "kind": "assembly",
+      "declaration": "GGFramework.Core.Runtime",
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/b00a9b23b1ec26d20f4329c55bef1096550cd746/Memory~/GGFramework.GGResource.Memory.asmdef"
+    },
+    {
       "from": "com.gonglei.ggframework.ggnetwork.transport",
       "to": "com.unity.modules.unitywebrequest",
       "kind": "package",
@@ -1183,6 +1500,34 @@
       "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/ed9f389e242d3e37dd4d2ecb4e4f65d6dc7d622d/HttpDNS/Runtime/GGFramework.GGNetwork.HttpDns.asmdef"
     },
     {
+      "from": "com.gonglei.ggframework.ggnetwork.memory",
+      "to": "com.gonglei.ggframework.ggnetwork.transport",
+      "kind": "package",
+      "declaration": "0.1.0-preview.6",
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e4a2f70a7f7a065fd19ccfc19de23618304996a7/Memory~/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggnetwork.memory",
+      "to": "com.gonglei.ggframework.core.memory",
+      "kind": "package",
+      "declaration": "0.1.0",
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e4a2f70a7f7a065fd19ccfc19de23618304996a7/Memory~/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggnetwork.memory",
+      "to": "com.gonglei.ggframework.ggnetwork.transport",
+      "kind": "assembly",
+      "declaration": "GGFramework.GGNetwork.Runtime",
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e4a2f70a7f7a065fd19ccfc19de23618304996a7/Memory~/GGFramework.GGNetwork.Memory.asmdef"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggnetwork.memory",
+      "to": "com.gonglei.ggframework.core.memory",
+      "kind": "assembly",
+      "declaration": "GGFramework.Core.Memory",
+      "source": "https://github.com/gonglei007/GGFramework-GGNetwork/blob/e4a2f70a7f7a065fd19ccfc19de23618304996a7/Memory~/GGFramework.GGNetwork.Memory.asmdef"
+    },
+    {
       "from": "com.gonglei.ggframework.ggui.ugui",
       "to": "com.unity.ugui",
       "kind": "package",
@@ -1209,6 +1554,34 @@
       "kind": "assembly",
       "declaration": "Unity.TextMeshPro",
       "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/12fa7c74c398ea730664c0c75cd1fbb10953b403/UGUI/Runtime/GGFramework.GGUI.Runtime.asmdef"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggui.memory",
+      "to": "com.gonglei.ggframework.ggui.ugui",
+      "kind": "package",
+      "declaration": "0.1.0-preview.6",
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/13ba62eed62f0a329d0710359bbde88a684f1c92/Memory~/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggui.memory",
+      "to": "com.gonglei.ggframework.core.memory",
+      "kind": "package",
+      "declaration": "0.1.0",
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/13ba62eed62f0a329d0710359bbde88a684f1c92/Memory~/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggui.memory",
+      "to": "com.gonglei.ggframework.ggui.ugui",
+      "kind": "assembly",
+      "declaration": "GGFramework.GGUI.Runtime",
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/13ba62eed62f0a329d0710359bbde88a684f1c92/Memory~/GGFramework.GGUI.Memory.asmdef"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggui.memory",
+      "to": "com.gonglei.ggframework.core.memory",
+      "kind": "assembly",
+      "declaration": "GGFramework.Core.Memory",
+      "source": "https://github.com/gonglei007/GGFramework-GGUI/blob/13ba62eed62f0a329d0710359bbde88a684f1c92/Memory~/GGFramework.GGUI.Memory.asmdef"
     },
     {
       "from": "com.gonglei.ggframework.gguser.auth.ggnetwork",
@@ -1302,6 +1675,34 @@
       "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/11f54c9868ec22b79da4397eb2da60d5f55f695b/Startup/Runtime/GGFramework.GGUser.Startup.asmdef"
     },
     {
+      "from": "com.gonglei.ggframework.gguser.memory",
+      "to": "com.gonglei.ggframework.gguser.channels",
+      "kind": "package",
+      "declaration": "0.1.0-preview.2",
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/df36c96eef27a19f9b65307e5454dc2328b295ac/Memory~/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.gguser.memory",
+      "to": "com.gonglei.ggframework.core.memory",
+      "kind": "package",
+      "declaration": "0.1.0",
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/df36c96eef27a19f9b65307e5454dc2328b295ac/Memory~/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.gguser.memory",
+      "to": "com.gonglei.ggframework.gguser.channels",
+      "kind": "assembly",
+      "declaration": "GGFramework.GGUser.Channels",
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/df36c96eef27a19f9b65307e5454dc2328b295ac/Memory~/GGFramework.GGUser.Memory.asmdef"
+    },
+    {
+      "from": "com.gonglei.ggframework.gguser.memory",
+      "to": "com.gonglei.ggframework.core.memory",
+      "kind": "assembly",
+      "declaration": "GGFramework.Core.Memory",
+      "source": "https://github.com/gonglei007/GGFramework-GGUser/blob/df36c96eef27a19f9b65307e5454dc2328b295ac/Memory~/GGFramework.GGUser.Memory.asmdef"
+    },
+    {
       "from": "com.gonglei.ggframework.ggrendering.effects",
       "to": "com.gonglei.ggframework.core",
       "kind": "package",
@@ -1328,6 +1729,34 @@
       "kind": "assembly",
       "declaration": "GGFramework.Core.Runtime",
       "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/8ff4633987af61246d7bf88c4bab05da9c8b25a3/Effects/Runtime/GGFramework.GGRendering.Effects.asmdef"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggrendering.memory",
+      "to": "com.gonglei.ggframework.ggrendering.effects",
+      "kind": "package",
+      "declaration": "0.1.0-preview.2",
+      "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/e7ce56639ffcefc2475e2651e9c94f67e28d6168/Memory~/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggrendering.memory",
+      "to": "com.gonglei.ggframework.core.memory",
+      "kind": "package",
+      "declaration": "0.1.0",
+      "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/e7ce56639ffcefc2475e2651e9c94f67e28d6168/Memory~/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggrendering.memory",
+      "to": "com.gonglei.ggframework.ggrendering.effects",
+      "kind": "assembly",
+      "declaration": "GGFramework.GGRendering.Effects",
+      "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/e7ce56639ffcefc2475e2651e9c94f67e28d6168/Memory~/GGFramework.GGRendering.Memory.asmdef"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggrendering.memory",
+      "to": "com.gonglei.ggframework.core.memory",
+      "kind": "assembly",
+      "declaration": "GGFramework.Core.Memory",
+      "source": "https://github.com/gonglei007/GGFramework-GGRendering/blob/e7ce56639ffcefc2475e2651e9c94f67e28d6168/Memory~/GGFramework.GGRendering.Memory.asmdef"
     },
     {
       "from": "com.gonglei.ggframework.ggclient.flow",
@@ -1386,11 +1815,67 @@
       "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/284b9b17d03226c0cd9bedf2b5a51b06eb379ca0/ClientStartup/Runtime/GGFramework.GGClient.Startup.asmdef"
     },
     {
+      "from": "com.gonglei.ggframework.ggclient.memory",
+      "to": "com.gonglei.ggframework.ggclient.runtime",
+      "kind": "package",
+      "declaration": "0.1.3",
+      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/29c2718105908d32aba4f76bc44b628d36def17d/Memory~/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggclient.memory",
+      "to": "com.gonglei.ggframework.core.memory",
+      "kind": "package",
+      "declaration": "0.1.0",
+      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/29c2718105908d32aba4f76bc44b628d36def17d/Memory~/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggclient.memory",
+      "to": "com.gonglei.ggframework.ggclient.runtime",
+      "kind": "assembly",
+      "declaration": "GGFramework.GGClient.Runtime",
+      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/29c2718105908d32aba4f76bc44b628d36def17d/Memory~/GGFramework.GGClient.Memory.asmdef"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggclient.memory",
+      "to": "com.gonglei.ggframework.core.memory",
+      "kind": "assembly",
+      "declaration": "GGFramework.Core.Memory",
+      "source": "https://github.com/gonglei007/GGFramework-GGClient/blob/29c2718105908d32aba4f76bc44b628d36def17d/Memory~/GGFramework.GGClient.Memory.asmdef"
+    },
+    {
       "from": "com.gonglei.ggframework.core.audio",
       "to": "com.unity.modules.audio",
       "kind": "package",
       "declaration": "1.0.0",
       "source": "https://github.com/gonglei007/GGFramework-GGAudio/blob/b9d35f696c182fa3a6f1f41c163b35527d47e766/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggaudio.memory",
+      "to": "com.gonglei.ggframework.core.audio",
+      "kind": "package",
+      "declaration": "0.1.0-preview.2",
+      "source": "https://github.com/gonglei007/GGFramework-GGAudio/blob/763333c85974802b1fe392b887f7169ba0e19021/Memory~/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggaudio.memory",
+      "to": "com.gonglei.ggframework.core.memory",
+      "kind": "package",
+      "declaration": "0.1.0",
+      "source": "https://github.com/gonglei007/GGFramework-GGAudio/blob/763333c85974802b1fe392b887f7169ba0e19021/Memory~/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggaudio.memory",
+      "to": "com.gonglei.ggframework.core.audio",
+      "kind": "assembly",
+      "declaration": "GGFramework.Core.Audio.Runtime",
+      "source": "https://github.com/gonglei007/GGFramework-GGAudio/blob/763333c85974802b1fe392b887f7169ba0e19021/Memory~/GGFramework.GGAudio.Memory.asmdef"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggaudio.memory",
+      "to": "com.gonglei.ggframework.core.memory",
+      "kind": "assembly",
+      "declaration": "GGFramework.Core.Memory",
+      "source": "https://github.com/gonglei007/GGFramework-GGAudio/blob/763333c85974802b1fe392b887f7169ba0e19021/Memory~/GGFramework.GGAudio.Memory.asmdef"
     },
     {
       "from": "com.gonglei.ggframework.ggdata.config",
@@ -1419,6 +1904,34 @@
       "kind": "assembly",
       "declaration": "GGFramework.Core.Persistence.Runtime",
       "source": "https://github.com/gonglei007/GGFramework-GGData/blob/594e914e028749bb8a80cf11234a88ebeee1644b/SecureStorage/Runtime/GGFramework.Core.SecureStorage.Runtime.asmdef"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggdata.memory",
+      "to": "com.gonglei.ggframework.ggdata.config",
+      "kind": "package",
+      "declaration": "0.1.0-preview.1",
+      "source": "https://github.com/gonglei007/GGFramework-GGData/blob/0a87d7cbbba2acb921d3d82e4897df59b046b032/Memory~/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggdata.memory",
+      "to": "com.gonglei.ggframework.core.memory",
+      "kind": "package",
+      "declaration": "0.1.0",
+      "source": "https://github.com/gonglei007/GGFramework-GGData/blob/0a87d7cbbba2acb921d3d82e4897df59b046b032/Memory~/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggdata.memory",
+      "to": "com.gonglei.ggframework.ggdata.config",
+      "kind": "assembly",
+      "declaration": "GGFramework.GGData.Config.Runtime",
+      "source": "https://github.com/gonglei007/GGFramework-GGData/blob/0a87d7cbbba2acb921d3d82e4897df59b046b032/Memory~/GGFramework.GGData.Memory.asmdef"
+    },
+    {
+      "from": "com.gonglei.ggframework.ggdata.memory",
+      "to": "com.gonglei.ggframework.core.memory",
+      "kind": "assembly",
+      "declaration": "GGFramework.Core.Memory",
+      "source": "https://github.com/gonglei007/GGFramework-GGData/blob/0a87d7cbbba2acb921d3d82e4897df59b046b032/Memory~/GGFramework.GGData.Memory.asmdef"
     },
     {
       "from": "host:GGResource",

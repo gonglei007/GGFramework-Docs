@@ -1,0 +1,2 @@
+public static GGFramework.Core.Memory.MemoryAccount GGFramework.MemoryIntegration.GGDataMemory.Config<T>(long budget, System.Func<GGFramework.GGData.Config.ConfigSnapshot<T>> current, System.Func<T, long> rowBytes, System.Func<bool> idle, System.Action release) where T : class
+public static class GGFramework.MemoryIntegration.GGDataMemory

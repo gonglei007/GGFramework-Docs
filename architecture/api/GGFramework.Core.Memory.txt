@@ -1,0 +1,42 @@
+GGFramework.Core.Memory.MemoryBasis.Declared = 1
+GGFramework.Core.Memory.MemoryBasis.Estimated = 0
+GGFramework.Core.Memory.MemoryBasis.GraphicsFormat = 5
+GGFramework.Core.Memory.MemoryBasis.Mixed = 3
+GGFramework.Core.Memory.MemoryBasis.Payload = 4
+GGFramework.Core.Memory.MemoryBasis.UnityObject = 2
+GGFramework.Core.Memory.MemoryPressure.Critical = 3
+GGFramework.Core.Memory.MemoryPressure.Normal = 0
+GGFramework.Core.Memory.MemoryPressure.OverBudget = 2
+GGFramework.Core.Memory.MemoryPressure.Warning = 1
+public GGFramework.Core.Memory.MemoryAccount.MemoryAccount(string name, long budget, System.Func<GGFramework.Core.Memory.MemoryUsage> read, System.Action<long> trim = null, GGFramework.Core.Memory.MemoryBasis basis = GGFramework.Core.Memory.MemoryBasis.Estimated)
+public GGFramework.Core.Memory.MemoryBasis GGFramework.Core.Memory.MemoryAccount.Basis { get; }
+public GGFramework.Core.Memory.MemoryPressure GGFramework.Core.Memory.MemoryAccount.Pressure { get; }
+public GGFramework.Core.Memory.MemoryUsage GGFramework.Core.Memory.MemoryAccount.Usage { get; }
+public GGFramework.Core.Memory.MemoryUsage.MemoryUsage()
+public GGFramework.Core.Memory.MemoryUsage.MemoryUsage(long pinned, long reclaimable = 0)
+public GGFramework.Core.Memory.NativeMemoryProbe.NativeMemoryProbe()
+public enum GGFramework.Core.Memory.MemoryBasis
+public enum GGFramework.Core.Memory.MemoryPressure
+public int GGFramework.Core.Memory.MemoryAccount.TrimCount { get; }
+public long GGFramework.Core.Memory.MemoryAccount.BudgetBytes { get; }
+public long GGFramework.Core.Memory.MemoryAccount.PeakBytes { get; }
+public long GGFramework.Core.Memory.MemoryAccount.ReleasedBytes { get; }
+public long GGFramework.Core.Memory.MemoryUsage.UsedBytes { get; }
+public long GGFramework.Core.Memory.NativeMemoryProbe.Tree(Transform root)
+public readonly long GGFramework.Core.Memory.MemoryUsage.PinnedBytes
+public readonly long GGFramework.Core.Memory.MemoryUsage.ReclaimableBytes
+public readonly readonly struct GGFramework.Core.Memory.MemoryUsage
+public sealed class GGFramework.Core.Memory.MemoryAccount
+public sealed class GGFramework.Core.Memory.NativeMemoryProbe
+public static GGFramework.Core.Memory.MemoryAccount GGFramework.Core.Memory.MemoryAccount.Cache<K, V>(string name, long budget, System.Func<GGFramework.Core.BudgetedResourceCache<K, V>> get)
+public static GGFramework.Core.Memory.MemoryAccount GGFramework.Core.Memory.MemoryAccount.Owned(string name, long budget, System.Func<long> fixedBytes, System.Func<long> scopeBytes, System.Func<bool> idle, System.Action release, GGFramework.Core.Memory.MemoryBasis basis = GGFramework.Core.Memory.MemoryBasis.Estimated)
+public static class GGFramework.Core.Memory.TextureFootprint
+public static long GGFramework.Core.Memory.MemoryUsage.Text(string value)
+public static long GGFramework.Core.Memory.NativeMemoryProbe.Bytes(UnityEngine.Object value)
+public static long GGFramework.Core.Memory.TextureFootprint.Bytes(RenderTexture target)
+public static long GGFramework.Core.Memory.TextureFootprint.Bytes(Texture2D texture)
+public string GGFramework.Core.Memory.MemoryAccount.Error { get; }
+public string GGFramework.Core.Memory.MemoryAccount.Name { get; }
+public void GGFramework.Core.Memory.MemoryAccount.ReduceTo(long target)
+public void GGFramework.Core.Memory.MemoryAccount.Sample()
+public void GGFramework.Core.Memory.MemoryAccount.SetBudget(long bytes)

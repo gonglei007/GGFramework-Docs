@@ -39,6 +39,10 @@
 
 ## 导出包与检查方法
 
+九个内存包由各模块的 `Memory~/` 目录维护。Demo 通过 `tools/Sync-Memory.ps1` 复制到 `unity_project/Packages/<包 ID>/`。修改时先在维护仓提交，再同步 Demo，最后在 [框架源表](framework-sources.json) 更新相应的独立包提交并重新生成清单、API 和依赖快照。
+
+固定版本检查将每个维护仓的内存包提交与 Demo 快照配对。默认分支检查使用两边各自的最新提交。两种检查都要求完整目录的 Git 树相同，覆盖 C#、原生插件、程序集定义、清单、元数据与文件模式。验证通过后只将该目录下的内嵌副本归到对应维护源。维护源仍参与全局重复检测，其他目录中的新增副本仍会报错。
+
 固定版本检查使用 [框架源表](framework-sources.json) 和 [Demo 锁来源](demo-dependencies.json)。对分发提交与维护提交不同的包，本轮另读 67 个标签源码文件。每个已导出的文件须能定位到内容一致的维护源。GGUI 的 `UGUI/Runtime` 对照完整工程的 `Scripts/GGUI`，GGNetwork 的 `Transport/Runtime` 和 `HttpDNS/Runtime` 分别对照 `HTTP` 和 `HTTPDNS/Runtime`。其他导出按原路径比对。导出文件不计入宿主兼容副本。
 
 在 Docs 根目录使用 Node.js 22 和 Git，父目录下准备各个 `GGFramework-*` 仓库及指定提交。无需导入 Unity 或检出工作树。

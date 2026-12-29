@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { memoryPackages, memoryManifest } from './memory-packages.mjs';
 
 const sources = JSON.parse(readFileSync(new URL('../architecture/framework-sources.json', import.meta.url), 'utf8'));
 const args = process.argv.slice(2);
@@ -66,7 +67,13 @@ for (const { repo, sha, exports = [], host, asm, testHost } of sources) {
     const folder = entry.sourceFolder ?? base + (entry.assemblyFolder ?? 'Runtime') + '/';
     const assemblyFiles = entry.assemblyPath ? [entry.assemblyPath] :
       (entry.sha === sha ? files : tree(entry.sha)).filter(path => path.startsWith(folder) && path.endsWith('.asmdef'));
-    const api = entryPoints[manifest.name.slice(family.length)];
+    const memory = memoryPackages.get(manifest.name);
+    if (entry.path === memoryManifest || memory) {
+      if (memory?.repo !== repo || entry.path !== memoryManifest || folder !== 'Memory~/' ||
+          assemblyFiles.length !== 1 || readAsm(entry.sha, assemblyFiles[0]).name !== 'GGFramework.' + repo + '.Memory')
+        throw new Error('Unexpected memory package layout in ' + repo);
+    }
+    const api = memory?.api ?? entryPoints[manifest.name.slice(family.length)];
     const declaration = `(class|struct|interface|enum) ${api}([[:space:]<:{]|$)|[[:space:]]public .* ${api}\\(`;
     const apiPath = api && git('grep', '-l', '-E', '-e', declaration, entry.sha, '--', folder)
       .split(/\r?\n/).map(line => line.slice(entry.sha.length + 1)).find(path => path.endsWith('.cs'));
@@ -79,6 +86,7 @@ for (const { repo, sha, exports = [], host, asm, testHost } of sources) {
       id: manifest.name, label: manifest.displayName || manifest.name, repo, revision: entry.sha, tag: entry.tag || '',
       version: manifest.version, unity: manifest.unity || '', dependencies: manifest.dependencies ?? {},
       manifest: remote(repo, entry.sha, entry.path),
+      ...(memory ? { tree: git('rev-parse', entry.sha + ':Memory~').trim() } : {}),
       assemblies: assemblyFiles.map(path => readAsm(entry.sha, path)),
       ...(apiPath ? { api: { name: member ? api + ' · ' + member : api, source: remote(repo, entry.sha, apiPath) } } : {}),
     });

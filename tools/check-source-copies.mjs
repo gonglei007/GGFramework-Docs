@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { join, posix, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
+import { memoryManifest, memoryPackages } from './memory-packages.mjs';
 
 const json = name => JSON.parse(readFileSync(new URL('../architecture/' + name + '.json', import.meta.url)));
 const digest = text => createHash('sha256').update(text).digest('hex');
@@ -159,16 +160,54 @@ export function checkExports(sources, exported) {
   }
 }
 
-export function scanSources(parent, sources, heads, read = readTree) {
+function directoryId(parent, repo, revision, path) {
+  const row = execFileSync('git', ['-C', join(parent, 'GGFramework-' + repo),
+    'ls-tree', revision, '--', path], { encoding: 'utf8' }).trim();
+  const match = /^040000 tree ([a-f0-9]{40})\t(.+)$/.exec(row);
+  assert.ok(match && match[2] === path, 'Missing package directory: ' + repo + '/' + path);
+  return match[1];
+}
+
+// Compare Git trees including native plugins, manifests, metadata and file modes.
+// Only collapse a verified distribution into its owner; that owner remains in the global scan.
+export function checkMemoryMirrors(parent, sources, heads, tree = directoryId) {
+  const demo = sources.find(s => s.repo === 'Demo');
+  const folders = [];
+  for (const { repo, folder } of memoryPackages.values()) {
+    const source = sources.find(s => s.repo === repo);
+    const entries = source?.exports?.filter(e => e.path === memoryManifest);
+    assert.equal(entries?.length, 1, 'Expected one memory owner in ' + repo);
+    const owner = tree(parent, repo, heads ? 'HEAD' : entries[0].sha, 'Memory~');
+    const mirror = tree(parent, 'Demo', heads ? 'HEAD' : demo.sha, folder);
+    assert.equal(mirror, owner, 'Demo/' + folder + ' differs from ' + repo + '/Memory~');
+    folders.push(folder + '/');
+  }
+  return folders;
+}
+
+export function scanSources(parent, sources, heads, read = readTree, tree = directoryId) {
   const files = [];
   let mirrors = 0;
+  const embedded = sources.some(s => s.repo === 'Demo') ? checkMemoryMirrors(parent, sources, heads, tree) : [];
   for (const { repo, sha, exports = [] } of sources) {
     const current = read(parent, repo, heads ? 'HEAD' : sha);
-    for (const f of current) files.push(fingerprint(f));
+    const memory = exports.find(e => e.path === memoryManifest);
+    const separate = !heads && memory && memory.sha !== sha;
+    for (const f of current) {
+      if (repo === 'Demo' && embedded.some(folder => f.path.startsWith(folder))) {
+        mirrors++;
+        continue;
+      }
+      if (!separate || !f.path.startsWith('Memory~/')) files.push(fingerprint(f));
+    }
     if (heads) continue;
     for (const entry of exports) {
       if (entry.sha === sha) continue;
       const published = read(parent, repo, entry.sha, posix.dirname(entry.path));
+      if (entry.path === memoryManifest) {
+        files.push(...published.map(fingerprint));
+        continue;
+      }
       checkExports(current, published);
       mirrors += published.length;
     }
@@ -191,7 +230,7 @@ function main() {
   const consumers = policy.legacy.flatMap(({ source, consumers }) => Object.entries(consumers)
     .map(([, hash]) => byId.get(source).sha256 === hash));
   console.log(sources.length + ' repos, ' + files.length + ' C# files (' + files.filter(f => f.vendor).length +
-    ' vendor), ' + mirrors + ' export files checked, ' + hits.length + ' reviewed groups, ' +
+    ' vendor), ' + mirrors + ' mirrored files checked, ' + hits.length + ' reviewed groups, ' +
     consumers.length + ' legacy files (' + consumers.filter(Boolean).length + ' matching source), no unexpected copies');
 }
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) main();

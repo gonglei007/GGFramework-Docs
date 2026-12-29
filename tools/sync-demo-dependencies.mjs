@@ -3,6 +3,7 @@ import { promisify } from 'node:util';
 import { join } from 'node:path';
 import { previewRelease } from './read-preview.mjs';
 import { readDemoLock } from './read-demo-lock.mjs';
+import { embeddedRelease, memoryPackages } from './memory-packages.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -56,11 +57,12 @@ if (local.length !== 0 && local.length !== 2) {
 }
 let revision;
 let text;
+let trees;
 if (local.length) {
   revision = local[1];
   text = readFileSync(local[0], 'utf8');
 } else {
-  ({ revision, text } = readDemoLock());
+  ({ revision, text, trees } = readDemoLock());
 }
 if (!/^[0-9a-f]{40}$/.test(revision)) throw new Error('Invalid Demo lock revision');
 text = text.replaceAll('\r\n', '\n');
@@ -71,9 +73,29 @@ if (!ids.length) throw new Error('Demo lock has no GGFramework packages');
 const graphFile = '../architecture/demo-dependencies.json';
 const previous = JSON.parse(readFileSync(new URL(graphFile, import.meta.url), 'utf8'));
 const cachedPackages = new Map(previous.packages.map(pkg => [pkg.id, pkg]));
+const framework = JSON.parse(readFileSync(new URL('../architecture/framework-architecture.json', import.meta.url)));
+const root = process.env.GGFRAMEWORK_CHECKOUTS;
+for (const [id, spec] of memoryPackages) {
+  if (lock[id]?.source !== 'embedded') throw new Error('Missing embedded package: ' + id);
+  packageLabels[id.slice(prefix.length)] = [spec.repo + ' Memory', spec.api];
+}
 const semver = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 
 async function packageRelease(id, entry) {
+  if (entry.source === 'embedded') {
+    const spec = memoryPackages.get(id);
+    const owner = framework.packages.find(pkg => pkg.id === id);
+    if (!spec || !owner?.tree) throw new Error('Unknown embedded package: ' + id);
+    const path = spec.folder + '/package.json';
+    const tree = root ? (await execute('git', ['-C', join(root, 'GGFramework-Demo'),
+      'rev-parse', revision + ':' + spec.folder])).stdout.trim() : trees?.get(spec.folder);
+    if ((root || !local.length) && tree !== owner.tree)
+      throw new Error('Embedded directory differs from pinned owner: ' + id);
+    const contents = root ? (await execute('git', ['-C', join(root, 'GGFramework-Demo'),
+      'show', revision + ':' + path])).stdout
+      : await fetchContent('https://raw.githubusercontent.com/' + demo + '/' + revision + '/' + path);
+    return embeddedRelease(id, entry, revision, JSON.parse(contents), owner);
+  }
   if (entry.source === 'local-tarball') {
     return previewRelease(id, entry, revision, url => fetchContent(url, 'buffer'));
   }
@@ -100,7 +122,6 @@ async function packageRelease(id, entry) {
     return { packageVersion: cached.packageVersion, commitUrl, manifestUrl };
   }
   // Before publication, verify the exact candidate objects from isolated checkouts.
-  const root = process.env.GGFRAMEWORK_CHECKOUTS;
   if (root && !/^gonglei007\/GGFramework-[A-Za-z]+$/.test(repo)) throw new Error('Unexpected repo ' + repo);
   const manifest = JSON.parse(root
     ? (await execute('git', ['-C', join(root, repo.split('/')[1]), 'show',
@@ -200,7 +221,9 @@ const matrix = [
   ...packages.map(pkg => {
     const version = code(pkg.packageVersion);
     const sha = pkg.revision ? code(pkg.revision.slice(0, 7)) : '—';
-    const install = (pkg.direct ? '直接安装' : '传递依赖') + (pkg.archiveSha256 ? ' · 本地预览包' : '');
+    const install = pkg.embedded ? 'Demo 内嵌 · [源码仓](https://github.com/gonglei007/GGFramework-' +
+      memoryPackages.get(pkg.id).repo + '/tree/' + pkg.ownerRevision + '/Memory~)' :
+      (pkg.direct ? '直接安装' : '传递依赖') + (pkg.archiveSha256 ? ' · 本地预览包' : '');
     const tag = pkg.revision && /^(?:[a-z0-9-]+-)?v\d+\.\d+\.\d+(?:-[\w.-]+)?$/.test(pkg.pin) ? ' · ' + code(pkg.pin) : '';
     return `| ${pkg.label} | ${code(pkg.id)} | ${pkg.manifestUrl ? `[${version}](${pkg.manifestUrl})` : version} | ${pkg.commitUrl ? `[${sha}](${pkg.commitUrl})` : sha} | ${install}${tag} |`;
   }),

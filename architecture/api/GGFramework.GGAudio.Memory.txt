@@ -1,0 +1,4 @@
+public static GGFramework.Core.Memory.MemoryAccount GGFramework.MemoryIntegration.GGAudioMemory.Channels(long budget, System.Func<GGFramework.Core.Audio.AudioChannels> channels, System.Func<long> exclusivePcm, System.Func<bool> idle, System.Action release)
+public static GGFramework.Core.Memory.MemoryAccount GGFramework.MemoryIntegration.GGAudioMemory.MeasuredChannels(long budget, System.Func<GGFramework.Core.Audio.AudioChannels> channels, System.Func<UnityEngine.GameObject> host, System.Func<bool> idle, System.Action release, params System.Func<UnityEngine.AudioClip>[] clips)
+public static class GGFramework.MemoryIntegration.GGAudioMemory
+public static long GGFramework.MemoryIntegration.GGAudioMemory.Pcm(UnityEngine.AudioClip clip)

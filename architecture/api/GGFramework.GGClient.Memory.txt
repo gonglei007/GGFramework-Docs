@@ -1,0 +1,64 @@
+protected bool GGFramework.GGClient.Memory.BudgetGroup.disposed
+protected bool GGFramework.GGClient.Memory.BudgetGroup.sampling
+public GGFramework.Core.Memory.MemoryPressure GGFramework.GGClient.Memory.BudgetGroup.Pressure { get; }
+public GGFramework.Core.Memory.MemoryPressure GGFramework.GGClient.Memory.UnifiedMemory.Pressure { get; }
+public GGFramework.GGClient.Memory.BudgetGroup GGFramework.GGClient.Memory.ClientMemoryMonitor.Gpu { get; }
+public GGFramework.GGClient.Memory.BudgetGroup.BudgetGroup(string label, long budget, System.Action<string> report = null)
+public GGFramework.GGClient.Memory.ClientMemoryMonitor.ClientMemoryMonitor(long budget, System.Action<string> report = null)
+public GGFramework.GGClient.Memory.ClientMemoryMonitor.ClientMemoryMonitor(long budget, System.Action<string> report, GGFramework.GGClient.Memory.UnifiedMemory unified, System.Func<GGFramework.GGClient.Memory.MobileReading> source)
+public GGFramework.GGClient.Memory.GraphicsTelemetry GGFramework.GGClient.Memory.ClientMemoryMonitor.Graphics { get; }
+public GGFramework.GGClient.Memory.GraphicsTelemetry.GraphicsTelemetry()
+public GGFramework.GGClient.Memory.MobileReading GGFramework.GGClient.Memory.UnifiedMemory.Reading { get; }
+public GGFramework.GGClient.Memory.MobileReading.MobileReading()
+public GGFramework.GGClient.Memory.MobileReading.MobileReading(long? process, long? graphics, long? headroom, bool low = false)
+public GGFramework.GGClient.Memory.UnifiedMemory GGFramework.GGClient.Memory.ClientMemoryMonitor.Unified { get; }
+public GGFramework.GGClient.Memory.UnifiedMemory.UnifiedMemory(long budget, long reserve)
+public System.Collections.Generic.IReadOnlyList<GGFramework.Core.Memory.MemoryAccount> GGFramework.GGClient.Memory.BudgetGroup.Accounts { get; }
+public bool GGFramework.GGClient.Memory.BudgetGroup.Unregister(GGFramework.Core.Memory.MemoryAccount account)
+public bool GGFramework.GGClient.Memory.ClientMemoryMonitor.DedicatedExceeded { get; }
+public bool GGFramework.GGClient.Memory.GraphicsTelemetry.Available { get; }
+public bool GGFramework.GGClient.Memory.UnifiedMemory.GraphicsExceeded { get; }
+public class GGFramework.GGClient.Memory.BudgetGroup : System.IDisposable
+public int GGFramework.GGClient.Memory.BudgetGroup.ReportFailures { get; }
+public int GGFramework.GGClient.Memory.ClientMemoryMonitor.LowMemoryEvents { get; }
+public int GGFramework.GGClient.Memory.GraphicsTelemetry.DeviceMiB { get; }
+public long GGFramework.GGClient.Memory.BudgetGroup.BudgetBytes { get; }
+public long GGFramework.GGClient.Memory.BudgetGroup.EffectiveBudgetBytes { get; }
+public long GGFramework.GGClient.Memory.BudgetGroup.LastReleasedBytes { get; }
+public long GGFramework.GGClient.Memory.BudgetGroup.PeakBytes { get; }
+public long GGFramework.GGClient.Memory.BudgetGroup.UsedBytes { get; }
+public long GGFramework.GGClient.Memory.ClientMemoryMonitor.DedicatedLimitBytes { get; set; }
+public long GGFramework.GGClient.Memory.ClientMemoryMonitor.ManagedBytes { get; }
+public long GGFramework.GGClient.Memory.ClientMemoryMonitor.UnityBytes { get; }
+public long GGFramework.GGClient.Memory.GraphicsTelemetry.PeakDedicated { get; }
+public long GGFramework.GGClient.Memory.GraphicsTelemetry.PeakShared { get; }
+public long GGFramework.GGClient.Memory.UnifiedMemory.BudgetBytes { get; }
+public long GGFramework.GGClient.Memory.UnifiedMemory.CpuBytes { get; }
+public long GGFramework.GGClient.Memory.UnifiedMemory.GpuBytes { get; }
+public long GGFramework.GGClient.Memory.UnifiedMemory.GraphicsLimitBytes { get; set; }
+public long GGFramework.GGClient.Memory.UnifiedMemory.PeakGraphics { get; }
+public long GGFramework.GGClient.Memory.UnifiedMemory.PeakProcess { get; }
+public long GGFramework.GGClient.Memory.UnifiedMemory.ReserveBytes { get; }
+public long? GGFramework.GGClient.Memory.GraphicsTelemetry.Dedicated { get; }
+public long? GGFramework.GGClient.Memory.GraphicsTelemetry.DriverEstimate { get; }
+public long? GGFramework.GGClient.Memory.GraphicsTelemetry.Shared { get; }
+public override void GGFramework.GGClient.Memory.ClientMemoryMonitor.Dispose()
+public override void GGFramework.GGClient.Memory.ClientMemoryMonitor.Sample(bool emergency = false)
+public readonly bool GGFramework.GGClient.Memory.MobileReading.Low
+public readonly long? GGFramework.GGClient.Memory.MobileReading.Graphics
+public readonly long? GGFramework.GGClient.Memory.MobileReading.Headroom
+public readonly long? GGFramework.GGClient.Memory.MobileReading.Process
+public readonly readonly struct GGFramework.GGClient.Memory.MobileReading
+public sealed class GGFramework.GGClient.Memory.ClientMemoryMonitor : GGFramework.GGClient.Memory.BudgetGroup
+public sealed class GGFramework.GGClient.Memory.GraphicsTelemetry
+public sealed class GGFramework.GGClient.Memory.UnifiedMemory
+public static GGFramework.Core.Memory.MemoryAccount GGFramework.MemoryIntegration.GGClientMemory.Runtime(long budget, GGFramework.GGClient.Runtime.GameClient client, System.Collections.Generic.List<string> logs)
+public static class GGFramework.MemoryIntegration.GGClientMemory
+public static long GGFramework.GGClient.Memory.ClientMemoryMonitor.DeviceBudget(int ramMiB)
+public static long GGFramework.GGClient.Memory.ClientMemoryMonitor.VideoBudget(int videoMiB)
+public static string GGFramework.GGClient.Memory.ClientMemoryMonitor.MobilePlatform { get; }
+public virtual void GGFramework.GGClient.Memory.BudgetGroup.Dispose()
+public virtual void GGFramework.GGClient.Memory.BudgetGroup.Sample(bool emergency = false)
+public void GGFramework.GGClient.Memory.BudgetGroup.Register(GGFramework.Core.Memory.MemoryAccount account)
+public void GGFramework.GGClient.Memory.BudgetGroup.SetBudget(long bytes)
+public void GGFramework.GGClient.Memory.ClientMemoryMonitor.Tick(double seconds)
