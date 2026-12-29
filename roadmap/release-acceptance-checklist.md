@@ -4,6 +4,14 @@
 
 本清单可按包复制为候选发布记录。首发范围和现有证据见[发布路线图](stable-release-roadmap.md)。勾选项表示已有可定位证据；正式放行以**同一候选的记录和发布组合**为准。记录超出承诺范围的平台或功能时，填写「不适用」并说明原因。
 
+## Demo 大厅资源预加载与交接
+
+2026-12-29 · [Demo 20627fe 远端验收](https://github.com/gonglei007/GGFramework-Demo/blob/fe0f5c6d4b35b73b38204223d6f10bdd31d2814f/documents/showcase-verification.md#20627fe-远端验收) · [GitHub Actions 第 3 次运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52442267715/attempts/3) · [接入与体验](../architecture/dependency-graph.md#大厅资源预加载)
+
+- [x] 带包桌面 11/11，Editor 与 Windows Player 启动各 109/109。无包桌面 6/6，两端启动各 103/103。两种组合的 Editor 冒烟各 269 项，Windows Player 各 268 项。
+- [x] 四份启动报告均通过[预加载 12/12](https://github.com/gonglei007/GGFramework-Demo/blob/fe0f5c6d4b35b73b38204223d6f10bdd31d2814f/documents/showcase-verification.md#20627fe-预加载断言)。覆盖资源复用、必要项失败后重试、可选项降级、取消释放与迟到回调隔离、一次性交接和联机会话复用。
+- [x] [Android ARM64 IL2CPP 开发包](https://github.com/gonglei007/GGFramework-Demo/blob/fe0f5c6d4b35b73b38204223d6f10bdd31d2814f/documents/showcase-verification.md#20627fe-android-apk-检查)通过构建、96 项测试资源、原生库导出和签名检查。真机运行状态为 `NotRun`。
+
 ## Demo Editor 冒烟计时与并发构建
 
 2026-12-29 · [9ca1020 验收记录](demo-smoke-watchdog-verification.md) · [时序证据](evidence/demo-smoke-watchdog.json) · [主线 Unity CI](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52344613316)

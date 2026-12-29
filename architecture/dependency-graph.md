@@ -46,7 +46,7 @@ graph TD
     GGUser -->|UPM git URL| Core
     Demo -->|UPM git URL| Core
     Demo -->|固定 1d0365a| Effects[GGRendering Effects 0.1.0-preview.2]
-    Demo -->|缓存、双组、商店与特效| Groups[GGResource Groups 0.1.0-preview.2]
+    Demo -->|大厅预加载、缓存、双组、商店与特效| Groups[GGResource Groups 0.1.0-preview.5]
     Demo -->|固定 UPM Git 标签| Audio[GGAudio v0.1.0-preview.2]
     Audio --> UnityAudio[com.unity.modules.audio]
     Demo -->|固定 Git 标签| Storage[GGData Persistence 0.1.0-preview.2]
@@ -92,10 +92,10 @@ flowchart LR
     Hit["Demo · 渲染 / 特效"]
     Effects["GGRendering Effects UPM<br/>v0.1.0-preview.2"]
     Core["Core v0.4.0-preview.3<br/>Pool&lt;GameObject&gt;"]
-    Groups["GGResource Groups UPM<br/>0.1.0-preview.2"]
+    Groups["GGResource Groups UPM<br/>0.1.0-preview.5"]
     Prefab["Unity Resources<br/>命中粒子与 2D Prefab"]
     Hit -->|"固定清理修复 1d0365a"| Effects
-    Hit -->|"groups-v0.1.0-preview.2 · 0050ea6"| Groups
+    Hit -->|"groups-v0.1.0-preview.5 · 0265c13"| Groups
     Effects -->|"包依赖 · 池化实例"| Core
     Groups -->|"Demo 注入异步读取后端"| Prefab
 ```
@@ -107,18 +107,19 @@ Demo 适配器调用 `Resources.LoadAsync<GameObject>` 作为 Groups 的读取�
 ```mermaid
 flowchart LR
     Settings["Demo StartupSettings.json"] -->|"更新源、超时、重试、回退和大厅"| Host["Demo 默认首场景<br/>ClientStartup.unity"]
-    Host -.->|"可选 · 串行初始化"| Async["CsAsync<br/>0.1.0-preview.1"]
+    Host -.->|"可选 · 预加载限流与串行初始化"| Async["CsAsync<br/>0.1.0-preview.1"]
     Host -->|"提供启动阶段"| Startup["ClientStartup"]
     Startup -->|"代次令牌"| Core["Core"]
     Host -->|"下载清单与 Bundle"| Transport["GGNetwork Transport"]
     Host -->|"校验、选版与加载"| Resource["GGResource Version Store / Native Bundle Loader"]
     Startup -->|"当前成功结果可领取交接"| Host
-    Host -->|"传递大厅数据与释放责任"| Lobby["Demo 体验大厅"]
+    Host -->|"每次启动独立持有预加载副本"| Groups
+    Host -->|"交接预加载结果与释放责任"| Lobby["Demo 体验大厅"]
     Lobby -.->|"可选 · 页面限流与取消"| Async
     Lobby -->|"SessionContext.Own 交接"| Runtime["ClientRuntime<br/>runtime-v0.1.3"]
     Runtime -->|"代次令牌"| Core
     Lobby -->|"管理持有期"| Scopes["Demo · 资源作用域"]
-    Scopes -->|"借用与持有"| Groups["GGResource Groups preview.3"]
+    Scopes -->|"借用与持有"| Groups["GGResource Groups preview.5"]
     Scopes -->|"全局与账号"| Runtime
     Scopes -->|"候选与当前场景"| Flow
     Scopes -->|"可见页切换"| Navigation["GGUI 页面栈"]
@@ -152,11 +153,13 @@ Demo [`797f11c`](https://github.com/gonglei007/GGFramework-Demo/commit/797f11c99
 flowchart TD
     Entry["Play Showcase 或直接运行 Windows Player"] --> Scene["ClientStartup.unity"]
     Scene --> Check["检查本地资源 · 更新并加载数据"]
-    Check -->|"离线"| Init["初始化大厅数据"]
+    Check -->|"离线"| Preload["大厅预加载<br/>CsAsync 或 Unity 协程"]
     Check -->|"联机"| Adapter["GGUser 可选启动适配<br/>创建并登录 GameServerSession"]
-    Adapter --> Init
+    Adapter --> Preload
+    Preload -->|"必要项就绪，可选项可降级"| Init["初始化大厅数据"]
+    Preload -->|"必要项失败或取消"| Clean["释放本次资源，忽略迟到结果"]
     Init -->|"当前尝试成功"| Take["宿主领取一次性交接"]
-    Take -->|"数据，联机另交接会话"| Lobby["同一体验大厅<br/>接管交接资源"]
+    Take -->|"数据和预加载资源，联机另交接会话"| Lobby["同一体验大厅<br/>接管交接资源"]
     Lobby -->|"仅联机时，前台或断线"| Resume["Demo 调用 ClientRecovery<br/>合并同一会话的恢复任务"]
     Resume --> Verify["GGUser 验证会话<br/>必要时刷新"]
     Verify -->|"继续"| Socket["GGNetwork WebSocket<br/>按需握手、恢复订阅"]
@@ -185,7 +188,7 @@ Demo `3bd235c` 将同一启动场景设为默认入口。远端 Unity `6000.7.0f
 | --- | --- |
 | Core | 代次令牌判断结果是否仍有效，启动资源的登记和释放由 ClientStartup 管理。 [代次令牌指南](https://github.com/gonglei007/GGFramework-Core/blob/255b2c64a3d678739b6957f2fe43ab3dba87e7af/Documentation~/generation-token.md) |
 | GGNetwork | 补充独立 HttpDNS 安装说明。完整工程 `3a52be4` 的 Unity `6000.7.0f1` 远端回归已通过。 [CI](https://github.com/gonglei007/GGFramework-GGNetwork/actions/runs/48784967494) [独立 HttpDNS 接入](https://github.com/gonglei007/GGFramework-GGNetwork/blob/e67aff6fbb8210e334d6668004c9bd4305db85ce/documents/quickstart.md) |
-| GGResource | Demo 固定 [Groups preview.2](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/groups-v0.1.0-preview.2)。用 `FindAsset` 借用对象，用 `AcquireAsset` 持有对象，保留旧接口混用回归。 [Groups 生命周期](https://github.com/gonglei007/GGFramework-GGResource/blob/0050ea65f884653c3aaff5157ebef7075a422f11/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/README.md#借用持有与取消) |
+| GGResource | Demo 固定 [Groups preview.5](https://github.com/gonglei007/GGFramework-GGResource/tree/groups-v0.1.0-preview.5/GGResource/Packages/com.gonglei.ggframework.ggresource.groups)。用 `FindAsset` 借用对象，用 `AcquireAsset` 持有对象，保留旧接口混用回归。 [Groups 生命周期](https://github.com/gonglei007/GGFramework-GGResource/blob/0265c13c0452558528062a124bb1bd9d6a4c137c/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/README.md#借用持有与取消) |
 | GGUI | 完整工程 Sample 增加 Windows x64 Player 实拍，覆盖页面滑动与淡入淡出、对话框淡入淡出与缩放。独立包实体键鼠仍待验。 [Sample 功能回归](https://github.com/gonglei007/GGFramework-GGUI/blob/782b841a7422fd8fac23e12b1945ca87104d4f84/docs/ui-layer-management.md#回归验证) |
 | GGUser | 补充渠道 SDK 与游戏服认证的会话边界。两条会话各自维护状态，宿主负责把渠道票据传给游戏服认证。 [双会话边界](https://github.com/gonglei007/GGFramework-GGUser/blob/778e62c1dda4ee1ab009d56b2bae59183d1503bd/documents/game-server-session.md#渠道-sdk-与游戏服认证边界) |
 | GGRendering | 补充 Effects 生命周期和 D3D11 Windows Player 实拍。Demo 保持 Effects `0.1.0-preview.2`，由宿主 JSON 定义效果参数。 [Effects 实拍与回归](https://github.com/gonglei007/GGFramework-GGRendering/blob/a52f17896dc6a0750c6c2d39d86d0100b2ce6b1c/docs/effects-regression.md#全屏效果实拍) |
@@ -254,9 +257,24 @@ Git 包的解析版本取自锁定提交中的 `package.json`。版本链接指�
 | --- | --- | --- | --- |
 | `com.gonglei.csasync` | [0.1.0-preview.1](https://github.com/gonglei007/CsAsync/blob/ea1a65365a822fab68c40e3d864da93a4cb1dd8a/Packages/com.gonglei.csasync/package.json) | [unity-v0.1.0-preview.1](https://github.com/gonglei007/CsAsync/releases/tag/unity-v0.1.0-preview.1) | [ea1a653](https://github.com/gonglei007/CsAsync/commit/ea1a65365a822fab68c40e3d864da93a4cb1dd8a) |
 
-**体验入口**　在 Demo 启动页选择 **Start offline + CsAsync · serial tasks**。GGClient 负责启动、取消与大厅交接。Demo 在初始化阶段用 `Waterfall` 依次读取配置、校验初始金币、生成摘要。进入 **CsAsync 编排** 后点击 **暂留首批回调**，等到 **2/4** 再从主页切到背包。[体验与卸载步骤](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md#csasync-异步编排) · [切页时如何取消](runtime-paths.md#谁调用谁拥有在哪里结束)
+**体验入口**　在 Demo 启动页选择 **Start offline + CsAsync · serial tasks**。GGClient 负责启动、取消与大厅交接。Demo 在初始化阶段用 `Waterfall` 依次借用预加载的 `Config`、校验初始金币、生成摘要。进入 **CsAsync 编排** 后点击 **暂留首批回调**，等到 **2/4** 再从主页切到背包。[体验与卸载步骤](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md#csasync-异步编排) · [切页时如何取消](runtime-paths.md#谁调用谁拥有在哪里结束)
 
 **远端验收**　[70c0c9a 的 GitHub Actions 第 2 次运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52277331504/attempts/2)使用 Unity 6000.7.0f1，桌面 **11/11 阶段通过**。Editor 和 Windows Player 启动与运行期各 **97/97**。两端第 8～13 项分别验证串行交接、并发上限、切页隔离、结果顺序、主线程单次更新和离开标签取消，[各 6/6](https://github.com/gonglei007/GGFramework-Demo/blob/b2db7749e5cfdebf2f2dcd21a703b910ff81ff77/documents/showcase-verification.md#70c0c9a-远端验收)。同一作业另行检查了 Android ARM64 IL2CPP 开发包的 96 项测试资源、原生库导出和签名，构建检查通过，真机未运行。
+
+#### 大厅资源预加载
+
+[Demo 20627fe 的锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/20627fe603f0b3ea4e7aaec9f2c41bd807a00e57/unity_project/Packages/packages-lock.json)沿用 `com.gonglei.csasync` 的 `unity-v0.1.0-preview.1`。普通离线启动在更新后预加载，联机启动先完成 GGUser 认证。独立模块入口跳过预加载。两者都由 Demo 调用可选的 CsAsync 适配器。移除包后，Unity 协程接管调度，GGClient 和 GGResource Groups 的交接与释放规则保持不变。
+
+选择 **GGFramework → Demo → Play Showcase**，从 **Start offline · activate v2** 或 **Start online · sign in** 进入。启动前可选 **Fail home once** 观察必要项失败和重试，或选 **Skip shop once** 观察可选项缺失时仍能进入大厅，随后打开商店按需加载 V1。[操作步骤](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md#大厅资源预加载) · [资源归属](runtime-paths.md#谁调用谁拥有在哪里结束)
+
+[20627fe 的 GitHub Actions 第 3 次运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52442267715/attempts/3)在 Unity 6000.7.0f1 上验证了两套依赖组合。每份启动报告中的 [12 项预加载断言](https://github.com/gonglei007/GGFramework-Demo/blob/fe0f5c6d4b35b73b38204223d6f10bdd31d2814f/documents/showcase-verification.md#20627fe-预加载断言)都恰好通过一次。
+
+| Demo 调度方式 | 桌面阶段 | Editor 启动与运行期 | Windows Player 启动与运行期 |
+|---|---|---|---|
+| CsAsync 限流并行 | 11/11 | 109/109 | 109/109 |
+| Unity 协程回退 | 6/6 | 103/103 | 103/103 |
+
+完整依赖多出的 6 项只检查专用串行启动按钮和编排面板。两套组合都保留普通启动、预加载和商店图标批次。[完整报告与复跑记录](https://github.com/gonglei007/GGFramework-Demo/blob/fe0f5c6d4b35b73b38204223d6f10bdd31d2814f/documents/showcase-verification.md#20627fe-远端验收)
 
 #### 配置商店图标批次
 
@@ -265,7 +283,7 @@ Git 包的解析版本取自锁定提交中的 `package.json`。版本链接指�
 | 安装状态 | 图标调度 | 验证范围 |
 | --- | --- | --- |
 | 安装 `com.gonglei.csasync` | `ParallelOptions.MaxConcurrency` 限流，`UnityFlow.InvokeAsync` 在主线程发起读取 | 远端 Unity Regression 和本地独立克隆 |
-| 移除该包并等 UPM 刷新 | 商店自动切换到 Unity 协程，保留 1、2、4 三档上限、进度展示和取消释放 | [无包独立克隆的 Editor 与 Windows Player](https://github.com/gonglei007/GGFramework-Demo/blob/41fa7ffe3a9de27b4f7af95ea73a144423e45221/documents/showcase-verification.md#商店图标批次验收) |
+| 移除该包并等 UPM 刷新 | 商店自动切换到 Unity 协程，保留 1、2、4 三档上限、进度展示和取消释放 | [20627fe 远端双端回归](#大厅资源预加载) · [无包独立克隆的 Editor 与 Windows Player](https://github.com/gonglei007/GGFramework-Demo/blob/41fa7ffe3a9de27b4f7af95ea73a144423e45221/documents/showcase-verification.md#商店图标批次验收) |
 
 [GitHub Actions 第 2 次运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52310390281/attempts/2)在 Unity 6000.7.0f1 上通过桌面 **11/11** 阶段。Editor 冒烟 **269** 项，Windows Player **268** 项。两端商店各 **19/19**，其中第 30～37 项为新增的 8 项批次检查。Android ARM64 IL2CPP 开发包构建和签名检查通过，未运行真机。[逐项验收与首次超时记录](../roadmap/demo-shop-verification.md) · [操作步骤](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/config-shop.md#图标批次)
 
