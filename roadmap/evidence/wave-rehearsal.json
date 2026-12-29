@@ -1,0 +1,2756 @@
+{
+  "integration": "88323bbb05203fcc1636935c0ed07f1ff7a27f8e",
+  "integrationBase": "94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
+  "integrationTests": 83,
+  "revision": "8dfdd6ffd344dfdc7568cf6e61a57f61d2fbd879",
+  "base": "20627fe603f0b3ea4e7aaec9f2c41bd807a00e57",
+  "unity": "6000.7.0f1",
+  "scriptTests": 79,
+  "packages": {
+    "Core": {
+      "version": "1.0.0-pre.2",
+      "sha256": "b298fb7aa3b24833bb7bfd21f40194062ec6401092931a9d1fdc954b125c6c8f",
+      "commit": "f56685fcf2b640893acf2e7f18a7168a40e51ead",
+      "guids": 36,
+      "apiSha256": "77afb47aeeeb9f5281308327caf46c6849d97110e92ec979281a9e1a1b930837",
+      "types": 19,
+      "files": 74
+    },
+    "GGNetwork": {
+      "version": "1.0.0-pre.2",
+      "sha256": "c65b1d9b84dcf17743fec61beacf5c86f09c8a4b31439746a65efea059e26894",
+      "commit": "371b97c1e6424718094c40deba0c3d35e99fce04",
+      "guids": 13,
+      "apiSha256": "39312ac7d89359254a9ad0813f21e905898ad57875c9d01e12cd8380a9fa8681",
+      "types": 8,
+      "files": 24
+    },
+    "GGUI": {
+      "version": "1.0.0-pre.1",
+      "sha256": "17d5b52e518a6e7bfefd5a6f736924b77ee91a909319fc86aec075971dff6540",
+      "commit": "74a885eabe8e0bab270341920151d78f16165253",
+      "guids": 44,
+      "apiSha256": "8b9cc15ba59205ed1c5e9833ef5adced3e8fa50e8fde7943fb0c72545fa82c2b",
+      "types": 40,
+      "files": 79
+    }
+  },
+  "network": {
+    "63": {
+      "raw": {
+        "example.com-01": {
+          "ms": 1082,
+          "native": "200",
+          "curl": 0,
+          "gap": 7,
+          "report": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955"
+        },
+        "example.com-02": {
+          "ms": 886,
+          "native": "200",
+          "curl": 0,
+          "gap": 6,
+          "report": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955"
+        },
+        "example.com-03": {
+          "ms": 1054,
+          "native": "200",
+          "curl": 0,
+          "gap": 5,
+          "report": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955"
+        },
+        "example.com-04": {
+          "ms": 955,
+          "native": "200",
+          "curl": 0,
+          "gap": 9,
+          "report": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955"
+        },
+        "example.com-05": {
+          "ms": 765,
+          "native": "200",
+          "curl": 0,
+          "gap": 5,
+          "report": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955"
+        },
+        "example.com-06": {
+          "ms": 955,
+          "native": "200",
+          "curl": 0,
+          "gap": 6,
+          "report": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955"
+        },
+        "example.com-07": {
+          "ms": 879,
+          "native": "200",
+          "curl": 0,
+          "gap": 6,
+          "report": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955"
+        },
+        "example.com-08": {
+          "ms": 896,
+          "native": "200",
+          "curl": 0,
+          "gap": 15,
+          "report": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955"
+        },
+        "example.com-09": {
+          "ms": 1666,
+          "native": "200",
+          "curl": 0,
+          "gap": 6,
+          "report": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955"
+        },
+        "example.com-10": {
+          "ms": 786,
+          "native": "200",
+          "curl": 0,
+          "gap": 6,
+          "report": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955"
+        },
+        "example.org-01": {
+          "ms": 1039,
+          "native": "200",
+          "curl": 0,
+          "gap": 6,
+          "report": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955"
+        },
+        "example.org-02": {
+          "ms": 965,
+          "native": "200",
+          "curl": 0,
+          "gap": 7,
+          "report": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955"
+        },
+        "example.org-03": {
+          "ms": 891,
+          "native": "200",
+          "curl": 0,
+          "gap": 7,
+          "report": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955"
+        },
+        "example.org-04": {
+          "ms": 907,
+          "native": "200",
+          "curl": 0,
+          "gap": 5,
+          "report": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955"
+        },
+        "example.org-05": {
+          "ms": 986,
+          "native": "200",
+          "curl": 0,
+          "gap": 8,
+          "report": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955"
+        },
+        "example.org-06": {
+          "ms": 925,
+          "native": "200",
+          "curl": 0,
+          "gap": 6,
+          "report": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955"
+        },
+        "example.org-07": {
+          "ms": 877,
+          "native": "200",
+          "curl": 0,
+          "gap": 6,
+          "report": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955"
+        },
+        "example.org-08": {
+          "ms": 817,
+          "native": "200",
+          "curl": 0,
+          "gap": 17,
+          "report": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955"
+        },
+        "example.org-09": {
+          "ms": 825,
+          "native": "200",
+          "curl": 0,
+          "gap": 6,
+          "report": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955"
+        },
+        "example.org-10": {
+          "ms": 887,
+          "native": "200",
+          "curl": 0,
+          "gap": 10,
+          "report": "dfec53615e83a682309d8425c9888c8893c5146e9aaac677d3bca6ddd45be955"
+        }
+      },
+      "controls": {
+        "cancel": [
+          [
+            "cancelled-after-native",
+            477,
+            "a4f06a727824fc94f6d020b2d5b2de3bb43b64a3be2634d3d51434e1b6037d48"
+          ],
+          [
+            "cancelled-after-native",
+            458,
+            "a4f06a727824fc94f6d020b2d5b2de3bb43b64a3be2634d3d51434e1b6037d48"
+          ]
+        ],
+        "freeze": [
+          [
+            "main-loop-gap",
+            15604,
+            "52d1b3bc87936129aa47088234d6ab4db68303cc1627ea1ec8f4241ff65b74e9"
+          ],
+          [
+            "main-loop-gap",
+            15602,
+            "52d1b3bc87936129aa47088234d6ab4db68303cc1627ea1ec8f4241ff65b74e9"
+          ]
+        ],
+        "missed": [
+          [
+            "completed-after-native",
+            463,
+            "53ab76baf2ae97836780bfd1862540d78eb71b5866d3d20e4865ab13941195fe"
+          ],
+          [
+            "completed-after-native",
+            459,
+            "53ab76baf2ae97836780bfd1862540d78eb71b5866d3d20e4865ab13941195fe"
+          ],
+          [
+            "completed-after-native",
+            464,
+            "53ab76baf2ae97836780bfd1862540d78eb71b5866d3d20e4865ab13941195fe"
+          ],
+          [
+            "completed-after-native",
+            464,
+            "53ab76baf2ae97836780bfd1862540d78eb71b5866d3d20e4865ab13941195fe"
+          ],
+          [
+            "completed-after-native",
+            458,
+            "53ab76baf2ae97836780bfd1862540d78eb71b5866d3d20e4865ab13941195fe"
+          ],
+          [
+            "completed-after-native",
+            483,
+            "53ab76baf2ae97836780bfd1862540d78eb71b5866d3d20e4865ab13941195fe"
+          ],
+          [
+            "completed-after-native",
+            459,
+            "53ab76baf2ae97836780bfd1862540d78eb71b5866d3d20e4865ab13941195fe"
+          ],
+          [
+            "completed-after-native",
+            468,
+            "53ab76baf2ae97836780bfd1862540d78eb71b5866d3d20e4865ab13941195fe"
+          ],
+          [
+            "completed-after-native",
+            465,
+            "53ab76baf2ae97836780bfd1862540d78eb71b5866d3d20e4865ab13941195fe"
+          ],
+          [
+            "completed-after-native",
+            459,
+            "53ab76baf2ae97836780bfd1862540d78eb71b5866d3d20e4865ab13941195fe"
+          ]
+        ],
+        "normal": [
+          [
+            "observed",
+            472,
+            "7d03a9ea47eb17dd4e782c47b862b0a4f46e4fd884766ddb394a89536ccb3f0f"
+          ],
+          [
+            "observed",
+            471,
+            "7d03a9ea47eb17dd4e782c47b862b0a4f46e4fd884766ddb394a89536ccb3f0f"
+          ]
+        ],
+        "pending": [
+          [
+            "native-still-pending",
+            15003,
+            "12c1725de6af5d0910ebd227df534f1ed8a0018a0ddb48b4c0962e69aa02400e"
+          ],
+          [
+            "native-still-pending",
+            15003,
+            "12c1725de6af5d0910ebd227df534f1ed8a0018a0ddb48b4c0962e69aa02400e"
+          ]
+        ]
+      },
+      "httpClientMs": {
+        "RangeHttps_example.com_01": 2801,
+        "RangeHttps_example.org_01": 849,
+        "RangeHttps_example.com_02": 859,
+        "RangeHttps_example.org_02": 847,
+        "RangeHttps_example.com_03": 800,
+        "RangeHttps_example.org_03": 850,
+        "RangeHttps_example.com_04": 752,
+        "RangeHttps_example.org_04": 900,
+        "RangeHttps_example.com_05": 800,
+        "RangeHttps_example.org_05": 850,
+        "RangeHttps_example.com_06": 800,
+        "RangeHttps_example.org_06": 902,
+        "RangeHttps_example.com_07": 850,
+        "RangeHttps_example.org_07": 1050,
+        "RangeHttps_example.com_08": 950,
+        "RangeHttps_example.org_08": 850,
+        "RangeHttps_example.com_09": 800,
+        "RangeHttps_example.org_09": 850,
+        "RangeHttps_example.com_10": 800,
+        "RangeHttps_example.org_10": 900
+      },
+      "editMode": 83,
+      "xmlSha256": "977d9ee09c02404e974bf9d25e441944fb5d1b96008579d40469360de71dc833",
+      "downstreamLock": "2abd15b19266e7cd531c021c3e20dcf6aa0b74e151dcdf9aaaffc3f969e818e6",
+      "player": {
+        "version": "1.0.0-pre.2",
+        "archive": "c65b1d9b84dcf17743fec61beacf5c86f09c8a4b31439746a65efea059e26894",
+        "lock": "fea16ddf24d907f2b0f28585f80c72d32b1d66fc50686c2d63f793ed6fce0b7c",
+        "runtime": "0b2db0354bcd9745f6f6dce3e1a5a5e9b748d6fda1d09ae4f82ced83857ec785"
+      }
+    },
+    "67": {
+      "raw": {
+        "example.com-01": {
+          "ms": 897,
+          "native": "200",
+          "curl": 0,
+          "gap": 6,
+          "report": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614"
+        },
+        "example.com-02": {
+          "ms": 753,
+          "native": "200",
+          "curl": 0,
+          "gap": 7,
+          "report": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614"
+        },
+        "example.com-03": {
+          "ms": 735,
+          "native": "200",
+          "curl": 0,
+          "gap": 6,
+          "report": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614"
+        },
+        "example.com-04": {
+          "ms": 727,
+          "native": "200",
+          "curl": 0,
+          "gap": 8,
+          "report": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614"
+        },
+        "example.com-05": {
+          "ms": 728,
+          "native": "200",
+          "curl": 0,
+          "gap": 5,
+          "report": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614"
+        },
+        "example.com-06": {
+          "ms": 699,
+          "native": "200",
+          "curl": 0,
+          "gap": 6,
+          "report": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614"
+        },
+        "example.com-07": {
+          "ms": 790,
+          "native": "200",
+          "curl": 0,
+          "gap": 6,
+          "report": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614"
+        },
+        "example.com-08": {
+          "ms": 727,
+          "native": "200",
+          "curl": 0,
+          "gap": 6,
+          "report": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614"
+        },
+        "example.com-09": {
+          "ms": 690,
+          "native": "200",
+          "curl": 0,
+          "gap": 6,
+          "report": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614"
+        },
+        "example.com-10": {
+          "ms": 806,
+          "native": "200",
+          "curl": 0,
+          "gap": 7,
+          "report": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614"
+        },
+        "example.org-01": {
+          "ms": 898,
+          "native": "200",
+          "curl": 0,
+          "gap": 6,
+          "report": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614"
+        },
+        "example.org-02": {
+          "ms": 734,
+          "native": "200",
+          "curl": 0,
+          "gap": 6,
+          "report": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614"
+        },
+        "example.org-03": {
+          "ms": 681,
+          "native": "200",
+          "curl": 0,
+          "gap": 7,
+          "report": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614"
+        },
+        "example.org-04": {
+          "ms": 727,
+          "native": "200",
+          "curl": 0,
+          "gap": 6,
+          "report": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614"
+        },
+        "example.org-05": {
+          "ms": 711,
+          "native": "200",
+          "curl": 0,
+          "gap": 7,
+          "report": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614"
+        },
+        "example.org-06": {
+          "ms": 828,
+          "native": "200",
+          "curl": 0,
+          "gap": 7,
+          "report": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614"
+        },
+        "example.org-07": {
+          "ms": 771,
+          "native": "200",
+          "curl": 0,
+          "gap": 6,
+          "report": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614"
+        },
+        "example.org-08": {
+          "ms": 803,
+          "native": "200",
+          "curl": 0,
+          "gap": 26,
+          "report": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614"
+        },
+        "example.org-09": {
+          "ms": 711,
+          "native": "200",
+          "curl": 0,
+          "gap": 6,
+          "report": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614"
+        },
+        "example.org-10": {
+          "ms": 802,
+          "native": "200",
+          "curl": 0,
+          "gap": 8,
+          "report": "9351e0d32cdd6191b0694ea73cf18eead169b6bbe6215fe799a7c7900501b614"
+        }
+      },
+      "controls": {
+        "cancel": [
+          [
+            "cancelled-after-native",
+            471,
+            "2e853b59382499b659b71d03080ab21cb0297e7424684ce0e3f8b16776fb323a"
+          ],
+          [
+            "cancelled-after-native",
+            462,
+            "2e853b59382499b659b71d03080ab21cb0297e7424684ce0e3f8b16776fb323a"
+          ]
+        ],
+        "freeze": [
+          [
+            "main-loop-gap",
+            15602,
+            "77a22fd3ed42945f47e8d854e7d6ea48c6e353e55b3fe7d86fe4483fce38dfdf"
+          ],
+          [
+            "main-loop-gap",
+            15603,
+            "77a22fd3ed42945f47e8d854e7d6ea48c6e353e55b3fe7d86fe4483fce38dfdf"
+          ]
+        ],
+        "missed": [
+          [
+            "completed-after-native",
+            462,
+            "373b73b2d1646f75c9af87fc19fa00cb8fd8d316cbb4c8b43752439faab17985"
+          ],
+          [
+            "completed-after-native",
+            464,
+            "373b73b2d1646f75c9af87fc19fa00cb8fd8d316cbb4c8b43752439faab17985"
+          ],
+          [
+            "completed-after-native",
+            472,
+            "373b73b2d1646f75c9af87fc19fa00cb8fd8d316cbb4c8b43752439faab17985"
+          ],
+          [
+            "completed-after-native",
+            473,
+            "373b73b2d1646f75c9af87fc19fa00cb8fd8d316cbb4c8b43752439faab17985"
+          ],
+          [
+            "completed-after-native",
+            469,
+            "373b73b2d1646f75c9af87fc19fa00cb8fd8d316cbb4c8b43752439faab17985"
+          ],
+          [
+            "completed-after-native",
+            461,
+            "373b73b2d1646f75c9af87fc19fa00cb8fd8d316cbb4c8b43752439faab17985"
+          ],
+          [
+            "completed-after-native",
+            462,
+            "373b73b2d1646f75c9af87fc19fa00cb8fd8d316cbb4c8b43752439faab17985"
+          ],
+          [
+            "completed-after-native",
+            469,
+            "373b73b2d1646f75c9af87fc19fa00cb8fd8d316cbb4c8b43752439faab17985"
+          ],
+          [
+            "completed-after-native",
+            465,
+            "373b73b2d1646f75c9af87fc19fa00cb8fd8d316cbb4c8b43752439faab17985"
+          ],
+          [
+            "completed-after-native",
+            460,
+            "373b73b2d1646f75c9af87fc19fa00cb8fd8d316cbb4c8b43752439faab17985"
+          ]
+        ],
+        "normal": [
+          [
+            "completed-after-native",
+            472,
+            "38a2d0947f27a2b9c2633594f357df9c0fca3729f6b691cf0158da986fcd3f74"
+          ],
+          [
+            "completed-after-native",
+            474,
+            "38a2d0947f27a2b9c2633594f357df9c0fca3729f6b691cf0158da986fcd3f74"
+          ]
+        ],
+        "pending": [
+          [
+            "native-still-pending",
+            15002,
+            "0c8a0650d26ce47148846609d5967dc8207cbf71f70ee9a12757906b4f2d3471"
+          ],
+          [
+            "native-still-pending",
+            15002,
+            "0c8a0650d26ce47148846609d5967dc8207cbf71f70ee9a12757906b4f2d3471"
+          ]
+        ]
+      },
+      "httpClientMs": {
+        "RangeHttps_example.com_01": 2701,
+        "RangeHttps_example.org_01": 649,
+        "RangeHttps_example.com_02": 750,
+        "RangeHttps_example.org_02": 700,
+        "RangeHttps_example.com_03": 700,
+        "RangeHttps_example.org_03": 650,
+        "RangeHttps_example.com_04": 650,
+        "RangeHttps_example.org_04": 650,
+        "RangeHttps_example.com_05": 600,
+        "RangeHttps_example.org_05": 650,
+        "RangeHttps_example.com_06": 650,
+        "RangeHttps_example.org_06": 700,
+        "RangeHttps_example.com_07": 650,
+        "RangeHttps_example.org_07": 600,
+        "RangeHttps_example.com_08": 650,
+        "RangeHttps_example.org_08": 701,
+        "RangeHttps_example.com_09": 649,
+        "RangeHttps_example.org_09": 700,
+        "RangeHttps_example.com_10": 600,
+        "RangeHttps_example.org_10": 700
+      },
+      "editMode": 98,
+      "xmlSha256": "0ac01c4475d07b4263277f396ae865881e2e785dd909afb15a61411aeed42923",
+      "downstreamLock": "7de549844f6596c3a3e368fbb90378d6faacda294014d3a92b79456effe00853",
+      "player": {
+        "version": "1.0.0-pre.2",
+        "archive": "c65b1d9b84dcf17743fec61beacf5c86f09c8a4b31439746a65efea059e26894",
+        "lock": "fea16ddf24d907f2b0f28585f80c72d32b1d66fc50686c2d63f793ed6fce0b7c",
+        "runtime": "a223ad412348aab06518cee6576a9ea1d6544dab55e514c039dd4b58748b30ac"
+      }
+    }
+  },
+  "fileCommit": {
+    "version": "1.0.0-pre.2",
+    "archive": "c65b1d9b84dcf17743fec61beacf5c86f09c8a4b31439746a65efea059e26894",
+    "lock": "fea16ddf24d907f2b0f28585f80c72d32b1d66fc50686c2d63f793ed6fce0b7c",
+    "runtime": "a223ad412348aab06518cee6576a9ea1d6544dab55e514c039dd4b58748b30ac",
+    "example": {
+      "interrupt": {
+        "exit": 1,
+        "sha256": "a28f294cbf4801f5170f86494f2ee1b168b5833b2e6b6ebfebdf3a65a8b319fa",
+        "parts": 1,
+        "events": [
+          "locked destination preserved",
+          "interrupted before commit"
+        ]
+      },
+      "restart": {
+        "exit": 0,
+        "sha256": "85a84a75886e8a526dbec4e16e3375faa307b4aead79c9ed3264c0477a6f6eba",
+        "parts": 0,
+        "events": [
+          "locked destination preserved",
+          "interrupted before commit",
+          "orphan isolated by owner",
+          "collision rejected and reservation released",
+          "retry committed"
+        ]
+      }
+    },
+    "logHashes": [
+      {
+        "interrupt.log": "f3e8dc2f8168a743df4654183b88a7d47878a221271fbd7ebfe78a9d85a02b12",
+        "restart.log": "1bfed79c3cd1563e1bd3e556e64b636460bc9a939152c5ee0a5a950d649b6fdd"
+      },
+      {
+        "interrupt.log": "fcb14c408d9853dbe1d00c3060ec6b40c35b80b5dd5a511377ef7b1d8c6baf77",
+        "restart.log": "97b656b75eb6549fff23cdc75cc244de58d6ce2b7b83652ec745284d40dd4884"
+      },
+      {
+        "interrupt.log": "f9d1d2902ea93533ec00217cc800dc3b95bbbbe0a1e6d7ad512506d97da3a1b0",
+        "restart.log": "889f265434b241ddbafba058830e54ca1f8d9beaca7f307522f3dd600679a646"
+      }
+    ]
+  },
+  "stages": {
+    "sample-bundles": "passed",
+    "core-editmode": [
+      335,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "optional-audio-playmode": [
+      15
+    ],
+    "editor-smoke": [
+      269
+    ],
+    "editor-lifecycle": [
+      44,
+      44,
+      44,
+      3
+    ],
+    "editor-startup": [
+      109
+    ],
+    "windows-player-build": "passed",
+    "player-smoke": [
+      268
+    ],
+    "player-ugui": [
+      14
+    ],
+    "player-lifecycle": [
+      44
+    ],
+    "player-startup": [
+      109
+    ]
+  },
+  "ggResource": {
+    "revision": "878615dfa5dac363583c5ecae291d73bfec8fd01",
+    "report": "2d469f4f75ee967250d302694cbdda87f9c2932389411737ce1a013bec4de028",
+    "edit": 56,
+    "play": 3,
+    "controlledBefore": {
+      "xml": "f5cc7a35ae1250dd10353dcf6e913e12ab2d600226534a4d93ca6b61486b6833",
+      "passed": 11,
+      "failed": [
+        "PersistentReaderKeepsOldPointerAndSnapshotCanBeSelectedLater",
+        "PublishSetSurvivesBriefReaderAndRejectsStalePlan"
+      ]
+    },
+    "controlledAfter": {
+      "xml": "871006d15a094ac2103311fc672b6c5a1d59a067c3d4aec9f00bfac834e55687",
+      "passed": 13,
+      "failed": []
+    }
+  },
+  "earlier": {
+    "demo": "9ca10209afc5823552e29404c2c4fc3217e913cf",
+    "preview": "ff0656a7b880b3a8e33dccd92c0c019f49d5cf86c5733546dc3d2a7e9a6914b6",
+    "candidate": "b125cefe0effb3a487955665fe2b67edbf91cdd4c21d326452a2f2ebe2b70a58",
+    "rollbackAttempts": [
+      {
+        "xml": "fef0f0ee9e098700925c80ae91773ab55499171aab0046dfc28dc8d867a67a60",
+        "passed": 329,
+        "failed": [
+          "StaleApprovalNeverSwitchesCurrent"
+        ]
+      },
+      {
+        "xml": "35dad70eae6c6d63387f5a9b768f29bf1cdb17adfb708703e902c38c3a5cb562",
+        "passed": 329,
+        "failed": [
+          "GameServerAuthRefreshesThenRelogsAndRevokesSession"
+        ]
+      }
+    ],
+    "compilerClient": {
+      "i": 2,
+      "start": "2026-12-29T01:48:47.9244616+00:00",
+      "finish": "2026-12-29T01:51:26.9151303+00:00",
+      "exit": 0,
+      "checks": 269,
+      "waitMs": 90750,
+      "children": 2,
+      "held": [
+        "dotnet.exe"
+      ],
+      "lockStable": true
+    },
+    "uds": {
+      "i": 3,
+      "start": "2026-12-29T02:03:40.8049385+00:00",
+      "finish": "2026-12-29T02:03:50.9229820+00:00",
+      "exit": 1073741845,
+      "checks": 0,
+      "waitMs": 870,
+      "children": 1,
+      "held": [],
+      "lockStable": true
+    },
+    "asyncLog": "62e4a38b4893917b13150de493d2e86c5174d8a15b4c1a7611d6423021402c5f",
+    "asyncResult": "974c1170b7e51c7b6e223bd9d49331ef8e0161b8c788754107ed3eeb6ec59442",
+    "legacy404": {
+      "revision": "d68fee047c0f1d25b225f8d2b8c65fa82080f5fa",
+      "report": "a9f5bc14fb8d96f7121413adcf123cdb2d888e3c341ba9fbc3ff563ea1acf9c0",
+      "playerLog": "00a1c885d5ee573405b480dcf5637a4044d0ee28a700542388b3a3a0fcc4de89",
+      "editor": {
+        "total": 293088,
+        "hot": 223421,
+        "ordinary": 69667,
+        "maxGap": 7288,
+        "phases": 23
+      }
+    },
+    "pressure": {
+      "hotTimeouts": [
+        {
+          "revision": "2ef6afd5a94b31349e1a18bdd01eeba12cffe841",
+          "ms": 240479,
+          "checks": 100,
+          "log": "dcbcb4ef517cf82ff1e37188127a7c62151714220b0b171abee4c4d1253200a3"
+        },
+        {
+          "revision": "2ef6afd5a94b31349e1a18bdd01eeba12cffe841",
+          "ms": 240269,
+          "checks": 100,
+          "log": "32a0c1bf5e30864913c4ee13ec90eb66d7503054299bf737fd3f852834ebb985"
+        },
+        {
+          "revision": "19da19f8108ee61958ce7ae115ef5d475bb506b9",
+          "ms": 240232,
+          "checks": 98,
+          "log": "7480e4d56610f437c1d95e6c549d62a6014bbe8cdc6d8fa364e4d1721a9c86cd"
+        },
+        {
+          "revision": "8dfdd6ffd344dfdc7568cf6e61a57f61d2fbd879",
+          "ms": 241130,
+          "checks": 82,
+          "log": "13b09f10131e15f3e8b258a9f198bca98d21ef5b724b0ffc76bd6ec9e9cbb29a"
+        }
+      ],
+      "single": "f066e3724540cc8075eb8e4e2309e5f09f243c30c8a0970b14a8af3750463e89",
+      "bee": "416afad32087dd57e96198e574689b569ecbc4fcdb3074efc753dd685988ef3f"
+    },
+    "android": [
+      {
+        "i": 1,
+        "begin": "2026-12-29T01:36:24.0157032+00:00",
+        "end": "2026-12-29T01:57:29.0540649+00:00",
+        "ok": true
+      },
+      {
+        "i": 2,
+        "begin": "2026-12-29T01:57:29.1107925+00:00",
+        "end": "2026-12-29T02:25:09.2745329+00:00",
+        "ok": true
+      },
+      {
+        "i": 3,
+        "begin": "2026-12-29T02:25:09.2804533+00:00",
+        "end": "2026-12-29T02:38:28.7263573+00:00",
+        "ok": true
+      },
+      {
+        "i": 4,
+        "begin": "2026-12-29T02:38:57.2851950+00:00",
+        "end": "2026-12-29T02:42:50.1869246+00:00",
+        "ok": false
+      }
+    ],
+    "androidFailureLog": "3ff716ca4269b6bf1bb1d84c13009d52318028d2f3b2437b7b833d6f49706fef"
+  },
+  "signoff": null,
+  "physicalInput": "pending",
+  "cold": {
+    "name": "bundles",
+    "revision": "8dfdd6ffd344dfdc7568cf6e61a57f61d2fbd879",
+    "start": "2026-12-29T03:51:23.5008466+00:00",
+    "end": "2026-12-29T04:27:48.0816788+00:00",
+    "code": 0
+  },
+  "capacity": {
+    "samples": 145,
+    "start": {
+      "utc": "2026-12-29T04:04:58.8963660+00:00",
+      "batch": 2,
+      "queue": 21,
+      "freeCommitGiB": 8.47,
+      "consecutive": 0
+    },
+    "admit": [
+      {
+        "utc": "2026-12-29T04:35:27.2792940+00:00",
+        "batch": 0,
+        "queue": 5,
+        "freeCommitGiB": 15.57,
+        "consecutive": 1
+      },
+      {
+        "utc": "2026-12-29T04:35:40.0575456+00:00",
+        "batch": 0,
+        "queue": 4,
+        "freeCommitGiB": 13.31,
+        "consecutive": 2
+      },
+      {
+        "utc": "2026-12-29T04:35:52.8429544+00:00",
+        "batch": 0,
+        "queue": 5,
+        "freeCommitGiB": 13.17,
+        "consecutive": 3
+      }
+    ]
+  },
+  "rounds": {
+    "A": {
+      "start": "2026-12-29T04:35:53.1834725+00:00",
+      "finish": "2026-12-29T04:47:36.6769178+00:00",
+      "auth": [
+        {
+          "step": "login",
+          "elapsedMs": 34,
+          "maxBusyGapMs": 8,
+          "completed": 1,
+          "requests": 2,
+          "profiles": 1,
+          "unauthorized": 0,
+          "refreshed": 0,
+          "rejected": 0
+        },
+        {
+          "step": "renew",
+          "elapsedMs": 11,
+          "maxBusyGapMs": 0,
+          "completed": 2,
+          "requests": 3,
+          "profiles": 2,
+          "unauthorized": 1,
+          "refreshed": 1,
+          "rejected": 0
+        },
+        {
+          "step": "reject",
+          "elapsedMs": 6,
+          "maxBusyGapMs": 0,
+          "completed": 1,
+          "requests": 2,
+          "profiles": 2,
+          "unauthorized": 2,
+          "refreshed": 1,
+          "rejected": 1
+        },
+        {
+          "step": "relogin",
+          "elapsedMs": 5,
+          "maxBusyGapMs": 0,
+          "completed": 1,
+          "requests": 2,
+          "profiles": 3,
+          "unauthorized": 2,
+          "refreshed": 1,
+          "rejected": 1
+        },
+        {
+          "step": "logout",
+          "elapsedMs": 3,
+          "maxBusyGapMs": 0,
+          "completed": 0,
+          "requests": 1,
+          "profiles": 3,
+          "unauthorized": 2,
+          "refreshed": 1,
+          "rejected": 1
+        }
+      ],
+      "retryMs": {
+        "editor": [
+          13,
+          3022,
+          6029,
+          9040
+        ],
+        "player": [
+          2,
+          3006,
+          6009,
+          9012
+        ]
+      },
+      "sha256": {
+        "performance.json": "085f9a5d27a211f777de99e713ed88ddb420980401d68fe4dc739e6a8df03c0d",
+        "results.json": "29026fa2c6214fa7c58e4eab1f92053b047cf467548a17e4ab5c81d6fde677a4"
+      },
+      "lock": "e57d3f49523146e583637258b7bb55a4ff2081420dd88a8353cb96926e624344",
+      "canonicalLock": "f448d3fc6fb8f3b35ab123d8dfa0beb456768b5d3382b10a0bfd93842741d0da",
+      "manifest": "7646be5e2d43452705a20e1e5b22e1a23606dbe173b1d1a4792fbf3774bdcb2a",
+      "canonicalManifest": "34bbb328f9f9fd3e354917d90d92ea502ed89cf6a44fb8dc06cde348b8ba2b2e",
+      "changed": [],
+      "editorMs": {
+        "total": 181058,
+        "hot": 133410,
+        "ordinary": 47648,
+        "maxGap": 2325,
+        "phases": 23
+      },
+      "slowExitWaits": 7
+    },
+    "B": {
+      "start": "2026-12-29T04:48:22.2038618+00:00",
+      "finish": "2026-12-29T04:59:24.2655581+00:00",
+      "auth": [
+        {
+          "step": "login",
+          "elapsedMs": 38,
+          "maxBusyGapMs": 9,
+          "completed": 1,
+          "requests": 2,
+          "profiles": 1,
+          "unauthorized": 0,
+          "refreshed": 0,
+          "rejected": 0
+        },
+        {
+          "step": "renew",
+          "elapsedMs": 14,
+          "maxBusyGapMs": 0,
+          "completed": 2,
+          "requests": 3,
+          "profiles": 2,
+          "unauthorized": 1,
+          "refreshed": 1,
+          "rejected": 0
+        },
+        {
+          "step": "reject",
+          "elapsedMs": 7,
+          "maxBusyGapMs": 0,
+          "completed": 1,
+          "requests": 2,
+          "profiles": 2,
+          "unauthorized": 2,
+          "refreshed": 1,
+          "rejected": 1
+        },
+        {
+          "step": "relogin",
+          "elapsedMs": 8,
+          "maxBusyGapMs": 0,
+          "completed": 1,
+          "requests": 2,
+          "profiles": 3,
+          "unauthorized": 2,
+          "refreshed": 1,
+          "rejected": 1
+        },
+        {
+          "step": "logout",
+          "elapsedMs": 3,
+          "maxBusyGapMs": 0,
+          "completed": 0,
+          "requests": 1,
+          "profiles": 3,
+          "unauthorized": 2,
+          "refreshed": 1,
+          "rejected": 1
+        }
+      ],
+      "retryMs": {
+        "editor": [
+          14,
+          3023,
+          6035,
+          9047
+        ],
+        "player": [
+          5,
+          3009,
+          6013,
+          9016
+        ]
+      },
+      "sha256": {
+        "performance.json": "f77bcbb07e75d47eeee2e9c92bd7da913559df7212b6144dcdcb277db46993fb",
+        "results.json": "5c6cf86e4768e43fee393d566ab31efa8b3ff30fa42ee3f9928e911a98f74839"
+      },
+      "lock": "0cb86c012c4c6ef89444bcc21b36a550b942134596eab5e1d6806a86ce6dcab9",
+      "canonicalLock": "ab3b420d875f6e8b1ac00e58d20b8300d2416ee9fc6fe1f6d64e83382ab3f1fe",
+      "manifest": "8791004b41b8283e99f395ccb25667633c6ac60ba75ffe48d5fccb1eaef1dc7a",
+      "canonicalManifest": "c23a9f000ec4f57d3905926d8f116e0147c63cf689b33d4f8020bedcfb49276b",
+      "changed": [
+        "com.gonglei.ggframework.core",
+        "com.gonglei.ggframework.ggnetwork.transport",
+        "com.gonglei.ggframework.ggui.ugui"
+      ],
+      "editorMs": {
+        "total": 95731,
+        "hot": 49435,
+        "ordinary": 46296,
+        "maxGap": 1911,
+        "phases": 23
+      },
+      "slowExitWaits": 7
+    },
+    "C": {
+      "start": "2026-12-29T05:00:16.5662119+00:00",
+      "finish": "2026-12-29T05:14:52.4892695+00:00",
+      "auth": [
+        {
+          "step": "login",
+          "elapsedMs": 58,
+          "maxBusyGapMs": 13,
+          "completed": 1,
+          "requests": 2,
+          "profiles": 1,
+          "unauthorized": 0,
+          "refreshed": 0,
+          "rejected": 0
+        },
+        {
+          "step": "renew",
+          "elapsedMs": 31,
+          "maxBusyGapMs": 0,
+          "completed": 2,
+          "requests": 3,
+          "profiles": 2,
+          "unauthorized": 1,
+          "refreshed": 1,
+          "rejected": 0
+        },
+        {
+          "step": "reject",
+          "elapsedMs": 10,
+          "maxBusyGapMs": 0,
+          "completed": 1,
+          "requests": 2,
+          "profiles": 2,
+          "unauthorized": 2,
+          "refreshed": 1,
+          "rejected": 1
+        },
+        {
+          "step": "relogin",
+          "elapsedMs": 10,
+          "maxBusyGapMs": 0,
+          "completed": 1,
+          "requests": 2,
+          "profiles": 3,
+          "unauthorized": 2,
+          "refreshed": 1,
+          "rejected": 1
+        },
+        {
+          "step": "logout",
+          "elapsedMs": 11,
+          "maxBusyGapMs": 0,
+          "completed": 0,
+          "requests": 1,
+          "profiles": 3,
+          "unauthorized": 2,
+          "refreshed": 1,
+          "rejected": 1
+        }
+      ],
+      "retryMs": {
+        "editor": [
+          21,
+          3043,
+          6063,
+          9091
+        ],
+        "player": [
+          73,
+          3186,
+          6201,
+          9216
+        ]
+      },
+      "sha256": {
+        "performance.json": "9178cce5e51547efe1a9ee8050ad3be8d7a13fd24d868cbf538c0fb23f8c536f",
+        "results.json": "1636838efaced05f61a65749fbd8ae9a84135880305dde9019546177c614d3d8"
+      },
+      "lock": "cb2eee7e030c40ebc6771b1e58aa1a748ca04ad43b52f6970604fc914148ca5e",
+      "canonicalLock": "f448d3fc6fb8f3b35ab123d8dfa0beb456768b5d3382b10a0bfd93842741d0da",
+      "manifest": "7646be5e2d43452705a20e1e5b22e1a23606dbe173b1d1a4792fbf3774bdcb2a",
+      "canonicalManifest": "34bbb328f9f9fd3e354917d90d92ea502ed89cf6a44fb8dc06cde348b8ba2b2e",
+      "changed": [],
+      "editorMs": {
+        "total": 121035,
+        "hot": 69221,
+        "ordinary": 51814,
+        "maxGap": 5300,
+        "phases": 23
+      },
+      "slowExitWaits": 6
+    },
+    "D": {
+      "start": "2026-12-29T05:24:15.1401146+00:00",
+      "finish": "2026-12-29T05:37:10.6703132+00:00",
+      "auth": [
+        {
+          "step": "login",
+          "elapsedMs": 30,
+          "maxBusyGapMs": 7,
+          "completed": 1,
+          "requests": 2,
+          "profiles": 1,
+          "unauthorized": 0,
+          "refreshed": 0,
+          "rejected": 0
+        },
+        {
+          "step": "renew",
+          "elapsedMs": 11,
+          "maxBusyGapMs": 0,
+          "completed": 2,
+          "requests": 3,
+          "profiles": 2,
+          "unauthorized": 1,
+          "refreshed": 1,
+          "rejected": 0
+        },
+        {
+          "step": "reject",
+          "elapsedMs": 7,
+          "maxBusyGapMs": 0,
+          "completed": 1,
+          "requests": 2,
+          "profiles": 2,
+          "unauthorized": 2,
+          "refreshed": 1,
+          "rejected": 1
+        },
+        {
+          "step": "relogin",
+          "elapsedMs": 6,
+          "maxBusyGapMs": 0,
+          "completed": 1,
+          "requests": 2,
+          "profiles": 3,
+          "unauthorized": 2,
+          "refreshed": 1,
+          "rejected": 1
+        },
+        {
+          "step": "logout",
+          "elapsedMs": 2,
+          "maxBusyGapMs": 0,
+          "completed": 0,
+          "requests": 1,
+          "profiles": 3,
+          "unauthorized": 2,
+          "refreshed": 1,
+          "rejected": 1
+        }
+      ],
+      "retryMs": {
+        "editor": [
+          12,
+          3021,
+          6032,
+          9039
+        ],
+        "player": [
+          3,
+          3006,
+          6009,
+          9068
+        ]
+      },
+      "sha256": {
+        "audio.json": "14fcaf4afbca2bf21b0f2f75b12e50f196f15c34f1b2b4305006a869e0e5a3d7",
+        "import.json": "9a4213d3a14e135bf7af5d9a34d7ccded099afeeb8642f9ff75e5f8eb5778b0e",
+        "leases.json": "7212ba83f9f5051e1223d223e2b6643067d8f42711409ad50920d67af528a4d2",
+        "lifecycle.json": "605cde8c93fb644db248ac2cbaa2efc4b002bc8c1f031acbf04a141511c52e74",
+        "middleware.json": "837caa1f214400f40bba3b01b9b10accf71da6897d98da5d3debf01acd576b0b",
+        "motion.json": "c510f2e43988fdafe6559296fd0159735c4aeb52acba42287f2684936b7d9995",
+        "performance.json": "10966bedbe1a0627a5f9d3332c29d01d5bb887cb2a8e3530b82dc3c921193d72",
+        "pursuit.json": "6e689d793e65c687d7b052b8581a8738e5d3150a8f61779cc0c3b13ea41137f0",
+        "rename.json": "3ebf094934a8cd78700860efb4fac0c4a1e004575e98fe5f8d6645c1fc53adf3",
+        "results.json": "08ca7f6228675f5b1e6f1ae7ad4068e69ad440709020088fb47f873fbc3b7fe6",
+        "scopes.json": "eb64c225a5c22bc97843ac79fccc6093654722fbd416fc393f2fedb42681295a",
+        "settlement.json": "6978a84d24bc20bd4a7e7f631ac0a003fc5445f1c3c66000fc3c3e4390bbdec7"
+      },
+      "lock": "0cb86c012c4c6ef89444bcc21b36a550b942134596eab5e1d6806a86ce6dcab9",
+      "canonicalLock": "ab3b420d875f6e8b1ac00e58d20b8300d2416ee9fc6fe1f6d64e83382ab3f1fe",
+      "manifest": "8791004b41b8283e99f395ccb25667633c6ac60ba75ffe48d5fccb1eaef1dc7a",
+      "canonicalManifest": "c23a9f000ec4f57d3905926d8f116e0147c63cf689b33d4f8020bedcfb49276b",
+      "changed": [
+        "com.gonglei.ggframework.core",
+        "com.gonglei.ggframework.ggnetwork.transport",
+        "com.gonglei.ggframework.ggui.ugui"
+      ],
+      "editorMs": {
+        "total": 99389,
+        "hot": 53472,
+        "ordinary": 45917,
+        "maxGap": 3509,
+        "phases": 23
+      },
+      "slowExitWaits": 7
+    }
+  },
+  "pins": {
+    "A": {
+      "com.gonglei.ggframework.core": {
+        "version": "https://github.com/gonglei007/GGFramework-Core.git#v0.4.0-preview.3",
+        "depth": 0,
+        "source": "git",
+        "dependencies": {},
+        "hash": "7bb636fafc54521676da4e7ac08a7d98e4ad9876"
+      },
+      "com.gonglei.ggframework.ggnetwork.transport": {
+        "version": "https://github.com/gonglei007/GGFramework-GGNetwork.git?path=/Transport#transport-v0.1.0-preview.6",
+        "depth": 0,
+        "source": "git",
+        "dependencies": {
+          "com.unity.modules.unitywebrequest": "1.0.0"
+        },
+        "hash": "87067bb990c117f3ac656421df4d5353e82c03c8"
+      },
+      "com.gonglei.ggframework.ggui.ugui": {
+        "version": "https://github.com/gonglei007/GGFramework-GGUI.git?path=/UGUI#ugui-v0.1.0-preview.6",
+        "depth": 0,
+        "source": "git",
+        "dependencies": {
+          "com.unity.ugui": "2.0.0",
+          "com.unity.modules.animation": "1.0.0"
+        },
+        "hash": "12fa7c74c398ea730664c0c75cd1fbb10953b403"
+      }
+    },
+    "B": {
+      "com.gonglei.ggframework.core": {
+        "version": "file:../../../archives/com.gonglei.ggframework.core-1.0.0-pre.2.tgz",
+        "depth": 0,
+        "source": "local-tarball",
+        "dependencies": {}
+      },
+      "com.gonglei.ggframework.ggnetwork.transport": {
+        "version": "file:../../../archives/com.gonglei.ggframework.ggnetwork.transport-1.0.0-pre.2.tgz",
+        "depth": 0,
+        "source": "local-tarball",
+        "dependencies": {
+          "com.unity.modules.unitywebrequest": "1.0.0"
+        }
+      },
+      "com.gonglei.ggframework.ggui.ugui": {
+        "version": "file:../../../archives/com.gonglei.ggframework.ggui.ugui-1.0.0-pre.1.tgz",
+        "depth": 0,
+        "source": "local-tarball",
+        "dependencies": {
+          "com.unity.ugui": "2.0.0",
+          "com.unity.modules.animation": "1.0.0"
+        }
+      }
+    }
+  },
+  "endurance": [
+    {
+      "i": 1,
+      "start": "2026-12-29T09:14:20.7266184+00:00",
+      "finish": "2026-12-29T09:16:29.3807518+00:00",
+      "exit": 0,
+      "checks": 269,
+      "waitMs": 32153,
+      "children": 0,
+      "clients": 0,
+      "sharedLicensing": 0,
+      "warning": true,
+      "lockStable": true,
+      "timings": 23,
+      "log": "fc92be08b1528f86ed58aa13818c1dd39b19132d99a0e8323cf6b1498f4fc3fe",
+      "report": "05bf1bf33f7e13bef501daed712827351907000d128fee80fc67a7ec2707e2db",
+      "timing": {
+        "total": 94058,
+        "hot": 48883,
+        "ordinary": 45175,
+        "maxGap": 2617,
+        "phases": 23
+      },
+      "preflight": [
+        {
+          "utc": "2026-12-29T09:14:07.9375195+00:00",
+          "batch": 0,
+          "queue": 0,
+          "freeCommitGiB": 12.05,
+          "consecutive": 1
+        },
+        {
+          "utc": "2026-12-29T09:14:20.7177271+00:00",
+          "batch": 0,
+          "queue": 0,
+          "freeCommitGiB": 12.02,
+          "consecutive": 2
+        }
+      ],
+      "samples": 2,
+      "overlap": {
+        "GGFramework.Core.Runtime": 24,
+        "GGFramework.GGNetwork.Runtime": 24,
+        "GGFramework.GGUI.Runtime": 23
+      }
+    },
+    {
+      "i": 2,
+      "start": "2026-12-29T09:17:15.8838684+00:00",
+      "finish": "2026-12-29T09:19:12.3876944+00:00",
+      "exit": 0,
+      "checks": 269,
+      "waitMs": 32304,
+      "children": 0,
+      "clients": 0,
+      "sharedLicensing": 0,
+      "warning": true,
+      "lockStable": true,
+      "timings": 23,
+      "log": "c8954c4d5c7f776dd0351c957a0ed7c6db4c8024d1a48d989914377a1a53b8ca",
+      "report": "05bf1bf33f7e13bef501daed712827351907000d128fee80fc67a7ec2707e2db",
+      "timing": {
+        "total": 101500,
+        "hot": 56425,
+        "ordinary": 45075,
+        "maxGap": 1815,
+        "phases": 23
+      },
+      "preflight": [
+        {
+          "utc": "2026-12-29T09:17:03.1549591+00:00",
+          "batch": 0,
+          "queue": 0,
+          "freeCommitGiB": 11.85,
+          "consecutive": 1
+        },
+        {
+          "utc": "2026-12-29T09:17:15.8782559+00:00",
+          "batch": 0,
+          "queue": 0,
+          "freeCommitGiB": 11.88,
+          "consecutive": 2
+        }
+      ],
+      "samples": 2,
+      "overlap": {
+        "GGFramework.Core.Runtime": 22,
+        "GGFramework.GGNetwork.Runtime": 22,
+        "GGFramework.GGUI.Runtime": 21
+      }
+    },
+    {
+      "i": 3,
+      "start": "2026-12-29T09:19:59.0492831+00:00",
+      "finish": "2026-12-29T09:22:10.4954742+00:00",
+      "exit": 0,
+      "checks": 269,
+      "waitMs": 32546,
+      "children": 0,
+      "clients": 0,
+      "sharedLicensing": 1,
+      "warning": true,
+      "lockStable": true,
+      "timings": 23,
+      "log": "31320b85c3308faa520ab3448892e92a0e4c17405df22fc763d51deb85e33993",
+      "report": "05bf1bf33f7e13bef501daed712827351907000d128fee80fc67a7ec2707e2db",
+      "timing": {
+        "total": 115593,
+        "hot": 67800,
+        "ordinary": 47793,
+        "maxGap": 3048,
+        "phases": 23
+      },
+      "preflight": [
+        {
+          "utc": "2026-12-29T09:19:46.2431617+00:00",
+          "batch": 0,
+          "queue": 1,
+          "freeCommitGiB": 11.24,
+          "consecutive": 1
+        },
+        {
+          "utc": "2026-12-29T09:19:59.0420414+00:00",
+          "batch": 0,
+          "queue": 1,
+          "freeCommitGiB": 11.04,
+          "consecutive": 2
+        }
+      ],
+      "samples": 2,
+      "overlap": {
+        "GGFramework.Core.Runtime": 24,
+        "GGFramework.GGNetwork.Runtime": 24,
+        "GGFramework.GGUI.Runtime": 24
+      }
+    },
+    {
+      "i": 4,
+      "start": "2026-12-29T09:22:58.8323779+00:00",
+      "finish": "2026-12-29T09:25:32.4910611+00:00",
+      "exit": 0,
+      "checks": 269,
+      "waitMs": 32085,
+      "children": 0,
+      "clients": 0,
+      "sharedLicensing": 0,
+      "warning": true,
+      "lockStable": true,
+      "timings": 23,
+      "log": "ce33f5255f840ff6eb839b81745fd5ebd677aefd1bdf06f44ca6a89fe86d3ae0",
+      "report": "05bf1bf33f7e13bef501daed712827351907000d128fee80fc67a7ec2707e2db",
+      "timing": {
+        "total": 130557,
+        "hot": 84029,
+        "ordinary": 46528,
+        "maxGap": 5301,
+        "phases": 23
+      },
+      "preflight": [
+        {
+          "utc": "2026-12-29T09:22:46.1765378+00:00",
+          "batch": 0,
+          "queue": 2,
+          "freeCommitGiB": 10.33,
+          "consecutive": 1
+        },
+        {
+          "utc": "2026-12-29T09:22:58.8272129+00:00",
+          "batch": 0,
+          "queue": 2,
+          "freeCommitGiB": 10.61,
+          "consecutive": 2
+        }
+      ],
+      "samples": 2,
+      "overlap": {
+        "GGFramework.Core.Runtime": 28,
+        "GGFramework.GGNetwork.Runtime": 28,
+        "GGFramework.GGUI.Runtime": 28
+      }
+    },
+    {
+      "i": 5,
+      "start": "2026-12-29T09:26:18.5865379+00:00",
+      "finish": "2026-12-29T09:28:48.9204917+00:00",
+      "exit": 0,
+      "checks": 269,
+      "waitMs": 32044,
+      "children": 0,
+      "clients": 0,
+      "sharedLicensing": 1,
+      "warning": true,
+      "lockStable": true,
+      "timings": 23,
+      "log": "d4520ec03230a02bfbdf8f51a12305c6a27a7395a8686fe8df84e7578e48449f",
+      "report": "05bf1bf33f7e13bef501daed712827351907000d128fee80fc67a7ec2707e2db",
+      "timing": {
+        "total": 130015,
+        "hot": 83526,
+        "ordinary": 46489,
+        "maxGap": 1390,
+        "phases": 23
+      },
+      "preflight": [
+        {
+          "utc": "2026-12-29T09:26:05.9670769+00:00",
+          "batch": 0,
+          "queue": 1,
+          "freeCommitGiB": 10.65,
+          "consecutive": 1
+        },
+        {
+          "utc": "2026-12-29T09:26:18.5810603+00:00",
+          "batch": 0,
+          "queue": 2,
+          "freeCommitGiB": 10.71,
+          "consecutive": 2
+        }
+      ],
+      "samples": 2,
+      "overlap": {
+        "GGFramework.Core.Runtime": 28,
+        "GGFramework.GGNetwork.Runtime": 28,
+        "GGFramework.GGUI.Runtime": 28
+      }
+    },
+    {
+      "i": 6,
+      "start": "2026-12-29T09:29:35.3739298+00:00",
+      "finish": "2026-12-29T09:32:19.2438081+00:00",
+      "exit": 0,
+      "checks": 269,
+      "waitMs": 32172,
+      "children": 0,
+      "clients": 0,
+      "sharedLicensing": 0,
+      "warning": true,
+      "lockStable": true,
+      "timings": 23,
+      "log": "2783f876796e2259ddb49ff0e5ac8325ecf10ec102a194aa0bb98c659c16ad9c",
+      "report": "05bf1bf33f7e13bef501daed712827351907000d128fee80fc67a7ec2707e2db",
+      "timing": {
+        "total": 145101,
+        "hot": 97244,
+        "ordinary": 47857,
+        "maxGap": 5209,
+        "phases": 23
+      },
+      "preflight": [
+        {
+          "utc": "2026-12-29T09:29:22.6079757+00:00",
+          "batch": 0,
+          "queue": 1,
+          "freeCommitGiB": 10.85,
+          "consecutive": 1
+        },
+        {
+          "utc": "2026-12-29T09:29:35.3667754+00:00",
+          "batch": 0,
+          "queue": 1,
+          "freeCommitGiB": 10.87,
+          "consecutive": 2
+        }
+      ],
+      "samples": 2,
+      "overlap": {
+        "GGFramework.Core.Runtime": 31,
+        "GGFramework.GGNetwork.Runtime": 31,
+        "GGFramework.GGUI.Runtime": 30
+      }
+    },
+    {
+      "i": 7,
+      "start": "2026-12-29T09:33:05.7696963+00:00",
+      "finish": "2026-12-29T09:35:49.1417843+00:00",
+      "exit": 0,
+      "checks": 269,
+      "waitMs": 32770,
+      "children": 0,
+      "clients": 0,
+      "sharedLicensing": 1,
+      "warning": true,
+      "lockStable": true,
+      "timings": 23,
+      "log": "21ea31f4e3b5b0d34f176b0b3895bad8e9deb4552fa7305aa3b7fa4df943b212",
+      "report": "05bf1bf33f7e13bef501daed712827351907000d128fee80fc67a7ec2707e2db",
+      "timing": {
+        "total": 143767,
+        "hot": 94872,
+        "ordinary": 48895,
+        "maxGap": 2112,
+        "phases": 23
+      },
+      "preflight": [
+        {
+          "utc": "2026-12-29T09:32:52.9849983+00:00",
+          "batch": 0,
+          "queue": 2,
+          "freeCommitGiB": 10.67,
+          "consecutive": 1
+        },
+        {
+          "utc": "2026-12-29T09:33:05.7590004+00:00",
+          "batch": 0,
+          "queue": 3,
+          "freeCommitGiB": 10.68,
+          "consecutive": 2
+        }
+      ],
+      "samples": 2,
+      "overlap": {
+        "GGFramework.Core.Runtime": 26,
+        "GGFramework.GGNetwork.Runtime": 26,
+        "GGFramework.GGUI.Runtime": 26
+      }
+    },
+    {
+      "i": 8,
+      "start": "2026-12-29T09:44:05.9087746+00:00",
+      "finish": "2026-12-29T09:46:24.3655305+00:00",
+      "exit": 0,
+      "checks": 269,
+      "waitMs": 34051,
+      "children": 0,
+      "clients": 0,
+      "sharedLicensing": 1,
+      "warning": true,
+      "lockStable": true,
+      "timings": 23,
+      "log": "98e2b1c698b164d2a0280fd45d0544828d07e56dbdb92309ad68c9c083df4512",
+      "report": "05bf1bf33f7e13bef501daed712827351907000d128fee80fc67a7ec2707e2db",
+      "timing": {
+        "total": 118726,
+        "hot": 70457,
+        "ordinary": 48269,
+        "maxGap": 1495,
+        "phases": 23
+      },
+      "preflight": [
+        {
+          "utc": "2026-12-29T09:43:53.0950485+00:00",
+          "batch": 0,
+          "queue": 1,
+          "freeCommitGiB": 10.55,
+          "consecutive": 1
+        },
+        {
+          "utc": "2026-12-29T09:44:05.9015560+00:00",
+          "batch": 0,
+          "queue": 2,
+          "freeCommitGiB": 9.62,
+          "consecutive": 2
+        }
+      ],
+      "samples": 37,
+      "overlap": {
+        "GGFramework.Core.Runtime": 25,
+        "GGFramework.GGNetwork.Runtime": 25,
+        "GGFramework.GGUI.Runtime": 24
+      }
+    },
+    {
+      "i": 9,
+      "start": "2026-12-29T09:53:01.2052458+00:00",
+      "finish": "2026-12-29T09:55:07.5127220+00:00",
+      "exit": 0,
+      "checks": 269,
+      "waitMs": 32419,
+      "children": 0,
+      "clients": 0,
+      "sharedLicensing": 0,
+      "warning": true,
+      "lockStable": true,
+      "timings": 23,
+      "log": "debf2e1eea1928b852a4971247b1f401bec8bcb91fcb25c0cf7894fdfd5f4ef0",
+      "report": "05bf1bf33f7e13bef501daed712827351907000d128fee80fc67a7ec2707e2db",
+      "timing": {
+        "total": 108209,
+        "hot": 61435,
+        "ordinary": 46774,
+        "maxGap": 1881,
+        "phases": 23
+      },
+      "preflight": [
+        {
+          "utc": "2026-12-29T09:52:48.4000914+00:00",
+          "batch": 0,
+          "queue": 1,
+          "freeCommitGiB": 9.74,
+          "consecutive": 1
+        },
+        {
+          "utc": "2026-12-29T09:53:01.1999751+00:00",
+          "batch": 0,
+          "queue": 1,
+          "freeCommitGiB": 9.28,
+          "consecutive": 2
+        }
+      ],
+      "samples": 29,
+      "overlap": {
+        "GGFramework.Core.Runtime": 23,
+        "GGFramework.GGNetwork.Runtime": 23,
+        "GGFramework.GGUI.Runtime": 23
+      }
+    },
+    {
+      "i": 10,
+      "start": "2026-12-29T10:10:44.7292513+00:00",
+      "finish": "2026-12-29T10:13:21.9532248+00:00",
+      "exit": 0,
+      "checks": 269,
+      "waitMs": 32609,
+      "children": 0,
+      "clients": 0,
+      "sharedLicensing": 0,
+      "warning": true,
+      "lockStable": true,
+      "timings": 23,
+      "log": "ec81d14537eada743684765a82bff7fb31ff5174d7761ba1994b19971dea0e1b",
+      "report": "05bf1bf33f7e13bef501daed712827351907000d128fee80fc67a7ec2707e2db",
+      "timing": {
+        "total": 121624,
+        "hot": 63623,
+        "ordinary": 58001,
+        "maxGap": 10122,
+        "phases": 23
+      },
+      "preflight": [
+        {
+          "utc": "2026-12-29T10:10:31.9141240+00:00",
+          "batch": 0,
+          "queue": 1,
+          "freeCommitGiB": 9.95,
+          "consecutive": 1
+        },
+        {
+          "utc": "2026-12-29T10:10:44.7201802+00:00",
+          "batch": 0,
+          "queue": 1,
+          "freeCommitGiB": 10.26,
+          "consecutive": 2
+        }
+      ],
+      "samples": 71,
+      "overlap": {
+        "GGFramework.Core.Runtime": 28,
+        "GGFramework.GGNetwork.Runtime": 28,
+        "GGFramework.GGUI.Runtime": 28
+      }
+    }
+  ],
+  "unrestricted": {
+    "build": {
+      "i": 5,
+      "begin": "2026-12-29T05:56:55.4403558+00:00",
+      "end": "2026-12-29T06:18:51.9032765+00:00",
+      "ok": true
+    },
+    "trial": [
+      {
+        "i": 1,
+        "start": "2026-12-29T05:57:51.8092295+00:00",
+        "finish": "2026-12-29T06:07:03.3185119+00:00",
+        "exit": 0,
+        "checks": 269,
+        "waitMs": 11037,
+        "children": 1,
+        "clients": 1,
+        "warning": true,
+        "lockStable": true,
+        "timings": 23
+      },
+      {
+        "i": 2,
+        "start": "2026-12-29T06:07:14.9830119+00:00",
+        "finish": "2026-12-29T06:10:49.6639073+00:00",
+        "exit": 0,
+        "checks": 269,
+        "waitMs": 10999,
+        "children": 0,
+        "clients": 0,
+        "warning": true,
+        "lockStable": true,
+        "timings": 23
+      },
+      {
+        "i": 3,
+        "start": "2026-12-29T06:11:00.9436232+00:00",
+        "finish": "2026-12-29T06:14:52.1601728+00:00",
+        "exit": 1,
+        "checks": 210,
+        "waitMs": 11255,
+        "children": 0,
+        "clients": 0,
+        "warning": true,
+        "lockStable": true,
+        "timings": 14
+      }
+    ],
+    "loginLog": "6d9fd45be2c73a36c655cb65ade3847db9f54595a1809948ae565b633a912cd0",
+    "report": "11ecaf057619fa763243ca2aaa5f85fd7a08055cc5028c1bc5dca9a7b4c989b6"
+  },
+  "initialD": {
+    "form": "8c9d13f24fa9f2714d89becfe168d8d310696e649967b2927000f27f0a8ccd6b",
+    "settlement": "4a8a2ba6beb1aeb2acd1f19cec8b8dbc0a5264b7ff162e10b0f7cebe7008e58d",
+    "launcher": "a7b86a710ae7a4f310ba2a96f889a27684942f5fec14a2f7209da47816ef3265",
+    "reimport": "c75ed8a2b3e86d2a8cf61759ad8b8fe8eae970d2fbf1c3bd777174a75fa8f89d",
+    "player": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab"
+  },
+  "limitedTrial": {
+    "trial": [
+      {
+        "i": 1,
+        "start": "2026-12-29T06:31:20.1273635+00:00",
+        "finish": "2026-12-29T06:36:06.6953226+00:00",
+        "exit": 0,
+        "checks": 269,
+        "waitMs": 11740,
+        "children": 0,
+        "clients": 0,
+        "warning": true,
+        "lockStable": true,
+        "timings": 23
+      },
+      {
+        "i": 2,
+        "start": "2026-12-29T06:36:18.7580335+00:00",
+        "finish": "2026-12-29T06:38:52.7731344+00:00",
+        "exit": 1,
+        "checks": 5,
+        "waitMs": 12728,
+        "children": 1,
+        "clients": 0,
+        "warning": true,
+        "lockStable": true,
+        "timings": 2
+      }
+    ],
+    "error": "a1dbc97ee48268c3e9e4f7190cf6ea52578117c1a70a1559385d200a1a7c4c9e",
+    "build": {
+      "i": 1,
+      "begin": "2026-12-29T06:30:58.6010328+00:00",
+      "end": "2026-12-29T07:06:18.6187457+00:00",
+      "mask": 15,
+      "ok": false,
+      "log": "b36a3473f765fd294f4994046e7144acbd39edfd754213024eccf6b53d5c3915"
+    }
+  },
+  "android": [
+    {
+      "i": 5,
+      "begin": "2026-12-29T05:56:55.4403558+00:00",
+      "end": "2026-12-29T06:18:51.9032765+00:00",
+      "ok": true,
+      "report": "11ecaf057619fa763243ca2aaa5f85fd7a08055cc5028c1bc5dca9a7b4c989b6",
+      "apk": "143f14714ef9a4340693cb641b7830f67493c3575b747d466580a6d708225c84"
+    }
+  ],
+  "cameraTimeout": {
+    "run": [
+      {
+        "i": 1,
+        "start": "2026-12-29T08:34:42.6314261+00:00",
+        "finish": "2026-12-29T08:37:38.8195129+00:00",
+        "exit": 0,
+        "checks": 269,
+        "waitMs": 116225,
+        "children": 2,
+        "clients": 1,
+        "sharedLicensing": 1,
+        "warning": true,
+        "lockStable": true,
+        "timings": 23
+      },
+      {
+        "i": 2,
+        "start": "2026-12-29T08:39:35.4910620+00:00",
+        "finish": "2026-12-29T08:41:33.5825313+00:00",
+        "exit": 1,
+        "checks": 50,
+        "waitMs": 35279,
+        "children": 1,
+        "clients": 0,
+        "sharedLicensing": 0,
+        "warning": true,
+        "lockStable": true,
+        "timings": 5
+      }
+    ],
+    "log": "3f8e49de1bacb5c0159bf90a0f8047cef8a622126543370fb8fd4b005db37fd2"
+  },
+  "udsFailure": {
+    "run": [
+      {
+        "i": 1,
+        "start": "2026-12-29T08:20:55.1077883+00:00",
+        "finish": "2026-12-29T08:24:51.9858007+00:00",
+        "exit": 0,
+        "checks": 269,
+        "waitMs": 11661,
+        "children": 1,
+        "clients": 0,
+        "sharedLicensing": 0,
+        "warning": true,
+        "lockStable": true,
+        "timings": 23
+      },
+      {
+        "i": 2,
+        "start": "2026-12-29T08:25:04.0117188+00:00",
+        "finish": "2026-12-29T08:28:11.9800931+00:00",
+        "exit": 0,
+        "checks": 269,
+        "waitMs": 11141,
+        "children": 0,
+        "clients": 0,
+        "sharedLicensing": 0,
+        "warning": true,
+        "lockStable": true,
+        "timings": 23
+      },
+      {
+        "i": 3,
+        "start": "2026-12-29T08:28:23.4246164+00:00",
+        "finish": "2026-12-29T08:30:24.8950087+00:00",
+        "exit": 0,
+        "checks": 269,
+        "waitMs": 10979,
+        "children": 0,
+        "clients": 0,
+        "sharedLicensing": 0,
+        "warning": true,
+        "lockStable": true,
+        "timings": 23
+      },
+      {
+        "i": 4,
+        "start": "2026-12-29T08:30:36.1900605+00:00",
+        "finish": "2026-12-29T08:32:52.1631204+00:00",
+        "exit": 0,
+        "checks": 269,
+        "waitMs": 11194,
+        "children": 1,
+        "clients": 1,
+        "sharedLicensing": 0,
+        "warning": true,
+        "lockStable": true,
+        "timings": 23
+      },
+      {
+        "i": 5,
+        "start": "2026-12-29T08:33:03.7967241+00:00",
+        "finish": "2026-12-29T08:33:23.3563040+00:00",
+        "exit": 1073741845,
+        "checks": 0,
+        "waitMs": 4025,
+        "children": 0,
+        "clients": 0,
+        "sharedLicensing": 0,
+        "warning": false,
+        "lockStable": true,
+        "timings": 0
+      }
+    ],
+    "clients": [
+      {
+        "round": 4,
+        "observedExitUtc": "2026-12-29T08:33:27.3633195+00:00"
+      }
+    ],
+    "last": "bdee2e51ddb3a09d439892194943fa44dfa27c2e35a7538fa35ed9408e0d9f0d",
+    "failure": "2e3d486de0abca27a3f04d92b5d7b356255670b950f0530ee7a3eccbe7be9675"
+  },
+  "compilerFailure": {
+    "run": [
+      {
+        "i": 1,
+        "start": "2026-12-29T07:42:40.2742653+00:00",
+        "finish": "2026-12-29T07:45:41.4047256+00:00",
+        "exit": 0,
+        "checks": 269,
+        "waitMs": 10914,
+        "children": 0,
+        "clients": 0,
+        "warning": true,
+        "lockStable": true,
+        "timings": 23
+      },
+      {
+        "i": 2,
+        "start": "2026-12-29T07:45:52.6518957+00:00",
+        "finish": "2026-12-29T07:48:10.7961862+00:00",
+        "exit": 0,
+        "checks": 269,
+        "waitMs": 10879,
+        "children": 0,
+        "clients": 0,
+        "warning": true,
+        "lockStable": true,
+        "timings": 23
+      },
+      {
+        "i": 3,
+        "start": "2026-12-29T07:48:21.9481670+00:00",
+        "finish": "2026-12-29T07:51:55.7792506+00:00",
+        "exit": 0,
+        "checks": 269,
+        "waitMs": 11387,
+        "children": 1,
+        "clients": 1,
+        "warning": true,
+        "lockStable": true,
+        "timings": 23
+      },
+      {
+        "i": 4,
+        "start": "2026-12-29T07:52:07.5210914+00:00",
+        "finish": "2026-12-29T07:54:23.3055654+00:00",
+        "exit": 0,
+        "checks": 269,
+        "waitMs": 4202,
+        "children": 1,
+        "clients": 1,
+        "warning": false,
+        "lockStable": true,
+        "timings": 23
+      },
+      {
+        "i": 5,
+        "start": "2026-12-29T07:54:28.1045269+00:00",
+        "finish": "2026-12-29T07:56:56.5123334+00:00",
+        "exit": 0,
+        "checks": 269,
+        "waitMs": 10902,
+        "children": 0,
+        "clients": 0,
+        "warning": true,
+        "lockStable": true,
+        "timings": 23
+      },
+      {
+        "i": 6,
+        "start": "2026-12-29T07:57:07.7286003+00:00",
+        "finish": "2026-12-29T07:59:52.5551488+00:00",
+        "exit": 0,
+        "checks": 269,
+        "waitMs": 11221,
+        "children": 0,
+        "clients": 0,
+        "warning": true,
+        "lockStable": true,
+        "timings": 23
+      },
+      {
+        "i": 7,
+        "start": "2026-12-29T08:00:04.1355441+00:00",
+        "finish": "2026-12-29T08:03:22.6415921+00:00",
+        "exit": 0,
+        "checks": 269,
+        "waitMs": 11733,
+        "children": 0,
+        "clients": 0,
+        "warning": true,
+        "lockStable": true,
+        "timings": 23
+      },
+      {
+        "i": 8,
+        "start": "2026-12-29T08:03:34.7262720+00:00",
+        "finish": "2026-12-29T08:05:48.0295227+00:00",
+        "exit": 0,
+        "checks": 269,
+        "waitMs": 10870,
+        "children": 0,
+        "clients": 0,
+        "warning": true,
+        "lockStable": true,
+        "timings": 23
+      },
+      {
+        "i": 9,
+        "start": "2026-12-29T08:05:59.1760259+00:00",
+        "finish": "2026-12-29T08:08:19.8749955+00:00",
+        "exit": 0,
+        "checks": 269,
+        "waitMs": 10720,
+        "children": 0,
+        "clients": 0,
+        "warning": true,
+        "lockStable": true,
+        "timings": 23
+      }
+    ],
+    "error": "249edfe5b8b0c254c76bab1cfdcbda20ef6a6efc047be9d26a82ea1ed5b67399",
+    "exitCheck10": "bf69b1dc2edee39a37241f503632085ffb53e7650f09d2bbc914e5359d80af6e",
+    "last": {
+      "name": "GGFramework.Core.Runtime",
+      "begin": "2026-12-29T07:52:16.504284+00:00",
+      "end": "2026-12-29T07:52:18.031111+00:00",
+      "sha256": "319588e6397c6502dbd03a26d794acd015c1186e293602dac6ff2566bb208c47"
+    }
+  },
+  "compilation": {
+    "minFreeMiB": 2051,
+    "delays": 3,
+    "waitMs": 11062,
+    "count": 978,
+    "first": "2026-12-29T09:14:01.268229+00:00",
+    "last": "2026-12-29T10:13:53.295605+00:00",
+    "source": "238ef2c308032aa72cfd9e13abb66ee58e2f155e352baba29bd12f96c8a14b79",
+    "dlls": {
+      "GGFramework.Core.Runtime": "9f4880b0497a535e5ac9521859ac9eb7d7286bd5ccdb4923a0423095f6ba0257",
+      "GGFramework.GGNetwork.Runtime": "dd6762a7f8d7447d6b3324f27fc42fac6163c61b8d19afd86a0f923c76d74d1c",
+      "GGFramework.GGUI.Runtime": "1b3c5f82a2064cba91c479df97149ba0c545e9131edea915e7a62020a9cc2324"
+    }
+  },
+  "exitClients": [],
+  "buildPreflight": [
+    {
+      "utc": "2026-12-29T09:13:35.6796324+00:00",
+      "batch": 0,
+      "queue": 0,
+      "freeCommitGiB": 11.63,
+      "consecutive": 1
+    },
+    {
+      "utc": "2026-12-29T09:13:48.4324192+00:00",
+      "batch": 0,
+      "queue": 0,
+      "freeCommitGiB": 11.67,
+      "consecutive": 2
+    },
+    {
+      "utc": "2026-12-29T09:14:01.1092323+00:00",
+      "batch": 0,
+      "queue": 0,
+      "freeCommitGiB": 11.81,
+      "consecutive": 3
+    }
+  ],
+  "ci": {
+    "GGResource": 52473138474,
+    "Demo": 52533552491
+  },
+  "merged": {
+    "revision": "88323bbb05203fcc1636935c0ed07f1ff7a27f8e",
+    "base": "94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
+    "resource": "ac6b065f4746fbc1b9dfe71fa31faf0e70828254",
+    "stages": {
+      "sample-bundles": "passed",
+      "core-editmode": [
+        337,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "optional-audio-playmode": [
+        15
+      ],
+      "editor-smoke": [
+        272
+      ],
+      "editor-lifecycle": [
+        44,
+        44,
+        44,
+        3
+      ],
+      "editor-startup": [
+        136
+      ],
+      "windows-player-build": "passed",
+      "player-smoke": [
+        271
+      ],
+      "player-ugui": [
+        14
+      ],
+      "player-lifecycle": [
+        44
+      ],
+      "player-startup": [
+        136
+      ]
+    },
+    "rounds": {
+      "A": {
+        "start": "2026-12-29T12:26:30.6809239+00:00",
+        "finish": "2026-12-29T12:40:50.8367584+00:00",
+        "auth": [
+          {
+            "step": "login",
+            "elapsedMs": 39,
+            "maxBusyGapMs": 27,
+            "completed": 1,
+            "requests": 2,
+            "profiles": 1,
+            "unauthorized": 0,
+            "refreshed": 0,
+            "rejected": 0
+          },
+          {
+            "step": "renew",
+            "elapsedMs": 11,
+            "maxBusyGapMs": 0,
+            "completed": 2,
+            "requests": 3,
+            "profiles": 2,
+            "unauthorized": 1,
+            "refreshed": 1,
+            "rejected": 0
+          },
+          {
+            "step": "reject",
+            "elapsedMs": 5,
+            "maxBusyGapMs": 0,
+            "completed": 1,
+            "requests": 2,
+            "profiles": 2,
+            "unauthorized": 2,
+            "refreshed": 1,
+            "rejected": 1
+          },
+          {
+            "step": "relogin",
+            "elapsedMs": 6,
+            "maxBusyGapMs": 0,
+            "completed": 1,
+            "requests": 2,
+            "profiles": 3,
+            "unauthorized": 2,
+            "refreshed": 1,
+            "rejected": 1
+          },
+          {
+            "step": "logout",
+            "elapsedMs": 2,
+            "maxBusyGapMs": 0,
+            "completed": 0,
+            "requests": 1,
+            "profiles": 3,
+            "unauthorized": 2,
+            "refreshed": 1,
+            "rejected": 1
+          }
+        ],
+        "retryMs": {
+          "editor": [
+            12,
+            3019,
+            6028,
+            9039
+          ],
+          "player": [
+            2,
+            3007,
+            6011,
+            9015
+          ]
+        },
+        "packageMs": {
+          "editor": [
+            62,
+            3070,
+            6079,
+            9088
+          ],
+          "player": [
+            9,
+            3012,
+            6016,
+            9019
+          ]
+        },
+        "sha256": {
+          "performance.json": "52fd39978099abff39478d1e6f30b5f6e1b02da9983902af27292227260077f4",
+          "results.json": "e7c87928d41c76c7c0d35e14ae6268b976e1a27fedc2ec35419a3dd6e804410c"
+        },
+        "lock": "487d93a349ad64223a0add82967e4d4b1e26d69993e731d082e812db58d034a6",
+        "canonicalLock": "3525a362caf809c3ee4894f94f2baf44f78279bdde972786279067e0a60bea82",
+        "manifest": "7646be5e2d43452705a20e1e5b22e1a23606dbe173b1d1a4792fbf3774bdcb2a",
+        "canonicalManifest": "34bbb328f9f9fd3e354917d90d92ea502ed89cf6a44fb8dc06cde348b8ba2b2e",
+        "changed": [],
+        "editorMs": {
+          "total": 150620,
+          "hot": 90092,
+          "ordinary": 60528,
+          "maxGap": 12776,
+          "phases": 23
+        },
+        "slowExitWaits": 7
+      },
+      "B": {
+        "start": "2026-12-29T12:41:32.2413884+00:00",
+        "finish": "2026-12-29T12:55:32.8610613+00:00",
+        "auth": [
+          {
+            "step": "login",
+            "elapsedMs": 31,
+            "maxBusyGapMs": 7,
+            "completed": 1,
+            "requests": 2,
+            "profiles": 1,
+            "unauthorized": 0,
+            "refreshed": 0,
+            "rejected": 0
+          },
+          {
+            "step": "renew",
+            "elapsedMs": 12,
+            "maxBusyGapMs": 0,
+            "completed": 2,
+            "requests": 3,
+            "profiles": 2,
+            "unauthorized": 1,
+            "refreshed": 1,
+            "rejected": 0
+          },
+          {
+            "step": "reject",
+            "elapsedMs": 6,
+            "maxBusyGapMs": 0,
+            "completed": 1,
+            "requests": 2,
+            "profiles": 2,
+            "unauthorized": 2,
+            "refreshed": 1,
+            "rejected": 1
+          },
+          {
+            "step": "relogin",
+            "elapsedMs": 6,
+            "maxBusyGapMs": 0,
+            "completed": 1,
+            "requests": 2,
+            "profiles": 3,
+            "unauthorized": 2,
+            "refreshed": 1,
+            "rejected": 1
+          },
+          {
+            "step": "logout",
+            "elapsedMs": 2,
+            "maxBusyGapMs": 0,
+            "completed": 0,
+            "requests": 1,
+            "profiles": 3,
+            "unauthorized": 2,
+            "refreshed": 1,
+            "rejected": 1
+          }
+        ],
+        "retryMs": {
+          "editor": [
+            13,
+            3020,
+            6028,
+            9037
+          ],
+          "player": [
+            3,
+            3006,
+            6009,
+            9011
+          ]
+        },
+        "packageMs": {
+          "editor": [
+            51,
+            3062,
+            6082,
+            9089
+          ],
+          "player": [
+            9,
+            3012,
+            6015,
+            9018
+          ]
+        },
+        "sha256": {
+          "performance.json": "1a90528cccc4c25a04bfd227b46f9198fb6882219b1c80efcdc6ada9fe70b9b2",
+          "results.json": "729ce2393dcc27fd3643dbed9006dc58f8fde6f4790ce702692f5ae0c8aeb4a6"
+        },
+        "lock": "00873a374f96f410ee9b412b91b3a3e33a1857df6450787cfa66a3c61b96a619",
+        "canonicalLock": "b7f6d0b4c6f58c5c659998b84da4729398d05e02e7d74404a67e8b7d4e9072fb",
+        "manifest": "8791004b41b8283e99f395ccb25667633c6ac60ba75ffe48d5fccb1eaef1dc7a",
+        "canonicalManifest": "c23a9f000ec4f57d3905926d8f116e0147c63cf689b33d4f8020bedcfb49276b",
+        "changed": [
+          "com.gonglei.ggframework.core",
+          "com.gonglei.ggframework.ggnetwork.transport",
+          "com.gonglei.ggframework.ggui.ugui"
+        ],
+        "editorMs": {
+          "total": 113914,
+          "hot": 65172,
+          "ordinary": 48742,
+          "maxGap": 1483,
+          "phases": 23
+        },
+        "slowExitWaits": 7
+      },
+      "C": {
+        "start": "2026-12-29T12:56:10.6402734+00:00",
+        "finish": "2026-12-29T13:21:51.5852047+00:00",
+        "auth": [
+          {
+            "step": "login",
+            "elapsedMs": 34,
+            "maxBusyGapMs": 8,
+            "completed": 1,
+            "requests": 2,
+            "profiles": 1,
+            "unauthorized": 0,
+            "refreshed": 0,
+            "rejected": 0
+          },
+          {
+            "step": "renew",
+            "elapsedMs": 12,
+            "maxBusyGapMs": 0,
+            "completed": 2,
+            "requests": 3,
+            "profiles": 2,
+            "unauthorized": 1,
+            "refreshed": 1,
+            "rejected": 0
+          },
+          {
+            "step": "reject",
+            "elapsedMs": 7,
+            "maxBusyGapMs": 0,
+            "completed": 1,
+            "requests": 2,
+            "profiles": 2,
+            "unauthorized": 2,
+            "refreshed": 1,
+            "rejected": 1
+          },
+          {
+            "step": "relogin",
+            "elapsedMs": 6,
+            "maxBusyGapMs": 0,
+            "completed": 1,
+            "requests": 2,
+            "profiles": 3,
+            "unauthorized": 2,
+            "refreshed": 1,
+            "rejected": 1
+          },
+          {
+            "step": "logout",
+            "elapsedMs": 2,
+            "maxBusyGapMs": 0,
+            "completed": 0,
+            "requests": 1,
+            "profiles": 3,
+            "unauthorized": 2,
+            "refreshed": 1,
+            "rejected": 1
+          }
+        ],
+        "retryMs": {
+          "editor": [
+            13,
+            3020,
+            6036,
+            9047
+          ],
+          "player": [
+            3,
+            3006,
+            6009,
+            9012
+          ]
+        },
+        "packageMs": {
+          "editor": [
+            54,
+            3071,
+            6087,
+            9097
+          ],
+          "player": [
+            9,
+            3012,
+            6015,
+            9018
+          ]
+        },
+        "sha256": {
+          "performance.json": "1ff8f012b26a78e4ab4c526e0e9a49ab71525f86f56023df256742dad0299f38",
+          "results.json": "45e421b6cdd4eee1d5c2611d12517b1b38403e31eba9f730b8f78de31f5ad20d"
+        },
+        "lock": "4bc45ca9cbad77ec940b74b47cc810f4ac2f6133ddc6e8cc14af4eeb1fb632ad",
+        "canonicalLock": "3525a362caf809c3ee4894f94f2baf44f78279bdde972786279067e0a60bea82",
+        "manifest": "7646be5e2d43452705a20e1e5b22e1a23606dbe173b1d1a4792fbf3774bdcb2a",
+        "canonicalManifest": "34bbb328f9f9fd3e354917d90d92ea502ed89cf6a44fb8dc06cde348b8ba2b2e",
+        "changed": [],
+        "editorMs": {
+          "total": 146307,
+          "hot": 81105,
+          "ordinary": 65202,
+          "maxGap": 19022,
+          "phases": 23
+        },
+        "slowExitWaits": 7
+      },
+      "D": {
+        "start": "2026-12-29T13:22:31.1477769+00:00",
+        "finish": "2026-12-29T13:39:23.2480936+00:00",
+        "auth": [
+          {
+            "step": "login",
+            "elapsedMs": 50,
+            "maxBusyGapMs": 13,
+            "completed": 1,
+            "requests": 2,
+            "profiles": 1,
+            "unauthorized": 0,
+            "refreshed": 0,
+            "rejected": 0
+          },
+          {
+            "step": "renew",
+            "elapsedMs": 19,
+            "maxBusyGapMs": 1,
+            "completed": 2,
+            "requests": 3,
+            "profiles": 2,
+            "unauthorized": 1,
+            "refreshed": 1,
+            "rejected": 0
+          },
+          {
+            "step": "reject",
+            "elapsedMs": 12,
+            "maxBusyGapMs": 0,
+            "completed": 1,
+            "requests": 2,
+            "profiles": 2,
+            "unauthorized": 2,
+            "refreshed": 1,
+            "rejected": 1
+          },
+          {
+            "step": "relogin",
+            "elapsedMs": 14,
+            "maxBusyGapMs": 1,
+            "completed": 1,
+            "requests": 2,
+            "profiles": 3,
+            "unauthorized": 2,
+            "refreshed": 1,
+            "rejected": 1
+          },
+          {
+            "step": "logout",
+            "elapsedMs": 4,
+            "maxBusyGapMs": 1,
+            "completed": 0,
+            "requests": 1,
+            "profiles": 3,
+            "unauthorized": 2,
+            "refreshed": 1,
+            "rejected": 1
+          }
+        ],
+        "retryMs": {
+          "editor": [
+            13,
+            3022,
+            6035,
+            9051
+          ],
+          "player": [
+            4,
+            3008,
+            6012,
+            9015
+          ]
+        },
+        "packageMs": {
+          "editor": [
+            65,
+            3073,
+            6088,
+            9101
+          ],
+          "player": [
+            19,
+            3022,
+            6210,
+            9214
+          ]
+        },
+        "sha256": {
+          "audio.json": "6da2225e3791b857088902db6df4abc10efa8cce9bde9574654770c8bd25d84d",
+          "delivery.json": "087bc4b777751cd45a8ba8ef175005f6ee41dcb6dd47f0cd9e6e0232a5064eb0",
+          "import.json": "6178efb006cdc7653b9e48e936579a6e0a21493c9ea40f8ad26efac31a3e7a8a",
+          "leases.json": "c9d5a0a803eb9423bbca74db51157fb68328ad10c19219782abf81d86a100b7d",
+          "lifecycle.json": "9f05ad5823021cf178bf68ab4689d7b6683078b1431a8cfc5254250a53dc4150",
+          "middleware.json": "2ac4684a1e64542249c995b6b32dc247b58a708ab8be5132ef0a01607a45d7c8",
+          "motion.json": "0f126f142347f9c3d0344d9aec18ad86ed5e52c7a7b8e9f4666eb6501fce86e0",
+          "performance.json": "944efef9c1a9c51ad29d9cf5575e44f3926bbfd498955145753679abf7de2942",
+          "pursuit.json": "cca0b07e20d49239aaf05114953832ec84e18d36ded71db3ab57a181e4c8c67f",
+          "rename.json": "ebf52c9eacea3070a33c9f44e0e7fd45d836c8459f82e5c9c3437e67a12379df",
+          "results.json": "5d504167b72ae516f6a467b1870bc90226932e3cc3d757ccfbd80d07ddb39dc9",
+          "scopes.json": "3840428601502d4f4299debdfde9bc460b07df01696cb1287d7bfc89b03450be",
+          "settlement.json": "c915b5c49d6134ae39a87a6e70e1ed48d21bd5673daf578db8ba6b1eface7c62"
+        },
+        "lock": "00873a374f96f410ee9b412b91b3a3e33a1857df6450787cfa66a3c61b96a619",
+        "canonicalLock": "b7f6d0b4c6f58c5c659998b84da4729398d05e02e7d74404a67e8b7d4e9072fb",
+        "manifest": "8791004b41b8283e99f395ccb25667633c6ac60ba75ffe48d5fccb1eaef1dc7a",
+        "canonicalManifest": "c23a9f000ec4f57d3905926d8f116e0147c63cf689b33d4f8020bedcfb49276b",
+        "changed": [
+          "com.gonglei.ggframework.core",
+          "com.gonglei.ggframework.ggnetwork.transport",
+          "com.gonglei.ggframework.ggui.ugui"
+        ],
+        "editorMs": {
+          "total": 133372,
+          "hot": 83700,
+          "ordinary": 49672,
+          "maxGap": 5141,
+          "phases": 23
+        },
+        "slowExitWaits": 7
+      }
+    },
+    "embedded": {
+      "com.gonglei.ggframework.core.memory": {
+        "version": "file:com.gonglei.ggframework.core.memory",
+        "depth": 0,
+        "source": "embedded",
+        "dependencies": {
+          "com.gonglei.ggframework.core": "0.4.0-preview.3"
+        }
+      },
+      "com.gonglei.ggframework.ggaudio.memory": {
+        "version": "file:com.gonglei.ggframework.ggaudio.memory",
+        "depth": 0,
+        "source": "embedded",
+        "dependencies": {
+          "com.gonglei.ggframework.core.audio": "0.1.0-preview.2",
+          "com.gonglei.ggframework.core.memory": "0.1.0"
+        }
+      },
+      "com.gonglei.ggframework.ggclient.memory": {
+        "version": "file:com.gonglei.ggframework.ggclient.memory",
+        "depth": 0,
+        "source": "embedded",
+        "dependencies": {
+          "com.gonglei.ggframework.ggclient.runtime": "0.1.3",
+          "com.gonglei.ggframework.core.memory": "0.1.0"
+        }
+      },
+      "com.gonglei.ggframework.ggdata.memory": {
+        "version": "file:com.gonglei.ggframework.ggdata.memory",
+        "depth": 0,
+        "source": "embedded",
+        "dependencies": {
+          "com.gonglei.ggframework.ggdata.config": "0.1.0-preview.1",
+          "com.gonglei.ggframework.core.memory": "0.1.0"
+        }
+      },
+      "com.gonglei.ggframework.ggnetwork.memory": {
+        "version": "file:com.gonglei.ggframework.ggnetwork.memory",
+        "depth": 0,
+        "source": "embedded",
+        "dependencies": {
+          "com.gonglei.ggframework.ggnetwork.transport": "0.1.0-preview.6",
+          "com.gonglei.ggframework.core.memory": "0.1.0"
+        }
+      },
+      "com.gonglei.ggframework.ggrendering.memory": {
+        "version": "file:com.gonglei.ggframework.ggrendering.memory",
+        "depth": 0,
+        "source": "embedded",
+        "dependencies": {
+          "com.gonglei.ggframework.ggrendering.effects": "0.1.0-preview.2",
+          "com.gonglei.ggframework.core.memory": "0.1.0"
+        }
+      },
+      "com.gonglei.ggframework.ggresource.memory": {
+        "version": "file:com.gonglei.ggframework.ggresource.memory",
+        "depth": 0,
+        "source": "embedded",
+        "dependencies": {
+          "com.gonglei.ggframework.core": "0.4.0-preview.3",
+          "com.gonglei.ggframework.ggresource.groups": "0.1.0-preview.5",
+          "com.gonglei.ggframework.core.memory": "0.1.0"
+        }
+      },
+      "com.gonglei.ggframework.ggui.memory": {
+        "version": "file:com.gonglei.ggframework.ggui.memory",
+        "depth": 0,
+        "source": "embedded",
+        "dependencies": {
+          "com.gonglei.ggframework.ggui.ugui": "0.1.0-preview.6",
+          "com.gonglei.ggframework.core.memory": "0.1.0"
+        }
+      },
+      "com.gonglei.ggframework.gguser.memory": {
+        "version": "file:com.gonglei.ggframework.gguser.memory",
+        "depth": 0,
+        "source": "embedded",
+        "dependencies": {
+          "com.gonglei.ggframework.gguser.channels": "0.1.0-preview.2",
+          "com.gonglei.ggframework.core.memory": "0.1.0"
+        }
+      }
+    },
+    "overlap": {
+      "job": 162487587449,
+      "run": 52517245508,
+      "apkSource": "94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
+      "apkCommandUtc": "2026-12-29T12:57:55.9728759Z",
+      "apkVerifiedUtc": "2026-12-29T13:16:03.3839830Z",
+      "editorStart": "2026-12-29T13:06:30.2257297+00:00",
+      "editorEnd": "2026-12-29T13:09:31.5301021+00:00",
+      "sameMachine": true,
+      "device": "NotRun"
+    },
+    "initialB": {
+      "revision": "43449e9d58ed139f32bdc65f3b4dc5cd39b8c3bb",
+      "player": "87a07ce0e8d383b2564b13ba0de26f8bb0a006a98490683be76be72c22cd2be9",
+      "report": "1ddbb8871e074b39a48cd3e654ee77a1768b97b5921775b88b5dbb68b01c1424",
+      "failure": "0042a36f5ecb9353e41215ebee39656d374ddf244a601a91a41f74800bd25107",
+      "reimport": "cc46ab60e71bc6e4a39111c342c777cf349925ace35da609ff900f958c683552",
+      "candidate": "00873a374f96f410ee9b412b91b3a3e33a1857df6450787cfa66a3c61b96a619"
+    },
+    "prior": {
+      "demo": "d12c4fa643026e17d93ad552dcf6c32df3eb7545",
+      "preview": "81d7ec2e7d38f987f17d026041ebd1271fe804aca613383ce4f067fe32713736",
+      "candidateSmoke": "9ccda8c9f99dc12fe82cc16bfb344da24596681725e85c60eaf5487db81d61a9",
+      "lifecycleCrash": "3725850ac4fcdfbeff0fe079c9a4036616705955442b8c86fbaa94fa0152c32b",
+      "preflight": "5f578880e2b1be4619554dcbd0f98a891231655c020ab4dd29844dfe125d366a",
+      "finalImport": "bbc6e07021cba6d42e16280df44e42d5083986c9489e862acc968bc66c83b683"
+    },
+    "import": {
+      "first": "0e263ea86ecc5295aebfe7552be9e2ef6aa7939193f17e5dcb5ea5ec305e2e93",
+      "firstExit": "timeout",
+      "firstRefreshMs": 1486599,
+      "compileMs": 1258949,
+      "retry": "f840e3c480ae922076522a990b695834d7300aa4721059e1c936188a153fd448",
+      "retryRefreshMs": 5741,
+      "gitResolved": 26
+    }
+  },
+  "delivery": {
+    "main": "94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
+    "commit": "89420f8951748efe24b0e1f4fd99c6db1c5f7d93",
+    "scripts": 83,
+    "manifest": "34bbb328f9f9fd3e354917d90d92ea502ed89cf6a44fb8dc06cde348b8ba2b2e",
+    "lock": "3525a362caf809c3ee4894f94f2baf44f78279bdde972786279067e0a60bea82"
+  }
+}

@@ -29,6 +29,9 @@ jobs:
       - name: Exercise API, migration and duplicate detection
         run: |
           python3 tools/check_first_wave.py
+          python3 tools/check_wave_candidate.py
+          python3 tools/check_wave_results.py
+          python3 -m unittest discover -s tools -p 'test_wave_*.py'
           node --test tools/test-package-names.mjs tools/test-source-copies.mjs
           dotnet run --project tools/api -- --test
       - name: Show API changes even when baselines were regenerated

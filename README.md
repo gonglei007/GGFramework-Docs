@@ -171,7 +171,7 @@ flowchart TB
         F3["ggresource.loading<br/>0.1.3<br/>GroupedAssetLoader"]:::packageNode
         F4["ggresource.nativebundles<br/>0.1.0-preview.1<br/>NativeBundleLoader"]:::packageNode
         F5["ggresource.versioning<br/>0.1.0-preview.1<br/>BundleVersionStore"]:::packageNode
-        F6["gghotupdate.editor<br/>0.1.0-preview.10<br/>ReleasePublisher"]:::packageNode
+        F6["gghotupdate.editor<br/>0.1.0-preview.11<br/>ReleasePublisher"]:::packageNode
         F7["gghotupdate<br/>0.1.0-preview.10<br/>HotUpdateManager"]:::packageNode
         F8["gglua<br/>0.1.0-preview.1<br/>LuaPatches"]:::packageNode
         F9["ggresource.memory<br/>0.1.0<br/>GGResourceMemory"]:::packageNode
@@ -319,7 +319,7 @@ Demo 使用 ClientRuntime `0.1.3` 和 Flow、Recovery `0.1.0-preview.3`。GameCl
 下图按安装来源分组。**深蓝色**是 Demo 宿主，**浅青色**是框架包。**实线**指向包依赖并标出声明版本，**虚线**指向 Demo 直接使用的包。Demo 组内的九个[内存包](architecture/memory.md)随工程内嵌，节点显示所在的 Demo 提交。[版本矩阵](architecture/dependency-graph.md#demo-独立包与兼容代码)同时链接维护仓的固定源码。
 
 <!-- demo-dependencies:start -->
-锁文件快照 [`94c6bdf`](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/unity_project/Packages/packages-lock.json)
+锁文件快照 [`89420f8`](https://github.com/gonglei007/GGFramework-Demo/blob/89420f8951748efe24b0e1f4fd99c6db1c5f7d93/unity_project/Packages/packages-lock.json)
 
 ```mermaid
 ---
@@ -339,15 +339,15 @@ flowchart TB
         P1["GGAudio<br/>0.1.0-preview.2 · b9d35f6<br/>AudioChannels"]:::frameworkPackage
     end
     subgraph Repo2["GGFramework-Demo"]
-        P2["Core Memory<br/>0.1.0 · 94c6bdf<br/>MemoryAccount"]:::frameworkPackage
-        P4["GGAudio Memory<br/>0.1.0 · 94c6bdf<br/>GGAudioMemory"]:::frameworkPackage
-        P6["GGClient Memory<br/>0.1.0 · 94c6bdf<br/>ClientMemoryMonitor"]:::frameworkPackage
-        P11["GGData Memory<br/>0.1.0 · 94c6bdf<br/>GGDataMemory"]:::frameworkPackage
-        P16["GGNetwork Memory<br/>0.1.0 · 94c6bdf<br/>GGNetworkMemory"]:::frameworkPackage
-        P21["GGRendering Memory<br/>0.1.0 · 94c6bdf<br/>GGRenderingMemory"]:::frameworkPackage
-        P23["GGResource Memory<br/>0.1.0 · 94c6bdf<br/>GGResourceMemory"]:::frameworkPackage
-        P26["GGUI Memory<br/>0.1.0 · 94c6bdf<br/>GGUIMemory"]:::frameworkPackage
-        P31["GGUser Memory<br/>0.1.0 · 94c6bdf<br/>GGUserMemory"]:::frameworkPackage
+        P2["Core Memory<br/>0.1.0 · 89420f8<br/>MemoryAccount"]:::frameworkPackage
+        P4["GGAudio Memory<br/>0.1.0 · 89420f8<br/>GGAudioMemory"]:::frameworkPackage
+        P6["GGClient Memory<br/>0.1.0 · 89420f8<br/>ClientMemoryMonitor"]:::frameworkPackage
+        P11["GGData Memory<br/>0.1.0 · 89420f8<br/>GGDataMemory"]:::frameworkPackage
+        P16["GGNetwork Memory<br/>0.1.0 · 89420f8<br/>GGNetworkMemory"]:::frameworkPackage
+        P21["GGRendering Memory<br/>0.1.0 · 89420f8<br/>GGRenderingMemory"]:::frameworkPackage
+        P23["GGResource Memory<br/>0.1.0 · 89420f8<br/>GGResourceMemory"]:::frameworkPackage
+        P26["GGUI Memory<br/>0.1.0 · 89420f8<br/>GGUIMemory"]:::frameworkPackage
+        P31["GGUser Memory<br/>0.1.0 · 89420f8<br/>GGUserMemory"]:::frameworkPackage
     end
     subgraph Repo3["GGFramework-GGData"]
         P3["Persistence<br/>0.1.0-preview.2 · 612b956<br/>CompareExchangeTextFile"]:::frameworkPackage
@@ -361,7 +361,7 @@ flowchart TB
     end
     subgraph Repo5["GGFramework-GGResource"]
         P12["GGHotUpdate<br/>0.1.0-preview.10 · fe774dc<br/>HotUpdateManager<br/>UpdateClient"]:::frameworkPackage
-        P13["GGHotUpdate.Editor<br/>0.1.0-preview.10 · fe774dc<br/>ReleasePublisher"]:::frameworkPackage
+        P13["GGHotUpdate.Editor<br/>0.1.0-preview.11 · 878615d<br/>ReleasePublisher"]:::frameworkPackage
         P14["GGLua<br/>0.1.0-preview.1 · d97ea7c<br/>LuaPatches<br/>LuaPatchSession"]:::frameworkPackage
         P22["Groups<br/>0.1.0-preview.5 · 0265c13<br/>AcquireAsset<br/>Inspect<br/>ListenAsset"]:::frameworkPackage
         P24["Native AssetBundles<br/>0.1.0-preview.1 · 6668567<br/>NativeBundleLoader"]:::frameworkPackage

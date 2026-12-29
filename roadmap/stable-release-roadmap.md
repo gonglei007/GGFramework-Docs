@@ -1,15 +1,17 @@
 # GGFramework 正式版发布路线图
 
-**2026-12-28 · 首批三包均为 R3（60%）。** 推荐按 **Core → GGNetwork Transport → GGUI UGUI/TMP** 逐包签署、发布和回读。授权、维护责任、API 承诺、分发方案与签署人均待确认。GGUI 实体键鼠待验，前两包可先完成各自的验收。
+**2026-12-29 · 首批三包均为 R3（60%）。** 推荐按 **Core → GGNetwork Transport → GGUI UGUI/TMP** 逐包签署、发布和回读。授权、维护责任、API 承诺、分发方案与签署人均待确认。GGUI 实体键鼠待验，前两包可先完成各自的验收。
 
 [11 项 R4 决策与签署栏](first-wave-r4-signoff.md) · [首批剩余放行项](release-acceptance-checklist.md#首批剩余放行项) · [按优先级执行](project-milestone-backlog.md#首批三个包) · [版本规则](https://semver.org/)
 
 ## 首批证据核对
 
+[三包组合复验](wave-rehearsal.md) · [可校验证据](evidence/wave-rehearsal.json)。Demo [8dfdd6f](https://github.com/gonglei007/GGFramework-Demo/commit/8dfdd6ffd344dfdc7568cf6e61a57f61d2fbd879) 同一提交切换三包，Core `f56685f` 与 Transport `371b97c` 为 `1.0.0-pre.2`，UGUI/TMP `74a885e` 为 `1.0.0-pre.1`。初始四轮各 11 阶段和 D3D11 通过。新增九个内存包后，按合入版 [88323bb](https://github.com/gonglei007/GGFramework-Demo/commit/88323bbb05203fcc1636935c0ed07f1ff7a27f8e) 另跑完整四轮。两组分别为 85、94 条解析记录，每组只有三项随切换变化。 该数据只覆盖签前候选。最终批准件和公开下载件分别留证。
+
 | 顺序及拟用正式标签 | 当前代码和 Demo 预览锁 | 拟承诺的接口与待补证据 |
 | --- | --- | --- |
 | 1 · Core · `v1.0.0` | 主线 `f56685f` 与 `0.4.0-preview.3`（`7bb636f`）的 Runtime 一致，测试已适配 2021.3。 | [19 个公开类型](first-wave-r4-signoff.md#core-100)。保留基础运行时、代次、预算、队列和 GZip。最终包复验 0.3.0 独立迁移、当前组合回退和 Demo 外的 Loading 消费验证。 |
-| 2 · Transport · `transport-v1.0.0` | 主线 `a4f939a`，Demo 锁 `0.1.0-preview.6`（`87067bb`）。 | [8 个公开类型](first-wave-r4-signoff.md#ggnetwork-transport-100)。原六类加 RangeTransport、TransferFailure。验证两条 HTTP 路径和 GGHotUpdate 分段传输。preview.5 仅作旧宿主迁移。 |
+| 2 · Transport · `transport-v1.0.0` | 主线 `371b97c`，Demo 锁 `0.1.0-preview.6`（`87067bb`）。 | [8 个公开类型](first-wave-r4-signoff.md#ggnetwork-transport-100)。原六类加 RangeTransport、TransferFailure。验证两条 HTTP 路径和 GGHotUpdate 分段传输。preview.5 仅作旧宿主迁移。 |
 | 3 · UGUI/TMP · `ugui-v1.0.0` | 主线 `74a885e`，Demo 锁 `0.1.0-preview.6`（`12fa7c7`）。 | [40 个可见类型中的约定接入面](first-wave-r4-signoff.md#ggui-uguitmp-100)。显式 UIHost、窗口租约、页面、覆盖层及绑定。复验 preview.4 和 preview.6 Prefab、多宿主、模态焦点与实体输入。 |
 
 [2026-12-09 原路线图与历史基线](https://github.com/gonglei007/GGFramework-Docs/blob/b92ee3d3401b0165cafeac4831717df760fa9282/roadmap/stable-release-roadmap.md)和 [12 月 11 日 P0](first-wave-p0-recheck.md)保留当时的安装、旧版标签与九阶段证据。三份本地 1.0.0 归档缺随包许可，Transport 和 UGUI/TMP 还分别基于 preview.5、preview.4，必须重新出包。

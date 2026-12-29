@@ -12,7 +12,7 @@
   },
   {
     "repo": "GGResource",
-    "sha": "fe774dcd30c834811e5b369133f3331c419489f3",
+    "sha": "878615dfa5dac363583c5ecae291d73bfec8fd01",
     "host": "GGResource/Packages/manifest.json",
     "asm": "GGResource/Assets/Scripts/GGResource/GGFramework.GGResource.asmdef",
     "exports": [
@@ -27,10 +27,9 @@
         "path": "Lua/package.json"
       },
       {
-        "sha": "fe774dcd30c834811e5b369133f3331c419489f3",
+        "sha": "878615dfa5dac363583c5ecae291d73bfec8fd01",
         "path": "HotUpdate.Editor/package.json",
-        "assemblyFolder": "Editor",
-        "tag": "hotupdate-editor-v0.1.0-preview.10"
+        "assemblyFolder": "Editor"
       },
       {
         "path": "GGResource/Packages/com.gonglei.ggframework.ggresource.groups/package.json",

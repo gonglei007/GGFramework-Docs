@@ -1,10 +1,10 @@
 # 首批三个包 R4 签核单
 
-2026-12-28 · 待决策 · Core、Transport、UGUI/TMP 均维持 **R3（60%）**。本单修订 [12 月 11 日方案](https://github.com/gonglei007/GGFramework-Docs/blob/734c7032001a37d88f831cb90fd8d9064e37795a/roadmap/first-wave-r4-signoff.md)的技术依据。方案获批后仍需验证正式构件并逐包签署 R4。GGUI 实体键鼠保持待验。
+2026-12-29 · 待决策 · Core、Transport、UGUI/TMP 均维持 **R3（60%）**。本单修订 [12 月 11 日方案](https://github.com/gonglei007/GGFramework-Docs/blob/734c7032001a37d88f831cb90fd8d9064e37795a/roadmap/first-wave-r4-signoff.md)的技术依据。方案获批后仍需验证正式构件并逐包签署 R4。GGUI 实体键鼠保持待验。
 
 [发布路线图](stable-release-roadmap.md) · [剩余放行项](release-acceptance-checklist.md#首批剩余放行项) · [任务与验收条件](project-milestone-backlog.md#首批三个包)
 
-[签前复验](r4-preparation-verification.md)已完成本地归档、反射差异、独立迁移、下游和一次完整 Demo 回归。以下源码列更新到本轮提交，预览锁保持原值。演练包未授权、未签署。
+[签前复验](r4-preparation-verification.md)已完成本地归档、反射差异、独立迁移、下游和一次完整 Demo 回归。[三包组合复验](wave-rehearsal.md) · [可校验证据](evidence/wave-rehearsal.json)。Demo [8dfdd6f](https://github.com/gonglei007/GGFramework-Demo/commit/8dfdd6ffd344dfdc7568cf6e61a57f61d2fbd879) 同一提交切换三包，Core `f56685f` 与 Transport `371b97c` 为 `1.0.0-pre.2`，UGUI/TMP `74a885e` 为 `1.0.0-pre.1`。初始四轮各 11 阶段和 D3D11 通过。新增九个内存包后，按合入版 [88323bb](https://github.com/gonglei007/GGFramework-Demo/commit/88323bbb05203fcc1636935c0ed07f1ff7a27f8e) 另跑完整四轮。两组分别为 85、94 条解析记录，每组只有三项随切换变化。演练包未授权、未签署。
 
 ## 11 项待决策事项
 
@@ -50,7 +50,7 @@
 
 `com.gonglei.ggframework.ggnetwork.transport` · `GGFramework.GGNetwork.Runtime`
 
-- [主线 a4f939a](https://github.com/gonglei007/GGFramework-GGNetwork/tree/a4f939ad0f520a99e5339b7f51752322c0f0d0bf/Packaging) 沿用 [preview.6 · 87067bb](https://github.com/gonglei007/GGFramework-GGNetwork/tree/87067bb990c117f3ac656421df4d5353e82c03c8/Transport) 的运行时。22 个文件加 CHANGELOG 和元数据共 24 个，包清单仅依赖 `com.unity.modules.unitywebrequest@1.0.0`。待补许可及适用声明。HttpDNS、WebSocket、BestHTTP 和业务适配不随包。旧 1.0.0 取自 preview.5，文件数量相同也不能复用。
+- [主线 371b97c](https://github.com/gonglei007/GGFramework-GGNetwork/tree/371b97c1e6424718094c40deba0c3d35e99fce04/GGNetwork/Assets/Scripts/GGNetwork/HTTP) 在 [preview.6 · 87067bb](https://github.com/gonglei007/GGFramework-GGNetwork/tree/87067bb990c117f3ac656421df4d5353e82c03c8/Transport) 的基础上加入 Raw 请求完成通知丢失后的主线程兜底和时序诊断，公开 API 未再变化。22 个文件加 CHANGELOG 和元数据共 24 个，包清单仅依赖 `com.unity.modules.unitywebrequest@1.0.0`。待补许可及适用声明。HttpDNS、WebSocket、BestHTTP 和业务适配不随包。旧 1.0.0 取自 preview.5，文件数量相同也不能复用。
 - [公开类型与成员](https://github.com/gonglei007/GGFramework-Docs/blob/734c7032001a37d88f831cb90fd8d9064e37795a/architecture/api/GGFramework.GGNetwork.Runtime.txt)从 6 个类型增至 8 个。建议保留 RawHttpClient、RawHttpRequest、RawHttpExchange、RawHttpResponse、FileDownloadClient 和其 DownloadTask，覆盖快照、取消、重试、目标路径互斥与文件提交。诊断计数、CompletionThreadId、RawHttpResponse.Capture 保留可见性，排除在稳定承诺外。
 - 纳入 [RangeTransport 和 TransferFailure](https://github.com/gonglei007/GGFramework-GGNetwork/blob/87067bb990c117f3ac656421df4d5353e82c03c8/Transport/Runtime/Raw/RangeTransport.cs#L12-L47)。该路径使用 HttpClient，单次请求、配额、超时、取消和错误字段由 Transport 提供。[GGHotUpdate 调用与异常处理](https://github.com/gonglei007/GGFramework-GGResource/blob/fe774dcd30c834811e5b369133f3331c419489f3/HotUpdate/Runtime/ReleaseDownload.Transfer.cs#L193-L247)负责重试策略、摘要、临时文件处置和发布。若整体回退到 preview.5，依赖新增类型的 GGHotUpdate 也需同步换回兼容组合。
 - 两条路径分别验证 HTTPS、取消和超时。补齐 200 从头下载、206 续传、416、错误区间、429/503、旧文件保护与中断恢复。当前组合回退用 preview.6，preview.5 只做旧宿主迁移验证。
@@ -99,8 +99,8 @@
 本次核对未发现上表三个正式标签或对应的公开 Release。每个 Release 附 UPM `.tgz`、`SHA256SUMS`、源码和导出提交、迁移与回退说明。优先采用 [不可变 Release](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases)，先在草稿中附齐文件。以附件为标准分发物，Git 安装单独复验。按 [Unity Git 依赖说明](https://docs.unity.com/en-us/engine/6000.3/manual/packages-list/upm-git-dependencies/upm-git) 在宿主 manifest 显式固定路径和提交。确认发布范围仅覆盖目标包。下载整个仓库的源码压缩包可能带入无关组件。
 
 1. **R4 签前**　由权利人及维护人确认范围。用批准文件一次生成最终归档。核对文件白名单、许可、版本、公开成员、标签目标和 SHA-256。逐包干净安装、独立宿主、支持矩阵、升级与回退，同一套归档按[组合验收要求](release-acceptance-checklist.md#组合演练与-r5-公开回读)完成回归与回退。GGUI 另附实体输入记录。签字后对应包记为 80%。
-2. **R5 放行**　从实际入口下载并比对同一字节，验证包路径、版本、锁定提交、依赖解析和 SHA-256。按当前预览组合 → 正式组合 → 预览组合 → 正式组合顺序演练。各轮运行 Demo 11 阶段与 D3D11 性能检查，在再升级后的 Player 验证原六项专项并复查[渠道会话隔离](r4-preparation-verification.md#追加验证渠道会话隔离)，保留旧锁和回退证据。按包记录公开复验和放行人，整组通过后再更新正式矩阵。
-3. **证据边界**　[旧 P0](https://github.com/gonglei007/GGFramework-Docs/blob/734c7032001a37d88f831cb90fd8d9064e37795a/roadmap/first-wave-p0-recheck.md)是早期本地归档与九阶段。[最新报告](https://github.com/gonglei007/GGFramework-Docs/blob/734c7032001a37d88f831cb90fd8d9064e37795a/roadmap/startup-stability-verification.md)及 [Demo 锁](https://github.com/gonglei007/GGFramework-Demo/blob/2f7206ed1f9b4910c24d08a093508dea06e01c24/unity_project/Packages/packages-lock.json)显示七轮 77 个通过阶段、25 包安装快照一致。该演练切换了 Demo 提交，三包始终为预览版。[Demo CI](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52238716021) 和 [Docs API 检查](https://github.com/gonglei007/GGFramework-Docs/actions/runs/52247405042)通过。[Core](https://github.com/gonglei007/GGFramework-Core/actions/runs/50602661831)、[GGNetwork](https://github.com/gonglei007/GGFramework-GGNetwork/actions/runs/51980739216)、[GGUI](https://github.com/gonglei007/GGFramework-GGUI/actions/runs/51945882433) 主线作业均为单阶段 EditMode。以上不能替代正式归档验收。
+2. **R5 放行**　从实际入口下载并比对同一字节，验证包路径、版本、锁定提交、依赖解析和 SHA-256。按当前预览组合 → 正式组合 → 预览组合 → 正式组合顺序演练。各轮运行 Demo 11 阶段与 D3D11 性能检查，再升级后验证[八项 Player 与三项 Editor 专项](wave-rehearsal.md)，保留旧锁和回退证据。按包记录公开复验和放行人，整组通过后再更新正式矩阵。
+3. **证据边界**　[旧 P0](https://github.com/gonglei007/GGFramework-Docs/blob/734c7032001a37d88f831cb90fd8d9064e37795a/roadmap/first-wave-p0-recheck.md)是早期本地归档与九阶段。[此前预览组合报告](https://github.com/gonglei007/GGFramework-Docs/blob/734c7032001a37d88f831cb90fd8d9064e37795a/roadmap/startup-stability-verification.md)及 [Demo 锁](https://github.com/gonglei007/GGFramework-Demo/blob/2f7206ed1f9b4910c24d08a093508dea06e01c24/unity_project/Packages/packages-lock.json)显示七轮 77 个通过阶段、25 包安装快照一致。该演练切换了 Demo 提交，三包始终为预览版。[Demo CI](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52238716021) 和 [Docs API 检查](https://github.com/gonglei007/GGFramework-Docs/actions/runs/52247405042)通过。[Core](https://github.com/gonglei007/GGFramework-Core/actions/runs/50602661831)、[GGNetwork](https://github.com/gonglei007/GGFramework-GGNetwork/actions/runs/51980739216)、[GGUI](https://github.com/gonglei007/GGFramework-GGUI/actions/runs/51945882433) 主线作业均为单阶段 EditMode。以上不能替代正式归档验收。
 
 ## 签署与放行记录
 

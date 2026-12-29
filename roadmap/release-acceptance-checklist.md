@@ -27,6 +27,16 @@
 - [x] 四份启动报告均通过[预加载 12/12](https://github.com/gonglei007/GGFramework-Demo/blob/fe0f5c6d4b35b73b38204223d6f10bdd31d2814f/documents/showcase-verification.md#20627fe-预加载断言)。覆盖资源复用、必要项失败后重试、可选项降级、取消释放与迟到回调隔离、一次性交接和联机会话复用。
 - [x] [Android ARM64 IL2CPP 开发包](https://github.com/gonglei007/GGFramework-Demo/blob/fe0f5c6d4b35b73b38204223d6f10bdd31d2814f/documents/showcase-verification.md#20627fe-android-apk-检查)通过构建、96 项测试资源、原生库导出和签名检查。真机运行状态为 `NotRun`。
 
+## 首批三包组合复验
+
+2026-12-29 · [三包组合复验](wave-rehearsal.md) · [可校验证据](evidence/wave-rehearsal.json)。Demo [8dfdd6f](https://github.com/gonglei007/GGFramework-Demo/commit/8dfdd6ffd344dfdc7568cf6e61a57f61d2fbd879) 同一提交切换三包，Core `f56685f` 与 Transport `371b97c` 为 `1.0.0-pre.2`，UGUI/TMP `74a885e` 为 `1.0.0-pre.1`。初始四轮各 11 阶段和 D3D11 通过。新增九个内存包后，按合入版 [88323bb](https://github.com/gonglei007/GGFramework-Demo/commit/88323bbb05203fcc1636935c0ed07f1ff7a27f8e) 另跑完整四轮。两组分别为 85、94 条解析记录，每组只有三项随切换变化。
+
+- [x] 从 Git 重建并比对三份归档，核对 177 个文件、93 个 GUID、67 个公开类型与 GGUI 旧版 43 条路径。已加入[逐包检查](../tools/check_wave_candidate.py)。
+- [x] 两条 Unity 版本线各执行两域名对照。Raw 40/40、HttpClient 40/40，受控漏通知 20/20 恢复。文件占用、中断和重启三组通过。历史超期仍未归因。
+- [x] 旧基线两次回退的首错已保留。修复发布指针替换，拆分认证等待并限制 Editor 异步检查的帧停顿补偿。初始版 8dfdd6f 慢盘空 Library 导入后与三包 Player 程序集编译并发连续 10 轮，各 269 项。合入主线场景预加载后的 [88323bb](https://github.com/gonglei007/GGFramework-Demo/commit/88323bbb05203fcc1636935c0ed07f1ff7a27f8e) 另有第四轮交付专项。远端记录另列，未计入本地结果。[GGResource CI](https://github.com/gonglei007/GGFramework-GGResource/actions/runs/52473138474) · [Demo CI](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52533552491)。
+- [x] 再升级后通过八项 Player 专项及 Editor 导入恢复、批量改名。三包仍为未签署演练包，R4、R5、GGUI 实体键鼠均未勾选。
+- [ ] Android 整包并发在第 3 / 2 轮各失败一次。需复验十轮，跟踪登录读超时、主线程停顿和 LLVM 内存不足。合入版首次冷导入超时，UDS 退出保护已增加，需持续观察。旧表单回调与结算服务就绪超时重跑通过，原因仍待查。
+
 ## Demo Editor 冒烟计时与并发构建
 
 2026-12-29 · [9ca1020 验收记录](demo-smoke-watchdog-verification.md) · [时序证据](evidence/demo-smoke-watchdog.json) · [主线 Unity CI](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52344613316)
@@ -65,7 +75,9 @@
 
 ## 首批剩余放行项
 
-**2026-12-28 · Core、GGNetwork Transport、GGUI UGUI/TMP 均为 R3（60%）。** [路线图](stable-release-roadmap.md) · [R4 决策单](first-wave-r4-signoff.md) · [剩余任务](project-milestone-backlog.md#首批三个包)
+**2026-12-29 · Core、GGNetwork Transport、GGUI UGUI/TMP 均为 R3（60%）。** [路线图](stable-release-roadmap.md) · [R4 决策单](first-wave-r4-signoff.md) · [剩余任务](project-milestone-backlog.md#首批三个包)
+
+当前以[首批三包组合复验](#首批三包组合复验)为准。下列历史记录仅覆盖各自版本。继续按[逐包验收与签署](#r4-逐包验收与签署)收集批准件与签名。
 
 ### 已核对的预览基线
 
@@ -117,7 +129,7 @@
 
 ### 组合演练与 R5 公开回读
 
-- [ ] **R4、R5 各跑一次**　隔离 Demo 按预览 → 正式 → 预览 → 正式演练。保留四份 manifest、解析锁与构件摘要，核对其余 22 个包、场景和 Prefab 引用、配置与 GZip 读回。每轮从干净 Bundle 输出跑 [11 阶段](https://github.com/gonglei007/GGFramework-Demo/blob/2f7206ed1f9b4910c24d08a093508dea06e01c24/ci/unity-regression.json)和 D3D11 性能检查。再升级的 Player 另测重启结算、移动、追逐、音频、场景生命周期和共享资源租约。
+- [ ] **R4、R5 各跑一次**　隔离 Demo 按预览 → 正式 → 预览 → 正式演练。保留四份 manifest、解析锁与构件摘要，核对其余 91 项（含 31 个框架包，按合入版基线）、场景和 Prefab 引用、配置与 GZip 读回。每轮从干净 Bundle 输出跑 [11 阶段](https://github.com/gonglei007/GGFramework-Demo/blob/88323bbb05203fcc1636935c0ed07f1ff7a27f8e/ci/unity-regression.json)和 D3D11 性能检查。再升级另测八项 Player 专项和三项 Editor 专项，见[本轮范围](wave-rehearsal.md)。
 - [ ] **正式入口**　每包 R4 签署后，按批准方案发布并从干净宿主回读标签提交、UPM 路径、附件字节、SHA-256 与锁。三包均可读后以下载件执行上述 R5 演练，记录单包及整组放行结论。
 - [ ] **下游与文档**　上游公开回读通过后再按批准策略发布新消费包，复验兼容与回退。按实际标签及锁同步 README、在线图、矩阵和发布准备度。
 

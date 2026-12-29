@@ -1,7 +1,7 @@
 {
-  "revision": "94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
-  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/unity_project/Packages/packages-lock.json",
-  "lockSha256": "4bb6aee6ed33ce7ef05b9c6ac70d065ae9369b357533112638d7e6e7578c3bb4",
+  "revision": "89420f8951748efe24b0e1f4fd99c6db1c5f7d93",
+  "source": "https://github.com/gonglei007/GGFramework-Demo/blob/89420f8951748efe24b0e1f4fd99c6db1c5f7d93/unity_project/Packages/packages-lock.json",
+  "lockSha256": "4bc45ca9cbad77ec940b74b47cc810f4ac2f6133ddc6e8cc14af4eeb1fb632ad",
   "packages": [
     {
       "id": "com.gonglei.ggframework.core",
@@ -33,13 +33,13 @@
       "api": "MemoryAccount",
       "version": "file:com.gonglei.ggframework.core.memory",
       "pin": "file:com.gonglei.ggframework.core.memory",
-      "revision": "94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
+      "revision": "89420f8951748efe24b0e1f4fd99c6db1c5f7d93",
       "direct": true,
       "packageVersion": "0.1.0",
       "embedded": true,
       "ownerRevision": "fa737f09437c75e089fa604e226c14bdf3534ad1",
-      "commitUrl": "https://github.com/gonglei007/GGFramework-Demo/commit/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
-      "manifestUrl": "https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/unity_project/Packages/com.gonglei.ggframework.core.memory/package.json"
+      "commitUrl": "https://github.com/gonglei007/GGFramework-Demo/commit/89420f8951748efe24b0e1f4fd99c6db1c5f7d93",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-Demo/blob/89420f8951748efe24b0e1f4fd99c6db1c5f7d93/unity_project/Packages/com.gonglei.ggframework.core.memory/package.json"
     },
     {
       "id": "com.gonglei.ggframework.core.persistence",
@@ -59,13 +59,13 @@
       "api": "GGAudioMemory",
       "version": "file:com.gonglei.ggframework.ggaudio.memory",
       "pin": "file:com.gonglei.ggframework.ggaudio.memory",
-      "revision": "94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
+      "revision": "89420f8951748efe24b0e1f4fd99c6db1c5f7d93",
       "direct": true,
       "packageVersion": "0.1.0",
       "embedded": true,
       "ownerRevision": "763333c85974802b1fe392b887f7169ba0e19021",
-      "commitUrl": "https://github.com/gonglei007/GGFramework-Demo/commit/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
-      "manifestUrl": "https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/unity_project/Packages/com.gonglei.ggframework.ggaudio.memory/package.json"
+      "commitUrl": "https://github.com/gonglei007/GGFramework-Demo/commit/89420f8951748efe24b0e1f4fd99c6db1c5f7d93",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-Demo/blob/89420f8951748efe24b0e1f4fd99c6db1c5f7d93/unity_project/Packages/com.gonglei.ggframework.ggaudio.memory/package.json"
     },
     {
       "id": "com.gonglei.ggframework.ggclient.flow",
@@ -85,13 +85,13 @@
       "api": "ClientMemoryMonitor",
       "version": "file:com.gonglei.ggframework.ggclient.memory",
       "pin": "file:com.gonglei.ggframework.ggclient.memory",
-      "revision": "94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
+      "revision": "89420f8951748efe24b0e1f4fd99c6db1c5f7d93",
       "direct": true,
       "packageVersion": "0.1.0",
       "embedded": true,
       "ownerRevision": "29c2718105908d32aba4f76bc44b628d36def17d",
-      "commitUrl": "https://github.com/gonglei007/GGFramework-Demo/commit/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
-      "manifestUrl": "https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/unity_project/Packages/com.gonglei.ggframework.ggclient.memory/package.json"
+      "commitUrl": "https://github.com/gonglei007/GGFramework-Demo/commit/89420f8951748efe24b0e1f4fd99c6db1c5f7d93",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-Demo/blob/89420f8951748efe24b0e1f4fd99c6db1c5f7d93/unity_project/Packages/com.gonglei.ggframework.ggclient.memory/package.json"
     },
     {
       "id": "com.gonglei.ggframework.ggclient.recovery",
@@ -147,13 +147,13 @@
       "api": "GGDataMemory",
       "version": "file:com.gonglei.ggframework.ggdata.memory",
       "pin": "file:com.gonglei.ggframework.ggdata.memory",
-      "revision": "94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
+      "revision": "89420f8951748efe24b0e1f4fd99c6db1c5f7d93",
       "direct": true,
       "packageVersion": "0.1.0",
       "embedded": true,
       "ownerRevision": "0a87d7cbbba2acb921d3d82e4897df59b046b032",
-      "commitUrl": "https://github.com/gonglei007/GGFramework-Demo/commit/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
-      "manifestUrl": "https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/unity_project/Packages/com.gonglei.ggframework.ggdata.memory/package.json"
+      "commitUrl": "https://github.com/gonglei007/GGFramework-Demo/commit/89420f8951748efe24b0e1f4fd99c6db1c5f7d93",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-Demo/blob/89420f8951748efe24b0e1f4fd99c6db1c5f7d93/unity_project/Packages/com.gonglei.ggframework.ggdata.memory/package.json"
     },
     {
       "id": "com.gonglei.ggframework.gghotupdate",
@@ -171,13 +171,13 @@
       "id": "com.gonglei.ggframework.gghotupdate.editor",
       "label": "GGHotUpdate.Editor",
       "api": "ReleasePublisher",
-      "version": "https://github.com/gonglei007/GGFramework-GGResource.git?path=/HotUpdate.Editor#hotupdate-editor-v0.1.0-preview.10",
-      "pin": "hotupdate-editor-v0.1.0-preview.10",
-      "revision": "fe774dcd30c834811e5b369133f3331c419489f3",
+      "version": "https://github.com/gonglei007/GGFramework-GGResource.git?path=/HotUpdate.Editor#878615dfa5dac363583c5ecae291d73bfec8fd01",
+      "pin": "878615d",
+      "revision": "878615dfa5dac363583c5ecae291d73bfec8fd01",
       "direct": true,
-      "packageVersion": "0.1.0-preview.10",
-      "commitUrl": "https://github.com/gonglei007/GGFramework-GGResource/commit/fe774dcd30c834811e5b369133f3331c419489f3",
-      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGResource/blob/fe774dcd30c834811e5b369133f3331c419489f3/HotUpdate.Editor/package.json"
+      "packageVersion": "0.1.0-preview.11",
+      "commitUrl": "https://github.com/gonglei007/GGFramework-GGResource/commit/878615dfa5dac363583c5ecae291d73bfec8fd01",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-GGResource/blob/878615dfa5dac363583c5ecae291d73bfec8fd01/HotUpdate.Editor/package.json"
     },
     {
       "id": "com.gonglei.ggframework.gglua",
@@ -209,13 +209,13 @@
       "api": "GGNetworkMemory",
       "version": "file:com.gonglei.ggframework.ggnetwork.memory",
       "pin": "file:com.gonglei.ggframework.ggnetwork.memory",
-      "revision": "94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
+      "revision": "89420f8951748efe24b0e1f4fd99c6db1c5f7d93",
       "direct": true,
       "packageVersion": "0.1.0",
       "embedded": true,
       "ownerRevision": "e4a2f70a7f7a065fd19ccfc19de23618304996a7",
-      "commitUrl": "https://github.com/gonglei007/GGFramework-Demo/commit/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
-      "manifestUrl": "https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/unity_project/Packages/com.gonglei.ggframework.ggnetwork.memory/package.json"
+      "commitUrl": "https://github.com/gonglei007/GGFramework-Demo/commit/89420f8951748efe24b0e1f4fd99c6db1c5f7d93",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-Demo/blob/89420f8951748efe24b0e1f4fd99c6db1c5f7d93/unity_project/Packages/com.gonglei.ggframework.ggnetwork.memory/package.json"
     },
     {
       "id": "com.gonglei.ggframework.ggnetwork.outbox",
@@ -271,13 +271,13 @@
       "api": "GGRenderingMemory",
       "version": "file:com.gonglei.ggframework.ggrendering.memory",
       "pin": "file:com.gonglei.ggframework.ggrendering.memory",
-      "revision": "94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
+      "revision": "89420f8951748efe24b0e1f4fd99c6db1c5f7d93",
       "direct": true,
       "packageVersion": "0.1.0",
       "embedded": true,
       "ownerRevision": "e7ce56639ffcefc2475e2651e9c94f67e28d6168",
-      "commitUrl": "https://github.com/gonglei007/GGFramework-Demo/commit/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
-      "manifestUrl": "https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/unity_project/Packages/com.gonglei.ggframework.ggrendering.memory/package.json"
+      "commitUrl": "https://github.com/gonglei007/GGFramework-Demo/commit/89420f8951748efe24b0e1f4fd99c6db1c5f7d93",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-Demo/blob/89420f8951748efe24b0e1f4fd99c6db1c5f7d93/unity_project/Packages/com.gonglei.ggframework.ggrendering.memory/package.json"
     },
     {
       "id": "com.gonglei.ggframework.ggresource.groups",
@@ -297,13 +297,13 @@
       "api": "GGResourceMemory",
       "version": "file:com.gonglei.ggframework.ggresource.memory",
       "pin": "file:com.gonglei.ggframework.ggresource.memory",
-      "revision": "94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
+      "revision": "89420f8951748efe24b0e1f4fd99c6db1c5f7d93",
       "direct": true,
       "packageVersion": "0.1.0",
       "embedded": true,
       "ownerRevision": "b00a9b23b1ec26d20f4329c55bef1096550cd746",
-      "commitUrl": "https://github.com/gonglei007/GGFramework-Demo/commit/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
-      "manifestUrl": "https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/unity_project/Packages/com.gonglei.ggframework.ggresource.memory/package.json"
+      "commitUrl": "https://github.com/gonglei007/GGFramework-Demo/commit/89420f8951748efe24b0e1f4fd99c6db1c5f7d93",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-Demo/blob/89420f8951748efe24b0e1f4fd99c6db1c5f7d93/unity_project/Packages/com.gonglei.ggframework.ggresource.memory/package.json"
     },
     {
       "id": "com.gonglei.ggframework.ggresource.nativebundles",
@@ -335,13 +335,13 @@
       "api": "GGUIMemory",
       "version": "file:com.gonglei.ggframework.ggui.memory",
       "pin": "file:com.gonglei.ggframework.ggui.memory",
-      "revision": "94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
+      "revision": "89420f8951748efe24b0e1f4fd99c6db1c5f7d93",
       "direct": true,
       "packageVersion": "0.1.0",
       "embedded": true,
       "ownerRevision": "13ba62eed62f0a329d0710359bbde88a684f1c92",
-      "commitUrl": "https://github.com/gonglei007/GGFramework-Demo/commit/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
-      "manifestUrl": "https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/unity_project/Packages/com.gonglei.ggframework.ggui.memory/package.json"
+      "commitUrl": "https://github.com/gonglei007/GGFramework-Demo/commit/89420f8951748efe24b0e1f4fd99c6db1c5f7d93",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-Demo/blob/89420f8951748efe24b0e1f4fd99c6db1c5f7d93/unity_project/Packages/com.gonglei.ggframework.ggui.memory/package.json"
     },
     {
       "id": "com.gonglei.ggframework.ggui.ugui",
@@ -397,13 +397,13 @@
       "api": "GGUserMemory",
       "version": "file:com.gonglei.ggframework.gguser.memory",
       "pin": "file:com.gonglei.ggframework.gguser.memory",
-      "revision": "94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
+      "revision": "89420f8951748efe24b0e1f4fd99c6db1c5f7d93",
       "direct": true,
       "packageVersion": "0.1.0",
       "embedded": true,
       "ownerRevision": "df36c96eef27a19f9b65307e5454dc2328b295ac",
-      "commitUrl": "https://github.com/gonglei007/GGFramework-Demo/commit/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
-      "manifestUrl": "https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/unity_project/Packages/com.gonglei.ggframework.gguser.memory/package.json"
+      "commitUrl": "https://github.com/gonglei007/GGFramework-Demo/commit/89420f8951748efe24b0e1f4fd99c6db1c5f7d93",
+      "manifestUrl": "https://github.com/gonglei007/GGFramework-Demo/blob/89420f8951748efe24b0e1f4fd99c6db1c5f7d93/unity_project/Packages/com.gonglei.ggframework.gguser.memory/package.json"
     },
     {
       "id": "com.gonglei.ggframework.gguser.session",
