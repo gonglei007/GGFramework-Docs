@@ -24,6 +24,12 @@
 
 主线程每秒采样。达到各自预算的 85% 时预警，超出后先处理单个账户，再按注册顺序满足全局预算。系统低内存回调立即要求清理所有可释放项。受保护用量可能持续超过软预算，此时应由产品限制后续加载或降低内容规格。释放回调必须保留正在使用的资源，不能直接强制销毁整个共享缓存。
 
-同一资源只由拥有者计量。Unity Profiler 的总分配量、托管堆使用量与模块计量存在重叠。模块读数包含声明权重和估算值，回收数表示解除持有的权重，实际释放时间取决于 Unity 和垃圾收集器。采样异常时检查账户 Error，此时可能仍显示上次成功读取的值。
+同一资源只由拥有者计量。Core 的 NativeMemoryProbe 通过 [Unity Profiler](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Profiling.Profiler.GetRuntimeMemorySizeLong.html) 读取原生对象及组件大小。GGAudioMemory.MeasuredChannels 和 GGRenderingMemory.MeasuredEffects使用此读数。配置、日志、请求与身份按已知字段长度、引用槽等统计有效载荷，无法覆盖整个托管堆。旧接口仍可使用外部提供的权重。采样异常时检查账户 Error，此时可能仍显示上次成功读取的值。
+
+## GPU 显存
+
+GGClient 的 Gpu 独立执行局部及总预算。GGResourceMemory.Textures 计入资源纹理，GGRenderingMemory.Preview 计入预览目标，GGUIMemory.Atlas 保护字体图集。其他模块借用这些资源时无需重复登记。Core 的 TextureFootprint 按二维纹理格式、Mip 层和渲染目标描述计算逻辑字节，无法据此判断物理驻留量。内存与显存两个账户组可能包含同一对象，禁止相加推算进程开销。
+
+Windows 64 位通过 [PDH](https://learn.microsoft.com/en-us/windows/win32/api/pdh/nf-pdh-pdhgetformattedcounterarrayw) 异步读取本进程专用和共享用量。可设置 DedicatedLimitBytes，让专用读数超限时立即请求清理空闲 GPU 资源。未设置或读数不可用时仍按资源预算工作。[Unity 图形驱动估算](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Profiling.Profiler.GetAllocatedMemoryForGraphicsDriver.html) 只作辅助显示。回收数表示账户解除持有的字节数，驱动可能延迟释放或复用空间。
 
 [监控面板和压力测试](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/memory-monitor.md) 给出示例预算、对象范围及手动验收步骤。

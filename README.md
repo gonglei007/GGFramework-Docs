@@ -6,7 +6,7 @@
 
 按需接入独立 UPM 包，或在集成 Demo 中观察资源释放、网络重试和切场恢复。
 
-[客户端内存预算与回收](architecture/memory.md) · 九个内存包的安装、职责与监控读数。
+[客户端内存与显存预算](architecture/memory.md) · 九个内存包的安装、监控口径、自动回收与 GPU 压测。
 
 [![GGFramework 公开预览](https://img.shields.io/badge/GGFramework-%E5%85%AC%E5%BC%80%E9%A2%84%E8%A7%88-2563eb)](roadmap/package-status.md) [![Core v0.3.0](https://img.shields.io/badge/Core-v0.3.0-15803d)](https://github.com/gonglei007/GGFramework-Core/tree/v0.3.0)
 
