@@ -41,6 +41,16 @@
 - [x] 四份启动报告均通过[预加载 12/12](https://github.com/gonglei007/GGFramework-Demo/blob/fe0f5c6d4b35b73b38204223d6f10bdd31d2814f/documents/showcase-verification.md#20627fe-预加载断言)。覆盖资源复用、必要项失败后重试、可选项降级、取消释放与迟到回调隔离、一次性交接和联机会话复用。
 - [x] [Android ARM64 IL2CPP 开发包](https://github.com/gonglei007/GGFramework-Demo/blob/fe0f5c6d4b35b73b38204223d6f10bdd31d2814f/documents/showcase-verification.md#20627fe-android-apk-检查)通过构建、96 项测试资源、原生库导出和签名检查。真机运行状态为 `NotRun`。
 
+## 首批三包 P0 耐久复验
+
+2026-12-30 · [完整复验](p0-endurance.md) · [可校验记录](evidence/p0-endurance.json) · [剩余任务](project-milestone-backlog.md#p0-可直接推进)
+
+- [x] [88323bb 第二次 CI](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52533552491/attempts/2) 完整通过。首次无 CsAsync 的 Player 冒烟失败保留，未上传具体断言。后续脚本增加失败摘要。
+- [x] [88323bb](https://github.com/gonglei007/GGFramework-Demo/commit/88323bbb05203fcc1636935c0ed07f1ff7a27f8e) 慢盘空 Library 和三包程序集编译并发十轮，每轮 272 项、23 条计时，94 项解析锁与上次 D 轮一致。
+- [x] [9023cce](https://github.com/gonglei007/GGFramework-Demo/commit/9023cced93db988115d2fe1910628b78084a8b37) 双路径本地回归 11 / 6 阶段，D3D11、Editor 候选复核及 93 项脚本测试通过。[9023cce 远端 Unity CI](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52600014198) 的两套路径、专项及 Android 构建也通过。
+- [x] [9023cce](https://github.com/gonglei007/GGFramework-Demo/commit/9023cced93db988115d2fe1910628b78084a8b37) 慢盘候选宿主与独立 Android 预览构建并发连续十轮，60 次登录回读正确，2 份 APK 通过 ARM64 IL2CPP 检查，996 条原生编译事件，实测峰值 2。
+- [ ] 长帧和低余量继续跟踪。授权、第三方声明、签署、正式分发、GGUI 实体键鼠与 Android 真机均待确认或待验。三包仍为 R3（60%）。
+
 ## 首批三包组合复验
 
 2026-12-29 · [三包组合复验](wave-rehearsal.md) · [可校验证据](evidence/wave-rehearsal.json)。Demo [8dfdd6f](https://github.com/gonglei007/GGFramework-Demo/commit/8dfdd6ffd344dfdc7568cf6e61a57f61d2fbd879) 同一提交切换三包，Core `f56685f` 与 Transport `371b97c` 为 `1.0.0-pre.2`，UGUI/TMP `74a885e` 为 `1.0.0-pre.1`。初始四轮各 11 阶段和 D3D11 通过。新增九个内存包后，按合入版 [88323bb](https://github.com/gonglei007/GGFramework-Demo/commit/88323bbb05203fcc1636935c0ed07f1ff7a27f8e) 另跑完整四轮。两组分别为 85、94 条解析记录，每组只有三项随切换变化。
@@ -49,7 +59,7 @@
 - [x] 两条 Unity 版本线各执行两域名对照。Raw 40/40、HttpClient 40/40，受控漏通知 20/20 恢复。文件占用、中断和重启三组通过。历史超期仍未归因。
 - [x] 旧基线两次回退的首错已保留。修复发布指针替换，拆分认证等待并限制 Editor 异步检查的帧停顿补偿。初始版 8dfdd6f 慢盘空 Library 导入后与三包 Player 程序集编译并发连续 10 轮，各 269 项。合入主线场景预加载后的 [88323bb](https://github.com/gonglei007/GGFramework-Demo/commit/88323bbb05203fcc1636935c0ed07f1ff7a27f8e) 另有第四轮交付专项。远端记录另列，未计入本地结果。[GGResource CI](https://github.com/gonglei007/GGFramework-GGResource/actions/runs/52473138474) · [Demo CI](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52533552491)。
 - [x] 再升级后通过八项 Player 专项及 Editor 导入恢复、批量改名。三包仍为未签署演练包，R4、R5、GGUI 实体键鼠均未勾选。
-- [ ] Android 整包并发在第 3 / 2 轮各失败一次。需复验十轮，跟踪登录读超时、主线程停顿和 LLVM 内存不足。合入版首次冷导入超时，UDS 退出保护已增加，需持续观察。旧表单回调与结算服务就绪超时重跑通过，原因仍待查。
+- [x] 此前 Android 整包并发第 3 / 2 轮的失败记录保留。后续两组十轮验收见[首批三包 P0 耐久复验](#首批三包-p0-耐久复验)。冷导入、旧表单回调与结算服务就绪仍需监测。
 
 ## Demo Editor 冒烟计时与并发构建
 

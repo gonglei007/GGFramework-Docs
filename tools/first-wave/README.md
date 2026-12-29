@@ -18,7 +18,7 @@
 
 ```powershell
 python compile_wave.py $project $dag $sdk $fresh --runs $runs
-# 确认 compiles.jsonl 开始写入后，从另一终端运行
+# 从另一终端启动 Editor，编译器等待每轮新日志出现后才开始编译
 ./Invoke-EditorEndurance.ps1 -RepositoryRoot $hostRepo -OutputRoot $runs -CheckCapacity
 ```
 
@@ -30,11 +30,16 @@ $dag 指向首个工程 Library/Bee/artifacts 下对应的 PDev.dag 目录，$sd
 
 ```powershell
 ./Wait-UnityCapacity.ps1 -Log $admission -Drive D
-./Invoke-AndroidLoad.ps1 -RepositoryRoot $builder -OutputRoot $builds -SmokeRoot $runs -Revision $sha
+./Invoke-AndroidLoad.ps1 -RepositoryRoot $builder -OutputRoot $builds -SmokeRoot $runs -Revision $sha -BuildThreads 2 -MaxBuilds 6
 # 在另一个终端中，看到首轮 Android 导入日志后启动
-./Invoke-EditorEndurance.ps1 -RepositoryRoot $hostRepo -OutputRoot $runs
+./Invoke-EditorEndurance.ps1 -RepositoryRoot $hostRepo -OutputRoot $runs -PairedLoad -Baseline 88323bbb05203fcc1636935c0ed07f1ff7a27f8e
 ```
 
-预检默认连续三次检查其他 Unity 批处理、物理盘队列不超过 5 和至少 9 GiB 可提交内存。三包程序集并发耐久复验使用 `-CheckCapacity`，逐轮启动前额外连续检查两次，要求无其他批处理、余量至少 9 GiB、磁盘队列不超过 5。通过后不暂停 Editor 计时。每次启动 csc 前另查余量，低于 2048 MiB 等待，每组三包编译后间隔 2 秒。若任一轮缺少任一包的完整编译，不能算该轮并发通过。数值是本机调度参数，不属于框架支持条件。构建脚本临时限制自身处理器掩码，并向子进程传递四处理器设置。每次从指定 Git 提交新建 Android 检出，核对 ARM64 IL2CPP 构件。该负载走提交内预览依赖，只有慢盘工程覆盖三份候选。构建次数默认最多四次，第十轮冒烟开始后不再追加。没有安装或运行真机。该限核方案的第二轮冒烟曾超出硬限，随后构建遇到 LLVM 内存不足。限核不限制内存，预检也只反映启动前的样本，不能保证构建峰值容量。
+预检默认连续三次要求无其他 Unity 批处理、可提交内存至少 9 GiB、磁盘队列不超过 5。程序集组使用 -CheckCapacity，每轮启动前再连续采样两次。每次启动 csc 前另查余量，低于 2048 MiB 等待，每组三包编译后间隔 2 秒。若启动失败或手工中断，在 $runs 下创建空文件 stop 可停止编译循环。编译器未成功完成十轮时不可作为验收证据。
 
-每轮要求同一工程的前一进程退出、结果新鲜、锁未漂移、断言数量与已验收提交一致，阶段记录共 23 条。脚本从 wave-rehearsal.json 读取提交与断言数（8dfdd6f 为 269，88323bb 为 272）。其他提交需先建立完整回归基线。该脚本兼容合入版，十轮实绩仅对应 8dfdd6f。每轮等编译器关闭请求结束，再复查工程进程。慢退出时观察 30 秒，正常时 5 秒。仅在安装路径及日志中的连接 PID 均吻合且无工程目录参数时，把用户级许可服务单独记为 sharedLicensing。不得结束共享服务。用 runs.jsonl 与 endload.jsonl 的 UTC 起止时间逐轮取交集。重叠表示该轮期间存在独立构建，不保证每一帧都与编译器重叠。出现失败先定位并在新目录从第一轮复验，不能拼接不同组的成功次数。
+整包组启动前使用相同的总预检。-PairedLoad 允许一个并发批处理，要求逐轮启动前连续两次余量至少 5 GiB、磁盘队列不超过 5。应单独核对另一进程确实为可信的 Android 构建。预检不暂停运行计时，不保证峰值容量。$builder 和 $hostRepo 必须在同一提交。Android 构建源按该提交的预览锁另建独立检出，慢盘宿主覆盖三包演练归档。关键信息见[复验记录](../../roadmap/p0-endurance.md)。
+
+- 旧版限核仍曾出现 16 路原生编译和 LLVM 内存不足。新版除了构建子进程的处理器掩码，还在 Android 脚本里明确设置 BEE_BUILD_THREADS，默认 3，本次并发组使用 2。检查每次 private/compiler.json 中原生编译事件总数和峰值。无编译事件、超限或缺 APK 不能计作整包负载。旧脚本未采集轨迹时只能用作历史对照。
+- 另开终端运行 `python sample_machine.py <新建的日志文件.jsonl> --seconds 14400`，以同名 .stop 文件结束采样。每两秒只读取系统内存和进程数量。按时间窗核对整机与独立编译轨迹，区分同机其他作业。本机调度参数不属于框架支持承诺。
+- -Baseline 需给出已验收的祖先提交，校验 ci/unity-regression.json 无差异。88323bb 要求每轮 272 条断言和 23 条阶段记录。每轮等编译器关闭进程退出，复查工程进程，慢退出观察 30 秒、正常退出 5 秒。仅在许可服务路径、连接 PID 及工程参数均吻合时另行记录为共享进程。不得结束共享服务。
+- 每次保留原始日志与锁。对 runs.jsonl 和 endload.jsonl 的 UTC 区间求交，要求每一轮有真实整包构建重叠，且构建均成功。重叠不保证每一帧都有 Clang 活动。失败后在新目录从头复验，不拼接不同批次的轮数。

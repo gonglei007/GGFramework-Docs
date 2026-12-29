@@ -70,12 +70,19 @@ def main():
     deadline = time.monotonic() + 10800
     with (root/'compiles.jsonl').open('x', encoding='utf-8') as evidence:
         while time.monotonic() < deadline:
-            # With per-round admission the Editor can be idle between rounds.
-            if args.runs and (args.runs / 'runs.jsonl').exists():
-                completed = [json.loads(line) for line in (args.runs / 'runs.jsonl').read_text(encoding='utf-8-sig').splitlines()]
-                if any(r['exit'] or not r['lockStable'] or r['checks'] != r['expected'] for r in completed) or len(completed) >= 10:
+            if args.runs:
+                if (args.runs / "stop").exists():
+                    raise RuntimeError("Editor series stopped before completion")
+                # PowerShell appends each record before opening the next log. Ignore an
+                # unfinished final line, but reject corrupt complete records.
+                path = args.runs / "runs.jsonl"
+                lines = path.read_text(encoding="utf-8-sig").splitlines(True) if path.exists() else []
+                completed = [json.loads(line) for line in lines if line.endswith("\n")]
+                if any(r["exit"] or not r["lockStable"] or r["checks"] != r["expected"] for r in completed):
+                    raise RuntimeError("Editor series failed")
+                if len(completed) >= 10:
                     break
-                if not (args.runs / f'{len(completed) + 1}.log').exists():
+                if not (args.runs / f"{len(completed) + 1}.log").exists():
                     time.sleep(1)
                     continue
             for name, (recipe, extra) in recipes.items():

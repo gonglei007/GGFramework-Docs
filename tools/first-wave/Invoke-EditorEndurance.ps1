@@ -6,14 +6,23 @@ param(
     [Parameter(Mandatory)][string]$OutputRoot,
     [string]$UnityEditor=$env:GGFRAMEWORK_UNITY_EDITOR,
     [ValidateRange(1,100)][int]$Rounds=10,
-    [switch]$CheckCapacity
+    [switch]$CheckCapacity,
+    [switch]$PairedLoad,
+    [ValidatePattern('^[a-f0-9]{40}$')][string]$Baseline
 )
 $ErrorActionPreference='Stop'
 $repo=(Resolve-Path -LiteralPath $RepositoryRoot).Path
 $project=Join-Path $repo 'unity_project'
 $revision=git -C $repo rev-parse HEAD
 $history=Get-Content -Raw -LiteralPath "$PSScriptRoot/../../roadmap/evidence/wave-rehearsal.json" | ConvertFrom-Json
-$series=@($history,$history.merged) | Where-Object { $_.revision -eq $revision }
+if (!$Baseline) {$Baseline=$revision}
+if ($Baseline -ne $revision) {
+    git -C $repo merge-base --is-ancestor $Baseline $revision
+    if ($LASTEXITCODE) {throw 'Expected an ancestor smoke baseline'}
+    git -C $repo diff --exit-code --quiet $Baseline $revision -- ci/unity-regression.json
+    if ($LASTEXITCODE) {throw 'Regression contract differs from baseline'}
+}
+$series=@($history,$history.merged) | Where-Object { $_.revision -eq $Baseline }
 if (!$series) {throw "No verified smoke baseline for $revision"}
 $expectedChecks=$series.stages.'editor-smoke'[0]
 $logs=[IO.Path]::GetFullPath($OutputRoot)
@@ -64,7 +73,11 @@ function Update-CompilerClients {
 for ($i=1;$i -le $Rounds;$i++) {
     Wait-ProjectRelease
     Update-CompilerClients
-    if ($CheckCapacity) {
+    if ($PairedLoad) {
+        # One other batch editor is expected. Record admission separately from timed tests.
+        & "$PSScriptRoot/Wait-UnityCapacity.ps1" -Log "$logs/admit$i.jsonl" -Drive $project.Substring(0,1) `
+            -MaxBatch 1 -MinFreeCommitGiB 5 -Samples 2 -Minutes 90
+    } elseif ($CheckCapacity) {
         & "$PSScriptRoot/Wait-UnityCapacity.ps1" -Log "$logs/admit$i.jsonl" -Drive $project.Substring(0,1) -Samples 2 -Minutes 90
     }
     $file="$logs/$i.log"
@@ -127,7 +140,7 @@ for ($i=1;$i -le $Rounds;$i++) {
     Wait-ProjectRelease
     $stable=(Get-FileHash -LiteralPath $lock).Hash -eq $expected
     $rows=@(Select-String -LiteralPath $file -Pattern '^\[SmokeTiming\] ')
-    [ordered]@{i=$i;start=$start.ToString('o');finish=$finish.ToString('o');exit=$proc.ExitCode;checks=$checks;expected=$expectedChecks;revision=$revision
+    [ordered]@{i=$i;start=$start.ToString('o');finish=$finish.ToString('o');exit=$proc.ExitCode;checks=$checks;expected=$expectedChecks;revision=$revision;baseline=$Baseline
         waitMs=[int]([DateTimeOffset]::UtcNow-$finish).TotalMilliseconds;children=$children;clients=$clients;sharedLicensing=$sharedClients
         warning=[bool]$warning;lockStable=$stable;timings=$rows.Count} |
         ConvertTo-Json -Compress | Tee-Object -FilePath "$logs/runs.jsonl" -Append

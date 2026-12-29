@@ -6,7 +6,8 @@ param(
     [Parameter(Mandatory)][string]$OutputRoot,
     [Parameter(Mandatory)][string]$SmokeRoot,
     [Parameter(Mandatory)][ValidatePattern('^[a-f0-9]{40}$')][string]$Revision,
-    [ValidateRange(1,10)][int]$MaxBuilds=4
+    [ValidateRange(1,10)][int]$MaxBuilds=4,
+    [ValidateRange(1,4)][int]$BuildThreads=2
 )
 $ErrorActionPreference='Stop'
 $repo=(Resolve-Path -LiteralPath $RepositoryRoot).Path
@@ -35,11 +36,22 @@ try {
         $start=[DateTimeOffset]::UtcNow
         $ok=$false
         try {
-            & "$repo/tools/ci/Invoke-AndroidRegression.ps1" -OutputRoot $folder *> "$folder.log"
+            $builder="$repo/tools/ci/Invoke-AndroidRegression.ps1"
+            $options=@{}
+            if ((Get-Command $builder).Parameters.ContainsKey('BuildThreads')) {
+                $options.BuildThreads=$BuildThreads
+            }
+            & $builder @options -OutputRoot $folder *> "$folder.log"
             if ($LASTEXITCODE) {throw "Build $i failed"}
             $r=Get-Content "$folder/public/android.json" -Raw|ConvertFrom-Json
             if ($r.commit -ne $Revision -or $r.build.abi -ne 'arm64-v8a' -or $r.build.backend -ne 'IL2CPP') {
                 throw "Wrong APK for $i"
+            }
+            if ($options.Count) {
+                $compiler=Get-Content "$folder/private/compiler.json" -Raw | ConvertFrom-Json
+                if (!$compiler.withinLimit -or $compiler.limit -ne $BuildThreads -or $compiler.peak -gt $BuildThreads) {
+                    throw "Missing or excessive ARM64 compilation load in build $i"
+                }
             }
             $ok=$true
         } finally {
