@@ -27,11 +27,15 @@ try {
     $env:JAVA_TOOL_OPTIONS="$oldJava -XX:ActiveProcessorCount=4".Trim()
     for ($i=1;$i -le $MaxBuilds;$i++) {
         if (Test-Path "$SmokeRoot/10.log") {break}
+        if (Test-Path "$SmokeRoot/stop") {break}
         if (Test-Path "$SmokeRoot/runs.jsonl") {
             $latest=Get-Content "$SmokeRoot/runs.jsonl" -Tail 1 | ConvertFrom-Json
             if ($latest.exit -ne 0 -or !$latest.lockStable -or $latest.revision -ne $Revision -or $latest.checks -ne $latest.expected) {break}
         }
         if ((git -C $repo rev-parse HEAD) -ne $Revision) {throw 'Demo changed'}
+        # Never re-enter cold import while a slow-disk Editor is still exiting.
+        & "$PSScriptRoot/Wait-UnityCapacity.ps1" -Log "$root/capacity$i.jsonl" -Drive $repo.Substring(0,1) -Samples 2 -ExcludeRunner
+        if ((Test-Path "$SmokeRoot/10.log") -or (Test-Path "$SmokeRoot/stop")) {break}
         $folder="$root/load$i"
         $start=[DateTimeOffset]::UtcNow
         $ok=$false

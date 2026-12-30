@@ -20,6 +20,56 @@ class Process(c.Structure):
                 ("priority", w.LONG), ("flags", w.DWORD), ("name", c.c_wchar * 260)]
 
 
+class Performance(c.Structure):
+    _fields_ = [("size", w.DWORD)] + [(key, c.c_size_t) for key in (
+        "total", "limit", "peak", "physical", "available", "cache", "kernel", "paged",
+        "nonpaged", "page")] + [(key, w.DWORD) for key in ("handles", "processes", "threads")]
+
+
+class Counters(c.Structure):
+    _fields_ = [("size", w.DWORD), ("faults", w.DWORD)] + [(key, c.c_size_t) for key in (
+        "peakWS", "workingSet", "peakPaged", "paged", "peakNonpaged", "nonpaged",
+        "pagefile", "peakPagefile", "private")]
+
+
+def group(name, parent_is_unity):
+    if name == "unity.exe":
+        return "worker" if parent_is_unity else "editor"
+    if name in ("clang++.exe", "clang.exe", "ld.lld.exe", "il2cpp.exe", "bee_backend.exe"):
+        return "native"
+    if name in ("dotnet.exe", "java.exe", "unityshadercompiler.exe", "unity.datastore.exe",
+                "unitypackagemanager.exe", "unity.ilpp.runner.exe"):
+        return "helpers"
+    return None
+
+
+def private_bytes(kernel, api, processes):
+    # Only inspect build-related processes. Keep no command lines, paths or identifiers.
+    totals = dict(editor=0, worker=0, native=0, helpers=0)
+    missed = workers = 0
+    kernel.OpenProcess.restype = w.HANDLE
+    kernel.OpenProcess.argtypes = [w.DWORD, w.BOOL, w.DWORD]
+    api.GetProcessMemoryInfo.argtypes = [w.HANDLE, c.POINTER(Counters), w.DWORD]
+    for pid, (name, parent) in processes.items():
+        kind = group(name, processes.get(parent, (None,))[0] == "unity.exe")
+        if not kind:
+            continue
+        workers += kind == "worker"
+        handle = kernel.OpenProcess(0x1000, False, pid)  # QUERY_LIMITED_INFORMATION
+        if not handle:
+            missed += 1
+            continue
+        try:
+            row = Counters(size=c.sizeof(Counters))
+            if api.GetProcessMemoryInfo(handle, c.byref(row), row.size):
+                totals[kind] += row.private
+            else:
+                missed += 1
+        finally:
+            kernel.CloseHandle(handle)
+    return dict(privateMiB={k: v >> 20 for k, v in totals.items()}, missed=missed, workers=workers)
+
+
 def measure():
     kernel = c.WinDLL("kernel32", use_last_error=True)
     kernel.CreateToolhelp32Snapshot.restype = w.HANDLE
@@ -32,6 +82,9 @@ def measure():
     snap = kernel.CreateToolhelp32Snapshot(2, 0)
     if snap == w.HANDLE(-1).value:
         raise c.WinError(c.get_last_error())
+    api = c.WinDLL("psapi", use_last_error=True)
+    perf = Performance(size=c.sizeof(Performance))
+    processes = {}
     counts = dict(clang=0, unity=0, runners=0)
     try:
         proc = Process(size=c.sizeof(Process))
@@ -40,6 +93,7 @@ def measure():
             raise c.WinError(c.get_last_error())
         while ok:
             name = proc.name.lower()
+            processes[proc.pid] = name, proc.parent
             counts["clang"] += name in ("clang++.exe", "clang.exe")
             counts["unity"] += name == "unity.exe"
             counts["runners"] += name == "runner.worker.exe"
@@ -48,7 +102,11 @@ def measure():
             raise c.WinError(c.get_last_error())
     finally:
         kernel.CloseHandle(snap)
-    return dict(utc=datetime.now(timezone.utc).isoformat(), freeMiB=memory.freeCommit >> 20,
+    if not api.GetPerformanceInfo(c.byref(perf), perf.size):
+        raise c.WinError(c.get_last_error())
+    return dict(systemFreeMiB=((perf.limit - perf.total) * perf.page) >> 20,
+                limitMiB=(perf.limit * perf.page) >> 20, **private_bytes(kernel, api, processes),
+                utc=datetime.now(timezone.utc).isoformat(), freeMiB=memory.freeCommit >> 20,
                 usedMiB=(memory.commit - memory.freeCommit) >> 20, ramFreeMiB=memory.freeRam >> 20, **counts)
 
 

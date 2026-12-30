@@ -8,6 +8,7 @@ param(
     [ValidateRange(1,100)][int]$Rounds=10,
     [switch]$CheckCapacity,
     [switch]$PairedLoad,
+    [string]$AndroidLoadRoot,
     [ValidatePattern('^[a-f0-9]{40}$')][string]$Baseline
 )
 $ErrorActionPreference='Stop'
@@ -19,8 +20,20 @@ if (!$Baseline) {$Baseline=$revision}
 if ($Baseline -ne $revision) {
     git -C $repo merge-base --is-ancestor $Baseline $revision
     if ($LASTEXITCODE) {throw 'Expected an ancestor smoke baseline'}
-    git -C $repo diff --exit-code --quiet $Baseline $revision -- ci/unity-regression.json
-    if ($LASTEXITCODE) {throw 'Regression contract differs from baseline'}
+    # The startup tests may evolve independently. Compare the full editor-smoke
+    # contract (including every required assertion), plus the project identity.
+    function Get-SmokeContract([string]$Ref) {
+        $json=git -C $repo show "${Ref}:ci/unity-regression.json"
+        if ($LASTEXITCODE) {throw "Cannot read contract at $Ref"}
+        $contract=($json -join [Environment]::NewLine) | ConvertFrom-Json
+        $smoke=@($contract.stages | Where-Object name -eq 'editor-smoke')
+        if ($smoke.Count -ne 1) {throw 'Expected one editor-smoke stage'}
+        $contract.stages=$smoke
+        $contract | ConvertTo-Json -Depth 32 -Compress
+    }
+    if ((Get-SmokeContract $Baseline) -cne (Get-SmokeContract $revision)) {
+        throw 'Editor smoke contract differs from baseline'
+    }
 }
 $series=@($history,$history.merged) | Where-Object { $_.revision -eq $Baseline }
 if (!$series) {throw "No verified smoke baseline for $revision"}
@@ -74,9 +87,10 @@ for ($i=1;$i -le $Rounds;$i++) {
     Wait-ProjectRelease
     Update-CompilerClients
     if ($PairedLoad) {
+        if (!$AndroidLoadRoot) {throw 'Specify the independent Android load output directory'}
         # One other batch editor is expected. Record admission separately from timed tests.
         & "$PSScriptRoot/Wait-UnityCapacity.ps1" -Log "$logs/admit$i.jsonl" -Drive $project.Substring(0,1) `
-            -MaxBatch 1 -MinFreeCommitGiB 5 -Samples 2 -Minutes 90
+            -MaxBatch 1 -MinFreeCommitGiB 8 -Samples 2 -Minutes 90 -ExcludeRunner -AndroidLoadRoot $AndroidLoadRoot
     } elseif ($CheckCapacity) {
         & "$PSScriptRoot/Wait-UnityCapacity.ps1" -Log "$logs/admit$i.jsonl" -Drive $project.Substring(0,1) -Samples 2 -Minutes 90
     }
@@ -132,17 +146,24 @@ for ($i=1;$i -le $Rounds;$i++) {
         if ($pending.Count) {Start-Sleep -Seconds 1}
     }
     if ($pending.Count) {throw "Pending compiler shutdown before leaving round $i"}
-    $grace=if ($warning) {30} else {5}
-    for ($sample=0;$sample -lt $grace;$sample+=5) {
-        Wait-ProjectRelease
-        Start-Sleep -Seconds 5
+    $release='legacy'
+    if (Get-Command Wait-UnityProjectRelease -CommandType Function -ErrorAction SilentlyContinue) {
+        $release=Get-UnityExitState $file
+        Wait-UnityProjectRelease $project $file
+    } else {
+        # Keep the older conservative barrier when exercising older Demo revisions.
+        $grace=if ($warning) {30} else {5}
+        for ($sample=0;$sample -lt $grace;$sample+=5) {
+            Wait-ProjectRelease
+            Start-Sleep -Seconds 5
+        }
     }
     Wait-ProjectRelease
     $stable=(Get-FileHash -LiteralPath $lock).Hash -eq $expected
     $rows=@(Select-String -LiteralPath $file -Pattern '^\[SmokeTiming\] ')
     [ordered]@{i=$i;start=$start.ToString('o');finish=$finish.ToString('o');exit=$proc.ExitCode;checks=$checks;expected=$expectedChecks;revision=$revision;baseline=$Baseline
         waitMs=[int]([DateTimeOffset]::UtcNow-$finish).TotalMilliseconds;children=$children;clients=$clients;sharedLicensing=$sharedClients
-        warning=[bool]$warning;lockStable=$stable;timings=$rows.Count} |
+        release=$release;warning=[bool]$warning;lockStable=$stable;timings=$rows.Count} |
         ConvertTo-Json -Compress | Tee-Object -FilePath "$logs/runs.jsonl" -Append
     if ($proc.ExitCode -or !$stable -or !$success -or $checks -ne $expectedChecks -or $rows.Count -ne 23) {
         throw "Round $i failed. Preserve the output and start a new series after diagnosis."

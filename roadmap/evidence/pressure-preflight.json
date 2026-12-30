@@ -1,0 +1,222 @@
+{
+  "revision": "571144d7d55d2a6152dedb4507707dae0334a422",
+  "status": "NOT_RUN_CAPACITY",
+  "rounds": 0,
+  "requiredRounds": 10,
+  "preflight": {
+    "started": "2026-12-30T09:01:11.3712469+00:00",
+    "finished": "2026-12-30T10:31:06.7445442+00:00",
+    "samples": 412,
+    "native": 135,
+    "requiredGiB": 8,
+    "requiredConsecutive": 2,
+    "runnerSamples": 0
+  },
+  "machine": {
+    "samples": 2703,
+    "low": {
+      "systemFreeMiB": 2761,
+      "limitMiB": 52132,
+      "privateMiB": {
+        "editor": 629,
+        "worker": 0,
+        "native": 0,
+        "helpers": 852
+      },
+      "missed": 0,
+      "workers": 0,
+      "utc": "2026-12-30T09:01:43.787933+00:00",
+      "freeMiB": 2759,
+      "usedMiB": 49372,
+      "ramFreeMiB": 8072,
+      "clang": 0,
+      "unity": 1,
+      "runners": 0
+    },
+    "lastSample": "2026-12-30T10:31:19.660982+00:00"
+  },
+  "builds": [
+    {
+      "i": 1,
+      "begin": "2026-12-30T09:00:53.9994844+00:00",
+      "end": "2026-12-30T09:29:44.7416341+00:00",
+      "mask": 15,
+      "ok": true,
+      "jobs": 501,
+      "peak": 2,
+      "apkSha256": "2334b5810f4b9900327faef9700feb2f0f465d9b77af3b1c02b9ff020a5d6368",
+      "samples": 46,
+      "minGiB": 3.58,
+      "maxGiB": 7.25
+    },
+    {
+      "i": 2,
+      "begin": "2026-12-30T09:29:58.5222162+00:00",
+      "end": "2026-12-30T09:57:23.0065377+00:00",
+      "mask": 15,
+      "ok": true,
+      "jobs": 501,
+      "peak": 2,
+      "apkSha256": "70ff8006d0d4b6a237b8b95fa836b09f1d6fc1b0f7efd21ad3eb76641265cafc",
+      "samples": 43,
+      "minGiB": 3.48,
+      "maxGiB": 5.07
+    },
+    {
+      "i": 3,
+      "begin": "2026-12-30T09:57:36.7114432+00:00",
+      "end": "2026-12-30T10:20:50.3321949+00:00",
+      "mask": 15,
+      "ok": true,
+      "jobs": 501,
+      "peak": 2,
+      "apkSha256": "6522fa5cad98d6c8059612af9c3eb77d0d42933c97ec1738d3601e116ab75124",
+      "samples": 36,
+      "minGiB": 4.73,
+      "maxGiB": 5.63
+    },
+    {
+      "i": 4,
+      "begin": "2026-12-30T10:21:04.0398585+00:00",
+      "end": "2026-12-30T10:37:34.3254974+00:00",
+      "mask": 15,
+      "ok": true,
+      "jobs": 501,
+      "peak": 2,
+      "apkSha256": "7b43c0699f27efa9828c0f36dfccbc112bb8d78bae8ac8e4de5a1301d06ad8d2",
+      "samples": 10,
+      "minGiB": 4.17,
+      "maxGiB": 4.48
+    }
+  ],
+  "reports": {
+    "boot.json": {
+      "sha256": "81865a60298d477cb198ac5b297fefb54fea9b7587ed3f0a6d19681607f25ae1"
+    },
+    "candidate.json": {
+      "sha256": "6af590f9facac5ca9dd59d5e7361ae680fa0fc3928b9b11279ea9f504a8ed859"
+    },
+    "coroutine-results.json": {
+      "sha256": "b4a58d50818963f6c37dceeefec4c0967b0c86f2ebe957ad4084f4cb0494a439",
+      "stages": {
+        "sample-bundles": [],
+        "editor-smoke": [
+          272
+        ],
+        "editor-startup": [
+          142
+        ],
+        "windows-player-build": [],
+        "player-smoke": [
+          271
+        ],
+        "player-startup": [
+          142
+        ]
+      }
+    },
+    "delivery.json": {
+      "sha256": "05799c13c1e4271694fa4e108aebe088fb89a1a9ed4145a20f397e7906b718e7"
+    },
+    "import.json": {
+      "sha256": "83a8f82cfc419b3634de43f149dbae2ee88d87a714f4ef75ec5b88aa15eecded"
+    },
+    "performance.json": {
+      "sha256": "9ae1137356dc277eb6d809b301002f4f1bfbac29e46ad30a5d7093a65075eae2"
+    },
+    "rename.json": {
+      "sha256": "11a11d48dff26bf7504b649effe261bbe6ec5dfa20f4efedcae2f0822f76ac5b"
+    },
+    "results.json": {
+      "sha256": "86930c926234dfa552fbe7fd4383e6da731baad53374cf8ab6964d383ed2b888",
+      "stages": {
+        "sample-bundles": [],
+        "core-editmode": [
+          347,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "optional-audio-playmode": [
+          15
+        ],
+        "editor-smoke": [
+          272
+        ],
+        "editor-lifecycle": [
+          44,
+          44,
+          44,
+          3
+        ],
+        "editor-startup": [
+          148
+        ],
+        "windows-player-build": [],
+        "player-smoke": [
+          271
+        ],
+        "player-ugui": [
+          14
+        ],
+        "player-lifecycle": [
+          44
+        ],
+        "player-startup": [
+          148
+        ]
+      }
+    }
+  },
+  "release": "R3",
+  "pending": [
+    "rights",
+    "signatures",
+    "GGUI physical keyboard and mouse",
+    "Android device",
+    "cold import",
+    "paired endurance"
+  ],
+  "editor": {
+    "firstMs": 326,
+    "secondMs": 8285,
+    "stressMs": 41,
+    "nextMs": 26,
+    "asyncMs": 9,
+    "maxGapMs": 8498,
+    "coreMs": 8498,
+    "hotMs": 1427,
+    "keyMs": 2546,
+    "resumeMs": 2555,
+    "loginFirstMs": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "coroutineEditor": {
+    "firstMs": 1846,
+    "secondMs": 6763,
+    "stressMs": 31,
+    "nextMs": 24,
+    "asyncMs": 8,
+    "maxGapMs": 8460,
+    "coreMs": 8460,
+    "hotMs": 741,
+    "keyMs": 1675,
+    "resumeMs": 1678,
+    "loginFirstMs": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

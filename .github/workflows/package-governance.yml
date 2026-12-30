@@ -32,6 +32,7 @@ jobs:
           python3 tools/check_wave_candidate.py
           python3 tools/check_wave_results.py
           python3 tools/check_p0_endurance.py
+          pwsh -NoProfile -File tools/first-wave/Test-UnityCapacity.ps1
           python3 -m unittest discover -s tools -p 'test_wave_*.py'
           node --test tools/test-package-names.mjs tools/test-source-copies.mjs
           dotnet run --project tools/api -- --test
