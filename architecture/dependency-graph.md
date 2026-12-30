@@ -265,6 +265,18 @@ Git 包的解析版本取自锁定提交中的 `package.json`。版本链接指�
 | GGUser 可选启动适配 | `com.gonglei.ggframework.gguser.startup` | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGUser/blob/a5af63f08d8e0991881077d2596774a21e53c51e/Startup/package.json) | [`a5af63f`](https://github.com/gonglei007/GGFramework-GGUser/commit/a5af63f08d8e0991881077d2596774a21e53c51e) | 直接安装 · `startup-v0.1.0-preview.2` |
 <!-- demo-dependencies:end -->
 
+### GGHotUpdate 运行时验收
+
+2026-12-30，Unity 6000.7.0f1。[四个 preview.12 标签](../roadmap/package-status.md#ggresource)均指向 GGResource `26d6029`。上表来自 Demo `cd13166` 的锁文件，[实际回归的 f6bb8c9](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52763531967) 使用相同锁文件。主工程安装 GGHotUpdate、Editor 和 ToLua。HybridCLR 只在独立工程安装，因此不出现在主工程锁表中。
+
+| 验收范围 | 结果 |
+| --- | --- |
+| [GGResource 包级记录](https://github.com/gonglei007/GGFramework-GGResource/blob/229e9e8c1e78c8e7611f257242ac8b7daecb3af3/documents/hot-update.md#preview12-远端验收) | [9af2ff8](https://github.com/gonglei007/GGFramework-GGResource/actions/runs/52761985709) 和 [26d6029](https://github.com/gonglei007/GGFramework-GGResource/actions/runs/52762169901) 各通过 Edit Mode 56/56、Play Mode 3/3，另有发布工具 44 项和共享 CI 7 项。 |
+| [Demo 双路径](https://github.com/gonglei007/GGFramework-Demo/blob/996bb5b3ed2cfad4f30bd7c94b0dd1aa6e1a45a7/documents/showcase-verification.md#f6bb8c9-远端验收) | 带 CsAsync 11/11 阶段，Editor 和 Windows Player 启动与运行期各 148/148。协程回退 6/6 阶段，两端各 142/142。两组冒烟均通过 Editor 272 项、Windows Player 271 项，每份含 109 条热更新断言。 |
+| [Windows 运行时矩阵](https://github.com/gonglei007/GGFramework-Demo/blob/996bb5b3ed2cfad4f30bd7c94b0dd1aa6e1a45a7/tools/runtime-matrix/README.md#f6bb8c9-远端运行时矩阵) | ToLua 奖励 7 → 14 → 7。纯资源三进程金币 10 → 20 → 10。HybridCLR 六进程覆盖延迟激活、重启回滚和入口异常后离线恢复。 |
+| [云海航线](https://github.com/gonglei007/GGFramework-Demo/blob/996bb5b3ed2cfad4f30bd7c94b0dd1aa6e1a45a7/documents/showcase-verification.md#f6bb8c9-云海航线启动) | CI 验证启动交接、失败清理及迟到会话隔离。同构建 D3D11 Player 另补验离线入港、航线顺序、模块往返和单次奖励。 |
+| [Android ARM64](https://github.com/gonglei007/GGFramework-Demo/blob/996bb5b3ed2cfad4f30bd7c94b0dd1aa6e1a45a7/documents/showcase-verification.md#f6bb8c9-android-apk-检查) | 三种 APK 均通过构建、签名和包内容检查。主包 96 项资源通过，设备状态 `NotRun`。真机冷启动、热更新、切后台、切网和强杀恢复待验。 |
+
 ### CsAsync 可选编排
 
 [CsAsync](https://github.com/gonglei007/CsAsync/blob/master/README.zh-CN.md#ggframework-demo) 是独立的 C# 库，Unity 包可单独安装。Demo 在宿主层直接引用它，Core、GGClient 和 GGUI 都不需要安装它。上方自动同步的表格仅收录 `com.gonglei.ggframework.*`，下面单列这个外部包在 [Demo 70c0c9a 锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/70c0c9a92bdc5985938bddecbef84650eb84819b/unity_project/Packages/packages-lock.json)中的版本。

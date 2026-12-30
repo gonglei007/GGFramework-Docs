@@ -34,6 +34,7 @@
 | 2026-12-23 | I3-03 两个重连时点远端复核 | [Demo 7da04fa](https://github.com/gonglei007/GGFramework-Demo/commit/7da04fa2cc3a9b7a28f3193340b33fc951fb6caa) · [逐项验收](https://github.com/gonglei007/GGFramework-Demo/blob/c3eb8f48a61caed139932073ba51cc1b4c7201d2/documents/showcase-verification.md#7da04fa-远端验收) | Windows / Unity 6000.7.0f1 [GitHub Actions](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51244664774) 首次运行通过 11/11 阶段。[实际 Unity 作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51244664774/job/158289517895)中 Editor 和 Windows Player 启动与运行期各 82/82，含重连等待各 10/10、补拉交接各 8/8。 | [Android ARM64 IL2CPP 开发包](https://github.com/gonglei007/GGFramework-Demo/blob/c3eb8f48a61caed139932073ba51cc1b4c7201d2/documents/showcase-verification.md#7da04fa-android-apk-检查)的 ToLua 导出、53 项测试资源和签名检查通过。设备状态为 `NotRun`，[真机两项待验](https://github.com/gonglei007/GGFramework-Demo/blob/c3eb8f48a61caed139932073ba51cc1b4c7201d2/documents/android-regression.md#i3-03-真机切后台与切网)。本轮仅补录结果，依赖和回退方式沿用补拉交接记录。 |
 | 2026-12-23 | I3-03 重连等待与补拉交接复核 | [Demo c3eb8f4](https://github.com/gonglei007/GGFramework-Demo/commit/c3eb8f48a61caed139932073ba51cc1b4c7201d2) · [逐项验收](https://github.com/gonglei007/GGFramework-Demo/blob/ab1a1791ede179f01b1f2b8a57ed0b873512b978/documents/showcase-verification.md#c3eb8f4-远端验收) | Windows / Unity 6000.7.0f1 [GitHub Actions](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51249858397) 首次运行通过 11/11 阶段。[实际 Unity 作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51249858397/job/158311870477)中 Editor 和 Windows Player 启动与运行期各 82/82，含重连等待各 10/10、补拉交接各 8/8。 | [Android ARM64 IL2CPP 开发包](https://github.com/gonglei007/GGFramework-Demo/blob/ab1a1791ede179f01b1f2b8a57ed0b873512b978/documents/showcase-verification.md#c3eb8f4-android-apk-检查)的 ToLua 导出、53 项测试资源及签名检查通过。设备状态为 `NotRun`，[真机两项待验](https://github.com/gonglei007/GGFramework-Demo/blob/ab1a1791ede179f01b1f2b8a57ed0b873512b978/documents/android-regression.md#i3-03-真机切后台与切网)。依赖及回退方式沿用补拉交接记录。 |
 | 2026-12-23 | I3-03 双端复核 | [Demo ab1a179](https://github.com/gonglei007/GGFramework-Demo/commit/ab1a1791ede179f01b1f2b8a57ed0b873512b978) · [逐项验收](https://github.com/gonglei007/GGFramework-Demo/blob/2e3f848863102d3d4c0c1054935abf6bbf57cb8a/documents/showcase-verification.md#ab1a179-远端验收) | Windows / Unity 6000.7.0f1 [GitHub Actions](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51258942925) 首次运行通过 11/11 阶段。[实际 Unity 作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51258942925/job/158336338757)中 Editor 与 Windows Player 启动与运行期各 82/82，含重连等待各 10/10、补拉交接各 8/8。 | [Android ARM64 IL2CPP 开发包](https://github.com/gonglei007/GGFramework-Demo/blob/2e3f848863102d3d4c0c1054935abf6bbf57cb8a/documents/showcase-verification.md#ab1a179-android-apk-检查)的 ToLua 导出、53 项测试资源和签名检查通过。设备状态为 `NotRun`，[真机切后台和切网](https://github.com/gonglei007/GGFramework-Demo/blob/2e3f848863102d3d4c0c1054935abf6bbf57cb8a/documents/android-regression.md#i3-03-真机切后台与切网)分别待验。按该提交的锁文件复现，回退方式沿用补拉交接记录。 |
+| 2026-12-30 | I4 跨启动更新、I6 样例阶段验收 | GGResource preview.12 [9af2ff8](https://github.com/gonglei007/GGFramework-GGResource/actions/runs/52761985709)、[26d6029](https://github.com/gonglei007/GGFramework-GGResource/actions/runs/52762169901) · [Demo f6bb8c9](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52763531967) | Unity 6000.7.0f1。[双路径](https://github.com/gonglei007/GGFramework-Demo/blob/996bb5b3ed2cfad4f30bd7c94b0dd1aa6e1a45a7/documents/showcase-verification.md#f6bb8c9-远端验收)通过 11/11、6/6 阶段。[三种运行时](https://github.com/gonglei007/GGFramework-Demo/blob/996bb5b3ed2cfad4f30bd7c94b0dd1aa6e1a45a7/tools/runtime-matrix/README.md#f6bb8c9-远端运行时矩阵)通过 Windows 验证，另补验[云海航线](https://github.com/gonglei007/GGFramework-Demo/blob/996bb5b3ed2cfad4f30bd7c94b0dd1aa6e1a45a7/documents/showcase-verification.md#f6bb8c9-云海航线启动)。 | 三种 Android APK 仅静态检查通过，真机待验。复现旧版时恢复 [preview.11 配套宿主与依赖](https://github.com/gonglei007/GGFramework-Demo/blob/996bb5b3ed2cfad4f30bd7c94b0dd1aa6e1a45a7/documents/hot-release.md#preview11-可选运行时历史)，隔离版本目录，HybridCLR 回滚后重启。 |
 
 ## I1 资源生命周期
 
@@ -119,8 +120,12 @@
 **目标**　将[启动演示](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md)中每次尝试的临时目录扩展为可选的持久化更新流程。复用 Version Store、FileDownloadClient 和 ClientStartup。
 
 - [ ] **I4-01**　GGResource 计算清单差异、所需空间和可清理版本，GGNetwork 负责传输、并发限制、进度和续传。宿主决定更新策略，隔离每次尝试的临时写入，保留上一可用版本。
-- [ ] **I4-02**　模拟部分下载后退出重开，校验远端文件身份再续传。远端变化或不支持续传时安全重下，已验证且未变化的文件不重复下载。
+- [x] **I4-02**　模拟部分下载后退出重开，校验远端文件身份再续传。远端变化或不支持续传时安全重下，已验证且未变化的文件不重复下载。
 - [ ] **I4-03**　验证空间不足、校验失败、激活中断都能重新启动，资源和 I2 配置保持同一可用版本。保留已有 v1 安装、v2 激活、v3 拒绝及 v2 缺失回退 v1 用例。
+
+**I4-02 桌面通过**　[双进程续传](https://github.com/gonglei007/GGFramework-Demo/blob/996bb5b3ed2cfad4f30bd7c94b0dd1aa6e1a45a7/documents/showcase-verification.md#f6bb8c9-远端验收)在 CsAsync 和协程下都保留 v1，重开后从 262144 字节处继续并激活 v2。摘要变化或源站忽略 Range 时安全重下，未变化的已验证文件直接复用。
+
+**I4-01 / I4-03 继续核验**　[preview.12 矩阵](../architecture/dependency-graph.md#gghotupdate-运行时验收)已覆盖下载前空间检查、并发限制、候选清理、损坏版本拒绝和重启回退。后续逐项核对差异清单、空间预算和可清理版本，并在空间不足、校验失败及激活中断后重开，确认资源与 I2 配置始终同版。Android 真机另验。
 
 ## I5 运行时诊断
 
@@ -135,6 +140,8 @@
 
 - [ ] **I6-01**　从默认启动进入大厅，配置选择关卡，加载资源并开局。用 GGUI 展示结算，GGRendering 与 GGAudio 提供命中反馈，GGData Persistence 保存进度。
 - [ ] **I6-02**　离线完成一关、重开读取进度，联机中断后恢复并继续。覆盖失败重试、返回大厅和切换账号。多轮往返后资源及订阅回到基线，移除诊断模块仍可完成游戏。保留独立模块冒烟用例。
+
+**I6 阶段进展**　[云海航线同构建补验](https://github.com/gonglei007/GGFramework-Demo/blob/996bb5b3ed2cfad4f30bd7c94b0dd1aa6e1a45a7/documents/showcase-verification.md#f6bb8c9-云海航线启动)从出发页离线进入晴空港，完成 3 个信标并只领取一次奖励。模块往返能保留本次进度。仍需验证结算存档、跨进程读档、联机中断续玩、切换账号和多轮资源回收。
 
 ## 候选清单
 

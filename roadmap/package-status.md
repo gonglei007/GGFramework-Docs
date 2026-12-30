@@ -2,7 +2,7 @@
 
 [返回框架首页](../README.md) · [Demo 依赖图与版本矩阵](../architecture/dependency-graph.md#demo-独立包与兼容代码) · [功能与发布里程碑](project-status.md)
 
-2026-12-26 更新。GGFramework 整体处于**公开预览**阶段。9 个模块仓库共维护 27 个独立包或导出方案，26 个有公开版本标签，SecureStorage 仍处于实验阶段。Demo 与 Docs 分别作为集成体验和文档入口持续更新。
+2026-12-30 更新 GGResource 热更新包。GGFramework 整体处于**公开预览**阶段。9 个模块仓库共维护 29 个独立包或导出方案，28 个有公开版本标签，SecureStorage 仍处于实验阶段。Demo 与 Docs 分别作为集成体验和文档入口持续更新。
 
 [Core](#core) · [GGData](#ggdata) · [GGClient](#ggclient) · [GGResource](#ggresource) · [GGNetwork](#ggnetwork) · [GGUI](#ggui) · [GGUser](#gguser) · [GGRendering](#ggrendering) · [GGAudio](#ggaudio) · [首批候选](#首批候选)
 
@@ -47,19 +47,33 @@ ClientStartup 独立发布。Demo 固定的 `7c3f47e` 与启动标签的清单�
 
 ## GGResource
 
-[Demo 9ed3ff2](https://github.com/gonglei007/GGFramework-Demo/blob/9ed3ff284cf311eac4abd31bdf920e2989ef0c22/unity_project/Packages/packages-lock.json) 锁定热更新运行时和编辑器 preview.7，GGLua 保持 preview.1。[启动恢复](../architecture/architecture-diagram.md#preview7-启动恢复)
+[Demo f6bb8c9](https://github.com/gonglei007/GGFramework-Demo/blob/f6bb8c93580f860068c8794789a9f5b84b61a239/unity_project/Packages/packages-lock.json) 直接安装 GGHotUpdate、Editor 和 ToLua，独立工程按同一版本选择 HybridCLR。四个标签均指向 [26d6029](https://github.com/gonglei007/GGFramework-GGResource/commit/26d6029806ea2dcaa7d2e594a51c9f4e64e882c0)。见[三种运行时验收](../architecture/dependency-graph.md#gghotupdate-运行时验收)。
 
 | 独立包 | 成熟度 | 公开标签 | 源码清单 | Demo 版本与提交 |
 | --- | --- | --- | --- | --- |
-| GGHotUpdate<br>`gghotupdate` | 公开预览 | [`hotupdate-v0.1.0-preview.10`](https://github.com/gonglei007/GGFramework-GGResource/tree/hotupdate-v0.1.0-preview.10) | [`0.1.0-preview.10`](https://github.com/gonglei007/GGFramework-GGResource/blob/fe774dcd30c834811e5b369133f3331c419489f3/HotUpdate/package.json) | `0.1.0-preview.10` · [`fe774dc`](https://github.com/gonglei007/GGFramework-GGResource/commit/fe774dcd30c834811e5b369133f3331c419489f3) |
+| GGHotUpdate<br>`gghotupdate` | 公开预览 | [`hotupdate-v0.1.0-preview.12`](https://github.com/gonglei007/GGFramework-GGResource/tree/hotupdate-v0.1.0-preview.12) | [`0.1.0-preview.12`](https://github.com/gonglei007/GGFramework-GGResource/blob/26d6029806ea2dcaa7d2e594a51c9f4e64e882c0/HotUpdate/package.json) | `0.1.0-preview.12` · [`26d6029`](https://github.com/gonglei007/GGFramework-GGResource/commit/26d6029806ea2dcaa7d2e594a51c9f4e64e882c0) |
+| GGHotUpdate.Editor<br>`gghotupdate.editor` | 公开预览 | [`hotupdate-editor-v0.1.0-preview.12`](https://github.com/gonglei007/GGFramework-GGResource/tree/hotupdate-editor-v0.1.0-preview.12) | [`0.1.0-preview.12`](https://github.com/gonglei007/GGFramework-GGResource/blob/26d6029806ea2dcaa7d2e594a51c9f4e64e882c0/HotUpdate.Editor/package.json) | `0.1.0-preview.12` · [`26d6029`](https://github.com/gonglei007/GGFramework-GGResource/commit/26d6029806ea2dcaa7d2e594a51c9f4e64e882c0) |
+| GGHotUpdate.ToLua<br>`gghotupdate.tolua` | 公开预览 | [`hotupdate-tolua-v0.1.0-preview.12`](https://github.com/gonglei007/GGFramework-GGResource/tree/hotupdate-tolua-v0.1.0-preview.12) | [`0.1.0-preview.12`](https://github.com/gonglei007/GGFramework-GGResource/blob/26d6029806ea2dcaa7d2e594a51c9f4e64e882c0/HotUpdate.ToLua/package.json) | `0.1.0-preview.12` · [`26d6029`](https://github.com/gonglei007/GGFramework-GGResource/commit/26d6029806ea2dcaa7d2e594a51c9f4e64e882c0) |
+| GGHotUpdate.HybridCLR<br>`gghotupdate.hybridclr` | 公开预览 | [`hotupdate-hybridclr-v0.1.0-preview.12`](https://github.com/gonglei007/GGFramework-GGResource/tree/hotupdate-hybridclr-v0.1.0-preview.12) | [`0.1.0-preview.12`](https://github.com/gonglei007/GGFramework-GGResource/blob/26d6029806ea2dcaa7d2e594a51c9f4e64e882c0/HotUpdate.HybridCLR/package.json) | 仅独立运行时矩阵 · [`26d6029`](https://github.com/gonglei007/GGFramework-GGResource/commit/26d6029806ea2dcaa7d2e594a51c9f4e64e882c0) |
 | GGLua<br>`gglua` | 公开预览 | [`lua-v0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/lua-v0.1.0-preview.1) | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGResource/blob/lua-v0.1.0-preview.1/Lua/package.json) | `0.1.0-preview.1` · [`d97ea7c`](https://github.com/gonglei007/GGFramework-GGResource/commit/d97ea7c9b07ff9c4986b860cd9be0573340a65f5) |
-| GGHotUpdate.Editor<br>`gghotupdate.editor` | 公开预览 | [`hotupdate-editor-v0.1.0-preview.10`](https://github.com/gonglei007/GGFramework-GGResource/tree/hotupdate-editor-v0.1.0-preview.10) | [`0.1.0-preview.10`](https://github.com/gonglei007/GGFramework-GGResource/blob/fe774dcd30c834811e5b369133f3331c419489f3/HotUpdate.Editor/package.json) | `0.1.0-preview.10` · [`fe774dc`](https://github.com/gonglei007/GGFramework-GGResource/commit/fe774dcd30c834811e5b369133f3331c419489f3) |
 | Groups<br>`ggresource.groups` | 公开预览 | [`groups-v0.1.0-preview.5`](https://github.com/gonglei007/GGFramework-GGResource/tree/groups-v0.1.0-preview.5) | [`0.1.0-preview.5`](https://github.com/gonglei007/GGFramework-GGResource/blob/0265c13c0452558528062a124bb1bd9d6a4c137c/GGResource/Packages/com.gonglei.ggframework.ggresource.groups/package.json) | `0.1.0-preview.5` · [`0265c13`](https://github.com/gonglei007/GGFramework-GGResource/commit/0265c13c0452558528062a124bb1bd9d6a4c137c) |
 | Loading<br>`ggresource.loading` | 已打标签 | [`loading-v0.1.3`](https://github.com/gonglei007/GGFramework-GGResource/tree/loading-v0.1.3) | [`0.1.3`](https://github.com/gonglei007/GGFramework-GGResource/blob/0265c13c0452558528062a124bb1bd9d6a4c137c/GGResource/Packages/com.gonglei.ggframework.ggresource.loading/package.json) | 未接入 |
 | Native AssetBundles<br>`ggresource.nativebundles` | 公开预览 | [`nativebundles-v0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGResource/blob/nativebundles-v0.1.0-preview.1/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles/package.json) | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGResource/blob/f096ce0c6385c1b6202ccb6125960bf34a08ac01/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles/package.json) | `0.1.0-preview.1` · [`6668567`](https://github.com/gonglei007/GGFramework-GGResource/blob/666856737c5a4653ebd8dcea181aae4edcd69c79/GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles/package.json) |
 | Bundle Version Store<br>`ggresource.versioning` | 公开预览 | [`versioning-v0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGResource/blob/versioning-v0.1.0-preview.1/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning/package.json) | [`0.1.0-preview.1`](https://github.com/gonglei007/GGFramework-GGResource/blob/f096ce0c6385c1b6202ccb6125960bf34a08ac01/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning/package.json) | `0.1.0-preview.1` · [`fb82f48`](https://github.com/gonglei007/GGFramework-GGResource/blob/fb82f48dd87934ad800cc98716f3bf1b920df46a/GGResource/Packages/com.gonglei.ggframework.ggresource.versioning/package.json) |
 
+<details>
+<summary>历史记录 · preview.7 和 preview.10</summary>
+
+[Demo 9ed3ff2](https://github.com/gonglei007/GGFramework-Demo/blob/9ed3ff284cf311eac4abd31bdf920e2989ef0c22/unity_project/Packages/packages-lock.json) 锁定热更新运行时和编辑器 preview.7，GGLua 保持 preview.1。[启动恢复](../architecture/architecture-diagram.md#preview7-启动恢复)
+
 HotUpdate 和 Editor 均为 preview.10，两个标签同指向 [fe774dc](https://github.com/gonglei007/GGFramework-GGResource/commit/fe774dcd30c834811e5b369133f3331c419489f3)。四阶段验收及合并后的证据见[所有权验收](ownership-verification.md)。
+
+| 独立包 | 成熟度 | 公开标签 | 源码清单 | Demo 版本与提交 |
+| --- | --- | --- | --- | --- |
+| GGHotUpdate<br>`gghotupdate` | 公开预览 | [`hotupdate-v0.1.0-preview.10`](https://github.com/gonglei007/GGFramework-GGResource/tree/hotupdate-v0.1.0-preview.10) | [`0.1.0-preview.10`](https://github.com/gonglei007/GGFramework-GGResource/blob/fe774dcd30c834811e5b369133f3331c419489f3/HotUpdate/package.json) | `0.1.0-preview.10` · [`fe774dc`](https://github.com/gonglei007/GGFramework-GGResource/commit/fe774dcd30c834811e5b369133f3331c419489f3) |
+| GGHotUpdate.Editor<br>`gghotupdate.editor` | 公开预览 | [`hotupdate-editor-v0.1.0-preview.10`](https://github.com/gonglei007/GGFramework-GGResource/tree/hotupdate-editor-v0.1.0-preview.10) | [`0.1.0-preview.10`](https://github.com/gonglei007/GGFramework-GGResource/blob/fe774dcd30c834811e5b369133f3331c419489f3/HotUpdate.Editor/package.json) | `0.1.0-preview.10` · [`fe774dc`](https://github.com/gonglei007/GGFramework-GGResource/commit/fe774dcd30c834811e5b369133f3331c419489f3) |
+
+</details>
 
 Groups preview.5 提供 FindAsset、AcquireAsset、ListenAsset、EntryCount 和只读 Inspect。Loading 0.1.3 使用只读查询与可撤销监听，Demo 直接使用 Groups。Loxodon 路径适配留在完整工程。
 
