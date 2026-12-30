@@ -140,7 +140,7 @@
     ],
     "forwardedNamespaces": [],
     "file": "GGFramework.GGHotUpdate.txt",
-    "signatures": 182
+    "signatures": 209
   },
   {
     "id": "com.gonglei.ggframework.gghotupdate.editor",
@@ -150,7 +150,27 @@
     ],
     "forwardedNamespaces": [],
     "file": "GGFramework.GGHotUpdate.Editor.txt",
-    "signatures": 57
+    "signatures": 60
+  },
+  {
+    "id": "com.gonglei.ggframework.gghotupdate.hybridclr",
+    "assembly": "GGFramework.GGHotUpdate.HybridCLR",
+    "namespaces": [
+      "GGFramework.GGHotUpdate"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGHotUpdate.HybridCLR.txt",
+    "signatures": 8
+  },
+  {
+    "id": "com.gonglei.ggframework.gghotupdate.tolua",
+    "assembly": "GGFramework.GGHotUpdate.ToLua",
+    "namespaces": [
+      "GGFramework.GGHotUpdate"
+    ],
+    "forwardedNamespaces": [],
+    "file": "GGFramework.GGHotUpdate.ToLua.txt",
+    "signatures": 4
   },
   {
     "id": "com.gonglei.ggframework.gglua",

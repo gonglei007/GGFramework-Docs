@@ -1,0 +1,4 @@
+public GGFramework.GGHotUpdate.ToLuaCode<T>.ToLuaCode(string host, System.Func<string, T> create, System.Action<GGFramework.GGLua.LuaPatches> registerAndProbe, string group = "asset", GGFramework.GGHotUpdate.ActivationMode mode = GGFramework.GGHotUpdate.ActivationMode.Immediate)
+public override GGFramework.GGLua.LuaPatchSession<T> GGFramework.GGHotUpdate.ToLuaCode<T>.Open(GGFramework.GGHotUpdate.ReleaseView files)
+public override void GGFramework.GGHotUpdate.ToLuaCode<T>.Preflight(GGFramework.GGHotUpdate.ReleaseView files)
+public sealed class GGFramework.GGHotUpdate.ToLuaCode<T> : GGFramework.GGHotUpdate.CodeAdapter<GGFramework.GGLua.LuaPatchSession<T>> where T : class, GGFramework.GGLua.ILuaRuntime, System.IDisposable

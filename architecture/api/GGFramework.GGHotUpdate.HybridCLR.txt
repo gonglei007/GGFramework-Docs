@@ -1,0 +1,8 @@
+public GGFramework.GGHotUpdate.HybridCode.HybridCode(string host, string[] assemblyNames, string entryType, System.Func<byte[][]> loadPlayerMetadata, GGFramework.GGHotUpdate.ActivationMode mode = GGFramework.GGHotUpdate.ActivationMode.NextLaunch)
+public System.Type GGFramework.GGHotUpdate.HybridSession.Entry { get; }
+public override GGFramework.GGHotUpdate.HybridSession GGFramework.GGHotUpdate.HybridCode.Open(GGFramework.GGHotUpdate.ReleaseView files)
+public override bool GGFramework.GGHotUpdate.HybridCode.RequiresRestart { get; }
+public override void GGFramework.GGHotUpdate.HybridCode.Preflight(GGFramework.GGHotUpdate.ReleaseView files)
+public sealed class GGFramework.GGHotUpdate.HybridCode : GGFramework.GGHotUpdate.CodeAdapter<GGFramework.GGHotUpdate.HybridSession>
+public sealed class GGFramework.GGHotUpdate.HybridSession : System.IDisposable
+public void GGFramework.GGHotUpdate.HybridSession.Dispose()

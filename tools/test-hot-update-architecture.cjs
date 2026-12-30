@@ -38,7 +38,22 @@ async function check(page, width) {
       '当前 v' + version + ' 上一套 ' + (previous ? 'v' + previous : '—'));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
-  assert.equal(await text('.tag'), 'preview.10');
+  assert.equal(await text('.tag'), 'preview.11');
+  await click('.recovery-nav a[href="#tolua"]');
+  await click('.track button:last-child');
+  await verify(2, 1);
+  await click('.recovery-nav a[href="#hybrid"]');
+  await click('.track button:nth-child(2)');
+  await verify(1, null);
+  await click('.track button:nth-child(4)');
+  await verify(2, 1);
+  await click('.track button:last-child');
+  await verify(1, 2);
+  await click('.recovery-nav a[href="#assets"]');
+  await click('.track button:last-child');
+  assert.deepEqual(await page.locator('.active strong').allTextContents(), ['v2','20','Bundle v2','7']);
+  await page.goto(url);
+  await page.reload();
   await verify(1);
   await click('.recovery-nav a[href="#stable"]');
   assert.match(await text('#pointers'), /当前 —/);

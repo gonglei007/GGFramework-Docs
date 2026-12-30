@@ -24,6 +24,8 @@ const entryPoints = {
   'ggresource.versioning': 'BundleVersionStore',
   gghotupdate: 'HotUpdateManager',
   'gghotupdate.editor': 'ReleasePublisher',
+  'gghotupdate.tolua': 'ToLuaCode',
+  'gghotupdate.hybridclr': 'HybridCode',
   gglua: 'LuaPatches',
   'ggnetwork.transport': 'RawHttpClient',
   'ggnetwork.httpdns': 'HttpDnsResolver',

@@ -1,3 +1,6 @@
+GGFramework.GGHotUpdate.ActivationMode.Immediate = 0
+GGFramework.GGHotUpdate.ActivationMode.NextLaunch = 1
+GGFramework.GGHotUpdate.ActivationMode.RestartRequired = 2
 GGFramework.GGHotUpdate.ReleaseFailureKind.Authorization = 3
 GGFramework.GGHotUpdate.ReleaseFailureKind.Cancelled = 4
 GGFramework.GGHotUpdate.ReleaseFailureKind.ExternalService = 7
@@ -10,8 +13,13 @@ GGFramework.GGHotUpdate.UpdateStatus.Current = 1
 GGFramework.GGHotUpdate.UpdateStatus.Declined = 3
 GGFramework.GGHotUpdate.UpdateStatus.Incompatible = 2
 GGFramework.GGHotUpdate.UpdateStatus.Installed = 0
+GGFramework.GGHotUpdate.UpdateStatus.NextLaunch = 6
 GGFramework.GGHotUpdate.UpdateStatus.NoUsableRelease = 5
 GGFramework.GGHotUpdate.UpdateStatus.Prepared = 4
+GGFramework.GGHotUpdate.UpdateStatus.RestartRequired = 7
+protected GGFramework.GGHotUpdate.CodeAdapter<T>.CodeAdapter(string runtime, string host, GGFramework.GGHotUpdate.ActivationMode mode)
+protected GGFramework.GGHotUpdate.RuntimeBinding.RuntimeBinding(string runtime, string host, GGFramework.GGHotUpdate.ActivationMode mode)
+public GGFramework.GGHotUpdate.ActivationMode GGFramework.GGHotUpdate.RuntimeBinding.Mode { get; }
 public GGFramework.GGHotUpdate.ActiveRelease<T> GGFramework.GGHotUpdate.HotUpdateManager<T>.Active { get; }
 public GGFramework.GGHotUpdate.ContentFile.ContentFile()
 public GGFramework.GGHotUpdate.ContentFile[] GGFramework.GGHotUpdate.Installation.files
@@ -19,6 +27,7 @@ public GGFramework.GGHotUpdate.DownloadProgress.DownloadProgress()
 public GGFramework.GGHotUpdate.HotUpdateManager<T>.HotUpdateManager(string root, string clientVersion, string[] groups, System.Func<GGFramework.GGHotUpdate.ReleaseView, System.Threading.CancellationToken, System.Threading.Tasks.Task<T>> prepare)
 public GGFramework.GGHotUpdate.HotUpdateManager<T>.HotUpdateManager(string root, string clientVersion, string[] groups, System.Func<GGFramework.GGHotUpdate.ReleaseView, System.Threading.CancellationToken, System.Threading.Tasks.Task<T>> prepare, System.Func<GGFramework.GGHotUpdate.ReleaseInfo, bool> authorize)
 public GGFramework.GGHotUpdate.HotUpdateManager<T>.HotUpdateManager(string root, string clientVersion, string[] groups, System.Func<GGFramework.GGHotUpdate.ReleaseView, System.Threading.CancellationToken, System.Threading.Tasks.Task<T>> prepare, System.Func<GGFramework.GGHotUpdate.ReleaseInfo, bool> authorize, GGFramework.GGHotUpdate.ReleaseProtection protection, System.Action<GGFramework.GGHotUpdate.ReleaseEvent> observer = null)
+public GGFramework.GGHotUpdate.HotUpdateManager<T>.HotUpdateManager(string root, string clientVersion, string[] groups, System.Func<GGFramework.GGHotUpdate.ReleaseView, System.Threading.CancellationToken, System.Threading.Tasks.Task<T>> prepare, System.Func<GGFramework.GGHotUpdate.ReleaseInfo, bool> authorize, GGFramework.GGHotUpdate.ReleaseProtection protection, System.Action<GGFramework.GGHotUpdate.ReleaseEvent> observer, GGFramework.GGHotUpdate.RuntimeBinding binding)
 public GGFramework.GGHotUpdate.HotfixQuery.HotfixQuery()
 public GGFramework.GGHotUpdate.HotfixResponse.HotfixResponse()
 public GGFramework.GGHotUpdate.Installation.Installation()
@@ -33,6 +42,7 @@ public GGFramework.GGHotUpdate.ReleaseSet GGFramework.GGHotUpdate.ReleaseGrant.r
 public GGFramework.GGHotUpdate.ReleaseSet GGFramework.GGHotUpdate.ReleaseGrant.stable
 public GGFramework.GGHotUpdate.ReleaseSet.ReleaseSet()
 public GGFramework.GGHotUpdate.ReleaseView GGFramework.GGHotUpdate.ActiveRelease<T>.Files { get; }
+public GGFramework.GGHotUpdate.ResourcesOnly.ResourcesOnly(string host, GGFramework.GGHotUpdate.ActivationMode mode = GGFramework.GGHotUpdate.ActivationMode.Immediate)
 public GGFramework.GGHotUpdate.SignedRelease.SignedRelease()
 public GGFramework.GGHotUpdate.UpdateClient.UpdateClient(string directory, string group)
 public GGFramework.GGHotUpdate.UpdateOptions.UpdateOptions()
@@ -52,14 +62,20 @@ public System.Func<System.Exception, GGFramework.GGHotUpdate.ReleaseFailureKind>
 public System.Func<int, long, System.Threading.CancellationToken, System.Threading.Tasks.Task<bool>> GGFramework.GGHotUpdate.UpdateOptions.Confirm
 public System.Func<string, long> GGFramework.GGHotUpdate.UpdateOptions.AvailableBytes
 public System.Threading.Tasks.Task<GGFramework.GGHotUpdate.UpdateResult> GGFramework.GGHotUpdate.UpdateClient.UpdateAsync(System.Uri endpoint, string clientVersion, GGFramework.GGHotUpdate.UpdateOptions options = null, System.Threading.CancellationToken token = default, GGFramework.GGHotUpdate.HotfixQuery query = null)
+public System.Threading.Tasks.Task<GGFramework.GGHotUpdate.UpdateStatus> GGFramework.GGHotUpdate.HotUpdateManager<T>.QueueRollbackAsync(System.Threading.CancellationToken token = default)
 public System.Threading.Tasks.Task<GGFramework.GGHotUpdate.UpdateStatus> GGFramework.GGHotUpdate.HotUpdateManager<T>.UpdateAsync(System.Uri endpoint, GGFramework.GGHotUpdate.UpdateOptions options = null, System.Threading.CancellationToken token = default, System.Action<string, GGFramework.GGHotUpdate.UpdateResult> groupReady = null)
 public System.Threading.Tasks.Task<bool> GGFramework.GGHotUpdate.HotUpdateManager<T>.InstallBootstrapAsync(string root, string signedGrant, System.Threading.CancellationToken token = default, GGFramework.GGHotUpdate.UpdateOptions options = null)
 public System.Threading.Tasks.Task<bool> GGFramework.GGHotUpdate.HotUpdateManager<T>.RepairFromBootstrapAsync(string root, string signedGrant, System.Threading.CancellationToken token = default, GGFramework.GGHotUpdate.UpdateOptions options = null)
 public System.Threading.Tasks.Task<bool> GGFramework.GGHotUpdate.HotUpdateManager<T>.RestoreAsync(System.Threading.CancellationToken token = default)
 public System.Threading.Tasks.Task<bool> GGFramework.GGHotUpdate.HotUpdateManager<T>.RollbackAsync(System.Threading.CancellationToken token = default)
 public T GGFramework.GGHotUpdate.ActiveRelease<T>.Runtime { get; }
+public abstract T GGFramework.GGHotUpdate.CodeAdapter<T>.Open(GGFramework.GGHotUpdate.ReleaseView files)
+public abstract class GGFramework.GGHotUpdate.CodeAdapter<T> : GGFramework.GGHotUpdate.RuntimeBinding where T : class, System.IDisposable
+public abstract class GGFramework.GGHotUpdate.RuntimeBinding
+public abstract void GGFramework.GGHotUpdate.RuntimeBinding.Preflight(GGFramework.GGHotUpdate.ReleaseView files)
 public bool GGFramework.GGHotUpdate.ContentFile.Matches(string file)
 public bool GGFramework.GGHotUpdate.HotUpdateManager<T>.CanRepairSelection { get; }
+public bool GGFramework.GGHotUpdate.HotUpdateManager<T>.HasQueuedRelease { get; }
 public bool GGFramework.GGHotUpdate.HotUpdateManager<T>.IsMemoryOnly { get; }
 public bool GGFramework.GGHotUpdate.ReleaseInfo.Accepts(string client)
 public bool GGFramework.GGHotUpdate.ReleaseProtection.requireOnline
@@ -72,6 +88,7 @@ public bool GGFramework.GGHotUpdate.UpdateResult.UsedArchive { get; }
 public bool GGFramework.GGHotUpdate.UpdateResult.UsedDelta { get; }
 public double GGFramework.GGHotUpdate.DownloadProgress.BytesPerSecond { get; }
 public double? GGFramework.GGHotUpdate.DownloadProgress.SecondsRemaining { get; }
+public enum GGFramework.GGHotUpdate.ActivationMode
 public enum GGFramework.GGHotUpdate.ReleaseFailureKind
 public enum GGFramework.GGHotUpdate.UpdateStatus
 public int GGFramework.GGHotUpdate.DownloadProgress.ActiveRequests { get; }
@@ -109,6 +126,7 @@ public long GGFramework.GGHotUpdate.UpdateOptions.MaxBytes
 public long GGFramework.GGHotUpdate.UpdateOptions.MaxSetBytes
 public long GGFramework.GGHotUpdate.UpdateOptions.PartialCacheBytes
 public long GGFramework.GGHotUpdate.UpdateOptions.ReserveBytes
+public override void GGFramework.GGHotUpdate.ResourcesOnly.Preflight(GGFramework.GGHotUpdate.ReleaseView files)
 public sealed class GGFramework.GGHotUpdate.ActiveRelease<T> where T : class, System.IDisposable
 public sealed class GGFramework.GGHotUpdate.ContentFile
 public sealed class GGFramework.GGHotUpdate.DownloadProgress
@@ -123,6 +141,7 @@ public sealed class GGFramework.GGHotUpdate.ReleaseKey
 public sealed class GGFramework.GGHotUpdate.ReleaseProtection
 public sealed class GGFramework.GGHotUpdate.ReleaseSet
 public sealed class GGFramework.GGHotUpdate.ReleaseView
+public sealed class GGFramework.GGHotUpdate.ResourcesOnly : GGFramework.GGHotUpdate.RuntimeBinding
 public sealed class GGFramework.GGHotUpdate.SignedRelease
 public sealed class GGFramework.GGHotUpdate.UpdateClient
 public sealed class GGFramework.GGHotUpdate.UpdateOptions
@@ -132,6 +151,7 @@ public static class GGFramework.GGHotUpdate.TableArchive
 public static string GGFramework.GGHotUpdate.ContentFile.Digest(string file, bool legacy = false)
 public static string GGFramework.GGHotUpdate.ContentFile.SafePath(string path)
 public static string GGFramework.GGHotUpdate.ReleaseSet.Identifier(string name)
+public static void GGFramework.GGHotUpdate.RuntimeBinding.Validate(string runtime, string host, string activation)
 public static void GGFramework.GGHotUpdate.TableArchive.Extract(string archive, string content, GGFramework.GGHotUpdate.ContentFile[] files, System.Collections.Generic.IEnumerable<GGFramework.GGHotUpdate.ContentFile> missing, long limit, System.Threading.CancellationToken token)
 public string GGFramework.GGHotUpdate.ContentFile.hash
 public string GGFramework.GGHotUpdate.ContentFile.path
@@ -164,10 +184,15 @@ public string GGFramework.GGHotUpdate.ReleaseKey.id
 public string GGFramework.GGHotUpdate.ReleaseKey.modulus
 public string GGFramework.GGHotUpdate.ReleaseProtection.channel
 public string GGFramework.GGHotUpdate.ReleaseProtection.platform
+public string GGFramework.GGHotUpdate.ReleaseSet.activation
+public string GGFramework.GGHotUpdate.ReleaseSet.host
+public string GGFramework.GGHotUpdate.ReleaseSet.runtime
 public string GGFramework.GGHotUpdate.ReleaseSet.version
 public string GGFramework.GGHotUpdate.ReleaseView.DirectoryFor(string group)
 public string GGFramework.GGHotUpdate.ReleaseView.GroupVersion(string group)
 public string GGFramework.GGHotUpdate.ReleaseView.Version { get; }
+public string GGFramework.GGHotUpdate.RuntimeBinding.Host { get; }
+public string GGFramework.GGHotUpdate.RuntimeBinding.Runtime { get; }
 public string GGFramework.GGHotUpdate.SignedRelease.keyId
 public string GGFramework.GGHotUpdate.SignedRelease.payload
 public string GGFramework.GGHotUpdate.SignedRelease.signature
@@ -176,7 +201,9 @@ public string GGFramework.GGHotUpdate.UpdateResult.Directory { get; }
 public string[] GGFramework.GGHotUpdate.ReleaseGrant.revoked
 public string[] GGFramework.GGHotUpdate.ReleaseInfo.dataUrlList
 public string[] GGFramework.GGHotUpdate.ReleaseInfo.enableClientVersions
+public virtual bool GGFramework.GGHotUpdate.RuntimeBinding.RequiresRestart { get; }
 public void GGFramework.GGHotUpdate.HotUpdateManager<T>.AbandonStartup()
+public void GGFramework.GGHotUpdate.HotUpdateManager<T>.CancelQueuedRelease()
 public void GGFramework.GGHotUpdate.HotUpdateManager<T>.ConfirmHealthy()
 public void GGFramework.GGHotUpdate.HotUpdateManager<T>.Dispose()
 public void GGFramework.GGHotUpdate.ReleaseSet.Validate()

@@ -21,6 +21,8 @@ const packageLabels = {
   'ggresource.versioning': ['GGResource Version Store', 'BundleVersionStore'],
   gghotupdate: ['GGHotUpdate', 'HotUpdateManager · UpdateClient'],
   'gghotupdate.editor': ['GGHotUpdate.Editor', 'ReleasePublisher'],
+  'gghotupdate.tolua': ['GGHotUpdate.ToLua', 'ToLuaCode'],
+  'gghotupdate.hybridclr': ['GGHotUpdate.HybridCLR', 'HybridCode'],
   gglua: ['GGLua', 'LuaPatches · LuaPatchSession'],
   'ggui.ugui': ['GGUI UGUI/TMP', 'UIHost.Initialize · UISystem'],
   'ggrendering.effects': ['GGRendering Effects', 'EffectPrefabLease'],

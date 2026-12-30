@@ -192,36 +192,36 @@
       "id": "com.gonglei.ggframework.gghotupdate.editor",
       "label": "GGHotUpdate.Editor",
       "repo": "GGResource",
-      "revision": "878615dfa5dac363583c5ecae291d73bfec8fd01",
-      "tag": "",
+      "revision": "ac41213106baede02b5ed0279fd55922580cb69c",
+      "tag": "hotupdate-editor-v0.1.0-preview.11",
       "version": "0.1.0-preview.11",
       "unity": "6000.7",
       "dependencies": {
         "com.unity.nuget.newtonsoft-json": "3.2.2",
-        "com.gonglei.ggframework.gghotupdate": "0.1.0-preview.10"
+        "com.gonglei.ggframework.gghotupdate": "0.1.0-preview.11"
       },
-      "manifest": "https://github.com/gonglei007/GGFramework-GGResource/blob/878615dfa5dac363583c5ecae291d73bfec8fd01/HotUpdate.Editor/package.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate.Editor/package.json",
       "assemblies": [
         {
           "name": "GGFramework.GGHotUpdate.Editor",
           "references": [
             "GGFramework.GGHotUpdate"
           ],
-          "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/878615dfa5dac363583c5ecae291d73bfec8fd01/HotUpdate.Editor/Editor/GGFramework.GGHotUpdate.Editor.asmdef"
+          "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate.Editor/Editor/GGFramework.GGHotUpdate.Editor.asmdef"
         }
       ],
       "api": {
         "name": "ReleasePublisher",
-        "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/878615dfa5dac363583c5ecae291d73bfec8fd01/HotUpdate.Editor/Editor/ReleaseProfile.cs"
+        "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate.Editor/Editor/ReleaseProfile.cs"
       }
     },
     {
       "id": "com.gonglei.ggframework.gghotupdate",
       "label": "GGHotUpdate",
       "repo": "GGResource",
-      "revision": "fe774dcd30c834811e5b369133f3331c419489f3",
-      "tag": "hotupdate-v0.1.0-preview.10",
-      "version": "0.1.0-preview.10",
+      "revision": "ac41213106baede02b5ed0279fd55922580cb69c",
+      "tag": "hotupdate-v0.1.0-preview.11",
+      "version": "0.1.0-preview.11",
       "unity": "6000.7",
       "dependencies": {
         "com.gonglei.ggframework.ggresource.versioning": "0.1.0-preview.1",
@@ -230,7 +230,7 @@
         "com.unity.modules.jsonserialize": "1.0.0",
         "com.unity.modules.unitywebrequest": "1.0.0"
       },
-      "manifest": "https://github.com/gonglei007/GGFramework-GGResource/blob/fe774dcd30c834811e5b369133f3331c419489f3/HotUpdate/package.json",
+      "manifest": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate/package.json",
       "assemblies": [
         {
           "name": "GGFramework.GGHotUpdate",
@@ -238,12 +238,12 @@
             "GGFramework.GGResource.Versioning",
             "GGFramework.GGNetwork.Runtime"
           ],
-          "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/fe774dcd30c834811e5b369133f3331c419489f3/HotUpdate/Runtime/GGFramework.GGHotUpdate.asmdef"
+          "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate/Runtime/GGFramework.GGHotUpdate.asmdef"
         }
       ],
       "api": {
         "name": "HotUpdateManager",
-        "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/fe774dcd30c834811e5b369133f3331c419489f3/HotUpdate/Runtime/HotUpdateManager.cs"
+        "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate/Runtime/HotUpdateManager.cs"
       }
     },
     {
@@ -297,6 +297,62 @@
       "api": {
         "name": "GGResourceMemory",
         "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/b00a9b23b1ec26d20f4329c55bef1096550cd746/Memory~/GGResourceMemory.cs"
+      }
+    },
+    {
+      "id": "com.gonglei.ggframework.gghotupdate.tolua",
+      "label": "GGHotUpdate ToLua",
+      "repo": "GGResource",
+      "revision": "ac41213106baede02b5ed0279fd55922580cb69c",
+      "tag": "hotupdate-tolua-v0.1.0-preview.11",
+      "version": "0.1.0-preview.11",
+      "unity": "6000.7",
+      "dependencies": {
+        "com.gonglei.ggframework.gghotupdate": "0.1.0-preview.11",
+        "com.gonglei.ggframework.gglua": "0.1.0-preview.1"
+      },
+      "manifest": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate.ToLua/package.json",
+      "assemblies": [
+        {
+          "name": "GGFramework.GGHotUpdate.ToLua",
+          "references": [
+            "GGFramework.GGHotUpdate",
+            "GGFramework.GGLua"
+          ],
+          "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate.ToLua/Runtime/GGFramework.GGHotUpdate.ToLua.asmdef"
+        }
+      ],
+      "api": {
+        "name": "ToLuaCode",
+        "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate.ToLua/Runtime/ToLuaCode.cs"
+      }
+    },
+    {
+      "id": "com.gonglei.ggframework.gghotupdate.hybridclr",
+      "label": "GGHotUpdate HybridCLR",
+      "repo": "GGResource",
+      "revision": "ac41213106baede02b5ed0279fd55922580cb69c",
+      "tag": "hotupdate-hybridclr-v0.1.0-preview.11",
+      "version": "0.1.0-preview.11",
+      "unity": "6000.7",
+      "dependencies": {
+        "com.gonglei.ggframework.gghotupdate": "0.1.0-preview.11",
+        "com.code-philosophy.hybridclr": "10.0.0"
+      },
+      "manifest": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate.HybridCLR/package.json",
+      "assemblies": [
+        {
+          "name": "GGFramework.GGHotUpdate.HybridCLR",
+          "references": [
+            "GGFramework.GGHotUpdate",
+            "HybridCLR.Runtime"
+          ],
+          "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate.HybridCLR/Runtime/GGFramework.GGHotUpdate.HybridCLR.asmdef"
+        }
+      ],
+      "api": {
+        "name": "HybridCode",
+        "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate.HybridCLR/Runtime/HybridCode.cs"
       }
     },
     {
@@ -1364,70 +1420,70 @@
       "to": "com.unity.nuget.newtonsoft-json",
       "kind": "package",
       "declaration": "3.2.2",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/878615dfa5dac363583c5ecae291d73bfec8fd01/HotUpdate.Editor/package.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate.Editor/package.json"
     },
     {
       "from": "com.gonglei.ggframework.gghotupdate.editor",
       "to": "com.gonglei.ggframework.gghotupdate",
       "kind": "package",
-      "declaration": "0.1.0-preview.10",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/878615dfa5dac363583c5ecae291d73bfec8fd01/HotUpdate.Editor/package.json"
+      "declaration": "0.1.0-preview.11",
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate.Editor/package.json"
     },
     {
       "from": "com.gonglei.ggframework.gghotupdate.editor",
       "to": "com.gonglei.ggframework.gghotupdate",
       "kind": "assembly",
       "declaration": "GGFramework.GGHotUpdate",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/878615dfa5dac363583c5ecae291d73bfec8fd01/HotUpdate.Editor/Editor/GGFramework.GGHotUpdate.Editor.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate.Editor/Editor/GGFramework.GGHotUpdate.Editor.asmdef"
     },
     {
       "from": "com.gonglei.ggframework.gghotupdate",
       "to": "com.gonglei.ggframework.ggresource.versioning",
       "kind": "package",
       "declaration": "0.1.0-preview.1",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/fe774dcd30c834811e5b369133f3331c419489f3/HotUpdate/package.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate/package.json"
     },
     {
       "from": "com.gonglei.ggframework.gghotupdate",
       "to": "com.gonglei.ggframework.ggnetwork.transport",
       "kind": "package",
       "declaration": "0.1.0-preview.6",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/fe774dcd30c834811e5b369133f3331c419489f3/HotUpdate/package.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate/package.json"
     },
     {
       "from": "com.gonglei.ggframework.gghotupdate",
       "to": "com.unity.modules.androidjni",
       "kind": "package",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/fe774dcd30c834811e5b369133f3331c419489f3/HotUpdate/package.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate/package.json"
     },
     {
       "from": "com.gonglei.ggframework.gghotupdate",
       "to": "com.unity.modules.jsonserialize",
       "kind": "package",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/fe774dcd30c834811e5b369133f3331c419489f3/HotUpdate/package.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate/package.json"
     },
     {
       "from": "com.gonglei.ggframework.gghotupdate",
       "to": "com.unity.modules.unitywebrequest",
       "kind": "package",
       "declaration": "1.0.0",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/fe774dcd30c834811e5b369133f3331c419489f3/HotUpdate/package.json"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate/package.json"
     },
     {
       "from": "com.gonglei.ggframework.gghotupdate",
       "to": "com.gonglei.ggframework.ggresource.versioning",
       "kind": "assembly",
       "declaration": "GGFramework.GGResource.Versioning",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/fe774dcd30c834811e5b369133f3331c419489f3/HotUpdate/Runtime/GGFramework.GGHotUpdate.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate/Runtime/GGFramework.GGHotUpdate.asmdef"
     },
     {
       "from": "com.gonglei.ggframework.gghotupdate",
       "to": "com.gonglei.ggframework.ggnetwork.transport",
       "kind": "assembly",
       "declaration": "GGFramework.GGNetwork.Runtime",
-      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/fe774dcd30c834811e5b369133f3331c419489f3/HotUpdate/Runtime/GGFramework.GGHotUpdate.asmdef"
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate/Runtime/GGFramework.GGHotUpdate.asmdef"
     },
     {
       "from": "com.gonglei.ggframework.ggresource.memory",
@@ -1470,6 +1526,62 @@
       "kind": "assembly",
       "declaration": "GGFramework.Core.Runtime",
       "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/b00a9b23b1ec26d20f4329c55bef1096550cd746/Memory~/GGFramework.GGResource.Memory.asmdef"
+    },
+    {
+      "from": "com.gonglei.ggframework.gghotupdate.tolua",
+      "to": "com.gonglei.ggframework.gghotupdate",
+      "kind": "package",
+      "declaration": "0.1.0-preview.11",
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate.ToLua/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.gghotupdate.tolua",
+      "to": "com.gonglei.ggframework.gglua",
+      "kind": "package",
+      "declaration": "0.1.0-preview.1",
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate.ToLua/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.gghotupdate.tolua",
+      "to": "com.gonglei.ggframework.gghotupdate",
+      "kind": "assembly",
+      "declaration": "GGFramework.GGHotUpdate",
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate.ToLua/Runtime/GGFramework.GGHotUpdate.ToLua.asmdef"
+    },
+    {
+      "from": "com.gonglei.ggframework.gghotupdate.tolua",
+      "to": "com.gonglei.ggframework.gglua",
+      "kind": "assembly",
+      "declaration": "GGFramework.GGLua",
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate.ToLua/Runtime/GGFramework.GGHotUpdate.ToLua.asmdef"
+    },
+    {
+      "from": "com.gonglei.ggframework.gghotupdate.hybridclr",
+      "to": "com.gonglei.ggframework.gghotupdate",
+      "kind": "package",
+      "declaration": "0.1.0-preview.11",
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate.HybridCLR/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.gghotupdate.hybridclr",
+      "to": "com.code-philosophy.hybridclr",
+      "kind": "package",
+      "declaration": "10.0.0",
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate.HybridCLR/package.json"
+    },
+    {
+      "from": "com.gonglei.ggframework.gghotupdate.hybridclr",
+      "to": "com.gonglei.ggframework.gghotupdate",
+      "kind": "assembly",
+      "declaration": "GGFramework.GGHotUpdate",
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate.HybridCLR/Runtime/GGFramework.GGHotUpdate.HybridCLR.asmdef"
+    },
+    {
+      "from": "com.gonglei.ggframework.gghotupdate.hybridclr",
+      "to": "HybridCLR.Runtime",
+      "kind": "assembly",
+      "declaration": "HybridCLR.Runtime",
+      "source": "https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/HotUpdate.HybridCLR/Runtime/GGFramework.GGHotUpdate.HybridCLR.asmdef"
     },
     {
       "from": "com.gonglei.ggframework.ggnetwork.transport",

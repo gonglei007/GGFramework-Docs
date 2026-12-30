@@ -112,6 +112,29 @@ graph TD
 
 ### 热更新与 Lua 补丁
 
+#### preview.11 可选代码运行时
+
+[四个 UPM 版本标签与接入指南](https://github.com/gonglei007/GGFramework-GGResource/blob/ac41213106baede02b5ed0279fd55922580cb69c/documents/runtime-adapters.md) · [Demo 的三模式验证](https://github.com/gonglei007/GGFramework-Demo/tree/main/tools/runtime-matrix)
+
+[ToLua 即时激活](hot-update-architecture.html#tolua) · [HybridCLR 跨进程回滚](hot-update-architecture.html#hybrid) · [纯资源更新](hot-update-architecture.html#assets)
+
+```mermaid
+flowchart TD
+  A["主包指定运行时、兼容 ID、激活策略"] --> B["校验签名与版本集"]
+  B --> C["统一计划、下载和文件校验"]
+  C --> D{"主包选配"}
+  D -->|None| E["配置与 Bundle"]
+  D -->|ToLua| F["配置、Bundle 与独立 VM"]
+  D -->|HybridCLR 已有版本| G["保存待激活版本，当前整套不变"]
+  G --> H["冷启动复验后载入 AOT 元数据与 DLL"]
+  E --> I["整套业务预检与主记录提交"]
+  F --> I
+  H --> I
+  I --> J["业务就绪后确认健康"]
+```
+
+运行时随主包构建选择。已签名的候选与稳定版必须匹配相同的主包兼容 ID 和激活方式。HybridCLR 社区版的首装可在尚未加载旧 DLL 的进程中执行。已挂载旧代码时，升级和回滚都需要新的进程。任何一组失败都不能单独推进配置或资源。图为开发版示意，旧版岗位手册和发布记录保留原版本范围。
+
 #### preview.10 启动救援与续签
 
 [全量版本隔离](hot-update-architecture.html#packaged) · [未命中灰度仍续签](hot-update-architecture.html#renew) · [选择记录修复](hot-update-architecture.html#repair) · [Lua 超出执行预算](hot-update-architecture.html#budget)
@@ -269,7 +292,7 @@ flowchart TD
 
 <a id="preview5-热更新交互演示"></a>
 
-#### preview.10 热更新交互演示
+#### preview.11 热更新交互演示
 
 [发布入口丢失](hot-update-architecture.html#checkpoint) · [镜像故障与下载中断](hot-update-architecture.html#standby) · [撤回意图写入失败](hot-update-architecture.html#withdrawal) · [两条写入路径都不可用](hot-update-architecture.html#blocked)
 
@@ -510,7 +533,7 @@ graph LR
 
 ## 5. 图表格式与维护约定
 
-每张图只维护一份源文件。交互式架构图以 GitHub Pages 页面为准。[preview.10 热更新交互图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html) 的桌面版截图从页面的「架构总览」视图导出，更新页面时同步截图。
+每张图只维护一份源文件。交互式架构图以 GitHub Pages 页面为准。[preview.11 热更新交互图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html) 的桌面版截图从页面的「架构总览」视图导出，更新页面时同步截图。
 
 竖版图和各版本的热更新架构图、原理图以 `images/` 下的 SVG 为源文件，修改后同步导出同名 PNG。README 和本文共用以下两张竖图，均按 3 倍导出。
 
