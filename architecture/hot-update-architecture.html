@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>统一热更新架构 · GGHotUpdate preview.11 · GGFramework</title>
+<title>统一热更新架构 · GGHotUpdate preview.12 · GGFramework</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#142846;--muted:#536784;--line:#d6e0ed;--blue:#195bda;--soft:#edf4ff;--red:#b8303d}
@@ -220,8 +220,8 @@ footer a{color:#2557a5}
 <main class="wrap" id="gg-hu-map">
   <div class="heading">
     <div>
-      <div class="flex"><h1>统一热更新架构</h1><span class="tag">preview.11</span></div>
-      <p>配置、资源和 Lua 分组构建，由同一份版本集清单决定哪些版本一起生效。</p>
+      <div class="flex"><h1>统一热更新架构</h1><span class="tag">preview.12</span></div>
+      <p>配置、资源和可选代码分组构建。主包契约决定能否接收，版本集决定哪些分组一起生效。</p>
     </div>
     <nav aria-label="选择演示场景">
       <a href="#overview"><svg><use href="#grid"/></svg>架构总览</a>
@@ -230,7 +230,7 @@ footer a{color:#2557a5}
       <a href="#rollback"><svg><use href="#undo"/></svg>整体回滚</a>
     </nav>
   </div>
-  <div class="recovery-nav" role="navigation" aria-label="preview.11 启动恢复">
+  <div class="recovery-nav" role="navigation" aria-label="preview.12 启动恢复">
     <a href="#cleanup"><b>01</b><span><strong>候选目录清理</strong><small>中断后哪些文件可以删除？</small></span></a>
     <a href="#fallback"><b>02</b><span><strong>临时回退</strong><small>运行 v1，为什么磁盘仍选 v2？</small></span></a>
     <a href="#persist"><b>03</b><span><strong>回滚持久化</strong><small>线上确认后，离线重启会用哪套？</small></span></a>
@@ -334,7 +334,7 @@ footer a{color:#2557a5}
     </aside>
   </div>
   <footer>
-    <span>GGHotUpdate &amp; Editor 0.1.0-preview.11 预发布版 · Transport 0.1.0-preview.6</span>
+    <span>GGHotUpdate &amp; Editor 0.1.0-preview.12 预发布版 · Transport 0.1.0-preview.6</span>
     <span class="spacer"></span>
     <a href="https://github.com/gonglei007/GGFramework-GGResource/blob/main/documents/hot-update.md">安装与发布指南</a>
     <a href="https://github.com/gonglei007/GGFramework-GGResource/blob/main/HotUpdate/Runtime/ReleaseDownload.Plan.cs">下载计划</a>
@@ -613,10 +613,10 @@ const tolua = mounted('tolua','ToLua 即时激活',[['配置与资源','table / 
   recoveryStep('切换','r2','三组一起切换','试调返回 14。提交选择后切换运行时，释放旧 VM，首页就绪后确认。',promotedSet,['v2','返回 14','已提交'],'提交 v2')
 ],'hybrid');
 const hybrid = mounted('hybrid','HybridCLR 跨进程激活',[['版本集','table / bundle / code'],['程序集','主包指定 DLL 与入口'],['待激活记录','NextLaunch']],[
-  recoveryStep('下载','r0','先核对主包兼容 ID','当前进程已加载 v1。下载并校验三组，暂不加载新 DLL。',initialSet,['v2 已校验','仍为 v1','未写入'],'保持 v1'),
-  recoveryStep('排队','r2','已下载，等待重启','选择记录保存 queued 指针。当前表和资源仍与旧程序集配套。',initialSet,['候选 v2','仍为 v1','v2'],'下次启动 v2'),
-  recoveryStep('冷启动','r1','新进程加载 v2','重新验证授权和内容，装载主包对应的 AOT 元数据及程序集。业务预检成功后整体提交。',promotedSet,['v2','返回 14','已清除'],'确认 v2'),
-  recoveryStep('申请回滚','r2','保留本次 v2','复验 v1 并登记回滚，当前进程不卸载程序集。',promotedSet,['v2','返回 14','v1'],'下次启动 v1'),
+  recoveryStep('下载','r0','先核对主包兼容 ID','签名通过后核对运行时、主包指纹和激活策略。误投不会更新序号。下载并校验三组。',initialSet,['v2 已校验','仍为 v1','未写入'],'保持 v1'),
+  recoveryStep('排队','r2','已下载，等待重启','选择记录保存 queued 指针。重复检查复用候选，v1 继续运行。',initialSet,['候选 v2','仍为 v1','v2'],'下次启动 v2'),
+  recoveryStep('冷启动','r1','新进程加载 v2','同一候选可续签。复核内容后加载 AOT 元数据与 DLL。入口失败时清队列，重启恢复健康版本。',promotedSet,['v2','返回 14','已清除'],'确认 v2'),
+  recoveryStep('申请回滚','r2','保留本次 v2','复验 v1 并登记回滚。强制在线模式还需服务端同意，否则报告回退被覆盖。',promotedSet,['v2','返回 14','v1'],'下次启动 v1'),
   recoveryStep('重开','r1','回滚到 v1','新进程从 v1 重建三组，再次确认健康。',{...durable,previous:2},['v1','返回 7','已清除'],'提交 v1')
 ],'assets');
 const assets = mounted('assets','纯资源更新',[['配置','table'],['二进制资源','bundle'],['代码','随主包安装']],[

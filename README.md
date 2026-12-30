@@ -173,10 +173,10 @@ flowchart TB
         F3["ggresource.loading<br/>0.1.3<br/>GroupedAssetLoader"]:::packageNode
         F4["ggresource.nativebundles<br/>0.1.0-preview.1<br/>NativeBundleLoader"]:::packageNode
         F5["ggresource.versioning<br/>0.1.0-preview.1<br/>BundleVersionStore"]:::packageNode
-        F6["gghotupdate.editor<br/>0.1.0-preview.11<br/>ReleasePublisher"]:::packageNode
-        F7["gghotupdate.hybridclr<br/>0.1.0-preview.11<br/>HybridCode"]:::packageNode
-        F8["gghotupdate.tolua<br/>0.1.0-preview.11<br/>ToLuaCode"]:::packageNode
-        F9["gghotupdate<br/>0.1.0-preview.11<br/>HotUpdateManager"]:::packageNode
+        F6["gghotupdate.editor<br/>0.1.0-preview.12<br/>ReleasePublisher"]:::packageNode
+        F7["gghotupdate.hybridclr<br/>0.1.0-preview.12<br/>HybridCode"]:::packageNode
+        F8["gghotupdate.tolua<br/>0.1.0-preview.12<br/>ToLuaCode"]:::packageNode
+        F9["gghotupdate<br/>0.1.0-preview.12<br/>HotUpdateManager"]:::packageNode
         F10["gglua<br/>0.1.0-preview.1<br/>LuaPatches"]:::packageNode
         F11["ggresource.memory<br/>0.1.0<br/>GGResourceMemory"]:::packageNode
         F38["GGResource 完整工程"]:::hostNode
@@ -298,7 +298,7 @@ Demo 使用 ClientRuntime `0.1.3` 和 Flow、Recovery `0.1.0-preview.3`。GameCl
 
 [在线框架依赖图](https://gonglei007.github.io/GGFramework-Docs/architecture/ggframework-architecture.html#framework-graph-title) · [包与程序集清单](architecture/framework-inventory.md) · [运行时路径与证据](architecture/runtime-paths.md)
 
-[preview.11 可选运行时](architecture/architecture-diagram.md#preview11-可选代码运行时)介绍 ToLua、HybridCLR 和纯资源三种模式。
+[preview.12 可选运行时](architecture/architecture-diagram.md#preview12-可选代码运行时)介绍 ToLua、HybridCLR 和纯资源三种模式。主包契约、启动确认和故障恢复见[处置手册](guides/hot-update/12-recovery.md)。
 
 **[统一热更新与整体回滚](architecture/architecture-diagram.md#热更新与-lua-补丁)**　[preview.10 预发布版](architecture/architecture-diagram.md#preview10-启动救援与续签)增加可信基线救援、稳定版续签、选择记录修复与 Lua 执行预算。[preview.9 预发布版](architecture/architecture-diagram.md#preview9-稳定版与故障恢复)演示新用户分流、临时读取失败和 Lua 业务预检。[preview.8 预发布版](architecture/architecture-diagram.md#preview8-撤回与启动确认)增加发布检查点、健康确认与撤回双路径。　[preview.7 启动恢复](architecture/architecture-diagram.md#preview7-启动恢复)展示按版本隔离、撤回重放与健康回退目标。[preview.6 生产保护流程](architecture/architecture-diagram.md#preview6-受保护发布撤回与启动确认)说明签名验证、紧急撤回和连续启动失败隔离。GGHotUpdate preview.5 的[统一热更新架构图](architecture/architecture-diagram.md#统一热更新架构图)展示分组发布、候选目录清理和跨组提交。[热更新原理图](architecture/architecture-diagram.md#热更新原理图)以 v1 → v2 升级为例，解释[临时回退](architecture/architecture-diagram.md#preview5-候选安装与回滚持久化)后，为什么业务运行 v1，重启却可能回到 v2。
 
@@ -328,7 +328,7 @@ Demo 使用 ClientRuntime `0.1.3` 和 Flow、Recovery `0.1.0-preview.3`。GameCl
 下图按安装来源分组。**深蓝色**是 Demo 宿主，**浅青色**是框架包。**实线**指向包依赖并标出声明版本，**虚线**指向 Demo 直接使用的包。Demo 组内的九个[内存包](architecture/memory.md)随工程内嵌，节点显示所在的 Demo 提交。[版本矩阵](architecture/dependency-graph.md#demo-独立包与兼容代码)同时链接维护仓的固定源码。
 
 <!-- demo-dependencies:start -->
-锁文件快照 [`44d7752`](https://github.com/gonglei007/GGFramework-Demo/blob/44d7752414eedfb6f21cd91e537a0ae960fd4a20/unity_project/Packages/packages-lock.json)
+锁文件快照 [`cd13166`](https://github.com/gonglei007/GGFramework-Demo/blob/cd13166904894c29d53fd588a9c4919b4b09fb41/unity_project/Packages/packages-lock.json)
 
 ```mermaid
 ---
@@ -348,15 +348,15 @@ flowchart TB
         P1["GGAudio<br/>0.1.0-preview.2 · b9d35f6<br/>AudioChannels"]:::frameworkPackage
     end
     subgraph Repo2["GGFramework-Demo"]
-        P2["Core Memory<br/>0.1.0 · 44d7752<br/>MemoryAccount"]:::frameworkPackage
-        P4["GGAudio Memory<br/>0.1.0 · 44d7752<br/>GGAudioMemory"]:::frameworkPackage
-        P6["GGClient Memory<br/>0.1.0 · 44d7752<br/>ClientMemoryMonitor"]:::frameworkPackage
-        P11["GGData Memory<br/>0.1.0 · 44d7752<br/>GGDataMemory"]:::frameworkPackage
-        P17["GGNetwork Memory<br/>0.1.0 · 44d7752<br/>GGNetworkMemory"]:::frameworkPackage
-        P22["GGRendering Memory<br/>0.1.0 · 44d7752<br/>GGRenderingMemory"]:::frameworkPackage
-        P24["GGResource Memory<br/>0.1.0 · 44d7752<br/>GGResourceMemory"]:::frameworkPackage
-        P27["GGUI Memory<br/>0.1.0 · 44d7752<br/>GGUIMemory"]:::frameworkPackage
-        P32["GGUser Memory<br/>0.1.0 · 44d7752<br/>GGUserMemory"]:::frameworkPackage
+        P2["Core Memory<br/>0.1.0 · cd13166<br/>MemoryAccount"]:::frameworkPackage
+        P4["GGAudio Memory<br/>0.1.0 · cd13166<br/>GGAudioMemory"]:::frameworkPackage
+        P6["GGClient Memory<br/>0.1.0 · cd13166<br/>ClientMemoryMonitor"]:::frameworkPackage
+        P11["GGData Memory<br/>0.1.0 · cd13166<br/>GGDataMemory"]:::frameworkPackage
+        P17["GGNetwork Memory<br/>0.1.0 · cd13166<br/>GGNetworkMemory"]:::frameworkPackage
+        P22["GGRendering Memory<br/>0.1.0 · cd13166<br/>GGRenderingMemory"]:::frameworkPackage
+        P24["GGResource Memory<br/>0.1.0 · cd13166<br/>GGResourceMemory"]:::frameworkPackage
+        P27["GGUI Memory<br/>0.1.0 · cd13166<br/>GGUIMemory"]:::frameworkPackage
+        P32["GGUser Memory<br/>0.1.0 · cd13166<br/>GGUserMemory"]:::frameworkPackage
     end
     subgraph Repo3["GGFramework-GGData"]
         P3["Persistence<br/>0.1.0-preview.2 · 612b956<br/>CompareExchangeTextFile"]:::frameworkPackage
@@ -369,9 +369,9 @@ flowchart TB
         P9["ClientStartup<br/>0.1.0-preview.2 · 7c3f47e<br/>StartupFlow"]:::frameworkPackage
     end
     subgraph Repo5["GGFramework-GGResource"]
-        P12["GGHotUpdate<br/>0.1.0-preview.11 · ac41213<br/>HotUpdateManager<br/>UpdateClient"]:::frameworkPackage
-        P13["GGHotUpdate.Editor<br/>0.1.0-preview.11 · ac41213<br/>ReleasePublisher"]:::frameworkPackage
-        P14["GGHotUpdate.ToLua<br/>0.1.0-preview.11 · ac41213<br/>ToLuaCode"]:::frameworkPackage
+        P12["GGHotUpdate<br/>0.1.0-preview.12 · 26d6029<br/>HotUpdateManager<br/>UpdateClient"]:::frameworkPackage
+        P13["GGHotUpdate.Editor<br/>0.1.0-preview.12 · 26d6029<br/>ReleasePublisher"]:::frameworkPackage
+        P14["GGHotUpdate.ToLua<br/>0.1.0-preview.12 · 26d6029<br/>ToLuaCode"]:::frameworkPackage
         P15["GGLua<br/>0.1.0-preview.1 · d97ea7c<br/>LuaPatches<br/>LuaPatchSession"]:::frameworkPackage
         P23["Groups<br/>0.1.0-preview.5 · 0265c13<br/>AcquireAsset<br/>Inspect<br/>ListenAsset"]:::frameworkPackage
         P25["Native AssetBundles<br/>0.1.0-preview.1 · 6668567<br/>NativeBundleLoader"]:::frameworkPackage
@@ -424,9 +424,9 @@ flowchart TB
     P12 -->|"0.1.0-preview.6"| P19
     P12 -->|"0.1.0-preview.1"| P26
     Demo -.-> P13
-    P13 -->|"0.1.0-preview.11"| P12
+    P13 -->|"0.1.0-preview.12"| P12
     Demo -.-> P14
-    P14 -->|"0.1.0-preview.11"| P12
+    P14 -->|"0.1.0-preview.12"| P12
     P14 -->|"0.1.0-preview.1"| P15
     Demo -.-> P15
     Demo -.-> P16

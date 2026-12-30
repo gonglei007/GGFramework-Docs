@@ -1,3 +1,5 @@
+[Editor] public GGFramework.GGHotUpdate.Editor.HybridContract GGFramework.GGHotUpdate.Editor.ReleaseProfile.hybrid
+[Editor] public GGFramework.GGHotUpdate.Editor.HybridContract.HybridContract()
 [Editor] public GGFramework.GGHotUpdate.Editor.ReleaseBuild.ReleaseBuild()
 [Editor] public GGFramework.GGHotUpdate.Editor.ReleaseGroupRule.ReleaseGroupRule()
 [Editor] public GGFramework.GGHotUpdate.Editor.ReleaseGroupRule[] GGFramework.GGHotUpdate.Editor.ReleaseProfile.groups
@@ -12,6 +14,7 @@
 [Editor] public bool GGFramework.GGHotUpdate.Editor.ReleasePreview.Group.Reuse
 [Editor] public int GGFramework.GGHotUpdate.Editor.ReleaseProfile.schema
 [Editor] public long GGFramework.GGHotUpdate.Editor.ReleasePreview.DownloadBytes { get; }
+[Editor] public sealed class GGFramework.GGHotUpdate.Editor.HybridContract
 [Editor] public sealed class GGFramework.GGHotUpdate.Editor.ReleaseBuild
 [Editor] public sealed class GGFramework.GGHotUpdate.Editor.ReleaseGroupRule
 [Editor] public sealed class GGFramework.GGHotUpdate.Editor.ReleaseManagerWindow : EditorWindow
@@ -32,6 +35,15 @@
 [Editor] public static void GGFramework.GGHotUpdate.Editor.ReleasePublisher.Rollback(string output, string group, string version)
 [Editor] public static void GGFramework.GGHotUpdate.Editor.ReleasePublisher.RollbackSet(string output, string version)
 [Editor] public static void GGFramework.GGHotUpdate.Editor.ReleasePublisher.ValidateCompatibility(GGFramework.GGHotUpdate.ReleaseSet release, params string[] clients)
+[Editor] public string GGFramework.GGHotUpdate.Editor.HybridContract.Fingerprint()
+[Editor] public string GGFramework.GGHotUpdate.Editor.HybridContract.bridgeFile
+[Editor] public string GGFramework.GGHotUpdate.Editor.HybridContract.entryMethod
+[Editor] public string GGFramework.GGHotUpdate.Editor.HybridContract.entryType
+[Editor] public string GGFramework.GGHotUpdate.Editor.HybridContract.genericFile
+[Editor] public string GGFramework.GGHotUpdate.Editor.HybridContract.hybridVersion
+[Editor] public string GGFramework.GGHotUpdate.Editor.HybridContract.returnType
+[Editor] public string GGFramework.GGHotUpdate.Editor.HybridContract.strippedDirectory
+[Editor] public string GGFramework.GGHotUpdate.Editor.HybridContract.target
 [Editor] public string GGFramework.GGHotUpdate.Editor.ReleaseBuild.group
 [Editor] public string GGFramework.GGHotUpdate.Editor.ReleaseBuild.output
 [Editor] public string GGFramework.GGHotUpdate.Editor.ReleaseBuild.source
@@ -47,6 +59,9 @@
 [Editor] public string GGFramework.GGHotUpdate.Editor.ReleaseProfile.output
 [Editor] public string GGFramework.GGHotUpdate.Editor.ReleaseProfile.runtime
 [Editor] public string GGFramework.GGHotUpdate.Editor.ReleaseProfile.version
+[Editor] public string[] GGFramework.GGHotUpdate.Editor.HybridContract.assemblies
+[Editor] public string[] GGFramework.GGHotUpdate.Editor.HybridContract.metadata
+[Editor] public string[] GGFramework.GGHotUpdate.Editor.HybridContract.parameters
 [Editor] public string[] GGFramework.GGHotUpdate.Editor.ReleaseBuild.clients
 [Editor] public string[] GGFramework.GGHotUpdate.Editor.ReleaseBuild.mirrors
 [Editor] public string[] GGFramework.GGHotUpdate.Editor.ReleaseGroupRule.clients

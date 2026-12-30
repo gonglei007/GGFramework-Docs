@@ -140,7 +140,7 @@
     ],
     "forwardedNamespaces": [],
     "file": "GGFramework.GGHotUpdate.txt",
-    "signatures": 209
+    "signatures": 211
   },
   {
     "id": "com.gonglei.ggframework.gghotupdate.editor",
@@ -150,7 +150,7 @@
     ],
     "forwardedNamespaces": [],
     "file": "GGFramework.GGHotUpdate.Editor.txt",
-    "signatures": 60
+    "signatures": 75
   },
   {
     "id": "com.gonglei.ggframework.gghotupdate.hybridclr",

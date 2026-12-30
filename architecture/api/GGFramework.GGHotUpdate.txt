@@ -77,6 +77,7 @@ public bool GGFramework.GGHotUpdate.ContentFile.Matches(string file)
 public bool GGFramework.GGHotUpdate.HotUpdateManager<T>.CanRepairSelection { get; }
 public bool GGFramework.GGHotUpdate.HotUpdateManager<T>.HasQueuedRelease { get; }
 public bool GGFramework.GGHotUpdate.HotUpdateManager<T>.IsMemoryOnly { get; }
+public bool GGFramework.GGHotUpdate.HotUpdateManager<T>.RollbackSuperseded { get; }
 public bool GGFramework.GGHotUpdate.ReleaseInfo.Accepts(string client)
 public bool GGFramework.GGHotUpdate.ReleaseProtection.requireOnline
 public bool GGFramework.GGHotUpdate.UpdateOptions.AdaptiveConcurrency
@@ -193,6 +194,7 @@ public string GGFramework.GGHotUpdate.ReleaseView.GroupVersion(string group)
 public string GGFramework.GGHotUpdate.ReleaseView.Version { get; }
 public string GGFramework.GGHotUpdate.RuntimeBinding.Host { get; }
 public string GGFramework.GGHotUpdate.RuntimeBinding.Runtime { get; }
+public string GGFramework.GGHotUpdate.RuntimeBinding.Scope { get; }
 public string GGFramework.GGHotUpdate.SignedRelease.keyId
 public string GGFramework.GGHotUpdate.SignedRelease.payload
 public string GGFramework.GGHotUpdate.SignedRelease.signature
