@@ -174,11 +174,11 @@ flowchart TB
         F4["ggresource.nativebundles<br/>0.1.0-preview.1<br/>NativeBundleLoader"]:::packageNode
         F5["ggresource.versioning<br/>0.1.0-preview.1<br/>BundleVersionStore"]:::packageNode
         F6["gghotupdate.editor<br/>0.1.0-preview.11<br/>ReleasePublisher"]:::packageNode
-        F7["gghotupdate<br/>0.1.0-preview.11<br/>HotUpdateManager"]:::packageNode
-        F8["gglua<br/>0.1.0-preview.1<br/>LuaPatches"]:::packageNode
-        F9["ggresource.memory<br/>0.1.0<br/>GGResourceMemory"]:::packageNode
-        F10["gghotupdate.tolua<br/>0.1.0-preview.11<br/>ToLuaCode"]:::packageNode
-        F11["gghotupdate.hybridclr<br/>0.1.0-preview.11<br/>HybridCode"]:::packageNode
+        F7["gghotupdate.hybridclr<br/>0.1.0-preview.11<br/>HybridCode"]:::packageNode
+        F8["gghotupdate.tolua<br/>0.1.0-preview.11<br/>ToLuaCode"]:::packageNode
+        F9["gghotupdate<br/>0.1.0-preview.11<br/>HotUpdateManager"]:::packageNode
+        F10["gglua<br/>0.1.0-preview.1<br/>LuaPatches"]:::packageNode
+        F11["ggresource.memory<br/>0.1.0<br/>GGResourceMemory"]:::packageNode
         F38["GGResource 完整工程"]:::hostNode
     end
     subgraph Repo2["GGFramework-GGNetwork"]
@@ -229,15 +229,15 @@ flowchart TB
     F1 --> F0
     F3 --> F0
     F3 --> F2
-    F6 --> F7
-    F7 --> F5
-    F7 --> F14
-    F9 --> F0
-    F9 --> F2
-    F9 --> F1
-    F10 --> F7
-    F10 --> F8
-    F11 --> F7
+    F6 --> F9
+    F7 --> F9
+    F8 --> F9
+    F8 --> F10
+    F9 --> F5
+    F9 --> F14
+    F11 --> F0
+    F11 --> F2
+    F11 --> F1
     F15 --> F14
     F16 --> F14
     F16 --> F1

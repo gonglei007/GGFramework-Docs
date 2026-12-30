@@ -12,7 +12,7 @@
   },
   {
     "repo": "GGResource",
-    "sha": "878615dfa5dac363583c5ecae291d73bfec8fd01",
+    "sha": "ac41213106baede02b5ed0279fd55922580cb69c",
     "host": "GGResource/Packages/manifest.json",
     "asm": "GGResource/Assets/Scripts/GGResource/GGFramework.GGResource.asmdef",
     "exports": [
