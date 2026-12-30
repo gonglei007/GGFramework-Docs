@@ -50,7 +50,9 @@
 - [x] [9023cce](https://github.com/gonglei007/GGFramework-Demo/commit/9023cced93db988115d2fe1910628b78084a8b37) 双路径本地回归 11 / 6 阶段，D3D11、Editor 候选复核及 93 项脚本测试通过。[9023cce 远端 Unity CI](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52600014198) 的两套路径、专项及 Android 构建也通过。
 - [x] [9023cce](https://github.com/gonglei007/GGFramework-Demo/commit/9023cced93db988115d2fe1910628b78084a8b37) 慢盘候选宿主与独立 Android 预览构建并发连续十轮，60 次登录回读正确，2 份 APK 通过 ARM64 IL2CPP 检查，996 条原生编译事件，实测峰值 2。
 - [x] [内存与退出复验](pressure-recheck.md)完成本地 11 + 6 阶段和资源重开专项。首次空缓存超时、首次更新长间隔和整包并发结果分列。
-- [ ] 整包配对 0/10。4 个 APK 均已核验，原生编译期间 135 次有效采样的可提交余量最高 7.25 GiB，未达到入场条件。
+- [x] [4e83d0b 指定版本复验](demo-4e83d0b-recheck.md)通过[远端 Unity CI](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52764510568)和慢盘 11 + 6 阶段。远端首次 Win64 导入完成，D 盘因 Git 重置仅重试导入一次。两次 Profiler 采样均以 GameView 绘制为主，历史极值未复现。
+- [x] [ae015c9 主线复验](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52835328876)通过。修复 Runner 在非 UTF-8 控制台下解析作业标题失败，导入失败记录阶段与耗时。preview.12 原生构建和双路径报告单列。
+- [ ] 指定整包配对仍为 0/10，未启动。[本轮 6 个 APK](evidence/pressure-4e83d0b.json)均已核验，204 次匹配指定原生编译的预检余量最高 6.29 GiB，未达到连续两次至少 8 GiB 的要求。
 - [ ] 长帧和低余量继续跟踪。授权、第三方声明、签署、正式分发、GGUI 实体键鼠与 Android 真机均待确认或待验。三包仍为 R3（60%）。
 
 ## 首批三包组合复验

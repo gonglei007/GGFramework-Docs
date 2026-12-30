@@ -2,6 +2,8 @@
 
 2026-12-30 · [组合验收清单](release-acceptance-checklist.md#首批三包组合复验) · [后续任务](project-milestone-backlog.md#p0-可直接推进) · [上轮十轮记录](p0-endurance.md) · [复验方法](../tools/first-wave/README.md)
 
+后续合并版的远端作业、冷导入分阶段诊断及另一次容量预检见 [4e83d0b 复验](demo-4e83d0b-recheck.md)。本页保留上轮数据。
+
 ## 判定范围
 
 Windows x64、Unity 6000.7.0f1。Demo [实测提交 571144d](https://github.com/gonglei007/GGFramework-Demo/commit/571144d7d55d2a6152dedb4507707dae0334a422) 基于 `884f489`。慢盘宿主使用上轮相同的 Core `f56685f`、Transport `371b97c` 和 UGUI/TMP `74a885e` 三份未签署归档。热更运行时升级到 preview.11，解析项从 94 变成 95，新锁 SHA-256 为 `1e1cce3c74a467e514887fd0c706334a7211521641c53219d96aca1486e19fe1`。无 CsAsync 和 Android 负载分别从独立检出生成。桌面通过，十轮并发未验收，不能据此正式放行。

@@ -1,0 +1,181 @@
+{
+  "revision": "4e83d0ba0384fd672f6c2279c3085baf70a8babb",
+  "status": "NOT_RUN_CAPACITY",
+  "rounds": 0,
+  "requiredRounds": 10,
+  "candidateLockSha256": "1e1cce3c74a467e514887fd0c706334a7211521641c53219d96aca1486e19fe1",
+  "runner": {
+    "run": 52764510568,
+    "artifact": 18257324690,
+    "sha256": "8dfd86475d02a905379edbbf8d7e725357e5308ba987d2f636e56f34585e99fc"
+  },
+  "profiles": {
+    "results.json": {
+      "sample-bundles": [],
+      "core-editmode": [
+        347,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "optional-audio-playmode": [
+        15
+      ],
+      "editor-smoke": [
+        272
+      ],
+      "editor-lifecycle": [
+        44,
+        44,
+        44,
+        3
+      ],
+      "editor-startup": [
+        148
+      ],
+      "windows-player-build": [],
+      "player-smoke": [
+        271
+      ],
+      "player-ugui": [
+        14
+      ],
+      "player-lifecycle": [
+        44
+      ],
+      "player-startup": [
+        148
+      ]
+    },
+    "coroutine-results.json": {
+      "sample-bundles": [],
+      "editor-smoke": [
+        272
+      ],
+      "editor-startup": [
+        142
+      ],
+      "windows-player-build": [],
+      "player-smoke": [
+        271
+      ],
+      "player-startup": [
+        142
+      ]
+    }
+  },
+  "preflight": {
+    "started": "2026-12-30T19:06:54.9132977+00:00",
+    "finished": "2026-12-30T20:36:46.1296321+00:00",
+    "samples": 408,
+    "native": 204,
+    "requiredGiB": 8,
+    "requiredConsecutive": 2,
+    "runnerSamples": 0
+  },
+  "machine": {
+    "samples": 2681,
+    "low": {
+      "systemFreeMiB": 3845,
+      "limitMiB": 48730,
+      "privateMiB": {
+        "editor": 1341,
+        "worker": 956,
+        "native": 1453,
+        "helpers": 2257
+      },
+      "missed": 0,
+      "workers": 1,
+      "utc": "2026-12-30T19:11:59.578721+00:00",
+      "freeMiB": 3852,
+      "usedMiB": 44877,
+      "ramFreeMiB": 6511,
+      "clang": 1,
+      "unity": 2,
+      "runners": 0
+    },
+    "lastSample": "2026-12-30T20:36:59.109446+00:00"
+  },
+  "builds": [
+    {
+      "i": 1,
+      "begin": "2026-12-30T19:06:41.5910308+00:00",
+      "end": "2026-12-30T19:20:56.8037886+00:00",
+      "mask": 15,
+      "ok": true,
+      "jobs": 501,
+      "peak": 2,
+      "apkSha256": "37c703ca068d407907921df0cc79a6a0ccbf4ad228caa3b7cb57980726252494",
+      "samples": 34,
+      "minGiB": 3.84,
+      "maxGiB": 5.93
+    },
+    {
+      "i": 2,
+      "begin": "2026-12-30T19:21:10.5050392+00:00",
+      "end": "2026-12-30T19:35:04.9888740+00:00",
+      "mask": 15,
+      "ok": true,
+      "jobs": 501,
+      "peak": 2,
+      "apkSha256": "a45834844ae1fc97f2c078d6fe1f124ff7a14ff4f888fe6d50aaf0c7e4407ae7",
+      "samples": 34,
+      "minGiB": 5.02,
+      "maxGiB": 6.25
+    },
+    {
+      "i": 3,
+      "begin": "2026-12-30T19:35:18.8690688+00:00",
+      "end": "2026-12-30T19:49:19.3181831+00:00",
+      "mask": 15,
+      "ok": true,
+      "jobs": 501,
+      "peak": 2,
+      "apkSha256": "af4412b06a950566e7417628c692fb4668d65888ce9e2b0f2d2f07f18d67d4fd",
+      "samples": 34,
+      "minGiB": 5.4,
+      "maxGiB": 6.24
+    },
+    {
+      "i": 4,
+      "begin": "2026-12-30T19:49:33.0553889+00:00",
+      "end": "2026-12-30T20:03:55.9278942+00:00",
+      "mask": 15,
+      "ok": true,
+      "jobs": 501,
+      "peak": 2,
+      "apkSha256": "0a921b3ff18c6124f3aad863a5f7320ee6e3c0290ecf58cb3c6a9627dfdbd017",
+      "samples": 34,
+      "minGiB": 4.42,
+      "maxGiB": 6.11
+    },
+    {
+      "i": 5,
+      "begin": "2026-12-30T20:04:09.6889505+00:00",
+      "end": "2026-12-30T20:18:24.5956451+00:00",
+      "mask": 15,
+      "ok": true,
+      "jobs": 501,
+      "peak": 2,
+      "apkSha256": "0898603ca467cc4602921458f538b16a702f8ca910ecb8b855cce69c2a7b8a16",
+      "samples": 34,
+      "minGiB": 5.4,
+      "maxGiB": 6.11
+    },
+    {
+      "i": 6,
+      "begin": "2026-12-30T20:18:38.4158167+00:00",
+      "end": "2026-12-30T20:32:30.5166014+00:00",
+      "mask": 15,
+      "ok": true,
+      "jobs": 501,
+      "peak": 2,
+      "apkSha256": "55dd3b645ed3fef8de1109d8f7ecc98732fba01e08dc4c9b42be585ee528120d",
+      "samples": 34,
+      "minGiB": 4.92,
+      "maxGiB": 6.29
+    }
+  ]
+}
