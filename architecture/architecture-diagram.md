@@ -129,23 +129,28 @@ graph TD
 
 ### 热更新与 Lua 补丁
 
-#### preview.13 可选代码运行时
+#### preview.14 可选代码运行时
+
+[回退预检和放量演练](../guides/hot-update/14-production.md)说明严格回退条件、候选修复、确认超时和镜像抽检。
 
 [发布隔离和故障处置](../guides/hot-update/13-production.md)覆盖旧安装根迁移、稳定版授权续签、不可逆加载失败与整体恢复。
 
-[四个 UPM 版本标签与接入指南](https://github.com/gonglei007/GGFramework-GGResource/blob/ef1bf2fa6486f43bc60b7e5b224d6336a456438f/documents/runtime-adapters.md) · [Demo 的三模式验证](https://github.com/gonglei007/GGFramework-Demo/tree/main/tools/runtime-matrix)
+[四个 UPM 版本标签与接入指南](https://github.com/gonglei007/GGFramework-GGResource/blob/ea7fbfd37178b99f74a4add6052db037654cebc6/documents/runtime-adapters.md) · [Demo 的三模式验证](https://github.com/gonglei007/GGFramework-Demo/tree/main/tools/runtime-matrix)
 
 [ToLua 即时激活](hot-update-architecture.html#tolua) · [HybridCLR 跨进程回滚](hot-update-architecture.html#hybrid) · [纯资源更新](hot-update-architecture.html#assets)
 
 ```mermaid
 flowchart TD
   A["主包指定运行时、兼容 ID、激活策略"] --> B["校验签名与版本集"]
-  B --> C["统一计划、下载和文件校验"]
-  C --> D{"主包选配"}
+  B --> K["核对本地版本身份并续签稳定版"]
+  K --> C["统一计划、下载和文件校验"]
+  C --> L{"需要回退预检且未通过？"}
+  L -->|是| M["阻止换版，排查授权和存储"]
+  L -->|否| D{"主包选配"}
   D -->|None| E["配置与 Bundle"]
   D -->|ToLua| F["配置、Bundle 与独立 VM"]
   D -->|HybridCLR 已有版本| G["保存待激活版本，当前整套不变"]
-  G --> H["冷启动复验后载入 AOT 元数据与 DLL"]
+  G --> H["冷启动复验基线和候选后载入 AOT 元数据与 DLL"]
   E --> I["整套业务预检与主记录提交"]
   F --> I
   H --> I

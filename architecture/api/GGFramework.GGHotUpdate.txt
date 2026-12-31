@@ -97,6 +97,7 @@ public bool GGFramework.GGHotUpdate.HotUpdateManager<T>.IsMemoryOnly { get; }
 public bool GGFramework.GGHotUpdate.HotUpdateManager<T>.RollbackSuperseded { get; }
 public bool GGFramework.GGHotUpdate.ReleaseInfo.Accepts(string client)
 public bool GGFramework.GGHotUpdate.ReleaseProtection.requireOnline
+public bool GGFramework.GGHotUpdate.ReleaseProtection.requireRollback
 public bool GGFramework.GGHotUpdate.UpdateOptions.AdaptiveConcurrency
 public bool GGFramework.GGHotUpdate.UpdateOptions.AllowLegacyMd5
 public bool GGFramework.GGHotUpdate.UpdateOptions.PreferFullArchive
