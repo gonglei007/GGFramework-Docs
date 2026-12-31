@@ -289,7 +289,23 @@ GGResource 比对已验证的活动清单，按目标路径计算安装副本，
 
 ### GGHotUpdate 运行时验收
 
-[preview.13 完整回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52895596651)覆盖主工程和独立矩阵，新增过期授权续签后的整体回滚与不可逆加载失败隔离。Android 范围为 APK 构建与静态验证。
+#### preview.13 远端验收
+
+2026-12-31，Unity 6000.7.0f1。[GGResource 标签回归](https://github.com/gonglei007/GGFramework-GGResource/actions/runs/52895201331)通过 EditMode 56 项、PlayMode 3 项。[Demo 完整回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52917869347)的 24 个 Unity 作业步骤全部成功，见[17 份报告](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52917869347/artifacts/18319977486)及[运行时矩阵日志](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52917869347/job/163830992701)。
+
+[发布提交 1953d9b](https://github.com/gonglei007/GGFramework-Demo/commit/1953d9bc0dc58f18b8ec80686123ce23576f7bba) 的四个 UPM 标签都解析到 [GGResource ef1bf2f](https://github.com/gonglei007/GGFramework-GGResource/commit/ef1bf2fa6486f43bc60b7e5b224d6336a456438f)。主工程使用核心、Editor 和 ToLua，独立工程另装 HybridCLR。首次主分支运行被后续提交替换。[原提交的两次尝试](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52899838514)分别在进入播放模式和冷导入时超时。通过的 [验证分支 c4c23d6](https://github.com/gonglei007/GGFramework-Demo/compare/1953d9b..c4c23d6)仅调整 CI 等待上限及说明。两次提交的 `unity_project` Git 树均为 `b84b4ecf11c9496f2568cbf9d826d0ce9caaede8`。此次 Windows 冷导入耗时 1783 秒，超过主分支当时的 25 分钟上限。播放模式看门狗、断言和依赖锁保持不变。
+
+- 主工程 11 个阶段、移除 CsAsync 后 6 个阶段全部通过。主工程 EditMode 350 项、PlayMode 15 项。两种组合下 Editor 冒烟各 281 条，Player 各 280 条，每轮含 118 条热更断言，覆盖稳定版授权到期后续签和配置、Bundle、Lua 整体回滚。
+- Windows IL2CPP 纯资源 3 次、HybridCLR 11 次独立启动通过，包含不可逆加载失败计数、隔离和新进程恢复。
+- Android 仅验收 ARM64 IL2CPP APK 构建、签名和静态内容。主包核对 96 项样例及 ToLua 原生库。未执行真机测试。
+
+| 模式 | 本轮 APK SHA-256 |
+| --- | --- |
+| ToLua | `5811d88c8ea958822922bd77fc936480b8102e56137e98bb74f3ca4950030c2c` |
+| 纯资源 | `6598adcac822e98df0595e32ab78a1360d4f645af277ead5bd21c239dffe0a7c` |
+| HybridCLR | `18a9bfdfd2162dfddda7feb848e3319638916dc86428b2e55fd33f9034f0fb13` |
+
+#### preview.12 历史验收
 
 2026-12-30，Unity 6000.7.0f1。[四个 preview.12 标签](../roadmap/package-status.md#ggresource)均指向 GGResource `26d6029`。当时的依赖表来自 Demo `cd13166` 的锁文件，[实际回归的 f6bb8c9](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52763531967) 使用相同锁文件。主工程安装 GGHotUpdate、Editor 和 ToLua。HybridCLR 只在独立工程安装，因此不出现在主工程锁表中。
 
