@@ -75,22 +75,51 @@ GGFramework 是面向 Unity 游戏客户端的一组**可插拔框架模块**：
 
 ### 客户端启动接线指南
 
-Demo 的 **Play Showcase** 和 Windows Player 默认入口都打开 `ClientStartup.unity`。启动场景根据 `StartupSettings.json` 检查本地资源、更新并加载数据，再根据所选模式构建阶段。[Demo 启动配置与操作](https://github.com/gonglei007/GGFramework-Demo/blob/ca561116681d09bef9e30c1779c9a6175a71148d/documents/client-startup-showcase.md)
+先按[模块依赖与职责](dependency-graph.md#ggclient-模块依赖与职责)选包，再沿[客户端全生命周期](architecture-diagram.md#ggclient-客户端全生命周期)核对启动、交接和退出。已有启动流程的项目可以直接看[运行期资源作用域](#运行期资源作用域)。
+
+Demo 的 **Play Showcase** 和 Windows Player 默认打开 `ClientStartup.unity`。宿主读取 `StartupSettings.json`，按所选模式注册阶段。两条路径都会检查本地资源、执行更新并加载数据，最后预加载大厅资源并初始化大厅。[Demo 启动配置与操作](https://github.com/gonglei007/GGFramework-Demo/blob/ca561116681d09bef9e30c1779c9a6175a71148d/documents/client-startup-showcase.md)
 
 | 路径 | 宿主接线 | 大厅收到的资源 |
 | --- | --- | --- |
-| 离线 | 单机宿主安装 Core 和 ClientStartup，注册读档、资源加载和初始化阶段。Demo 离线分支保留回环更新示例，跳过游戏服认证。 | 启动数据 |
-| 联机 | 在加载数据之后、初始化大厅之前注册 `GameServerStartup.CreateStage`。宿主提供渠道票据、会话工厂和认证传输。Demo 使用 GGNetwork 认证适配。 | 启动数据和已登录的 `GameServerSession` |
+| 离线 | 单机启动只需 Core 和 ClientStartup。Demo 保留回环更新示例，跳过游戏服认证。 | 启动数据和预加载资源 |
+| 联机 | 在数据加载后、预加载大厅资源前注册 `GameServerStartup.CreateStage`。宿主提供渠道票据、会话工厂和认证传输。Demo 使用 GGNetwork 认证适配。 | 相同的启动资源，另加已登录的 `GameServerSession` |
 
-阶段用 `TryOwn` 登记资源。当前尝试成功后，宿主用 `TryTakeHandoff` 领取一次性交接，加载大厅并转交数据与释放责任。场景加载失败由宿主释放交接，大厅接管后在卸载时释放。联机大厅复用会话读取受保护资料。取消或失败会释放本次尝试的资源，旧代次的异步结果无法推进重试。[启动依赖与分支图](dependency-graph.md#clientstartup-的依赖与启动流程)
+#### 启动时序与大厅交接
 
-大厅在 ClientRuntime 中依次注册资源、界面与网络模块。交接对象通过 `GameClient.SessionContext.Own` 登记。模块作用域、根与会话由 GameClient 统一释放，调用者可独立释放自己创建的子作用域。换账号先尝试登出，再释放旧会话与场景。重启和退出还会逆序清理客户端模块。ClientFlow 在新场景准备成功前保留旧场景。ClientRecovery 合并同类恢复请求，资料读取遇到 503 可有限重试，认证失效时由 GGUser 和宿主处理重新登录。[运行期接入](https://github.com/gonglei007/GGFramework-GGClient/blob/runtime-v0.1.2/Validation/README.md) · [Demo 操作步骤](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md#运行切场与恢复)
+<p align="center">
+  <a href="../images/ggclient/startup-sequence.png"><img src="../images/ggclient/startup-sequence.png" width="560" alt="宿主、StartupFlow 与业务阶段的调用顺序，成功交接与失败、取消后的重试路径"></a>
+</p>
+
+[高清 PNG](../images/ggclient/startup-sequence.png) · [SVG 源图](../images/ggclient/startup-sequence.svg) · [启动依赖与分支图](dependency-graph.md#clientstartup-的依赖与启动流程)
+
+1. **登记资源**　在 Unity 主线程调用 `RunAsync()`。每个阶段用 `context.TryOwn(resource)` 登记临时资源，需要交给大厅的项目传入 `transferOnSuccess: true`。
+2. **处理失败和取消**　阶段失败或调用 `Cancel()` 时清理本次资源。异步操作使用 `context.CancellationToken`，写回前检查 `context.IsCurrent`。重试时重新调用 `RunAsync()`，从第一个阶段开始。
+3. **领取交接**　检查 `result.State` 和请求归属，再调用 `flow.TryTakeHandoff(result, out var handoff)`。只有当前尝试成功且有保留资源时才能领取一次。没有保留项时返回 `false`，启动仍可成功。
+4. **移交释放责任**　加载大厅失败时由宿主释放已领取的交接。成功后，大厅把交接登记到 `client.SessionContext.Own(handoff)`，联机时用已有会话读取受保护资料。[资源交接 API](https://github.com/gonglei007/GGFramework-GGClient/blob/4b84d6ddfefe2c239acc52d306bac79eed278de3/ClientStartup/README.md#启动资源与大厅交接)
+
+#### 运行期资源作用域
+
+大厅在 ClientRuntime 中依次注册资源、界面与网络模块。根、模块与会话由 `GameClient` 管理。业务通过 `IClientContext` 借用上下文，可独立释放自己用 `CreateChild` 创建的子作用域。
+
+<p align="center">
+  <a href="../images/ggclient/runtime-scopes.png"><img src="../images/ggclient/runtime-scopes.png" width="560" alt="根下的模块与账号会话，以及会话下相互独立的场景、页面和单局作用域"></a>
+</p>
+
+[高清 PNG](../images/ggclient/runtime-scopes.png) · [SVG 源图](../images/ggclient/runtime-scopes.svg) · [运行期接入](https://github.com/gonglei007/GGFramework-GGClient#运行期资源作用域)
+
+- **切页、切场与结算**　页面、场景和单局可以分别结束。切页释放旧页句柄。ClientFlow 在候选场景准备成功前保留旧场景。[星轨挑战](dependency-graph.md#i6-01-星轨挑战)在结算或退出时释放本局资源。
+- **恢复与换号**　ClientRecovery 在当前会话内合并恢复请求。资料读取遇到 503 可有限重试，认证失效时由 GGUser 和宿主处理重新登录。换号先尝试登出，再调用 `ReplaceSession()` 结束旧会话，保留全局模块。
+- **退出**　调用 `Stop()` 结束会话并逆序清理客户端模块。单项释放异常不会阻止后续清理。[Demo 操作步骤](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md#运行切场与恢复)
+
+#### 在 Demo 中验证
 
 在[四类资源作用域](https://github.com/gonglei007/GGFramework-Demo/blob/f5d3a9b5ee4392d4401a6b55e33e6184e1395d17/documents/client-startup-showcase.md#四类资源作用域)中，宿主通过 `IClientContext.Own` 登记 Groups 句柄。资源模块与客户端一起退出，换账号时 `GameClient.SessionContext` 切换到新会话。GGUI 可见页使用会话子作用域，场景通过 `FlowStage.Context` 借用候选作用域。准备成功后候选成为当前场景，失败或取消时原场景保持可用。当前页、当前会话和全局模块共用一枚徽标。进入训练场后徽标持有数为 4，准备下一场景时为 5，失败后恢复到 4，退出账号并留在大厅后为 3。[操作和测试记录](https://github.com/gonglei007/GGFramework-Demo/blob/f5d3a9b5ee4392d4401a6b55e33e6184e1395d17/documents/showcase-verification.md#i1-05-四类资源作用域)
 
 [联机大厅](https://github.com/gonglei007/GGFramework-Demo/blob/47296372546d7825a0252a8b9f8ba48a555a7d85/documents/client-startup-showcase.md#联机恢复)把前台恢复和 WebSocket 断线交给同一个 ClientRecovery。会话通过验证后，健康连接保留已有订阅，新连接重新订阅。客户端用最后确认的序号补拉遗漏变更。刷新被拒后停止恢复，等待用户登录。普通资料读取使用独立的重试任务，避免与整条联机恢复混用结果。离线启动跳过上述步骤。
 
 单独调试时，Editor 从 **GGFramework → Demo → Modules** 打开 **Play Feature Lobby** 或 **Play UGUI Sample**。Windows Player 对应 `--showcase-lobby` 和 `--ugui`。功能大厅保留各模块体验页，UGUI 的 **Back to startup** 返回默认启动场景。
+
+#### 历史回归记录
 
 Demo [`b3b91c9`](https://github.com/gonglei007/GGFramework-Demo/commit/b3b91c9ea3863b1fd7286ac7bb6f7012560945e4) 将 Runtime、Flow 和 Recovery 切换到各自的 `0.1.0-preview.1` 标签后，远端 Unity Regression **11/11 阶段通过**，Editor 和 Windows x64 Mono Player 的启动与运行期断言各 **33/33**。两端均验证了离线启动、联机大厅接管会话、旧回调隔离、切场回退、503 重试和换账号清理。[GitHub Actions](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49210889709) · [实际 Unity 作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49210889709/job/151409379436) · [Demo 验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/7313db09d2b115728aa680d85155b3d200ab0004/documents/showcase-verification.md#ggclient-运行期标签切换远端-unity-regression)
 
@@ -174,7 +203,7 @@ Core 是 UPM 包，**仓库根即包根**（无需 `?path=`），包名 `com.gon
 | GGRendering | Effects 回归宿主 6000.7.0f1；包声明 6000.3+ | main |
 | GGAudio | 独立 UPM 包声明 2021.3+，空宿主 Play Mode 使用 6000.7.0f1 | main |
 | GGData | Config、Persistence、SecureStorage 声明 2021.3+，Validation 三包回归使用 6000.7.0f1 | main |
-| GGClient | 四个独立包均声明 6000.7，空宿主验证使用 6000.7.0f1 | main |
+| GGClient | ClientRuntime 最低 6000.3.13f1，ClientStartup、ClientFlow 和 ClientRecovery 最低 6000.7，组合验证使用 6000.7.0f1 | main |
 | Demo | 6000.7.0f1 | main |
 
 ### 7.3 生成物治理

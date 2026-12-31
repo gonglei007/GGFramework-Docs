@@ -1,6 +1,6 @@
 # GGFramework 架构图
 
-[模块交接与依赖图](../architecture/runtime-paths.md#模块之间如何交接资源) · [本轮升级与验收](../roadmap/module-boundaries-verification.md)
+[客户端全生命周期](#ggclient-客户端全生命周期) · [模块交接与依赖图](../architecture/runtime-paths.md#模块之间如何交接资源) · [本轮升级与验收](../roadmap/module-boundaries-verification.md)
 
 > 本文用可视化图呈现 GGFramework 的**分层架构**、**Phase 2 接线进度（已完成）**与 **Core 单一源引用约束**。
 > 现状 / 目标的**逐仓库依赖图**与版本矩阵见 [模块依赖图与版本矩阵](dependency-graph.md)；文字方案见 [整体技术方案](technical-solution.md)。
@@ -104,7 +104,24 @@ graph TD
 
 </details>
 
-> Demo 的默认首场景用 ClientStartup 编排离线和联机启动。联机按需注册 GGUser 认证阶段，成功后由同一大厅接管会话。独立功能大厅和 UGUI 仍可单独打开。[启动分支与入口图](dependency-graph.md#单机与联机接入) · [启动接线指南](technical-solution.md#客户端启动接线指南)
+### GGClient 客户端全生命周期
+
+这条路径展示 Demo 如何组合 GGClient 的四个包。先看大厅从哪里拿到资源，再看离开关卡、切换账号和退出游戏时各自释放什么。
+
+<p align="center">
+  <a href="../images/ggclient/client-lifecycle.png"><img src="../images/ggclient/client-lifecycle.png" width="560" alt="GGClient 全生命周期，离线与联机汇合到大厅，运行期支持闯关、恢复和账号切换"></a>
+</p>
+
+[高清 PNG](../images/ggclient/client-lifecycle.png) · [SVG 源图](../images/ggclient/client-lifecycle.svg) · [模块依赖与职责](dependency-graph.md#ggclient-模块依赖与职责)
+
+| 沿图追踪 | 谁决定下一步 | 可以在 Demo 中观察什么 |
+| --- | --- | --- |
+| 启动 → 大厅 | ClientStartup 按宿主注册的顺序运行阶段。宿主领取成功尝试的资源。 | [离线与联机](dependency-graph.md#单机与联机接入)进入同一大厅，联机时额外交接 GGUser 会话。 |
+| 大厅 → 游戏 | ClientRuntime 管理会话。使用 ClientFlow 切场时，宿主在候选场景准备成功后再切换。 | [场景切换与回滚](dependency-graph.md#场景切换与回滚)中，准备失败仍可使用原场景。 |
+| 断线 → 续玩 | ClientRecovery 合并同一会话的恢复请求，宿主验证会话、恢复订阅并补拉遗漏数据。 | [星轨续玩](dependency-graph.md#i6-02-星轨续玩)中，恢复成功后沿用当前关卡和分数。 |
+| 换号或退出 | 换号结束旧会话，退出还会停止全局模块。 | 对照[运行期资源作用域](technical-solution.md#运行期资源作用域)，检查旧账号的资源和订阅是否释放。 |
+
+[启动接线指南](technical-solution.md#客户端启动接线指南)也列出了独立功能大厅和 UGUI 的调试入口。
 
 > 现行版本与包级连线见[依赖图和版本矩阵](dependency-graph.md)。下方 §2 保留当时统一接入 Core `v0.1.1` 的五个消费方及验证结果。
 
@@ -537,12 +554,21 @@ graph LR
 
 每张图只维护一份源文件。交互式架构图以 GitHub Pages 页面为准。[preview.13 热更新交互图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html) 的桌面版截图从页面的「架构总览」视图导出，更新页面时同步截图。
 
-竖版图和各版本的热更新架构图、原理图以 `images/` 下的 SVG 为源文件，修改后同步导出同名 PNG。README 和本文共用以下两张竖图，均按 3 倍导出。
+竖版图和各版本的热更新架构图、原理图以 `images/` 下的 SVG 为源文件，修改后同步导出同名 PNG。README 和架构文档共用以下竖图，均按 3 倍导出。
 
 | 竖版图 | SVG 画布 | PNG 尺寸 |
 |---|---|---|
 | [总体架构](../images/ggframework-architecture-mobile.svg) | 720 × 1500 | 2160 × 4500 |
 | [统一热更新](../images/hot-update-mobile.svg) | 720 × 1240 | 2160 × 3720 |
+
+GGClient 的四组图来自 [GGClient `4b84d6d`](https://github.com/gonglei007/GGFramework-GGClient/tree/4b84d6ddfefe2c239acc52d306bac79eed278de3/images)。更新时在 GGClient 维护源图和预览，再从同一提交同步到 `images/ggclient/`。下表列出每张图的接入位置和文件。
+
+| 配图 | PNG 预览 | SVG 源图 |
+| --- | --- | --- |
+| [客户端全生命周期](#ggclient-客户端全生命周期) | [2160 × 4032](../images/ggclient/client-lifecycle.png) | [720 × 1344](../images/ggclient/client-lifecycle.svg) |
+| [模块依赖与职责](dependency-graph.md#ggclient-模块依赖与职责) | [2160 × 3180](../images/ggclient/client-packages.png) | [720 × 1060](../images/ggclient/client-packages.svg) |
+| [启动时序](technical-solution.md#启动时序与大厅交接) | [2160 × 3876](../images/ggclient/startup-sequence.png) | [720 × 1292](../images/ggclient/startup-sequence.svg) |
+| [运行期资源作用域](technical-solution.md#运行期资源作用域) | [2160 × 3792](../images/ggclient/runtime-scopes.png) | [720 × 1264](../images/ggclient/runtime-scopes.svg) |
 
 preview.5 的统一热更新架构图和原理图分别使用 1120 × 1656、1120 × 1620 画布，均按 2 倍导出。更新时同步核对发布标签与 Demo 固定提交，保留历史版本的图片和源码链接。
 

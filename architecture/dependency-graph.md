@@ -102,6 +102,22 @@ flowchart LR
 
 Demo 适配器调用 `Resources.LoadAsync<GameObject>` 作为 Groups 的读取后端，并通过 `AcquireAsset` 持有 Prefab。Effects 接收适配器交付的 `EffectPrefabLease`，复用 Core 的 `Pool<GameObject>` 来管理播放、停止、归池和场景卸载清理。Effects 的框架包依赖为 Core，GGResource Groups 由 Demo 单独声明。 [Effects v0.1.0-preview.2 安装与 API](https://github.com/gonglei007/GGFramework-GGRendering/blob/v0.1.0-preview.2/Effects/README.md) · [Demo 命中特效](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/effects-showcase.md)
 
+### GGClient 模块依赖与职责
+
+先按产品需要选包。图中箭头从使用方指向直接依赖。下方的 [Demo 启动流程](#clientstartup-的依赖与启动流程)还包含宿主注册的资源、网络和调度适配器。
+
+<p align="center">
+  <a href="../images/ggclient/client-packages.png"><img src="../images/ggclient/client-packages.png" width="560" alt="ClientStartup 与 ClientRuntime 分别依赖 Core，ClientFlow 和 ClientRecovery 依赖 ClientRuntime，认证和内存监控按需接入"></a>
+</p>
+
+[高清 PNG](../images/ggclient/client-packages.png) · [SVG 源图](../images/ggclient/client-packages.svg) · [客户端全生命周期](architecture-diagram.md#ggclient-客户端全生命周期)
+
+- **只做启动**　安装 Core 和 ClientStartup 即可。需要游戏服认证时，按[单机与联机接入](#单机与联机接入)挂载 GGUser Startup。
+- **已有启动流程**　可直接安装 Core 和 ClientRuntime 管理模块与会话。需要切场回滚时加 ClientFlow，需要合并恢复请求和有限重试时加 ClientRecovery。两者可分别安装。
+- **需要监控**　另接入 GGClient Memory 和 Core Memory，按[内存监控指南](memory.md)注册业务模块。
+
+[安装配置](https://github.com/gonglei007/GGFramework-GGClient#快速开始) · [Demo 锁定版本](#demo-独立包与兼容代码) · [启动时序与大厅交接](technical-solution.md#启动时序与大厅交接)
+
 ### ClientStartup 的依赖与启动流程
 
 ```mermaid

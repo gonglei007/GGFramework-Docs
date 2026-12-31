@@ -100,7 +100,7 @@ git clone https://github.com/gonglei007/GGFramework-Demo.git
 
 **编排客户端流程**
 
-- [GGClient](https://github.com/gonglei007/GGFramework-GGClient#选择客户端包)　启动、资源交接、会话管理、切场与恢复。
+- [GGClient](https://github.com/gonglei007/GGFramework-GGClient#核心能力与模块职责)　启动、资源交接、会话管理、切场与恢复。
 
 <details>
 <summary>完整工程、子包和专项接入</summary>
@@ -111,7 +111,7 @@ git clone https://github.com/gonglei007/GGFramework-Demo.git
 - GGRendering　[Effects 预览版](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.2) · [上一个预览版](https://github.com/gonglei007/GGFramework-GGRendering/releases/tag/v0.1.0-preview.1) · [Demo 命中特效](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/effects-showcase.md)
 - GGAudio　[独立预览版](https://github.com/gonglei007/GGFramework-GGAudio/releases/tag/v0.1.0-preview.2) · [从 Core 迁移](https://github.com/gonglei007/GGFramework-GGAudio#安装与迁移) · [声音体验](https://github.com/gonglei007/GGFramework-Demo/blob/d7df814badcafa1297f0e7b5679bde265845ff37/documents/optional-core-showcase.md#audio)
 - GGData　[Config 预览版](https://github.com/gonglei007/GGFramework-GGData/releases/tag/config-v0.1.0-preview.1) · [商店体验](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/config-shop.md) · [Persistence 预览版](https://github.com/gonglei007/GGFramework-GGData/releases/tag/persistence-v0.1.0-preview.2) · [安装与回退](https://github.com/gonglei007/GGFramework-GGData#安装与迁移) · [存档体验](https://github.com/gonglei007/GGFramework-Demo/blob/aaf2e45b09cf3832322e4a8f4f13c50d6a9b0fd3/documents/optional-core-showcase.md#persistence)
-- GGClient　[启动依赖图](architecture/dependency-graph.md#clientstartup-的依赖与启动流程) · [启动预览版](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.2) · [运行期接入](https://github.com/gonglei007/GGFramework-GGClient/blob/runtime-v0.1.0-preview.1/Validation/README.md) · [Demo 启动体验](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md)
+- GGClient　[生命周期图](#ggclient-客户端全生命周期) · [按需选包](architecture/dependency-graph.md#ggclient-模块依赖与职责) · [启动预览版](https://github.com/gonglei007/GGFramework-GGClient/releases/tag/v0.1.0-preview.2) · [运行期接入](architecture/technical-solution.md#运行期资源作用域) · [Demo 启动体验](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md)
 
 </details>
 
@@ -139,7 +139,7 @@ GameDevMind 的[六篇实践导读](https://github.com/gonglei007/GameDevMind/bl
 
 ## 模块关系
 
-[整体架构图](#了解架构) · [模块如何协作](#模块如何协作) · [Demo 接入示例](#demo-接入示例) · [版本矩阵](#版本矩阵) · [兼容性与历史演进](#现状速览)
+[整体架构图](#了解架构) · [客户端生命周期](#ggclient-客户端全生命周期) · [模块如何协作](#模块如何协作) · [Demo 接入示例](#demo-接入示例) · [版本矩阵](#版本矩阵) · [兼容性与历史演进](#现状速览)
 
 ### 了解架构
 
@@ -311,6 +311,18 @@ Demo 使用 ClientRuntime `0.1.3` 和 Flow、Recovery `0.1.0-preview.3`。GameCl
 先看[候选目录清理](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#cleanup)怎样保护仍在使用的目录，再试[临时回退](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#fallback)。当业务已运行 v1、磁盘仍选 v2 时，对比[直接重启](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#restart)和[确认回滚后重启](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#persist)的结果。
 
 从[统一下载](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#download)开始，逐步查看[跨组激活](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#upgrade)和[整体回滚](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html#rollback)时金币、Bundle 和 Lua 返回值的变化。也可以模拟摘要错误、Lua 语法错误和主记录写入失败。
+
+### GGClient 客户端全生命周期
+
+从 Demo 的 **云海航线** 选择离线或联机探索，启程后进入 **晴空港 → 星轨挑战**。两条路径共用大厅。联机时，大厅接管启动阶段已登录的会话，断线恢复后可以继续本局。
+
+<p align="center">
+  <a href="images/ggclient/client-lifecycle.png"><img src="images/ggclient/client-lifecycle.png" width="440" alt="GGClient 客户端全生命周期，从启动、进入大厅和闯关到断线恢复、换号与退出"></a>
+</p>
+
+[高清 PNG](images/ggclient/client-lifecycle.png) · [SVG 源图](images/ggclient/client-lifecycle.svg) · [架构解读](architecture/architecture-diagram.md#ggclient-客户端全生命周期)
+
+[模块依赖与职责](architecture/dependency-graph.md#ggclient-模块依赖与职责) · [启动时序](architecture/technical-solution.md#启动时序与大厅交接) · [运行期资源作用域](architecture/technical-solution.md#运行期资源作用域)
 
 ### 模块如何协作
 
@@ -512,6 +524,7 @@ Demo 默认从 ClientStartup 选择离线或联机。联机大厅接管 GGUser �
 
 - [热更新岗位手册](guides/hot-update/README.md)按九个岗位讲解内容制作、版本集构建、验收、发布和故障处理，附截图与[交接模板](guides/hot-update/10-forms.md)。 [PDF 合订本](guides/hot-update/handbook-preview.10.pdf) · [离线包与岗位分册](guides/hot-update/handbook-preview.10.zip)
 - [Demo 开发者体验指南](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/showcase-guide.md)涵盖资源分组与预算、HTTP、WebSocket、HttpDNS、UI 导航、代次令牌、SDK、游戏服认证、Lua、音频和存档。
+- [GGClient 接入指南](architecture/technical-solution.md#客户端启动接线指南)说明离线与联机如何共用启动场景、何时交接资源，以及换号时释放哪些资源。
 - [客户端启动体验](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md)展示启动资源交接、初始化失败清理、更新回退和旧回调隔离。
 - 各模块的 API、安装步骤与独立示例见[模块仓库索引](#模块仓库索引)。
 
