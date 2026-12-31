@@ -38,6 +38,7 @@
 | 2026-12-31 | I4-01 下载计划与空间预算 | [GGResource 4330403](https://github.com/gonglei007/GGFramework-GGResource/blob/433040337f372fe7bf672358ac9ce472fbc7a6da/documents/hot-update.md#i4-01-下载前审核) · [Demo a913cf0](https://github.com/gonglei007/GGFramework-Demo/commit/a913cf027e555b963a0c38f3e320af4166bd4ac3) | [独立克隆桌面验收](https://github.com/gonglei007/GGFramework-Demo/blob/3c0ee29544e5a6bbe542e526439bd9a177f12d39/documents/showcase-verification.md#i4-01-下载计划与空间预算)通过 11/11 阶段，Editor 和 Windows Player 各通过 8 条计划断言，启动与运行期各 149/149。 | Android 低存储与强杀待验。需要回退时，恢复 Demo 接入前的代码与整套 preview.12 标签，避免单独降级运行时。 |
 | 2026-12-31 | I4-03 资源与商店同版 | [Demo 独立克隆](https://github.com/gonglei007/GGFramework-Demo/blob/e4a82f72246e7787a24a2bf5e6051b647531b2f3/documents/showcase-verification.md#i4-03-资源与商店同版)，Editor 与 Windows Player 各 8/8 项。Windows 在 v2 候选准备完成、选择指针提交前强退，重启先读 v1。v2 商店文件缺失后整组回退 v1。Android 真机待验。 |
 | 2026-12-31 | I5-01 运行诊断 | [Demo 独立克隆](https://github.com/gonglei007/GGFramework-Demo/blob/cfa1e5d69b392711d9bb7f333d195b098cdacbde/documents/showcase-verification.md#i5-01-运行诊断)。Editor 与 Windows Player 各验证 8 条冒烟和 6 条启动与运行期诊断断言。冻结快照时最后一次释放仍销毁对象，换号和退出清空旧数据。 |
+| 2026-12-31 | I5-02 故障注入 | [Demo 双端验收](https://github.com/gonglei007/GGFramework-Demo/blob/084153fa8062b70e949b1b235c518cc968090d18/documents/showcase-verification.md#i5-02-故障注入)。Editor 和 Windows 开发版各通过 12 条故障演练断言，同时[对照两份程序集](https://github.com/gonglei007/GGFramework-Demo/blob/084153fa8062b70e949b1b235c518cc968090d18/documents/runtime-diagnostics.md#正式构建隔离)检查正式版隔离。 |
 
 ## I1 资源生命周期
 
@@ -137,9 +138,11 @@
 **目标**　开发者能在一次运行中定位资源未释放、重试和 UI 状态问题。GGDebug 为候选模块，各包按需提供诊断快照。
 
 - [x] **I5-01**　先展示客户端阶段、资源分组与持有者、请求重试和页面栈。再按需扩展日志、性能、音频、特效、配置与存档视图。诊断读取不得延长资源寿命。
-- [ ] **I5-02**　开发构建可注入超时、断线、Token 过期和加载失败。复现 I1、I3 的异常并核对计数恢复。验证关闭面板后订阅释放，日志不含凭据，正式构建不提供故障注入入口。
+- [x] **I5-02**　开发构建可注入超时、断线、Token 过期和加载失败。复现 I1、I3 的异常并核对计数恢复。验证关闭面板后订阅释放，日志不含凭据，正式构建不提供故障注入入口。
 
-**I5-01 桌面通过**　在启动页或大厅按 F3 打开 [Demo 运行诊断](https://github.com/gonglei007/GGFramework-Demo/blob/cfa1e5d69b392711d9bb7f333d195b098cdacbde/documents/runtime-diagnostics.md)。面板按需读取 GGClient、GGResource、GGNetwork 和 GGUI 的状态，冻结时仅保留一份标量快照。[双端验收](https://github.com/gonglei007/GGFramework-Demo/blob/cfa1e5d69b392711d9bb7f333d195b098cdacbde/documents/showcase-verification.md#i5-01-运行诊断)核对切页、候选取消、账号替换、最后一次释放及 503 重试。I5-02 继续处理开发构建故障注入和正式构建隔离。
+**I5-01 桌面通过**　在启动页或大厅按 F3 打开 [Demo 运行诊断](https://github.com/gonglei007/GGFramework-Demo/blob/cfa1e5d69b392711d9bb7f333d195b098cdacbde/documents/runtime-diagnostics.md)。面板按需读取 GGClient、GGResource、GGNetwork 和 GGUI 的状态，冻结时仅保留一份标量快照。[双端验收](https://github.com/gonglei007/GGFramework-Demo/blob/cfa1e5d69b392711d9bb7f333d195b098cdacbde/documents/showcase-verification.md#i5-01-运行诊断)核对切页、候选取消、账号替换、最后一次释放及 503 重试。
+
+**I5-02 桌面通过**　在晴空港按 F3 进入[开发版故障演练](https://github.com/gonglei007/GGFramework-Demo/blob/084153fa8062b70e949b1b235c518cc968090d18/documents/runtime-diagnostics.md#开发版故障演练)。离线核对任务超时与缺失资源，联机核对断线补拉、过期刷新和 503 重试。关闭时释放演练作用域，保留大厅唯一的业务订阅。[验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/084153fa8062b70e949b1b235c518cc968090d18/documents/showcase-verification.md#i5-02-故障注入)包括凭据检查与正式版隔离。
 
 ## I6 完整游戏样例
 
