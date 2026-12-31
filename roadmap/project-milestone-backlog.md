@@ -2,7 +2,9 @@
 
 ## 当前功能迭代
 
-**I6-01 [星轨挑战](https://github.com/gonglei007/GGFramework-Demo/blob/b8c668f858f0410cffe8fc3876735fb3c79a210d/documents/star-flight.md)桌面通过**。默认启动进入晴空港，三关可玩，超时可重试，通关结算保存最高分。[双端验收](https://github.com/gonglei007/GGFramework-Demo/blob/b8c668f858f0410cffe8fc3876735fb3c79a210d/documents/showcase-verification.md#i6-01-星轨挑战)包含同进程重新读取进度。跨进程读档和联机续玩留给 I6-02。
+**[I6-02 双端验收](https://github.com/gonglei007/GGFramework-Demo/blob/a3ed6f8d14b58adec6860ce454d7d92d89d5fc18/documents/showcase-verification.md#i6-02-星轨续玩)通过**。星轨挑战离线跨进程读档、联机断线续玩、换号及 8 轮资源和订阅回收已验证。裁剪诊断模块后 Editor 和 Windows 开发版均能完成对局。
+
+**I6-01 [星轨挑战](https://github.com/gonglei007/GGFramework-Demo/blob/b8c668f858f0410cffe8fc3876735fb3c79a210d/documents/star-flight.md)桌面通过**。默认启动进入晴空港，三关可玩，超时可重试，通关结算保存最高分。[双端验收](https://github.com/gonglei007/GGFramework-Demo/blob/b8c668f858f0410cffe8fc3876735fb3c79a210d/documents/showcase-verification.md#i6-01-星轨挑战)包含同进程重新读取进度。
 
 **[I5-02 故障演练](https://github.com/gonglei007/GGFramework-Demo/blob/084153fa8062b70e949b1b235c518cc968090d18/documents/runtime-diagnostics.md#开发版故障演练)桌面通过**。离线注入超时或缺失，联机模拟断线、Token 过期和资料 503。[验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/084153fa8062b70e949b1b235c518cc968090d18/documents/showcase-verification.md#i5-02-故障注入)覆盖重试、释放、关闭后旧结果隔离和 Windows 正式版入口检查。
 
@@ -24,7 +26,7 @@
 
 [ab1a179 远端回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51258942925)通过 11/11 阶段。Editor 与 Windows Player 启动与运行期各 82/82，含[重连等待各 10/10、补拉交接各 8/8](https://github.com/gonglei007/GGFramework-Demo/blob/2e3f848863102d3d4c0c1054935abf6bbf57cb8a/documents/showcase-verification.md#ab1a179-远端验收)。Android 开发包检查通过，真机状态为 `NotRun`。
 
-下一步在已授权的 Android 真机上分别验证[切后台和切网](https://github.com/gonglei007/GGFramework-Demo/blob/53d2de22c78bb150b42582d5202a8e440506d917/documents/android-regression.md#i3-03-真机切后台与切网)。当前 ADB 未发现设备。切网还需要非回环测试端点和实际断线证据。等待设备期间可推进 [I6-02 跨进程读档、联机续玩和多轮清理](feature-iterations.md#i6-完整游戏样例)。
+下一步在已授权的 Android 真机上分别验证[切后台和切网](https://github.com/gonglei007/GGFramework-Demo/blob/53d2de22c78bb150b42582d5202a8e440506d917/documents/android-regression.md#i3-03-真机切后台与切网)。当前 ADB 未发现设备。切网还需要非回环测试端点和实际断线证据。[I6-02](feature-iterations.md#i6-完整游戏样例) 的回环测试不计入真机验收。
 
 | 顺序 | 优先级 | 交付目标 | 主责 | 状态 |
 | --- | --- | --- | --- | --- |
@@ -33,7 +35,7 @@
 | [I3](feature-iterations.md#i3-联机恢复) | P0 | 前后台、认证与长连接协同恢复 | GGClient、GGUser、GGNetwork、Demo | I3-01、I3-02 已完成，I3-03 桌面通过，真机两项待验 |
 | [I4](feature-iterations.md#i4-跨启动更新) | P0 | 资源差异更新、中断续传与跨启动回退 | GGResource、GGNetwork、Demo | [I4-01](https://github.com/gonglei007/GGFramework-Demo/blob/3c0ee29544e5a6bbe542e526439bd9a177f12d39/documents/showcase-verification.md#i4-01-下载计划与空间预算)、I4-02 和 [I4-03](https://github.com/gonglei007/GGFramework-Demo/blob/e4a82f72246e7787a24a2bf5e6051b647531b2f3/documents/showcase-verification.md#i4-03-资源与商店同版) 桌面通过，真机待验 |
 | [I5](feature-iterations.md#i5-运行时诊断) | P1 | 运行时诊断与故障模拟 | Demo、GGDebug 提案 | I5-01、I5-02 桌面通过 |
-| [I6](feature-iterations.md#i6-完整游戏样例) | P1 | 一款可从启动玩到结算的 2D 游戏样例 | Demo、GGClient、GGData、GGResource、GGUI、GGRendering、GGAudio | I6-01 桌面通过，I6-02 待验 |
+| [I6](feature-iterations.md#i6-完整游戏样例) | P1 | 一款可从启动玩到结算的 2D 游戏样例 | Demo、GGClient、GGData、GGResource、GGUI、GGRendering、GGAudio | I6-01、I6-02 桌面通过 |
 
 后续开发默认按表中顺序推进。每次完成一项，按[迭代规则](feature-iterations.md#迭代规则)更新下一项工作、状态和验收记录。新增需求先进入[候选清单](feature-iterations.md#候选清单)。[回到 Docs 首页](../README.md)
 

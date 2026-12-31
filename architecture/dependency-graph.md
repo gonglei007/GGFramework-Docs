@@ -275,7 +275,13 @@ Git 包的解析版本取自锁定提交中的 `package.json`。版本链接指�
 | 命中 | GGRendering Effects、GGAudio | 每次命中触发边缘闪光与短音。 |
 | 结算 | GGUI UGUI、GGData Persistence | Home 页显示结算窗口，目标持有归零。通关按关卡 ID 合并最高分，失败可重试。 |
 
-[2026-12-31 本地验收](https://github.com/gonglei007/GGFramework-Demo/blob/b8c668f858f0410cffe8fc3876735fb3c79a210d/documents/showcase-verification.md#i6-01-星轨挑战)覆盖三个关卡和同进程重读。跨进程读档与联机续玩见 [I6-02](../roadmap/feature-iterations.md#i6-完整游戏样例)。
+[2026-12-31 本地验收](https://github.com/gonglei007/GGFramework-Demo/blob/b8c668f858f0410cffe8fc3876735fb3c79a210d/documents/showcase-verification.md#i6-01-星轨挑战)覆盖三个关卡和同进程重读。
+
+### I6-02 星轨续玩
+
+[星轨挑战](https://github.com/gonglei007/GGFramework-Demo/blob/a3ed6f8d14b58adec6860ce454d7d92d89d5fc18/documents/star-flight.md#断线续玩与换号)沿用原有包版本。断线时 Demo 暂停计时和输入。GGClient Recovery 协调 GGUser 验证会话、GGNetwork 恢复订阅和补拉遗漏积分。局内计分和网络积分相互独立。换号时释放旧局与旧会话，新账号单独加载本地成绩。
+
+GGData Persistence 的离线档由独立进程写入，再由另一个进程读取。运行诊断是可选观察工具，定义 `GG_DEMO_NO_DIAGNOSTICS` 移除面板与故障注入后仍可闯关。[I6-02 双端验收](https://github.com/gonglei007/GGFramework-Demo/blob/a3ed6f8d14b58adec6860ce454d7d92d89d5fc18/documents/showcase-verification.md#i6-02-星轨续玩)覆盖默认与裁剪组合。
 
 ### I5-02 开发版故障演练
 
