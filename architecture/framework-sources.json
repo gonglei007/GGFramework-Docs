@@ -12,13 +12,14 @@
   },
   {
     "repo": "GGResource",
-    "sha": "433040337f372fe7bf672358ac9ce472fbc7a6da",
+    "sha": "ef1bf2fa6486f43bc60b7e5b224d6336a456438f",
     "host": "GGResource/Packages/manifest.json",
     "asm": "GGResource/Assets/Scripts/GGResource/GGFramework.GGResource.asmdef",
     "exports": [
       {
-        "sha": "433040337f372fe7bf672358ac9ce472fbc7a6da",
-        "path": "HotUpdate/package.json"
+        "sha": "ef1bf2fa6486f43bc60b7e5b224d6336a456438f",
+        "path": "HotUpdate/package.json",
+        "tag": "hotupdate-v0.1.0-preview.13"
       },
       {
         "tag": "lua-v0.1.0-preview.1",
@@ -26,9 +27,10 @@
         "path": "Lua/package.json"
       },
       {
-        "sha": "433040337f372fe7bf672358ac9ce472fbc7a6da",
+        "sha": "ef1bf2fa6486f43bc60b7e5b224d6336a456438f",
         "path": "HotUpdate.Editor/package.json",
-        "assemblyFolder": "Editor"
+        "assemblyFolder": "Editor",
+        "tag": "hotupdate-editor-v0.1.0-preview.13"
       },
       {
         "path": "GGResource/Packages/com.gonglei.ggframework.ggresource.groups/package.json",
@@ -47,11 +49,13 @@
       },
       {
         "path": "HotUpdate.ToLua/package.json",
-        "sha": "433040337f372fe7bf672358ac9ce472fbc7a6da"
+        "sha": "ef1bf2fa6486f43bc60b7e5b224d6336a456438f",
+        "tag": "hotupdate-tolua-v0.1.0-preview.13"
       },
       {
         "path": "HotUpdate.HybridCLR/package.json",
-        "sha": "433040337f372fe7bf672358ac9ce472fbc7a6da"
+        "sha": "ef1bf2fa6486f43bc60b7e5b224d6336a456438f",
+        "tag": "hotupdate-hybridclr-v0.1.0-preview.13"
       }
     ]
   },

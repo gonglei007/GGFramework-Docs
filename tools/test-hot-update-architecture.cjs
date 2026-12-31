@@ -38,7 +38,7 @@ async function check(page, width) {
       '当前 v' + version + ' 上一套 ' + (previous ? 'v' + previous : '—'));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
-  assert.equal(await text('.tag'), 'preview.12');
+  assert.equal(await text('.tag'), 'preview.13');
   await click('.recovery-nav a[href="#tolua"]');
   await click('.track button:last-child');
   await verify(2, 1);

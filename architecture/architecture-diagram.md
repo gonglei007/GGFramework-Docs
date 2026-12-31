@@ -112,11 +112,11 @@ graph TD
 
 ### 热更新与 Lua 补丁
 
-#### preview.12 可选代码运行时
+#### preview.13 可选代码运行时
 
-[主包契约和故障处置](../guides/hot-update/12-recovery.md)覆盖误投、续签、候选失败与整体恢复。
+[发布隔离和故障处置](../guides/hot-update/13-production.md)覆盖旧安装根迁移、稳定版授权续签、不可逆加载失败与整体恢复。
 
-[四个 UPM 版本标签与接入指南](https://github.com/gonglei007/GGFramework-GGResource/blob/26d6029806ea2dcaa7d2e594a51c9f4e64e882c0/documents/runtime-adapters.md) · [Demo 的三模式验证](https://github.com/gonglei007/GGFramework-Demo/tree/main/tools/runtime-matrix)
+[四个 UPM 版本标签与接入指南](https://github.com/gonglei007/GGFramework-GGResource/blob/ef1bf2fa6486f43bc60b7e5b224d6336a456438f/documents/runtime-adapters.md) · [Demo 的三模式验证](https://github.com/gonglei007/GGFramework-Demo/tree/main/tools/runtime-matrix)
 
 [ToLua 即时激活](hot-update-architecture.html#tolua) · [HybridCLR 跨进程回滚](hot-update-architecture.html#hybrid) · [纯资源更新](hot-update-architecture.html#assets)
 
@@ -294,7 +294,7 @@ flowchart TD
 
 <a id="preview5-热更新交互演示"></a>
 
-#### preview.12 热更新交互演示
+#### preview.13 热更新交互演示
 
 [发布入口丢失](hot-update-architecture.html#checkpoint) · [镜像故障与下载中断](hot-update-architecture.html#standby) · [撤回意图写入失败](hot-update-architecture.html#withdrawal) · [两条写入路径都不可用](hot-update-architecture.html#blocked)
 
@@ -535,7 +535,7 @@ graph LR
 
 ## 5. 图表格式与维护约定
 
-每张图只维护一份源文件。交互式架构图以 GitHub Pages 页面为准。[preview.12 热更新交互图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html) 的桌面版截图从页面的「架构总览」视图导出，更新页面时同步截图。
+每张图只维护一份源文件。交互式架构图以 GitHub Pages 页面为准。[preview.13 热更新交互图](https://gonglei007.github.io/GGFramework-Docs/architecture/hot-update-architecture.html) 的桌面版截图从页面的「架构总览」视图导出，更新页面时同步截图。
 
 竖版图和各版本的热更新架构图、原理图以 `images/` 下的 SVG 为源文件，修改后同步导出同名 PNG。README 和本文共用以下两张竖图，均按 3 倍导出。
 

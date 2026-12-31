@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>统一热更新架构 · GGHotUpdate preview.12 · GGFramework</title>
+<title>统一热更新架构 · GGHotUpdate preview.13 · GGFramework</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#142846;--muted:#536784;--line:#d6e0ed;--blue:#195bda;--soft:#edf4ff;--red:#b8303d}
@@ -220,7 +220,7 @@ footer a{color:#2557a5}
 <main class="wrap" id="gg-hu-map">
   <div class="heading">
     <div>
-      <div class="flex"><h1>统一热更新架构</h1><span class="tag">preview.12</span></div>
+      <div class="flex"><h1>统一热更新架构</h1><span class="tag">preview.13</span></div>
       <p>配置、资源和可选代码分组构建。主包契约决定能否接收，版本集决定哪些分组一起生效。</p>
     </div>
     <nav aria-label="选择演示场景">
@@ -230,7 +230,7 @@ footer a{color:#2557a5}
       <a href="#rollback"><svg><use href="#undo"/></svg>整体回滚</a>
     </nav>
   </div>
-  <div class="recovery-nav" role="navigation" aria-label="preview.12 启动恢复">
+  <div class="recovery-nav" role="navigation" aria-label="preview.13 启动恢复">
     <a href="#cleanup"><b>01</b><span><strong>候选目录清理</strong><small>中断后哪些文件可以删除？</small></span></a>
     <a href="#fallback"><b>02</b><span><strong>临时回退</strong><small>运行 v1，为什么磁盘仍选 v2？</small></span></a>
     <a href="#persist"><b>03</b><span><strong>回滚持久化</strong><small>线上确认后，离线重启会用哪套？</small></span></a>
@@ -334,7 +334,7 @@ footer a{color:#2557a5}
     </aside>
   </div>
   <footer>
-    <span>GGHotUpdate &amp; Editor 0.1.0-preview.12 预发布版 · Transport 0.1.0-preview.6</span>
+    <span>GGHotUpdate &amp; Editor 0.1.0-preview.13 预发布版 · Transport 0.1.0-preview.6</span>
     <span class="spacer"></span>
     <a href="https://github.com/gonglei007/GGFramework-GGResource/blob/main/documents/hot-update.md">安装与发布指南</a>
     <a href="https://github.com/gonglei007/GGFramework-GGResource/blob/main/HotUpdate/Runtime/ReleaseDownload.Plan.cs">下载计划</a>
@@ -584,7 +584,7 @@ const renew = {...stable, title:'稳定版续签', note:'暂停放量 · 稳定 
   rows:[['已安装','稳定版 v1'],['新授权','序号 2，暂停 v2'],['离线重开','使用续签后的授权']],
   steps:[
     recoveryStep('收到授权','r0','已有 v1，暂停放量','本次不安装 v2。新签名同时包含 v1，核对已装版本、分组和清单。',{...durable,previous:null},['运行中','0%','待核对'],'保留 v1'),
-    recoveryStep('续签','r1','只替换授权文件','描述完全一致且复验通过，原子替换 .grant。当前 VM 和选择记录不变。',{...durable,previous:null},['一致','已验签','已续签'],'不重装'),
+    recoveryStep('续签','r1','只替换授权文件','签名须包含完整稳定版描述。复验文件后，在候选激活前原子替换 .grant。续签不解除撤回或隔离。',{...durable,previous:null},['一致','已验签','已续签'],'不重装'),
     recoveryStep('离线重开','r2','新授权支持离线恢复','在允许离线启动的策略下使用新授权。过期或撤回仍拒绝运行。',{...durable,previous:null},['v1','有效','就绪'],'使用新授权')
   ]};
 const packaged = {...rescue,title:'隔离后救援',note:'全量 v2 连续两次未确认 · 没有可用历史安装',
@@ -615,7 +615,7 @@ const tolua = mounted('tolua','ToLua 即时激活',[['配置与资源','table / 
 const hybrid = mounted('hybrid','HybridCLR 跨进程激活',[['版本集','table / bundle / code'],['程序集','主包指定 DLL 与入口'],['待激活记录','NextLaunch']],[
   recoveryStep('下载','r0','先核对主包兼容 ID','签名通过后核对运行时、主包指纹和激活策略。误投不会更新序号。下载并校验三组。',initialSet,['v2 已校验','仍为 v1','未写入'],'保持 v1'),
   recoveryStep('排队','r2','已下载，等待重启','选择记录保存 queued 指针。重复检查复用候选，v1 继续运行。',initialSet,['候选 v2','仍为 v1','v2'],'下次启动 v2'),
-  recoveryStep('冷启动','r1','新进程加载 v2','同一候选可续签。复核内容后加载 AOT 元数据与 DLL。入口失败时清队列，重启恢复健康版本。',promotedSet,['v2','返回 14','已清除'],'确认 v2'),
+  recoveryStep('冷启动','r1','新进程加载 v2','复核后加载 AOT 元数据与 DLL。不可逆加载失败计入候选失败，退出后由新进程恢复健康版本。达到上限后隔离。',promotedSet,['v2','返回 14','已清除'],'确认 v2'),
   recoveryStep('申请回滚','r2','保留本次 v2','复验 v1 并登记回滚。强制在线模式还需服务端同意，否则报告回退被覆盖。',promotedSet,['v2','返回 14','v1'],'下次启动 v1'),
   recoveryStep('重开','r1','回滚到 v1','新进程从 v1 重建三组，再次确认健康。',{...durable,previous:2},['v1','返回 7','已清除'],'提交 v1')
 ],'assets');
