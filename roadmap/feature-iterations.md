@@ -38,6 +38,7 @@
 | 2026-12-31 | I4-01 下载计划与空间预算 | [GGResource 4330403](https://github.com/gonglei007/GGFramework-GGResource/blob/433040337f372fe7bf672358ac9ce472fbc7a6da/documents/hot-update.md#i4-01-下载前审核) · [Demo a913cf0](https://github.com/gonglei007/GGFramework-Demo/commit/a913cf027e555b963a0c38f3e320af4166bd4ac3) | [独立克隆桌面验收](https://github.com/gonglei007/GGFramework-Demo/blob/3c0ee29544e5a6bbe542e526439bd9a177f12d39/documents/showcase-verification.md#i4-01-下载计划与空间预算)通过 11/11 阶段，Editor 和 Windows Player 各通过 8 条计划断言，启动与运行期各 149/149。 | Android 低存储与强杀待验。需要回退时，恢复 Demo 接入前的代码与整套 preview.12 标签，避免单独降级运行时。 |
 | 2026-12-31 | I4-03 资源与商店同版 | [Demo 独立克隆](https://github.com/gonglei007/GGFramework-Demo/blob/e4a82f72246e7787a24a2bf5e6051b647531b2f3/documents/showcase-verification.md#i4-03-资源与商店同版)，Editor 与 Windows Player 各 8/8 项。Windows 在 v2 候选准备完成、选择指针提交前强退，重启先读 v1。v2 商店文件缺失后整组回退 v1。Android 真机待验。 |
 | 2026-12-31 | I5-01 运行诊断 | [Demo 独立克隆](https://github.com/gonglei007/GGFramework-Demo/blob/cfa1e5d69b392711d9bb7f333d195b098cdacbde/documents/showcase-verification.md#i5-01-运行诊断)。Editor 与 Windows Player 各验证 8 条冒烟和 6 条启动与运行期诊断断言。冻结快照时最后一次释放仍销毁对象，换号和退出清空旧数据。 |
+| 2026-12-31 | I6-01 最小可玩流程 | [星轨挑战](https://github.com/gonglei007/GGFramework-Demo/blob/b8c668f858f0410cffe8fc3876735fb3c79a210d/documents/star-flight.md)独立克隆 11/11 阶段通过。Editor 和 Windows 开发版启动各 183/183，含 16 项闯关断言。[验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/b8c668f858f0410cffe8fc3876735fb3c79a210d/documents/showcase-verification.md#i6-01-星轨挑战)。 |
 | 2026-12-31 | I5-02 故障注入 | [Demo 双端验收](https://github.com/gonglei007/GGFramework-Demo/blob/084153fa8062b70e949b1b235c518cc968090d18/documents/showcase-verification.md#i5-02-故障注入)。Editor 和 Windows 开发版各通过 12 条故障演练断言，同时[对照两份程序集](https://github.com/gonglei007/GGFramework-Demo/blob/084153fa8062b70e949b1b235c518cc968090d18/documents/runtime-diagnostics.md#正式构建隔离)检查正式版隔离。 |
 
 ## I1 资源生命周期
@@ -148,10 +149,12 @@
 
 **目标**　在 Demo 保留各模块独立入口，新增一个最小 2D 闯关流程，验证 I1–I5 能在同一产品中配合工作。
 
-- [ ] **I6-01**　从默认启动进入大厅，配置选择关卡，加载资源并开局。用 GGUI 展示结算，GGRendering 与 GGAudio 提供命中反馈，GGData Persistence 保存进度。
+- [x] **I6-01**　从默认启动进入大厅，配置选择关卡，加载资源并开局。用 GGUI 展示结算，GGRendering 与 GGAudio 提供命中反馈，GGData Persistence 保存进度。
 - [ ] **I6-02**　离线完成一关、重开读取进度，联机中断后恢复并继续。覆盖失败重试、返回大厅和切换账号。多轮往返后资源及订阅回到基线，移除诊断模块仍可完成游戏。保留独立模块冒烟用例。
 
-**I6 阶段进展**　[云海航线同构建补验](https://github.com/gonglei007/GGFramework-Demo/blob/996bb5b3ed2cfad4f30bd7c94b0dd1aa6e1a45a7/documents/showcase-verification.md#f6bb8c9-云海航线启动)从出发页离线进入晴空港，完成 3 个信标并只领取一次奖励。模块往返能保留本次进度。仍需验证结算存档、跨进程读档、联机中断续玩、切换账号和多轮资源回收。
+**I6-01 桌面通过**　从晴空港进入[星轨挑战](https://github.com/gonglei007/GGFramework-Demo/blob/b8c668f858f0410cffe8fc3876735fb3c79a210d/documents/star-flight.md)，异步装载目标，命中后触发声画反馈。超时可重试，通关后显示 GGUI 结算，保存最高分并解锁下一关。[双端验收](https://github.com/gonglei007/GGFramework-Demo/blob/b8c668f858f0410cffe8fc3876735fb3c79a210d/documents/showcase-verification.md#i6-01-星轨挑战)覆盖取消、退出、同进程重读和坏档保护。
+
+**前期航标巡游记录**　[云海航线同构建补验](https://github.com/gonglei007/GGFramework-Demo/blob/996bb5b3ed2cfad4f30bd7c94b0dd1aa6e1a45a7/documents/showcase-verification.md#f6bb8c9-云海航线启动)从出发页离线进入晴空港，完成 3 个信标并只领取一次奖励。模块往返能保留本次进度。当时尚未覆盖关卡结算和存档。
 
 ## 候选清单
 

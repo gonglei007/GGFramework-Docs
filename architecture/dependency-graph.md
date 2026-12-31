@@ -265,6 +265,18 @@ Git 包的解析版本取自锁定提交中的 `package.json`。版本链接指�
 | GGUser 可选启动适配 | `com.gonglei.ggframework.gguser.startup` | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGUser/blob/a5af63f08d8e0991881077d2596774a21e53c51e/Startup/package.json) | [`a5af63f`](https://github.com/gonglei007/GGFramework-GGUser/commit/a5af63f08d8e0991881077d2596774a21e53c51e) | 直接安装 · `startup-v0.1.0-preview.2` |
 <!-- demo-dependencies:end -->
 
+### I6-01 星轨挑战
+
+默认 ClientStartup 交接大厅后，选择 **晴空港 → [星轨挑战](https://github.com/gonglei007/GGFramework-Demo/blob/b8c668f858f0410cffe8fc3876735fb3c79a210d/documents/star-flight.md)**。关卡规则、目标移动、命中计分与本地进度均由 Demo 组织，沿用现有锁文件。
+
+| 时点 | 参与模块 | 可观察结果 |
+| --- | --- | --- |
+| 选关和出发 | GGData Config、GGClient Runtime、GGResource Groups | 校验 JSON，按胜利记录解锁。单局作用域持有目标图标副本，取消后迟到结果失效。 |
+| 命中 | GGRendering Effects、GGAudio | 每次命中触发边缘闪光与短音。 |
+| 结算 | GGUI UGUI、GGData Persistence | Home 页显示结算窗口，目标持有归零。通关按关卡 ID 合并最高分，失败可重试。 |
+
+[2026-12-31 本地验收](https://github.com/gonglei007/GGFramework-Demo/blob/b8c668f858f0410cffe8fc3876735fb3c79a210d/documents/showcase-verification.md#i6-01-星轨挑战)覆盖三个关卡和同进程重读。跨进程读档与联机续玩见 [I6-02](../roadmap/feature-iterations.md#i6-完整游戏样例)。
+
 ### I5-02 开发版故障演练
 
 [晴空港 F3 面板](https://github.com/gonglei007/GGFramework-Demo/blob/084153fa8062b70e949b1b235c518cc968090d18/documents/runtime-diagnostics.md#开发版故障演练)把操作与只读快照分开。任务超时由 Demo 的批次调度器执行，缺失资源使用独立 GGResource Groups 实例。联机操作只针对本地服务，沿用 GGNetwork 的连接、GGUser 的单次刷新和 GGClient 的恢复策略。面板没有额外的积分订阅，关闭只取消本地演练和观察，不中止大厅恢复。
