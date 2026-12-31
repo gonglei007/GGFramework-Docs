@@ -224,6 +224,8 @@ Core 是 UPM 包，**仓库根即包根**（无需 `?path=`），包名 `com.gon
 
 GGClient 的独立包测试覆盖流程执行、失败、重试、取消和释放。Demo 契约另有启动流程的 Editor 与 Windows Player 阶段。各模块的测试入口、契约和验收记录见[测试与 CI 现状](dependency-graph.md#4-测试与-ci-现状)。
 
+选择 Unity 版本时，先对照[六种安装组合与最低版本实测](../roadmap/package-status.md#ggclient-独立安装验收)。只用 Core 和 ClientRuntime 运行时，已验证 Unity `6000.3.13f1`。加入启动、切场或恢复包时使用 `6000.7.0f1`，与 Demo 一致。
+
 ### 8.2 UPM 包测试的 testables 约束
 
 Core 包内 `Tests/` 属 UPM 包测试，**消费工程须在 `manifest.json` 的 `testables` 中声明本包**才会被编译/运行：

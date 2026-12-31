@@ -43,7 +43,32 @@
 | ClientFlow<br>`ggclient.flow` | 公开预览 | [`flow-v0.1.0-preview.3`](https://github.com/gonglei007/GGFramework-GGClient/tree/flow-v0.1.0-preview.3) | [`0.1.0-preview.3`](https://github.com/gonglei007/GGFramework-GGClient/blob/284b9b17d03226c0cd9bedf2b5a51b06eb379ca0/ClientFlow/package.json) | `0.1.0-preview.3` · [`284b9b1`](https://github.com/gonglei007/GGFramework-GGClient/commit/284b9b17d03226c0cd9bedf2b5a51b06eb379ca0) |
 | ClientRecovery<br>`ggclient.recovery` | 公开预览 | [`recovery-v0.1.0-preview.3`](https://github.com/gonglei007/GGFramework-GGClient/tree/recovery-v0.1.0-preview.3) | [`0.1.0-preview.3`](https://github.com/gonglei007/GGFramework-GGClient/blob/284b9b17d03226c0cd9bedf2b5a51b06eb379ca0/ClientRecovery/package.json) | `0.1.0-preview.3` · [`284b9b1`](https://github.com/gonglei007/GGFramework-GGClient/commit/284b9b17d03226c0cd9bedf2b5a51b06eb379ca0) |
 
-ClientStartup 独立发布。Demo 固定的 `7c3f47e` 与启动标签的清单版本相同，[两次提交之间仅更新文档](https://github.com/gonglei007/GGFramework-GGClient/compare/7c3f47e...v0.1.0-preview.2)。Runtime、Flow 与 Recovery 固定到同一提交。新接入使用 IClientContext，模块、根和会话由 GameClient 释放。可查阅[安装组合与回退](https://github.com/gonglei007/GGFramework-GGClient/blob/runtime-v0.1.1/Validation/README.md)和[运行期回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49210889709)。
+ClientStartup 独立发布。Demo 固定的 `7c3f47e` 与启动标签的清单版本相同，[两次提交之间仅更新文档](https://github.com/gonglei007/GGFramework-GGClient/compare/7c3f47e...v0.1.0-preview.2)。Runtime、Flow 与 Recovery 固定到同一提交。新接入使用 IClientContext，模块、根和会话由 GameClient 释放。历史记录见 [Runtime 0.1.1 安装指南](https://github.com/gonglei007/GGFramework-GGClient/blob/runtime-v0.1.1/Validation/README.md)和[首批运行期标签的 Demo 回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49210889709)。
+
+### GGClient 独立安装验收
+
+2026-12-31，GGClient 使用 Unity `6000.7.0f1` 在六个空工程中通过公开 Git 标签安装。各组均含 Core `0.4.0-preview.3` 和 Runtime `0.1.3`。Flow、Recovery 均为 `0.1.0-preview.3`，Startup 为 `0.1.0-preview.2`。Editor 与 Windows x64 Mono Player 在无图形模式下逐行比对行为断言。
+
+| 组合 | 在 Core 和 Runtime 上加装 | Edit Mode | Editor | Windows Player |
+| --- | --- | ---: | ---: | ---: |
+| Runtime | 无 | 16/16 | 6/6 | 6/6 |
+| Flow | Flow | 25/25 | 9/9 | 9/9 |
+| Recovery | Recovery | 26/26 | 9/9 | 9/9 |
+| Trio | Flow、Recovery | 37/37 | 12/12 | 12/12 |
+| StartupRuntime | Startup | 29/29 | 9/9 | 9/9 |
+| All | Startup、Flow、Recovery | 50/50 | 15/15 | 15/15 |
+| **累计执行** | 含各组合重复用例 | **183/183** | **60/60** | **60/60** |
+
+**对照 Demo**　[Demo 锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/cc2ed82ce6ad3071cd0fced1f6353e1cbe4aa0b5/unity_project/Packages/packages-lock.json)与空工程的三个运行期标签均解析到 `284b9b1`。启动包的发布标签指向 `74628d0`，Demo 固定 `7c3f47e`。完整 Demo 还包含 GGUser 启动适配包和内嵌的 GGClient Memory，后者依赖 Runtime `0.1.3`。
+
+**原地升级与回退**　两条路径分别在同一 `All` 工程保留 `Library` 和锁文件。每步 Editor 和 Windows Player 各 **15/15**，回退后的锁文件与各自起点逐字节一致。
+
+- 上一组标签 `22f449f` → 当前标签 `284b9b1` → `22f449f`，Edit Mode **49/49 → 50/50 → 49/49**，每步含三项跨包测试。
+- 开发提交 `38de9aa` → 首批 preview.1 标签 `655730c` → `38de9aa`，Edit Mode **26/26 → 37/37 → 26/26**，只计各版本自带的包级测试。
+
+**最低版本**　Unity `6000.3.13f1` 仅补测 Core 与 Runtime，Edit Mode **16/16**，Editor 和 Windows Player 各 **6/6**。两条回退和最低版本补测均单独计数。完整 Demo 使用 Unity `6000.7.0f1`。
+
+[六种组合的复现命令](https://github.com/gonglei007/GGFramework-GGClient/blob/6d974b3a070dd7f6fcb211095d3c36369cd49856/Validation/README.md#六种空工程组合) · [标签验收](https://github.com/gonglei007/GGFramework-GGClient/blob/6d974b3a070dd7f6fcb211095d3c36369cd49856/Validation/README.md#当前标签验收) · [回退与最低版本](https://github.com/gonglei007/GGFramework-GGClient/blob/6d974b3a070dd7f6fcb211095d3c36369cd49856/Validation/README.md#同工程往返记录) · [JSON 验收摘要](https://github.com/gonglei007/GGFramework-GGClient/blob/6d974b3a070dd7f6fcb211095d3c36369cd49856/Validation/release-284b9b1.json)
 
 ## GGResource
 

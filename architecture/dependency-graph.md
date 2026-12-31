@@ -159,6 +159,8 @@ ClientStartup 依赖 Core，负责编排阶段、报告进度、取消和隔离�
 
 Demo 固定 [Runtime 0.1.3](https://github.com/gonglei007/GGFramework-GGClient/tree/runtime-v0.1.3)，Flow 和 Recovery 均为 preview.3，三个标签解析到 `284b9b1`。大厅通过 `SessionContext` 交接资源，切换场景时通过 `FlowStage.Context` 登记清理。旧场景退出期间换号会取消本次切换。[验收与回退](../roadmap/ownership-verification.md)
 
+[GGClient 独立安装验收](../roadmap/package-status.md#ggclient-独立安装验收)覆盖六种组合和两条原地升级回退路径。对照 Demo 时请看 `All` 组合。两边的运行期标签一致，ClientStartup 的提交不同。Demo 还内嵌 GGClient Memory `0.1.0`，它要求 Runtime `0.1.3`，回退前需同时核对 Memory 依赖。
+
 2026-12-14，Demo `main` 提交 [`b3b91c9`](https://github.com/gonglei007/GGFramework-Demo/commit/b3b91c9ea3863b1fd7286ac7bb6f7012560945e4) 在 Unity `6000.7.0f1` 上完成标签切换后的远端回归，**11/11 阶段通过**，Editor 和 Windows x64 Mono Player 的启动与运行期断言各 **33/33**。[GitHub Actions](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49210889709) · [实际 Unity 作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49210889709/job/151409379436) · [Demo 验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/7313db09d2b115728aa680d85155b3d200ab0004/documents/showcase-verification.md#ggclient-运行期标签切换远端-unity-regression)
 
 Demo [`b3b91c9` 标签切换验收](https://github.com/gonglei007/GGFramework-Demo/blob/b3b91c9ea3863b1fd7286ac7bb6f7012560945e4/documents/showcase-verification.md#ggclient-运行期标签切换验收)在独立克隆通过 **11/11** 阶段，Edit Mode **215/215**，音频 Play Mode **15/15**，Editor 和 Windows x64 Mono Player 的启动与运行期断言各 **33/33**。
