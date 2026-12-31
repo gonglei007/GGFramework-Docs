@@ -47,7 +47,7 @@ ClientStartup 独立发布。Demo 固定的 `7c3f47e` 与启动标签的清单�
 
 ## GGResource
 
-[Demo 1953d9b 的锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/1953d9bc0dc58f18b8ec80686123ce23576f7bba/unity_project/Packages/packages-lock.json)固定到 [GGResource ef1bf2f](https://github.com/gonglei007/GGFramework-GGResource/commit/ef1bf2fa6486f43bc60b7e5b224d6336a456438f)，支持 [I4-01 下载前审核](https://github.com/gonglei007/GGFramework-GGResource/blob/ef1bf2fa6486f43bc60b7e5b224d6336a456438f/documents/hot-update.md#i4-01-下载前审核)。主工程使用三个 preview.13 发布标签，独立 HybridCLR 工程使用第四个标签。四包提交一致。见[升级与处置手册](../guides/hot-update/13-production.md)。
+[Demo 1953d9b 的锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/1953d9bc0dc58f18b8ec80686123ce23576f7bba/unity_project/Packages/packages-lock.json)固定到 [GGResource ef1bf2f](https://github.com/gonglei007/GGFramework-GGResource/commit/ef1bf2fa6486f43bc60b7e5b224d6336a456438f)，支持 [I4-01 下载前审核](https://github.com/gonglei007/GGFramework-GGResource/blob/ef1bf2fa6486f43bc60b7e5b224d6336a456438f/documents/hot-update.md#i4-01-下载前审核)。主工程使用三个 preview.13 发布标签，独立 HybridCLR 工程使用第四个标签。四包提交一致。[I4-03 同版恢复验收](https://github.com/gonglei007/GGFramework-Demo/blob/e4a82f72246e7787a24a2bf5e6051b647531b2f3/documents/showcase-verification.md#i4-03-资源与商店同版)沿用这组标签，商店校验与交接由 Demo 负责。见[升级与处置手册](../guides/hot-update/13-production.md)。
 
 **历史基线**　[Demo f6bb8c9](https://github.com/gonglei007/GGFramework-Demo/blob/f6bb8c93580f860068c8794789a9f5b84b61a239/unity_project/Packages/packages-lock.json) 直接安装 GGHotUpdate、Editor 和 ToLua，独立工程按同一版本选择 HybridCLR。四个标签均指向 [26d6029](https://github.com/gonglei007/GGFramework-GGResource/commit/26d6029806ea2dcaa7d2e594a51c9f4e64e882c0)。见[三种运行时验收](../architecture/dependency-graph.md#gghotupdate-运行时验收)。
 

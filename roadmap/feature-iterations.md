@@ -36,6 +36,7 @@
 | 2026-12-23 | I3-03 双端复核 | [Demo ab1a179](https://github.com/gonglei007/GGFramework-Demo/commit/ab1a1791ede179f01b1f2b8a57ed0b873512b978) · [逐项验收](https://github.com/gonglei007/GGFramework-Demo/blob/2e3f848863102d3d4c0c1054935abf6bbf57cb8a/documents/showcase-verification.md#ab1a179-远端验收) | Windows / Unity 6000.7.0f1 [GitHub Actions](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51258942925) 首次运行通过 11/11 阶段。[实际 Unity 作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51258942925/job/158336338757)中 Editor 与 Windows Player 启动与运行期各 82/82，含重连等待各 10/10、补拉交接各 8/8。 | [Android ARM64 IL2CPP 开发包](https://github.com/gonglei007/GGFramework-Demo/blob/2e3f848863102d3d4c0c1054935abf6bbf57cb8a/documents/showcase-verification.md#ab1a179-android-apk-检查)的 ToLua 导出、53 项测试资源和签名检查通过。设备状态为 `NotRun`，[真机切后台和切网](https://github.com/gonglei007/GGFramework-Demo/blob/2e3f848863102d3d4c0c1054935abf6bbf57cb8a/documents/android-regression.md#i3-03-真机切后台与切网)分别待验。按该提交的锁文件复现，回退方式沿用补拉交接记录。 |
 | 2026-12-30 | I4 跨启动更新、I6 样例阶段验收 | GGResource preview.12 [9af2ff8](https://github.com/gonglei007/GGFramework-GGResource/actions/runs/52761985709)、[26d6029](https://github.com/gonglei007/GGFramework-GGResource/actions/runs/52762169901) · [Demo f6bb8c9](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52763531967) | Unity 6000.7.0f1。[双路径](https://github.com/gonglei007/GGFramework-Demo/blob/996bb5b3ed2cfad4f30bd7c94b0dd1aa6e1a45a7/documents/showcase-verification.md#f6bb8c9-远端验收)通过 11/11、6/6 阶段。[三种运行时](https://github.com/gonglei007/GGFramework-Demo/blob/996bb5b3ed2cfad4f30bd7c94b0dd1aa6e1a45a7/tools/runtime-matrix/README.md#f6bb8c9-远端运行时矩阵)通过 Windows 验证，另补验[云海航线](https://github.com/gonglei007/GGFramework-Demo/blob/996bb5b3ed2cfad4f30bd7c94b0dd1aa6e1a45a7/documents/showcase-verification.md#f6bb8c9-云海航线启动)。 | 三种 Android APK 仅静态检查通过，真机待验。复现旧版时恢复 [preview.11 配套宿主与依赖](https://github.com/gonglei007/GGFramework-Demo/blob/996bb5b3ed2cfad4f30bd7c94b0dd1aa6e1a45a7/documents/hot-release.md#preview11-可选运行时历史)，隔离版本目录，HybridCLR 回滚后重启。 |
 | 2026-12-31 | I4-01 下载计划与空间预算 | [GGResource 4330403](https://github.com/gonglei007/GGFramework-GGResource/blob/433040337f372fe7bf672358ac9ce472fbc7a6da/documents/hot-update.md#i4-01-下载前审核) · [Demo a913cf0](https://github.com/gonglei007/GGFramework-Demo/commit/a913cf027e555b963a0c38f3e320af4166bd4ac3) | [独立克隆桌面验收](https://github.com/gonglei007/GGFramework-Demo/blob/3c0ee29544e5a6bbe542e526439bd9a177f12d39/documents/showcase-verification.md#i4-01-下载计划与空间预算)通过 11/11 阶段，Editor 和 Windows Player 各通过 8 条计划断言，启动与运行期各 149/149。 | Android 低存储与强杀待验。需要回退时，恢复 Demo 接入前的代码与整套 preview.12 标签，避免单独降级运行时。 |
+| 2026-12-31 | I4-03 资源与商店同版 | [Demo 独立克隆](https://github.com/gonglei007/GGFramework-Demo/blob/e4a82f72246e7787a24a2bf5e6051b647531b2f3/documents/showcase-verification.md#i4-03-资源与商店同版)，Editor 与 Windows Player 各 8/8 项。Windows 在 v2 候选准备完成、选择指针提交前强退，重启先读 v1。v2 商店文件缺失后整组回退 v1。Android 真机待验。 |
 
 ## I1 资源生命周期
 
@@ -122,13 +123,13 @@
 
 - [x] **I4-01**　GGResource 计算清单差异、所需空间和可清理版本，GGNetwork 负责传输、并发限制、进度和续传。宿主决定更新策略，隔离每次尝试的临时写入，保留上一可用版本。
 - [x] **I4-02**　模拟部分下载后退出重开，校验远端文件身份再续传。远端变化或不支持续传时安全重下，已验证且未变化的文件不重复下载。
-- [ ] **I4-03**　验证空间不足、校验失败、激活中断都能重新启动，资源和 I2 配置保持同一可用版本。保留已有 v1 安装、v2 激活、v3 拒绝及 v2 缺失回退 v1 用例。
+- [x] **I4-03**　验证空间不足、校验失败、激活中断都能重新启动，资源和 I2 配置保持同一可用版本。保留已有 v1 安装、v2 激活、v3 拒绝及 v2 缺失回退 v1 用例。
 
 **I4-02 桌面通过**　[双进程续传](https://github.com/gonglei007/GGFramework-Demo/blob/996bb5b3ed2cfad4f30bd7c94b0dd1aa6e1a45a7/documents/showcase-verification.md#f6bb8c9-远端验收)在 CsAsync 和协程下都保留 v1，重开后从 262144 字节处继续并激活 v2。摘要变化或源站忽略 Range 时安全重下，未变化的已验证文件直接复用。
 
 **I4-01 桌面通过**　[下载前计划](https://github.com/gonglei007/GGFramework-GGResource/blob/433040337f372fe7bf672358ac9ce472fbc7a6da/documents/hot-update.md#i4-01-下载前审核)按清单列出新增、修改、未变和移除。安装按路径计算空间，下载按摘要去重，复用已校验内容与续传前缀。Demo 决定是否清理，再按实测余量放行 GGNetwork。两端均验证拒绝、清理后仍不足、容量变化、恰好够用及 v3 回滚到 v2。见[验收明细](https://github.com/gonglei007/GGFramework-Demo/blob/3c0ee29544e5a6bbe542e526439bd9a177f12d39/documents/showcase-verification.md#i4-01-下载计划与空间预算)。
 
-**I4-03 待验**　保留 [preview.12 矩阵](../architecture/dependency-graph.md#gghotupdate-运行时验收)的损坏候选拒绝和重启回退。下一步在空间不足、校验失败及激活中断后重开，确认资源与 I2 配置始终同版。Android 真机另验。
+**I4-03 桌面通过**　[八步恢复](https://github.com/gonglei007/GGFramework-Demo/blob/e4a82f72246e7787a24a2bf5e6051b647531b2f3/documents/showcase-verification.md#i4-03-资源与商店同版)把 I2 商店与奖励表、Bundle、Lua 作为同一发布集验收。空间不足、摘要错误、版本错配、引用缺失和提交前中断后均能重开 v1。重新安装 v2 后读到 65 金币的远航护盾，移走 v2 商店文件后离线恢复 v1 和 20 金币的星露药剂。保留 [preview.12 矩阵](../architecture/dependency-graph.md#gghotupdate-运行时验收)的历史结果。低存储、系统强杀及恢复仍需 Android 真机验证。
 
 ## I5 运行时诊断
 
