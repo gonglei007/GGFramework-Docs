@@ -38,12 +38,12 @@
 
 | 独立包 | 成熟度 | 公开标签 | 源码清单 | Demo 版本与提交 |
 | --- | --- | --- | --- | --- |
-| ClientStartup<br>`ggclient.startup` | 公开预览 | [`v0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGClient/blob/v0.1.0-preview.2/ClientStartup/package.json) | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGClient/blob/d6d594fcec2eb1ed71c00cee0985e74931d89645/ClientStartup/package.json) | `0.1.0-preview.2` · [`7c3f47e`](https://github.com/gonglei007/GGFramework-GGClient/blob/7c3f47e9ca44938930c9030b869ed7c4409cc77c/ClientStartup/package.json) |
+| ClientStartup<br>`ggclient.startup` | 公开预览 | [`v0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGClient/blob/v0.1.0-preview.2/ClientStartup/package.json) | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGClient/blob/d6d594fcec2eb1ed71c00cee0985e74931d89645/ClientStartup/package.json) | `0.1.0-preview.2` · [`74628d0`](https://github.com/gonglei007/GGFramework-GGClient/blob/74628d0aa0b03358f5da8c00f579762f3ce4746e/ClientStartup/package.json) |
 | ClientRuntime<br>`ggclient.runtime` | 已打标签 | [`runtime-v0.1.3`](https://github.com/gonglei007/GGFramework-GGClient/tree/runtime-v0.1.3) | [`0.1.3`](https://github.com/gonglei007/GGFramework-GGClient/blob/284b9b17d03226c0cd9bedf2b5a51b06eb379ca0/ClientRuntime/package.json) | `0.1.3` · [`284b9b1`](https://github.com/gonglei007/GGFramework-GGClient/commit/284b9b17d03226c0cd9bedf2b5a51b06eb379ca0) |
 | ClientFlow<br>`ggclient.flow` | 公开预览 | [`flow-v0.1.0-preview.3`](https://github.com/gonglei007/GGFramework-GGClient/tree/flow-v0.1.0-preview.3) | [`0.1.0-preview.3`](https://github.com/gonglei007/GGFramework-GGClient/blob/284b9b17d03226c0cd9bedf2b5a51b06eb379ca0/ClientFlow/package.json) | `0.1.0-preview.3` · [`284b9b1`](https://github.com/gonglei007/GGFramework-GGClient/commit/284b9b17d03226c0cd9bedf2b5a51b06eb379ca0) |
 | ClientRecovery<br>`ggclient.recovery` | 公开预览 | [`recovery-v0.1.0-preview.3`](https://github.com/gonglei007/GGFramework-GGClient/tree/recovery-v0.1.0-preview.3) | [`0.1.0-preview.3`](https://github.com/gonglei007/GGFramework-GGClient/blob/284b9b17d03226c0cd9bedf2b5a51b06eb379ca0/ClientRecovery/package.json) | `0.1.0-preview.3` · [`284b9b1`](https://github.com/gonglei007/GGFramework-GGClient/commit/284b9b17d03226c0cd9bedf2b5a51b06eb379ca0) |
 
-ClientStartup 独立发布。Demo 固定的 `7c3f47e` 与启动标签的清单版本相同，[两次提交之间仅更新文档](https://github.com/gonglei007/GGFramework-GGClient/compare/7c3f47e...v0.1.0-preview.2)。Runtime、Flow 与 Recovery 固定到同一提交。新接入使用 IClientContext，模块、根和会话由 GameClient 释放。历史记录见 [Runtime 0.1.1 安装指南](https://github.com/gonglei007/GGFramework-GGClient/blob/runtime-v0.1.1/Validation/README.md)和[首批运行期标签的 Demo 回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49210889709)。
+ClientStartup 独立发布。Demo 已从 `7c3f47e` 切到 `v0.1.0-preview.2`（`74628d0`），[两次提交之间仅更新文档](https://github.com/gonglei007/GGFramework-GGClient/compare/7c3f47e...v0.1.0-preview.2)。Runtime、Flow 与 Recovery 固定到同一提交。新接入使用 IClientContext，模块、根和会话由 GameClient 释放。历史记录见 [Runtime 0.1.1 安装指南](https://github.com/gonglei007/GGFramework-GGClient/blob/runtime-v0.1.1/Validation/README.md)和[首批运行期标签的 Demo 回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/49210889709)。
 
 ### GGClient 独立安装验收
 
@@ -59,7 +59,7 @@ ClientStartup 独立发布。Demo 固定的 `7c3f47e` 与启动标签的清单�
 | All | Startup、Flow、Recovery | 50/50 | 15/15 | 15/15 |
 | **累计执行** | 含各组合重复用例 | **183/183** | **60/60** | **60/60** |
 
-**对照 Demo**　[Demo 锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/cc2ed82ce6ad3071cd0fced1f6353e1cbe4aa0b5/unity_project/Packages/packages-lock.json)与空工程的三个运行期标签均解析到 `284b9b1`。启动包的发布标签指向 `74628d0`，Demo 固定 `7c3f47e`。完整 Demo 还包含 GGUser 启动适配包和内嵌的 GGClient Memory，后者依赖 Runtime `0.1.3`。
+**对照 Demo**　[Demo 锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/d38ce8c3cd1fa3f887f197e94f80c72f0c86fae5/unity_project/Packages/packages-lock.json)与空工程 `All` 的五个标签一致。Core 解析到 `7bb636f`，ClientStartup 到 `74628d0`，三个运行期包到 `284b9b1`。完整 Demo 还包含 GGUser 启动适配包和内嵌的 GGClient Memory，后者依赖 Runtime `0.1.3`。[Demo 标签验收](https://github.com/gonglei007/GGFramework-Demo/blob/d38ce8c3cd1fa3f887f197e94f80c72f0c86fae5/documents/showcase-verification.md#clientstartup-发布标签独立克隆验收)记录完整工程的独立克隆验证。
 
 **原地升级与回退**　两条路径分别在同一 `All` 工程保留 `Library` 和锁文件。每步 Editor 和 Windows Player 各 **15/15**，回退后的锁文件与各自起点逐字节一致。
 
