@@ -2,6 +2,8 @@
 
 ## 当前功能迭代
 
+**[I5-01 运行诊断](https://github.com/gonglei007/GGFramework-Demo/blob/cfa1e5d69b392711d9bb7f333d195b098cdacbde/documents/runtime-diagnostics.md)桌面通过**。启动页与大厅共用只读面板。冻结时资源可正常释放，关闭、换号和退出清空快照。[独立克隆记录](https://github.com/gonglei007/GGFramework-Demo/blob/cfa1e5d69b392711d9bb7f333d195b098cdacbde/documents/showcase-verification.md#i5-01-运行诊断)。
+
 **[I4 跨启动更新](feature-iterations.md#i4-跨启动更新)桌面通过**。[I4-03 独立克隆](https://github.com/gonglei007/GGFramework-Demo/blob/e4a82f72246e7787a24a2bf5e6051b647531b2f3/documents/showcase-verification.md#i4-03-资源与商店同版)验证 I2 商店与资源共同激活和回退。Android 真机低存储、激活时强杀和重开仍待验。
 
 **[I3-03 退出与旧回调隔离](feature-iterations.md#i3-联机恢复)桌面通过，Android 真机待验**。I1 和 I2 已完成。[I3-01 远端回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51083158782)通过 11/11 阶段。Editor 与 Windows Player 启动与运行期各 54/54，其中[联机恢复 12/12](https://github.com/gonglei007/GGFramework-Demo/blob/31760b04bfd52ba7d05302396c042c6f93fb1766/documents/showcase-verification.md#i3-01-联机恢复)，覆盖前台与断线合并、按需重连、恢复订阅和补拉。
@@ -18,7 +20,7 @@
 
 [ab1a179 远端回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51258942925)通过 11/11 阶段。Editor 与 Windows Player 启动与运行期各 82/82，含[重连等待各 10/10、补拉交接各 8/8](https://github.com/gonglei007/GGFramework-Demo/blob/2e3f848863102d3d4c0c1054935abf6bbf57cb8a/documents/showcase-verification.md#ab1a179-远端验收)。Android 开发包检查通过，真机状态为 `NotRun`。
 
-下一步在已授权的 Android 真机上分别验证[切后台和切网](https://github.com/gonglei007/GGFramework-Demo/blob/53d2de22c78bb150b42582d5202a8e440506d917/documents/android-regression.md#i3-03-真机切后台与切网)。当前 ADB 未发现设备。切网还需要非回环测试端点和实际断线证据。等待设备期间可推进 [I5-01 运行时诊断](feature-iterations.md#i5-运行时诊断)。
+下一步在已授权的 Android 真机上分别验证[切后台和切网](https://github.com/gonglei007/GGFramework-Demo/blob/53d2de22c78bb150b42582d5202a8e440506d917/documents/android-regression.md#i3-03-真机切后台与切网)。当前 ADB 未发现设备。切网还需要非回环测试端点和实际断线证据。等待设备期间可推进 [I5-02 开发构建故障注入](feature-iterations.md#i5-运行时诊断)。
 
 | 顺序 | 优先级 | 交付目标 | 主责 | 状态 |
 | --- | --- | --- | --- | --- |
@@ -26,7 +28,7 @@
 | [I2](feature-iterations.md#i2-配置驱动) | P0 | 配置驱动商店，错误配置可回退 | GGData Config、Demo | [已完成](https://github.com/gonglei007/GGFramework-Demo/blob/1e2bd5db7ec4d8ec441646ac5b40fa1c0960bc1c/documents/showcase-verification.md#ggdata-config-配置商店) |
 | [I3](feature-iterations.md#i3-联机恢复) | P0 | 前后台、认证与长连接协同恢复 | GGClient、GGUser、GGNetwork、Demo | I3-01、I3-02 已完成，I3-03 桌面通过，真机两项待验 |
 | [I4](feature-iterations.md#i4-跨启动更新) | P0 | 资源差异更新、中断续传与跨启动回退 | GGResource、GGNetwork、Demo | [I4-01](https://github.com/gonglei007/GGFramework-Demo/blob/3c0ee29544e5a6bbe542e526439bd9a177f12d39/documents/showcase-verification.md#i4-01-下载计划与空间预算)、I4-02 和 [I4-03](https://github.com/gonglei007/GGFramework-Demo/blob/e4a82f72246e7787a24a2bf5e6051b647531b2f3/documents/showcase-verification.md#i4-03-资源与商店同版) 桌面通过，真机待验 |
-| [I5](feature-iterations.md#i5-运行时诊断) | P1 | 运行时诊断与故障模拟 | GGDebug 提案、Demo | 待开始 |
+| [I5](feature-iterations.md#i5-运行时诊断) | P1 | 运行时诊断与故障模拟 | Demo、GGDebug 提案 | I5-01 桌面通过，I5-02 待开发 |
 | [I6](feature-iterations.md#i6-完整游戏样例) | P1 | 一款可从启动玩到结算的 2D 游戏样例 | Demo、GGData（存档） | 云海航线已补验离线流程，跨启动存档和联机续玩待验 |
 
 后续开发默认按表中顺序推进。每次完成一项，按[迭代规则](feature-iterations.md#迭代规则)更新下一项工作、状态和验收记录。新增需求先进入[候选清单](feature-iterations.md#候选清单)。[回到 Docs 首页](../README.md)

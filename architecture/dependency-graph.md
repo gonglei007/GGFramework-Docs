@@ -265,6 +265,12 @@ Git 包的解析版本取自锁定提交中的 `package.json`。版本链接指�
 | GGUser 可选启动适配 | `com.gonglei.ggframework.gguser.startup` | [`0.1.0-preview.2`](https://github.com/gonglei007/GGFramework-GGUser/blob/a5af63f08d8e0991881077d2596774a21e53c51e/Startup/package.json) | [`a5af63f`](https://github.com/gonglei007/GGFramework-GGUser/commit/a5af63f08d8e0991881077d2596774a21e53c51e) | 直接安装 · `startup-v0.1.0-preview.2` |
 <!-- demo-dependencies:end -->
 
+### I5-01 运行诊断
+
+[Demo 面板](https://github.com/gonglei007/GGFramework-Demo/blob/cfa1e5d69b392711d9bb7f333d195b098cdacbde/documents/runtime-diagnostics.md)从宿主已经持有的状态中读取数据。GGClient 提供启动步骤、运行期和切场状态。GGResource 的持有数配合大厅的作用域记录区分账号、页面、场景和候选。GGNetwork 回环请求与 GGClient 恢复策略分别记录手动和自动重试。GGUI 提供当前页、页面在栈状态及窗口归属。
+
+快照只保存文本和数值状态，不向业务模块注册监听，也不获取句柄。[Editor 与 Windows Player 验收](https://github.com/gonglei007/GGFramework-Demo/blob/cfa1e5d69b392711d9bb7f333d195b098cdacbde/documents/showcase-verification.md#i5-01-运行诊断)。本轮沿用现有包和锁文件，GGDebug 仍是候选模块。
+
 ### I4-03 资源与商店同版
 
 Demo 内置回环发布把 I2 商店 JSON 和奖励表放进 table 组。GGHotUpdate 校验文件后，Demo 用 GGData Config 校验商品与引用，并核对三个分组与商店版本。GGClient 只把活动发布集的配置交给大厅。候选中断后先离线恢复原版，成功提交后才读新版。外部 Bundle 与受保护渠道沿用原接口。[重启验收](https://github.com/gonglei007/GGFramework-Demo/blob/e4a82f72246e7787a24a2bf5e6051b647531b2f3/documents/showcase-verification.md#i4-03-资源与商店同版)
