@@ -43,4 +43,6 @@ python Tools/HotUpdate/check_edge.py "$URL" "$SHA256" --deep --require-range
 
 ## 验收边界
 
+[远端完整验收记录与 APK 摘要](../../architecture/dependency-graph.md#preview14-远端验收)对应 Demo 主分支 `cc2ed82` 与四个预发布标签。
+
 Demo 主工程覆盖 Editor、Windows Player、ToLua、断点恢复及协程路径。独立矩阵在 Windows 进程验证纯资源与 HybridCLR。Android 构建检查签名、内容、架构和插件隔离。APK 检查无法证明设备端启动、后台切换、断网恢复和 DLL 执行成功。上线另需用实际 CDN 和目标设备演练。

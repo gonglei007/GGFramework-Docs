@@ -323,6 +323,22 @@ GGResource 比对已验证的活动清单，按目标路径计算安装副本，
 
 ### GGHotUpdate 运行时验收
 
+#### preview.14 远端验收
+
+2026-12-31，Unity 6000.7.0f1。[Demo 主分支 cc2ed82](https://github.com/gonglei007/GGFramework-Demo/commit/cc2ed82ce6ad3071cd0fced1f6353e1cbe4aa0b5) 通过 [完整回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52973251507)的全部 24 个 Unity 步骤。[17 份报告](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52973251507/artifacts/18341027663)均对应这次提交。主工程直接引用 GGHotUpdate、Editor、ToLua，独立矩阵按核心标签选装 HybridCLR。四个 Git 标签均解析为 [GGResource ea7fbfd](https://github.com/gonglei007/GGFramework-GGResource/commit/ea7fbfd37178b99f74a4add6052db037654cebc6)，运行器中导入的四包文件与发行附件逐一核对一致。
+
+[GGResource 标签回归](https://github.com/gonglei007/GGFramework-GGResource/actions/runs/52972659236/attempts/2)重跑通过，EditMode 56/56、PlayMode 3/3。[第一次尝试](https://github.com/gonglei007/GGFramework-GGResource/actions/runs/52972659236/attempts/1)在 EditMode 以退出码 2 结束，未超时，现有记录不足以确定失败用例。重跑保留同一提交和测试条件。
+
+- 主工程 11 个阶段通过，EditMode 351/351、PlayMode 15/15。移除 CsAsync 后协程副本 6 个阶段通过。两个后端的 Editor 和 Player 冒烟分别通过 299、298 条，各含 128 条热更断言，覆盖确认窗口失联、稳定版占用与解除占用后的回退。启动断言分别为主工程每端 196 条、协程副本每端 190 条。
+- Windows IL2CPP 纯资源 3 次、HybridCLR 11 次独立进程验证通过。主工程、协程副本和 Android 工程冷导入分别为 1171、258、310 秒，均首次完成。
+- 三个 Android ARM64 IL2CPP APK 通过签名和静态检查。主包核对 98 项样例和两个原生插件。未运行 Android 真机，生产 CDN 仍需按[放量演练](../guides/hot-update/14-production.md)独立验收。
+
+| 模式 | APK 字节 | 本轮 APK SHA-256 |
+| --- | ---: | --- |
+| ToLua | 52414694 | `f89bccff11e84e7dc2c093fa37443d056adff931753eea996d3fc1b6a627c7de` |
+| 纯资源 | 22211974 | `1c953dd034c9fe5c749769117f8f0f7ad61b6e1e4a3fac888a07f65f9e0df541` |
+| HybridCLR | 23491022 | `d43f79708051c881f60ea84fe741d7f31c23fb0e753d0cedb4aed9adc308b1fc` |
+
 #### preview.13 远端验收
 
 2026-12-31，Unity 6000.7.0f1。[GGResource 标签回归](https://github.com/gonglei007/GGFramework-GGResource/actions/runs/52895201331)通过 EditMode 56 项、PlayMode 3 项。[Demo 完整回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52917869347)的 24 个 Unity 作业步骤全部成功，见[17 份报告](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52917869347/artifacts/18319977486)及[运行时矩阵日志](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52917869347/job/163830992701)。
