@@ -63,6 +63,10 @@ def collect(root, revision):
         require(all(not r["exitCode"] for r in report["stages"]), "failed stage")
         profiles[filename] = {r["name"]: [x.get("passedAssertions", x.get("passed")) for x in r["reports"]]
                               for r in report["stages"]}
+    smoke_report = json.loads(read(public / "results.json"))
+    baseline = next(s for s in smoke_report["stages"] if s["name"] == "editor-smoke")["reports"][0]
+    expected = set(baseline["assertions"])
+    require(len(expected) == len(baseline["assertions"]) == baseline["passedAssertions"] >= 272, "invalid smoke reference")
     for row in rows(root / "builds/endload.jsonl"):
         folder = root / "builds" / ("load" + str(row["i"]))
         report = json.loads(read(folder / "public/android.json"))
@@ -80,7 +84,11 @@ def collect(root, revision):
     dt = datetime.fromisoformat
     for r in runs:
         i = str(r["i"])
-        require(r["revision"] == revision and r["exit"] == 0 and r["checks"] == r["expected"] == 272
+        report_lines = read(paired / (i + ".txt")).splitlines()
+        passed = [line for line in report_lines if line.startswith("PASS: ")]
+        require(report_lines[:1] == ["SUCCESS"] and len(passed) == len(expected) and set(passed) == expected,
+                "smoke assertions differ in round " + i)
+        require(r["revision"] == revision and r["exit"] == 0 and r["checks"] == r["expected"] == len(expected)
                 and r["timings"] == 23 and r["lockStable"], "bad round " + i)
         admission = rows(paired / ("admit" + i + ".jsonl"))[-2:]
         require(len(admission) == 2 and all(a["native"] and a["freeCommitGiB"] >= 8 and not a["busy"] and a["batch"] == 1

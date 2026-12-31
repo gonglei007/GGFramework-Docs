@@ -9,35 +9,48 @@ param(
     [switch]$CheckCapacity,
     [switch]$PairedLoad,
     [string]$AndroidLoadRoot,
+    [string]$DesktopReport,
     [ValidatePattern('^[a-f0-9]{40}$')][string]$Baseline
 )
 $ErrorActionPreference='Stop'
 $repo=(Resolve-Path -LiteralPath $RepositoryRoot).Path
 $project=Join-Path $repo 'unity_project'
 $revision=git -C $repo rev-parse HEAD
-$history=Get-Content -Raw -LiteralPath "$PSScriptRoot/../../roadmap/evidence/wave-rehearsal.json" | ConvertFrom-Json
-if (!$Baseline) {$Baseline=$revision}
-if ($Baseline -ne $revision) {
-    git -C $repo merge-base --is-ancestor $Baseline $revision
-    if ($LASTEXITCODE) {throw 'Expected an ancestor smoke baseline'}
-    # The startup tests may evolve independently. Compare the full editor-smoke
-    # contract (including every required assertion), plus the project identity.
-    function Get-SmokeContract([string]$Ref) {
-        $json=git -C $repo show "${Ref}:ci/unity-regression.json"
-        if ($LASTEXITCODE) {throw "Cannot read contract at $Ref"}
-        $contract=($json -join [Environment]::NewLine) | ConvertFrom-Json
-        $smoke=@($contract.stages | Where-Object name -eq 'editor-smoke')
-        if ($smoke.Count -ne 1) {throw 'Expected one editor-smoke stage'}
-        $contract.stages=$smoke
-        $contract | ConvertTo-Json -Depth 32 -Compress
+if ($DesktopReport) {
+    if ($Baseline) {throw 'Choose either a historical baseline or a matching desktop report'}
+    . "$PSScriptRoot/SmokeEvidence.ps1"
+    $json=git -C $repo show "${revision}:ci/unity-regression.json"
+    if ($LASTEXITCODE) {throw 'Cannot read committed smoke contract'}
+    $contract=($json -join [Environment]::NewLine) | ConvertFrom-Json
+    $report=Get-Content -Raw -LiteralPath $DesktopReport | ConvertFrom-Json
+    $assertions=Get-VerifiedSmokeAssertions $contract $report $revision
+    $expectedChecks=$assertions.Count
+    $Baseline=$revision
+} else {
+    $history=Get-Content -Raw -LiteralPath "$PSScriptRoot/../../roadmap/evidence/wave-rehearsal.json" | ConvertFrom-Json
+    if (!$Baseline) {$Baseline=$revision}
+    if ($Baseline -ne $revision) {
+        git -C $repo merge-base --is-ancestor $Baseline $revision
+        if ($LASTEXITCODE) {throw 'Expected an ancestor smoke baseline'}
+        # The startup tests may evolve independently. Compare the full editor-smoke
+        # contract (including every required assertion), plus the project identity.
+        function Get-SmokeContract([string]$Ref) {
+            $json=git -C $repo show "${Ref}:ci/unity-regression.json"
+            if ($LASTEXITCODE) {throw "Cannot read contract at $Ref"}
+            $contract=($json -join [Environment]::NewLine) | ConvertFrom-Json
+            $smoke=@($contract.stages | Where-Object name -eq 'editor-smoke')
+            if ($smoke.Count -ne 1) {throw 'Expected one editor-smoke stage'}
+            $contract.stages=$smoke
+            $contract | ConvertTo-Json -Depth 32 -Compress
+        }
+        if ((Get-SmokeContract $Baseline) -cne (Get-SmokeContract $revision)) {
+            throw 'Editor smoke contract differs from baseline'
+        }
     }
-    if ((Get-SmokeContract $Baseline) -cne (Get-SmokeContract $revision)) {
-        throw 'Editor smoke contract differs from baseline'
-    }
+    $series=@($history,$history.merged) | Where-Object { $_.revision -eq $Baseline }
+    if (!$series) {throw "No verified smoke baseline for $revision"}
+    $expectedChecks=$series.stages.'editor-smoke'[0]
 }
-$series=@($history,$history.merged) | Where-Object { $_.revision -eq $Baseline }
-if (!$series) {throw "No verified smoke baseline for $revision"}
-$expectedChecks=$series.stages.'editor-smoke'[0]
 $logs=[IO.Path]::GetFullPath($OutputRoot)
 if (Test-Path -LiteralPath $logs) {throw 'Choose a new output directory'}
 if (!(Test-Path -LiteralPath "$project/Assets/StreamingAssets/ShowcaseBundles/manifest.json")) {
@@ -106,8 +119,10 @@ for ($i=1;$i -le $Rounds;$i++) {
     $success=$false
     if ((Test-Path -LiteralPath $source) -and (Get-Item -LiteralPath $source).LastWriteTimeUtc -ge $start.UtcDateTime) {
         Copy-Item -LiteralPath $source -Destination "$logs/$i.txt"
-        $checks=@(Select-String -LiteralPath $source -Pattern '^PASS: ').Count
+        $lines=@(Select-String -LiteralPath $source -Pattern '^PASS: ' -CaseSensitive | ForEach-Object {$_.Line})
+        $checks=$lines.Count
         $success=(Get-Content -LiteralPath $source -First 1) -eq 'SUCCESS'
+        if ($DesktopReport -and !(Test-SmokeAssertions $assertions $lines)) {$success=$false}
     }
 
     # A compiler shutdown client can wait for another project's compilation. Track these

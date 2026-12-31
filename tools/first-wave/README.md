@@ -32,7 +32,7 @@ $dag 指向首个工程 Library/Bee/artifacts 下对应的 PDev.dag 目录，$sd
 ./Wait-UnityCapacity.ps1 -Log $admission -Drive D -ExcludeRunner
 ./Invoke-AndroidLoad.ps1 -RepositoryRoot $builder -OutputRoot $builds -SmokeRoot $runs -Revision $sha -BuildThreads 2 -MaxBuilds 6
 # 在另一个终端中，看到首轮 Android 导入日志后启动
-./Invoke-EditorEndurance.ps1 -RepositoryRoot $hostRepo -OutputRoot $runs -PairedLoad -AndroidLoadRoot $builds -Baseline 88323bbb05203fcc1636935c0ed07f1ff7a27f8e
+./Invoke-EditorEndurance.ps1 -RepositoryRoot $hostRepo -OutputRoot $runs -PairedLoad -AndroidLoadRoot $builds -DesktopReport "$root/full/public/results.json"
 ```
 
 预检默认连续三次要求无其他 Unity 批处理、可提交内存至少 9 GiB、磁盘队列不超过 5。程序集组使用 -CheckCapacity，每轮启动前再连续采样两次。每次启动 csc 前另查余量，低于 2048 MiB 等待，每组三包编译后间隔 2 秒。若启动失败或手工中断，在 $runs 下创建空文件 stop 可停止编译循环。编译器未成功完成十轮时不可作为验收证据。
@@ -41,7 +41,8 @@ $dag 指向首个工程 Library/Bee/artifacts 下对应的 PDev.dag 目录，$sd
 
 - 旧版限核仍曾出现 16 路原生编译和 LLVM 内存不足。新版除了构建子进程的处理器掩码，还在 Android 脚本里明确设置 BEE_BUILD_THREADS，默认 3，本次并发组使用 2。检查每次 private/compiler.json 中原生编译事件总数和峰值。无编译事件、超限或缺 APK 不能计作整包负载。旧脚本未采集轨迹时只能用作历史对照。
 - 另开终端运行 `python sample_machine.py <新建的日志文件.jsonl> --seconds 14400`，以同名 .stop 文件结束采样。每两秒读取 Windows 系统提交上限、余量、物理可用量、进程数量及分组私有提交量。分组按同机进程名称和父进程统计，含其他作业，不保存命令行或 PID。按时间窗核对整机与独立编译轨迹，区分同机其他作业。本机调度参数不属于框架支持承诺。
-- -Baseline 需给出已验收的祖先提交，只对比工程标识等顶层配置和完整 editor-smoke 阶段，允许其他阶段独立演进。88323bb 要求每轮 272 条断言和 23 条阶段记录。每轮等编译器关闭进程退出，复查工程进程，出现实际关闭超时或未确认的会话时观察 30 秒，正常或已确认关闭时观察 5 秒，发现迟到的进程则重新计时。仅在许可服务路径、连接 PID 及工程参数均吻合时另行记录为共享进程。不得结束共享服务。
+- `-DesktopReport` 指向本次提交通过的完整桌面报告。工具先核对提交、仓库、Unity 版本、11 个阶段与必选断言，再逐轮核对 Editor 冒烟的全部通过项，至少 272 条，不能重复或等量替换。汇总也会回读每轮文本。用 `./Test-SmokeEvidence.ps1` 验证错误提交、阶段缺失和断言变化会被拦截。
+- 历史模式 `-Baseline` 与 `-DesktopReport` 互斥。前者需给出已验收的祖先提交，只对比工程标识等顶层配置和完整 editor-smoke 阶段，允许其他阶段独立演进。88323bb 要求每轮 272 条断言和 23 条阶段记录。每轮等编译器关闭进程退出，复查工程进程，出现实际关闭超时或未确认的会话时观察 30 秒，正常或已确认关闭时观察 5 秒，发现迟到的进程则重新计时。仅在许可服务路径、连接 PID 及工程参数均吻合时另行记录为共享进程。不得结束共享服务。
 - 每次保留原始日志与锁。对 runs.jsonl 和 endload.jsonl 的 UTC 区间求交，要求每一轮有真实整包构建重叠，且构建均成功。重叠不保证每一帧都有 Clang 活动。失败后在新目录从头复验，不拼接不同批次的轮数。
 
 在输出目录内创建空文件 `stop` 可阻止下一轮启动。每轮使用独立输出路径，整组共享一个根目录。运行 `./Test-UnityCapacity.ps1` 可离线检查误匹配、余量下降与 CI 插入等场景。运行 `python summarize_pressure.py <整组根目录> <完整提交> <新建结果.json>` 汇总复验。根目录应包含 `memory.jsonl`、`paired/`（冒烟）、`builds/`（整包及本地 APK）和 `full/public/`（两套桌面报告）。摘要同时核对原生负载、APK 字节摘要、十轮起止时间、登录响应和后台任务返回线程。请保留原始日志供本地复核。

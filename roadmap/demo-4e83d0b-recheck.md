@@ -2,6 +2,8 @@
 
 2026-12-31 · Windows x64 · Unity 6000.7.0f1 · [验收清单](release-acceptance-checklist.md) · [剩余任务](project-milestone-backlog.md#p0-可直接推进) · [上轮慢盘记录](pressure-recheck.md)
 
+> 后续[GameView 复验](gameview-recheck.md)已捕获同级长帧，并单列新版修复、配对容量和剩余风险。
+
 ## 指定版本的远端验收
 
 [原工作流](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52739360260) 两次在排队时被后续推送替换，均未开始 Unity 测试。用临时分支固定同一个 [4e83d0b](https://github.com/gonglei007/GGFramework-Demo/commit/4e83d0ba0384fd672f6c2279c3085baf70a8babb)，[隔离工作流](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52764510568)合约和 Unity 作业均成功。分支已清理。该提交使用 preview.11，默认不运行需显式开启的运行时矩阵。后续主线已采用 preview.12，两版数据分开记录。
