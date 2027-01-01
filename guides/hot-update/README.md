@@ -2,6 +2,8 @@
 
 适用于 GGHotUpdate 与 GGHotUpdate.Editor 0.1.0-preview.10。以 Unity 6000.7.0f1 的 Demo 为例。选择自己的岗位开始，兼任多个岗位时可以按任务查阅。
 
+使用 preview.15 预发布版时请先看[发布、启动和回退演练](15-production.md)。
+
 使用 preview.14 预发布版时，请先看[回退预检与放量演练](14-production.md)。使用 preview.13 预发布版时，请先看[发布隔离、稳定版续签和故障恢复](13-production.md)。使用 preview.12 预发布版时，先看[主包契约和故障处置补充](12-recovery.md)。使用 preview.11 时，先看[运行时选择与跨进程验收补充](11-runtimes.md)。下方 01–10 的截图、PDF 和归档保留原版本。
 
 | 岗位 | 要完成的任务 |

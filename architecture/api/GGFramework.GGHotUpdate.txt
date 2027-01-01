@@ -29,6 +29,7 @@ GGFramework.GGHotUpdate.UpdateStatus.NextLaunch = 6
 GGFramework.GGHotUpdate.UpdateStatus.NoUsableRelease = 5
 GGFramework.GGHotUpdate.UpdateStatus.Prepared = 4
 GGFramework.GGHotUpdate.UpdateStatus.RestartRequired = 7
+GGFramework.GGHotUpdate.UpdateStatus.RollbackUnavailable = 8
 protected GGFramework.GGHotUpdate.CodeAdapter<T>.CodeAdapter(string runtime, string host, GGFramework.GGHotUpdate.ActivationMode mode)
 protected GGFramework.GGHotUpdate.RuntimeBinding.RuntimeBinding(string runtime, string host, GGFramework.GGHotUpdate.ActivationMode mode)
 public GGFramework.GGHotUpdate.ActivationMode GGFramework.GGHotUpdate.RuntimeBinding.Mode { get; }
@@ -117,12 +118,15 @@ public int GGFramework.GGHotUpdate.DownloadProgress.ActiveRequests { get; }
 public int GGFramework.GGHotUpdate.DownloadProgress.MirrorSwitches { get; }
 public int GGFramework.GGHotUpdate.DownloadProgress.Retries { get; }
 public int GGFramework.GGHotUpdate.HotfixResponse.code
+public int GGFramework.GGHotUpdate.ReleaseEvent.HashedFiles { get; }
 public int GGFramework.GGHotUpdate.ReleaseEvent.MirrorSwitches { get; }
 public int GGFramework.GGHotUpdate.ReleaseEvent.Retries { get; }
+public int GGFramework.GGHotUpdate.ReleaseEvent.ReusedFiles { get; }
 public int GGFramework.GGHotUpdate.ReleaseGrant.rollout
 public int GGFramework.GGHotUpdate.ReleasePlan.MissingObjects { get; }
 public int GGFramework.GGHotUpdate.ReleaseProtection.bucket
 public int GGFramework.GGHotUpdate.ReleaseProtection.failureLimit
+public int GGFramework.GGHotUpdate.ReleaseProtection.minimumRollbackSeconds
 public int GGFramework.GGHotUpdate.UpdateOptions.Concurrency
 public int GGFramework.GGHotUpdate.UpdateOptions.MetadataBytes
 public int GGFramework.GGHotUpdate.UpdateOptions.MirrorSwitchBudget
@@ -140,7 +144,9 @@ public long GGFramework.GGHotUpdate.DownloadProgress.RemainingBytes { get; }
 public long GGFramework.GGHotUpdate.PlannedFile.PreviousBytes { get; }
 public long GGFramework.GGHotUpdate.PlannedFile.TargetBytes { get; }
 public long GGFramework.GGHotUpdate.ReleaseEvent.PayloadBytes { get; }
+public long GGFramework.GGHotUpdate.ReleaseEvent.Sequence { get; }
 public long GGFramework.GGHotUpdate.ReleaseEvent.TransferMilliseconds { get; }
+public long GGFramework.GGHotUpdate.ReleaseEvent.VerificationMilliseconds { get; }
 public long GGFramework.GGHotUpdate.ReleaseGrant.expiresUtc
 public long GGFramework.GGHotUpdate.ReleaseGrant.sequence
 public long GGFramework.GGHotUpdate.ReleaseInfo.archiveBytes
@@ -203,7 +209,9 @@ public string GGFramework.GGHotUpdate.Installation.manifest
 public string GGFramework.GGHotUpdate.Installation.version
 public string GGFramework.GGHotUpdate.PlannedFile.Group { get; }
 public string GGFramework.GGHotUpdate.PlannedFile.Path { get; }
+public string GGFramework.GGHotUpdate.ReleaseEvent.OperationId { get; }
 public string GGFramework.GGHotUpdate.ReleaseEvent.Reason { get; }
+public string GGFramework.GGHotUpdate.ReleaseEvent.Role { get; }
 public string GGFramework.GGHotUpdate.ReleaseEvent.Stage { get; }
 public string GGFramework.GGHotUpdate.ReleaseEvent.Version { get; }
 public string GGFramework.GGHotUpdate.ReleaseGrant.channel

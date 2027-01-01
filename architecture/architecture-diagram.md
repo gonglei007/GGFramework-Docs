@@ -129,13 +129,17 @@ graph TD
 
 ### 热更新与 Lua 补丁
 
-#### preview.14 可选代码运行时
+#### preview.15 可选代码运行时
+
+[发布、启动和回退演练](../guides/hot-update/15-production.md)覆盖晋升时复验、恢复旧版本并保留队列，以及 CDN 公开前后的校验。
+
+<a id="preview14-可选代码运行时"></a>
 
 [回退预检和放量演练](../guides/hot-update/14-production.md)说明严格回退条件、候选修复、确认超时和镜像抽检。
 
 [发布隔离和故障处置](../guides/hot-update/13-production.md)覆盖旧安装根迁移、稳定版授权续签、不可逆加载失败与整体恢复。
 
-[四个 UPM 版本标签与接入指南](https://github.com/gonglei007/GGFramework-GGResource/blob/ea7fbfd37178b99f74a4add6052db037654cebc6/documents/runtime-adapters.md) · [Demo 的三模式验证](https://github.com/gonglei007/GGFramework-Demo/tree/main/tools/runtime-matrix)
+[四个 UPM 版本标签与接入指南](https://github.com/gonglei007/GGFramework-GGResource/blob/9e915b03188222815f44b55f19ad27d5815d9a71/documents/runtime-adapters.md) · [Demo 的三模式验证](https://github.com/gonglei007/GGFramework-Demo/tree/main/tools/runtime-matrix)
 
 [ToLua 即时激活](hot-update-architecture.html#tolua) · [HybridCLR 跨进程回滚](hot-update-architecture.html#hybrid) · [纯资源更新](hot-update-architecture.html#assets)
 
