@@ -43,3 +43,7 @@ python Tools/HotUpdate/check_edge.py "$URL" "$SHA256" --deep --require-range --e
 用 OperationId 串起同一次调用，按 Sequence、Role 和 Version 分组。分别观察 queue-check 与 rollback-check 的耗时、全验文件数和复用数。30 秒缓存仍有逐文件开销，保留时间戳的等长修改可能延迟发现，正式激活会全验。收到 fallback-restored 时区分内存恢复和持久化修复。
 
 验收记录注明宿主、适配器、平台、包来源与文件摘要。Windows 进程回归、APK 构建、真机运行、真实 CDN 演练分别记账。Unity 失败时先查公开的 nunit-failures.json，缺 XML 时再由授权人员查本机私有日志。
+
+## 发行版验收记录
+
+[远端完整回归和 APK 摘要](../../architecture/dependency-graph.md#preview15-远端验收)对应 Demo `c620763` 和 GGResource `9e915b0`。按提交号核对工作流和安装包，避免混用本地预览归档与发行标签的结果。

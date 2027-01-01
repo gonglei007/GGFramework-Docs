@@ -325,6 +325,21 @@ GGResource 比对已验证的活动清单，按目标路径计算安装副本，
 
 ### GGHotUpdate 运行时验收
 
+#### preview.15 远端验收
+
+2027-01-01，Unity 6000.7.0f1。[GGResource 9e915b0](https://github.com/gonglei007/GGFramework-GGResource/commit/9e915b03188222815f44b55f19ad27d5815d9a71) 的四个预发布标签均指向同一提交。[核心标签回归](https://github.com/gonglei007/GGFramework-GGResource/actions/runs/53071800814)通过 56 项 EditMode 和 3 项 PlayMode 测试。[Demo c620763](https://github.com/gonglei007/GGFramework-Demo/commit/c6207633b9edca5fea12516c69b44d1c285a78f3) 已推送到主分支。主分支当时有旧任务排队，[完整回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/53072342928)通过临时 CI 分支验证同一提交，启用了运行时矩阵。
+
+- Demo 的核心、Editor、ToLua 以及独立矩阵中的 HybridCLR 实际通过 UPM Git 标签安装。核对锁文件、发布附件 SHA-256 和 Unity 缓存中的文件内容，文本比较统一换行。共检查四包 64 个不同文件。
+- 主工程 11 个阶段通过，EditMode 351 项、PlayMode 15 项。无 CsAsync 的协程副本 6 个阶段通过。两种配置均通过 Editor 302 条、Windows Player 301 条冒烟断言，各含 131 条热更断言，覆盖初检后失去回退基线、上一版本占用和解锁恢复。主工程每端 196 条启动断言，协程副本每端 190 条。
+- Windows IL2CPP 纯资源 3 个进程场景、HybridCLR 11 个进程场景通过。Player 性能检查与 13 个专项探针通过。
+- 三个 Android ARM64 IL2CPP APK 通过构建、签名和静态检查。主包核对 98 项样例以及 libtolua.so、libggreward.so。未运行 Android 真机，真实 CDN 仍需按[发布与回退手册](../guides/hot-update/15-production.md)演练。
+
+| 模式 | APK 字节 | 本轮 APK SHA-256 |
+| --- | ---: | --- |
+| ToLua | 52427086 | `b42dbbbac91210aa2900ff81c01ede46e798be0c2cf4213cb711ad28b29c6f93` |
+| 纯资源 | 22218538 | `7a8e5ff2c75ff772ac23fc8e3ef5dd0cffa523422dc4df40471fedd9cb6ee840` |
+| HybridCLR | 23500378 | `f6297e3d59c7d6efb3b3fef8bec20c83044b9ef9e37bbf88440b4e377aafcd90` |
+
 #### preview.14 远端验收
 
 2026-12-31，Unity 6000.7.0f1。[Demo 主分支 cc2ed82](https://github.com/gonglei007/GGFramework-Demo/commit/cc2ed82ce6ad3071cd0fced1f6353e1cbe4aa0b5) 通过 [完整回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52973251507)的全部 24 个 Unity 步骤。[17 份报告](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52973251507/artifacts/18341027663)均对应这次提交。主工程直接引用 GGHotUpdate、Editor、ToLua，独立矩阵按核心标签选装 HybridCLR。四个 Git 标签均解析为 [GGResource ea7fbfd](https://github.com/gonglei007/GGFramework-GGResource/commit/ea7fbfd37178b99f74a4add6052db037654cebc6)，运行器中导入的四包文件与发行附件逐一核对一致。
