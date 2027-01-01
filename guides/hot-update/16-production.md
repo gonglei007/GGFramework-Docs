@@ -61,3 +61,17 @@ flowchart TD
 - 框架 141 项、Demo 工具 110 项通过。主工程 11 阶段和协程 6 阶段通过，两种配置的 Editor 和 Windows Player 各含 134 条热更断言。并发负载下发生编译退出、线程创建失败及一次协程停滞超时，串行重跑通过，保留原超时条件。
 - Windows IL2CPP 纯资源 3 项、HybridCLR 14 项通过，覆盖暂停放量后中断和断网重启。Player 性能与 13 项专项探针通过。三个 Android ARM64 APK 通过签名和静态检查，未在真机或真实 CDN 上验收。
 - Windows 临时目录实测每版 5 万个 128 字节文件，双目录轮询 10 次的 P95 约 14.9 秒，单次回退约 89.9 秒，包含旧目录清理。构建机存在并行任务。此规模需合并小文件并按目标机型复测，不能直接外推线上时延。
+
+## 发布后验证
+
+[远端验收记录](../../architecture/dependency-graph.md#preview16-远端验收)区分包锁提交和实际运行提交。复查时打开 [Demo 工作流](https://github.com/gonglei007/GGFramework-Demo/actions/runs/53151116560)，确认 Verify optional runtime matrix 步骤为成功。常规推送可能跳过该步骤。手动运行 Unity Regression 时启用 `runtime_matrix`。
+
+此前冷导入出现 Windows 1455 和 Git 连接中断。缺失锁定依赖时仅对匹配的 Git 错误重试，冷导入最多执行三次，包锁变动仍会失败。此前的冒烟测试还在保护场景中出现过停滞。Demo 现在把签发完成以及返回 Installed 或 Current 的更新视为进展。只有通过的业务检查能增加总预算，40 秒无进展和 600 秒总上限保持不变。这些调整只涉及 Demo。构建机并发负载和外网稳定性仍会影响结果。
+
+下表来自最终远端构建，用于区分此前本地联调产物。Android 验证截至 APK。
+
+| 模式 | APK 字节数 | SHA-256 |
+| --- | ---: | --- |
+| ToLua | 52,436,502 | `e6a969cd62bfe7bccba41c6f5e8bdc0ecea6f3b949ca6ad95e62086e52783571` |
+| None | 22,225,462 | `7f3d5a50d063b2b7867055d8551880d6be5a05ed19c0c25021b16bd18dff34c0` |
+| HybridCLR | 23,507,566 | `ffb58015f8986732cc5b3d18ffdbe765c8c88c1a30cb1f4626075d9347f74d9b` |

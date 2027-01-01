@@ -325,6 +325,15 @@ GGResource 比对已验证的活动清单，按目标路径计算安装副本，
 
 ### GGHotUpdate 运行时验收
 
+#### preview.16 远端验收
+
+2027-01-02（北京时间），Unity 6000.7.0f1。[GGResource 核心标签回归](https://github.com/gonglei007/GGFramework-GGResource/actions/runs/53115925926)通过 56 项 EditMode 和 3 项 PlayMode 测试。四个预发布标签均指向 [43d72c0](https://github.com/gonglei007/GGFramework-GGResource/commit/43d72c0835c65dbeb3cd292568a4806be871fd8c)。[Demo 主分支完整回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/53151116560)在 [93817a5](https://github.com/gonglei007/GGFramework-Demo/commit/93817a51becf144ca5a1dd71d4a04a859d9e8c00) 上通过，启用了可选运行时矩阵。依赖快照仍标记最近修改包锁的提交 [692d3e7](https://github.com/gonglei007/GGFramework-Demo/blob/692d3e7afadf5a2625cd3ffbdc0ed576610b5412/unity_project/Packages/packages-lock.json)。
+
+- 主工程通过 UPM Git 标签安装核心、Editor 和 ToLua。独立矩阵验证纯资源与 HybridCLR。四个包共 64 个文件与发布附件一致，校验了附件 SHA-256。三个 HybridCLR 上游源码仓库使用从官方仓库按锁定提交预取的本次运行专用缓存。
+- 主工程 11 阶段、协程副本 6 阶段通过。EditMode 351 项、PlayMode 15 项。两种配置的编辑器和 Windows Player 分别通过 305、304 条冒烟断言，各含 134 条热更断言。每端启动断言分别为主工程 196 条、协程副本 190 条。
+- Windows IL2CPP 纯资源 3 个、HybridCLR 14 个进程场景通过，覆盖暂停放量、续签中断和断网重启。Player 性能检查和 13 个专项探针通过。
+- 三个 ARM64 IL2CPP APK 通过构建、签名和静态检查。主包核对 98 个样例、`libtolua.so` 和 `libggreward.so`。Android 真机与真实 CDN 未在本轮验证，详见[演练手册](../guides/hot-update/16-production.md)。
+
 #### preview.15 远端验收
 
 2027-01-01，Unity 6000.7.0f1。[GGResource 9e915b0](https://github.com/gonglei007/GGFramework-GGResource/commit/9e915b03188222815f44b55f19ad27d5815d9a71) 的四个预发布标签均指向同一提交。[核心标签回归](https://github.com/gonglei007/GGFramework-GGResource/actions/runs/53071800814)通过 56 项 EditMode 和 3 项 PlayMode 测试。[Demo c620763](https://github.com/gonglei007/GGFramework-Demo/commit/c6207633b9edca5fea12516c69b44d1c285a78f3) 已推送到主分支。主分支当时有旧任务排队，[完整回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/53072342928)通过临时 CI 分支验证同一提交，启用了运行时矩阵。
