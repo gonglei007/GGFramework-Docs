@@ -68,7 +68,7 @@ Windows x64 · Unity 6000.7.0f1 · [验收清单](release-acceptance-checklist.m
 
 上一步 [c3fcc5a](https://github.com/gonglei007/GGFramework-Demo/commit/c3fcc5a1b6e3526ab490d8b831150c511d529e99) 的首次导入因 Git 连接重置缺 1 个包，重试后齐全。桌面 11 阶段通过，随后候选专项出现 `bee_backend: error: out of memory allocating 1048688 bytes`。这组没有完成全套验证。D38 复验在性能、候选、启动、导入恢复、交付和重命名等独立专项开始前分别检查机器空闲和容量，所有专项通过。协程预检因其他作业占用到期一次，未启动测试，空闲后以同一提交和门槛重新排队。
 
-D38 的空 Library 冷导入首试 3,275 秒，27 个 Git 依赖齐全，距 55 分钟上限只剩 25 秒。锁文件 SHA-256 为 `56c6d894d5a937d961bc53f103800b51fc4b296a50b82965e144c7475aa47909`。以下时长单位为毫秒。
+D38 的空 Library 冷导入首试 3,275 秒，27 个 Git 依赖齐全，距 55 分钟上限只剩 25 秒。Windows 检出的锁文件 SHA-256 为 `56c6d894d5a937d961bc53f103800b51fc4b296a50b82965e144c7475aa47909`。把 807 处 CRLF 还原为 LF 后，与 2d4e58b 和 39b91e4 提交中的文件逐字节一致，SHA-256 为 `82549ed47202b2f0cae89b8705697bc8cc3bbb118984c33434c690bafc139298`，与[架构依赖数据](../architecture/demo-dependencies.json)一致。以下时长单位为毫秒。
 
 | 路径 | 通过阶段 | Editor / Player 冒烟断言 | 排队 / 入场总计 | 首次 / 第二次更新 | Core 最大间隔 | 异步检查最大间隔 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

@@ -459,5 +459,7 @@
     "profileCountsMatch": true,
     "androidApkSha256": "7819fbc4cbd392f79943d59b2b514fb2f74f0740d6d5e95158e16905af5f6a8a",
     "optionalRuntimeMatrix": "skipped"
-  }
+  },
+  "gitBlobSha256": "82549ed47202b2f0cae89b8705697bc8cc3bbb118984c33434c690bafc139298",
+  "checkoutCrlfCount": 807
 }
