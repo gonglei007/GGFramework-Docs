@@ -346,7 +346,7 @@ Demo 使用 ClientRuntime `0.1.3` 和 Flow、Recovery `0.1.0-preview.3`。GameCl
 下图按安装来源分组。**深蓝色**是 Demo 宿主，**浅青色**是框架包。**实线**指向包依赖并标出声明版本，**虚线**指向 Demo 直接使用的包。Demo 组内的九个[内存包](architecture/memory.md)随工程内嵌，节点显示所在的 Demo 提交。[版本矩阵](architecture/dependency-graph.md#demo-独立包与兼容代码)同时链接维护仓的固定源码。
 
 <!-- demo-dependencies:start -->
-锁文件快照 [`692d3e7`](https://github.com/gonglei007/GGFramework-Demo/blob/692d3e7afadf5a2625cd3ffbdc0ed576610b5412/unity_project/Packages/packages-lock.json)
+锁文件快照 [`2d4e58b`](https://github.com/gonglei007/GGFramework-Demo/blob/2d4e58babbe475e4251466130820759764a61a30/unity_project/Packages/packages-lock.json)
 
 ```mermaid
 ---
@@ -366,15 +366,15 @@ flowchart TB
         P1["GGAudio<br/>0.1.0-preview.2 · b9d35f6<br/>AudioChannels"]:::frameworkPackage
     end
     subgraph Repo2["GGFramework-Demo"]
-        P2["Core Memory<br/>0.1.0 · 692d3e7<br/>MemoryAccount"]:::frameworkPackage
-        P4["GGAudio Memory<br/>0.1.0 · 692d3e7<br/>GGAudioMemory"]:::frameworkPackage
-        P6["GGClient Memory<br/>0.1.0 · 692d3e7<br/>ClientMemoryMonitor"]:::frameworkPackage
-        P11["GGData Memory<br/>0.1.0 · 692d3e7<br/>GGDataMemory"]:::frameworkPackage
-        P17["GGNetwork Memory<br/>0.1.0 · 692d3e7<br/>GGNetworkMemory"]:::frameworkPackage
-        P22["GGRendering Memory<br/>0.1.0 · 692d3e7<br/>GGRenderingMemory"]:::frameworkPackage
-        P24["GGResource Memory<br/>0.1.0 · 692d3e7<br/>GGResourceMemory"]:::frameworkPackage
-        P27["GGUI Memory<br/>0.1.0 · 692d3e7<br/>GGUIMemory"]:::frameworkPackage
-        P32["GGUser Memory<br/>0.1.0 · 692d3e7<br/>GGUserMemory"]:::frameworkPackage
+        P2["Core Memory<br/>0.1.0 · 2d4e58b<br/>MemoryAccount"]:::frameworkPackage
+        P4["GGAudio Memory<br/>0.1.0 · 2d4e58b<br/>GGAudioMemory"]:::frameworkPackage
+        P6["GGClient Memory<br/>0.1.0 · 2d4e58b<br/>ClientMemoryMonitor"]:::frameworkPackage
+        P11["GGData Memory<br/>0.1.0 · 2d4e58b<br/>GGDataMemory"]:::frameworkPackage
+        P17["GGNetwork Memory<br/>0.1.0 · 2d4e58b<br/>GGNetworkMemory"]:::frameworkPackage
+        P22["GGRendering Memory<br/>0.1.0 · 2d4e58b<br/>GGRenderingMemory"]:::frameworkPackage
+        P24["GGResource Memory<br/>0.1.0 · 2d4e58b<br/>GGResourceMemory"]:::frameworkPackage
+        P27["GGUI Memory<br/>0.1.0 · 2d4e58b<br/>GGUIMemory"]:::frameworkPackage
+        P32["GGUser Memory<br/>0.1.0 · 2d4e58b<br/>GGUserMemory"]:::frameworkPackage
     end
     subgraph Repo3["GGFramework-GGData"]
         P3["Persistence<br/>0.1.0-preview.2 · 612b956<br/>CompareExchangeTextFile"]:::frameworkPackage
