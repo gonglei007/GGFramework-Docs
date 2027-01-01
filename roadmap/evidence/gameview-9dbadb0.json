@@ -1,0 +1,736 @@
+{
+  "revision": "9dbadb0a7b013a9c0f567ed37c783d8a522ba91f",
+  "cold": {
+    "samples": 2152,
+    "gitHttpCountMax": 6,
+    "gitHttpPeakMiB": 2193,
+    "lowMiB": 1010,
+    "gitHttpSamples": 349,
+    "low": {
+      "scanMs": 1.0,
+      "endFreeMiB": 1010,
+      "endLimitMiB": 48730,
+      "kernelPagedMiB": 1941,
+      "kernelNonpagedMiB": 1542,
+      "systemFreeMiB": 1010,
+      "limitMiB": 48730,
+      "privateMiB": {
+        "editor": 1791,
+        "worker": 0,
+        "native": 0,
+        "helpers": 2848,
+        "checkout": 0,
+        "gitHttp": 0,
+        "runner": 0,
+        "android": 0
+      },
+      "missed": 0,
+      "workers": 0,
+      "gitHttpCount": 0,
+      "utc": "2027-01-01T03:44:47.429473+00:00",
+      "freeMiB": 1023,
+      "usedMiB": 47707,
+      "ramFreeMiB": 5782,
+      "clang": 0,
+      "unity": 2,
+      "runners": 0
+    },
+    "initialGitPeakMiB": 212,
+    "initialGitMaxCount": 6
+  },
+  "status": "NOT_RUN_CAPACITY_AND_LOAD_FAILURE",
+  "rounds": 0,
+  "requiredRounds": 10,
+  "candidateLockSha256": "9db98b8c5c38ca6f44b23bc1c88c92e052c53fca55f9ba8536894b308455b6b0",
+  "profiles": {
+    "results.json": {
+      "sample-bundles": [],
+      "core-editmode": [
+        351,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "optional-audio-playmode": [
+        15
+      ],
+      "editor-smoke": [
+        302
+      ],
+      "editor-lifecycle": [
+        44,
+        44,
+        44,
+        3
+      ],
+      "editor-startup": [
+        196
+      ],
+      "windows-player-build": [],
+      "player-smoke": [
+        301
+      ],
+      "player-ugui": [
+        14
+      ],
+      "player-lifecycle": [
+        44
+      ],
+      "player-startup": [
+        196
+      ]
+    },
+    "coroutine-results.json": {
+      "sample-bundles": [],
+      "editor-smoke": [
+        302
+      ],
+      "editor-startup": [
+        190
+      ],
+      "windows-player-build": [],
+      "player-smoke": [
+        301
+      ],
+      "player-startup": [
+        190
+      ]
+    }
+  },
+  "frameMs": {
+    "results.json": {
+      "pending": 466,
+      "initialization": 6195,
+      "first": 15347,
+      "second": 94,
+      "coreGap": 15256,
+      "callbackGap": 5,
+      "indexException": false
+    },
+    "coroutine-results.json": {
+      "pending": 3712,
+      "initialization": 7197,
+      "first": 2854,
+      "second": 38,
+      "coreGap": 2793,
+      "callbackGap": 9,
+      "indexException": false
+    }
+  },
+  "skyportPngSha256": {
+    "complete": "746b3bb477607ef140e87dc7a566a4afba5f8c28196f83a831179fb8d7af4b49",
+    "core": "0ff250fd09660335113853cbca84df190271d5acb229ac7bb4f3fd30ef85c7b4",
+    "crossing": "151eb0adc7271f68580da9e844e936c5392b1a2c36532d1334b4417cd30c2aef",
+    "departure": "7b0a14787a596d64220d4642502806878ee142b823b3acab87c765792abdf075",
+    "details": "d11e7e91cfed1592604cf16c7ec1684721a345a5fab77b7da05557da97ad89ed",
+    "diagnostics-crossing": "2159bdbc820de28c2385153d2f4a096833a0635268db880e9ecf57afff224136",
+    "diagnostics-rollback": "fa9c16caf988ac1d49165c3d810a1ecee29981acf92b4fa46ae9cb00929dae5d",
+    "diagnostics-stack": "628c476c93f783685a57a76f801417e38c29921a5537fd88d67aa81ea28a2663",
+    "diagnostics-startup": "40feebb9a10bd7b13b2b2ba851cdd35c32bb24191900ab93acc8aaa056290891",
+    "harbor": "15e941933d01e6d778538749fbcd72db97d83767c95d0217369d084a36db7d63",
+    "inventory": "612f21366de3ab1a56e979c7cb1a130261b8b3d2c6127140d1a1af508cc19e98",
+    "modules": "2439033bcb7799643db73ea6f9b0fdd37971a18bc5676330be31be67b9449edf",
+    "range": "b10bf90b59b6a02b7427b5e71336f28f0f8f3f4c9272384048d93e85a5ff1ddf",
+    "reward": "9e94801a58582e73d46374352d93712e76b62be8cd8e7de99ec458aca054c11b",
+    "shop": "91084414f51f7a25d0f364ddb77b3789ea2abdb1bc499d5f869e7961814d21ec",
+    "star-map": "0f416306537493452af7b96654352480629870aec62b0bd6fe36c9090e6fa19e",
+    "star-play": "fcbf031bd6d00ad3316938b6fa769bd99e99161afdf08c41cde6fbfa00e97981",
+    "star-result": "c3af78e6a87252f0832c2cecf5141226fd406f5a22e0183ce50ce921f9b58567",
+    "tools": "8e5a4098d9fb24cacd0eba7e329cbf88102ecd4cb1f1802449f352a7023b83fb",
+    "training": "fc40d5f58e3ee6217a1aa44c9f767d6e64ca5d479e7e27e2660354db692b6df1"
+  },
+  "starFlight": {
+    "on": [
+      "editor/write",
+      "editor/read",
+      "editor/online",
+      "player/write",
+      "player/read",
+      "player/online"
+    ],
+    "off": [
+      "editor/write",
+      "editor/read",
+      "editor/online",
+      "player/write",
+      "player/read",
+      "player/online"
+    ]
+  },
+  "preflight": {
+    "started": "2027-01-01T04:57:21.1740253+00:00",
+    "finished": "2027-01-01T06:27:15.3452492+00:00",
+    "samples": 407,
+    "native": 166,
+    "requiredGiB": 8,
+    "requiredConsecutive": 2,
+    "runnerSamples": 12,
+    "maxNativeMiB": 8369.0,
+    "minNativeMiB": 1016.0,
+    "initialInterrupt": {
+      "utc": "2027-01-01T02:34:26.3744934+00:00",
+      "batch": 1,
+      "queue": 11,
+      "busy": true,
+      "load": 0,
+      "native": false,
+      "freeCommitMiB": 44.0,
+      "freeCommitGiB": 0.04,
+      "consecutive": 0
+    }
+  },
+  "machine": {
+    "samples": 9351,
+    "gitHttpPeakMiB": 548,
+    "gitHttpCountMax": 6,
+    "low": {
+      "scanMs": 0.9,
+      "endFreeMiB": 59,
+      "endLimitMiB": 51825,
+      "kernelPagedMiB": 1941,
+      "kernelNonpagedMiB": 1557,
+      "systemFreeMiB": 58,
+      "limitMiB": 51825,
+      "privateMiB": {
+        "editor": 2596,
+        "worker": 2287,
+        "native": 91,
+        "helpers": 2292,
+        "checkout": 35,
+        "gitHttp": 0,
+        "runner": 0,
+        "android": 0
+      },
+      "missed": 0,
+      "workers": 2,
+      "gitHttpCount": 0,
+      "utc": "2027-01-01T06:20:15.420332+00:00",
+      "freeMiB": 46,
+      "usedMiB": 51778,
+      "ramFreeMiB": 3992,
+      "clang": 0,
+      "unity": 4,
+      "runners": 0
+    },
+    "lastSample": "2027-01-01T06:20:15.420332+00:00",
+    "samplingFailure": 1455,
+    "pairedLow": {
+      "utc": "2027-01-01T06:26:09.3792747+00:00",
+      "batch": 2,
+      "queue": 8,
+      "busy": true,
+      "load": 0,
+      "native": false,
+      "freeCommitMiB": 12.0,
+      "freeCommitGiB": 0.01,
+      "consecutive": 0
+    }
+  },
+  "builds": [
+    {
+      "i": 1,
+      "begin": "2027-01-01T04:56:58.9547476+00:00",
+      "end": "2027-01-01T05:15:29.0871353+00:00",
+      "mask": 15,
+      "ok": true,
+      "jobs": 504,
+      "peak": 2,
+      "apkSha256": "d2ac994a882cd8b6d797e5ec83b40fbf79febcf6d4d2d34e1b0487b9222c89e3",
+      "samples": 40,
+      "minGiB": 3.37,
+      "maxGiB": 5.06
+    },
+    {
+      "i": 2,
+      "begin": "2027-01-01T05:15:42.7978095+00:00",
+      "end": "2027-01-01T05:32:40.5581905+00:00",
+      "mask": 15,
+      "ok": true,
+      "jobs": 504,
+      "peak": 2,
+      "apkSha256": "e905cc8b45fe6163ddbbd6dcba1c0136fc22220a8c91c9e5610336aef82bad1c",
+      "samples": 36,
+      "minGiB": 4.19,
+      "maxGiB": 5.02
+    },
+    {
+      "i": 3,
+      "begin": "2027-01-01T05:32:54.2830873+00:00",
+      "end": "2027-01-01T05:49:48.3326822+00:00",
+      "mask": 15,
+      "ok": true,
+      "jobs": 504,
+      "peak": 2,
+      "apkSha256": "d4bcf42a74889d2416bf37c0a32c7c7ac7d99c94a53537e95e0b972d725b2585",
+      "samples": 35,
+      "minGiB": 5.61,
+      "maxGiB": 6.55
+    },
+    {
+      "i": 4,
+      "begin": "2027-01-01T05:50:02.2033550+00:00",
+      "end": "2027-01-01T06:06:34.9599065+00:00",
+      "mask": 15,
+      "ok": true,
+      "jobs": 504,
+      "peak": 2,
+      "apkSha256": "79636bdb3edae36250d217af4497a6047c860a938cd51fc8b81cdbb1b5c724b3",
+      "samples": 36,
+      "minGiB": 4.11,
+      "maxGiB": 6.5
+    },
+    {
+      "i": 5,
+      "begin": "2027-01-01T06:06:48.6764162+00:00",
+      "end": "2027-01-01T06:26:34.8961244+00:00",
+      "mask": 15,
+      "ok": false,
+      "samples": 19,
+      "maxGiB": 8.17,
+      "failure": "LLVM out of memory"
+    }
+  ],
+  "coroutineObservation": [
+    {
+      "ms": 16358,
+      "thread": 10312,
+      "state": "Running",
+      "cpu": 13078,
+      "marks": "[SmokeInitialization],[SmokeTiming] phase=play-mode"
+    },
+    {
+      "ms": 16538,
+      "thread": 10469,
+      "state": "Running",
+      "cpu": 13344,
+      "marks": ""
+    },
+    {
+      "ms": 16709,
+      "thread": 10594,
+      "state": "Running",
+      "cpu": 13562,
+      "marks": ""
+    },
+    {
+      "ms": 16881,
+      "thread": 10672,
+      "state": "Wait.UserRequest",
+      "cpu": 13656,
+      "marks": ""
+    },
+    {
+      "ms": 17050,
+      "thread": 10672,
+      "state": "Wait.PageIn",
+      "cpu": 13656,
+      "marks": ""
+    },
+    {
+      "ms": 17222,
+      "thread": 10688,
+      "state": "Running",
+      "cpu": 13672,
+      "marks": ""
+    },
+    {
+      "ms": 17393,
+      "thread": 10766,
+      "state": "Wait.PageIn",
+      "cpu": 13750,
+      "marks": ""
+    },
+    {
+      "ms": 17562,
+      "thread": 10781,
+      "state": "Wait.PageIn",
+      "cpu": 13766,
+      "marks": ""
+    },
+    {
+      "ms": 17735,
+      "thread": 10781,
+      "state": "Wait.PageIn",
+      "cpu": 13766,
+      "marks": ""
+    },
+    {
+      "ms": 17908,
+      "thread": 10781,
+      "state": "Wait.PageIn",
+      "cpu": 13766,
+      "marks": ""
+    },
+    {
+      "ms": 18078,
+      "thread": 10812,
+      "state": "Wait.PageIn",
+      "cpu": 13797,
+      "marks": ""
+    },
+    {
+      "ms": 18250,
+      "thread": 10812,
+      "state": "Wait.PageIn",
+      "cpu": 13797,
+      "marks": ""
+    },
+    {
+      "ms": 18419,
+      "thread": 10844,
+      "state": "Wait.PageIn",
+      "cpu": 13828,
+      "marks": ""
+    },
+    {
+      "ms": 18588,
+      "thread": 10859,
+      "state": "Wait.PageIn",
+      "cpu": 13844,
+      "marks": ""
+    },
+    {
+      "ms": 18755,
+      "thread": 10891,
+      "state": "Wait.PageIn",
+      "cpu": 13875,
+      "marks": ""
+    },
+    {
+      "ms": 18933,
+      "thread": 11016,
+      "state": "Running",
+      "cpu": 14031,
+      "marks": ""
+    },
+    {
+      "ms": 19105,
+      "thread": 11188,
+      "state": "Running",
+      "cpu": 14266,
+      "marks": ""
+    },
+    {
+      "ms": 19277,
+      "thread": 11359,
+      "state": "Running",
+      "cpu": 14453,
+      "marks": "Created GICache,[CoreFrame]"
+    }
+  ],
+  "diagnostics": {
+    "probeHost": "571144d7d55d2a6152dedb4507707dae0334a422",
+    "baseline": {
+      "binarySha256": "4c9bb6b4a19a611522f4b76f9054405e4bbf459cc789d7ae0820142c29c6e61e",
+      "menuFrame": 0,
+      "menuMs": 21682.502,
+      "menuReadSamples": 85,
+      "menuReadMs": 21610.339,
+      "maxReadMs": 1018.5516,
+      "paintFrame": 1,
+      "paintMs": 3467.6624,
+      "paintToFirstChildMs": 23.2699,
+      "paintToRepaintMs": 79.8175,
+      "coreGapMs": 25956,
+      "indexException": true,
+      "checks": 272,
+      "firstMs": 22328,
+      "secondMs": 4064,
+      "callbackGapMs": 122
+    },
+    "deferred": {
+      "binarySha256": "5ee99703dfd73494de5d1c03df8809a53372251d1115166ab7b74e3bfbca53d9",
+      "menuFrame": 1,
+      "menuMs": 29.343,
+      "menuReadSamples": 0,
+      "menuReadMs": 0,
+      "maxReadMs": null,
+      "paintFrame": 1,
+      "paintMs": 2429.8779,
+      "paintToFirstChildMs": 454.7795,
+      "paintToRepaintMs": 460.4356,
+      "coreGapMs": 4801,
+      "indexException": false,
+      "checks": 272,
+      "firstMs": 4872,
+      "secondMs": 28,
+      "callbackGapMs": 2045
+    },
+    "gitHttps": [
+      {
+        "bufferMiB": 500,
+        "seconds": 1.25,
+        "samples": 24,
+        "peakPrivateMiB": 548,
+        "revision": "06636900ace7fddc91920afb5449e296ac0a5e86"
+      },
+      {
+        "bufferMiB": 1,
+        "seconds": 1.14,
+        "samples": 23,
+        "peakPrivateMiB": 35,
+        "revision": "06636900ace7fddc91920afb5449e296ac0a5e86"
+      },
+      {
+        "bufferMiB": 1,
+        "seconds": 1.88,
+        "samples": 38,
+        "peakPrivateMiB": 35,
+        "revision": "06636900ace7fddc91920afb5449e296ac0a5e86"
+      },
+      {
+        "bufferMiB": 500,
+        "seconds": 1.12,
+        "samples": 23,
+        "peakPrivateMiB": 548,
+        "revision": "06636900ace7fddc91920afb5449e296ac0a5e86"
+      }
+    ],
+    "previous": [
+      {
+        "systemFreeMiB": 10225,
+        "limitMiB": 54790,
+        "privateMiB": {
+          "editor": 0,
+          "worker": 0,
+          "native": 0,
+          "helpers": 103
+        },
+        "missed": 0,
+        "workers": 0,
+        "utc": "2026-12-31T17:02:07.991258+00:00",
+        "freeMiB": 10227,
+        "usedMiB": 44562,
+        "ramFreeMiB": 8506,
+        "clang": 0,
+        "unity": 0,
+        "runners": 0
+      },
+      {
+        "systemFreeMiB": 4864,
+        "limitMiB": 54790,
+        "privateMiB": {
+          "editor": 1895,
+          "worker": 965,
+          "native": 307,
+          "helpers": 1392
+        },
+        "missed": 0,
+        "workers": 1,
+        "utc": "2026-12-31T17:22:02.593183+00:00",
+        "freeMiB": 4864,
+        "usedMiB": 49926,
+        "ramFreeMiB": 4756,
+        "clang": 1,
+        "unity": 3,
+        "runners": 1
+      },
+      {
+        "systemFreeMiB": 2881,
+        "limitMiB": 54790,
+        "privateMiB": {
+          "editor": 1927,
+          "worker": 965,
+          "native": 440,
+          "helpers": 1843
+        },
+        "missed": 0,
+        "workers": 1,
+        "utc": "2026-12-31T17:22:20.739959+00:00",
+        "freeMiB": 2883,
+        "usedMiB": 51907,
+        "ramFreeMiB": 4047,
+        "clang": 1,
+        "unity": 3,
+        "runners": 1
+      },
+      {
+        "systemFreeMiB": 835,
+        "limitMiB": 54790,
+        "privateMiB": {
+          "editor": 1928,
+          "worker": 965,
+          "native": 440,
+          "helpers": 1870
+        },
+        "missed": 0,
+        "workers": 1,
+        "utc": "2026-12-31T17:22:22.768051+00:00",
+        "freeMiB": 878,
+        "usedMiB": 53912,
+        "ramFreeMiB": 3898,
+        "clang": 1,
+        "unity": 3,
+        "runners": 1
+      },
+      {
+        "systemFreeMiB": 2471,
+        "limitMiB": 55825,
+        "privateMiB": {
+          "editor": 1928,
+          "worker": 965,
+          "native": 440,
+          "helpers": 1974
+        },
+        "missed": 0,
+        "workers": 1,
+        "utc": "2026-12-31T17:22:24.785487+00:00",
+        "freeMiB": 2499,
+        "usedMiB": 53325,
+        "ramFreeMiB": 3842,
+        "clang": 1,
+        "unity": 3,
+        "runners": 1
+      }
+    ],
+    "interruption": [
+      {
+        "scanMs": 0.0,
+        "endFreeMiB": 6124,
+        "endLimitMiB": 52169,
+        "kernelPagedMiB": 1910,
+        "kernelNonpagedMiB": 1591,
+        "systemFreeMiB": 6125,
+        "limitMiB": 52169,
+        "privateMiB": {
+          "editor": 1263,
+          "worker": 939,
+          "native": 0,
+          "helpers": 1365,
+          "checkout": 35,
+          "gitHttp": 0,
+          "runner": 0,
+          "android": 0
+        },
+        "missed": 0,
+        "workers": 1,
+        "gitHttpCount": 0,
+        "utc": "2027-01-01T00:31:38.370188+00:00",
+        "freeMiB": 6088,
+        "usedMiB": 46081,
+        "ramFreeMiB": 7783,
+        "clang": 0,
+        "unity": 2,
+        "runners": 0
+      },
+      {
+        "scanMs": 0.0,
+        "endFreeMiB": 510,
+        "endLimitMiB": 52169,
+        "kernelPagedMiB": 1948,
+        "kernelNonpagedMiB": 1603,
+        "systemFreeMiB": 510,
+        "limitMiB": 52169,
+        "privateMiB": {
+          "editor": 2510,
+          "worker": 1281,
+          "native": 76,
+          "helpers": 2426,
+          "checkout": 0,
+          "gitHttp": 0,
+          "runner": 0,
+          "android": 0
+        },
+        "missed": 0,
+        "workers": 2,
+        "gitHttpCount": 0,
+        "utc": "2027-01-01T00:32:25.358376+00:00",
+        "freeMiB": 513,
+        "usedMiB": 51656,
+        "ramFreeMiB": 4107,
+        "clang": 0,
+        "unity": 4,
+        "runners": 0
+      },
+      {
+        "scanMs": 0.0,
+        "endFreeMiB": 119,
+        "endLimitMiB": 52169,
+        "kernelPagedMiB": 1945,
+        "kernelNonpagedMiB": 1600,
+        "systemFreeMiB": 119,
+        "limitMiB": 52169,
+        "privateMiB": {
+          "editor": 2557,
+          "worker": 1281,
+          "native": 76,
+          "helpers": 2427,
+          "checkout": 2,
+          "gitHttp": 0,
+          "runner": 0,
+          "android": 0
+        },
+        "missed": 0,
+        "workers": 2,
+        "gitHttpCount": 0,
+        "utc": "2027-01-01T00:32:30.029107+00:00",
+        "freeMiB": 119,
+        "usedMiB": 52050,
+        "ramFreeMiB": 3897,
+        "clang": 0,
+        "unity": 4,
+        "runners": 0
+      },
+      {
+        "scanMs": 0.0,
+        "endFreeMiB": 97,
+        "endLimitMiB": 52169,
+        "kernelPagedMiB": 1947,
+        "kernelNonpagedMiB": 1602,
+        "systemFreeMiB": 97,
+        "limitMiB": 52169,
+        "privateMiB": {
+          "editor": 2557,
+          "worker": 1281,
+          "native": 76,
+          "helpers": 2433,
+          "checkout": 2,
+          "gitHttp": 0,
+          "runner": 0,
+          "android": 0
+        },
+        "missed": 0,
+        "workers": 2,
+        "gitHttpCount": 0,
+        "utc": "2027-01-01T00:32:30.564279+00:00",
+        "freeMiB": 104,
+        "usedMiB": 52065,
+        "ramFreeMiB": 3873,
+        "clang": 0,
+        "unity": 4,
+        "runners": 0
+      },
+      {
+        "scanMs": 0.0,
+        "endFreeMiB": 174,
+        "endLimitMiB": 52169,
+        "kernelPagedMiB": 1947,
+        "kernelNonpagedMiB": 1601,
+        "systemFreeMiB": 174,
+        "limitMiB": 52169,
+        "privateMiB": {
+          "editor": 2550,
+          "worker": 1281,
+          "native": 76,
+          "helpers": 2433,
+          "checkout": 0,
+          "gitHttp": 0,
+          "runner": 0,
+          "android": 0
+        },
+        "missed": 1,
+        "workers": 2,
+        "gitHttpCount": 0,
+        "utc": "2027-01-01T00:32:31.086023+00:00",
+        "freeMiB": 147,
+        "usedMiB": 52021,
+        "ramFreeMiB": 3930,
+        "clang": 0,
+        "unity": 4,
+        "runners": 0
+      }
+    ]
+  }
+}

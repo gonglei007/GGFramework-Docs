@@ -10,6 +10,8 @@ param(
     [ValidateRange(0,1)][int]$MaxBatch=0,
     [ValidateRange(1,10)][int]$Samples=3,
     [switch]$ExcludeRunner,
+    [switch]$RequireIdleEditor,
+    [string]$StopFile,
     [string]$AndroidLoadRoot
 )
 $ErrorActionPreference='Stop'
@@ -43,20 +45,34 @@ function Test-AndroidNative($Editors) {
 $lastLoad=0
 $clean=0
 do {
-    if (Test-Path -LiteralPath (Join-Path (Split-Path -Parent ([IO.Path]::GetFullPath($Log))) 'stop')) {
+    if (($StopFile -and (Test-Path -LiteralPath $StopFile)) -or (Test-Path -LiteralPath (Join-Path (Split-Path -Parent ([IO.Path]::GetFullPath($Log))) 'stop'))) {
         throw 'Series stopped before admission'
     }
-    $editors=@(Get-CimInstance Win32_Process -Filter "Name='Unity.exe'" | Where-Object {
-        !$_.CommandLine -or ($_.CommandLine -match '(?:^|\s)-batchmode(?:\s|$)' -and
-            $_.CommandLine -notmatch '(?:^|\s)-adb2-worker-id')
-    })
-    $disk=@(Get-CimInstance Win32_PerfFormattedData_PerfDisk_PhysicalDisk |
-        Where-Object {($_.Name -split ' ') -contains ($Drive+':')})
+    try {
+        $editors=@(Get-CimInstance Win32_Process -Property CommandLine,ProcessId -Filter "Name='Unity.exe'" | Where-Object {
+            $RequireIdleEditor -or !$_.CommandLine -or ($_.CommandLine -match '(?:^|\s)-batchmode(?:\s|$)' -and
+                $_.CommandLine -notmatch '(?:^|\s)-adb2-worker-id')
+        })
+        # Resolve compiler ancestry before sampling the volatile capacity counters.
+        $load=if ($AndroidLoadRoot) {[int](Test-AndroidNative $editors)} else {0}
+        $disk=@(Get-CimInstance Win32_PerfFormattedData_PerfDisk_PhysicalDisk |
+            Where-Object {($_.Name -split ' ') -contains ($Drive+':')})
+        $memory=Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory
+    } catch [Microsoft.Management.Infrastructure.CimException], [System.OutOfMemoryException] {
+        # On a depleted host even a CIM query can fail. Never use stale counters
+        # or carry an earlier clean sample across a missing observation.
+        $clean=0
+        $lastLoad=0
+        [ordered]@{utc=[DateTimeOffset]::UtcNow.ToString('o');batch=$null;queue=$null
+            busy=$null;load=0;native=$false;freeCommitMiB=$null;freeCommitGiB=$null
+            consecutive=0;sampleError=$_.Exception.GetType().Name} |
+            ConvertTo-Json -Compress | Add-Content -LiteralPath $Log
+        Start-Sleep -Seconds 12
+        continue
+    }
     if ($disk.Count -ne 1) {throw 'Cannot identify physical disk for the requested drive'}
-    $memory=Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory
     if (!$memory.CommitLimit -or !$memory.CommittedBytes) {throw 'Missing Windows commit counters'}
     $free=([long]$memory.CommitLimit - [long]$memory.CommittedBytes) / 1GB
-    $load=if ($AndroidLoadRoot) {[int](Test-AndroidNative $editors)} else {0}
     if ($lastLoad -ne $load) {$clean=0}
     $lastLoad=$load
     $native=$load -gt 0
@@ -65,8 +81,9 @@ do {
     $queue=$disk[0].CurrentDiskQueueLength
     if (!$busy -and (!$AndroidLoadRoot -or $native) -and $editors.Count -le $MaxBatch -and $free -ge $MinFreeCommitGiB -and $queue -le $MaxQueue) {$clean++}
     else {$clean=0}
-    [ordered]@{utc=[DateTimeOffset]::UtcNow.ToString('o');batch=$editors.Count;queue=$queue
-        busy=$busy;load=$load;native=$native;freeCommitGiB=[math]::Round($free,2);consecutive=$clean} |
+    [ordered]@{utc=[DateTimeOffset]::UtcNow.ToString('o');batch=$editors.Count;includeInteractive=[bool]$RequireIdleEditor;queue=$queue
+        busy=$busy;load=$load;native=$native;freeCommitMiB=[math]::Floor($free*1024)
+        freeCommitGiB=[math]::Round($free,2);consecutive=$clean} |
         ConvertTo-Json -Compress | Add-Content -LiteralPath $Log
     if ($clean -ge $Samples) {return}
     Start-Sleep -Seconds 12

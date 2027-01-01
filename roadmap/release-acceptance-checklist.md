@@ -53,7 +53,8 @@
 - [x] [4e83d0b 指定版本复验](demo-4e83d0b-recheck.md)通过[远端 Unity CI](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52764510568)和慢盘 11 + 6 阶段。远端首次 Win64 导入完成，D 盘因 Git 重置仅重试导入一次。两次 Profiler 采样均以 GameView 绘制为主，历史极值未复现。
 - [x] [ae015c9 主线复验](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52835328876)通过。修复 Runner 在非 UTF-8 控制台下解析作业标题失败，导入失败记录阶段与耗时。preview.12 原生构建和双路径报告单列。
 - [x] [GameView 复验](gameview-recheck.md)在未开启 Profiler 的中间版复现 8,815 ms 第二次更新。已移出空港绘制中的同步纹理读取，修复星航 Editor 自动导入引起的域重载。preview.14 的 2be450e 通过空 Library 首次导入、11 + 6 阶段、20 张 D3D11 截图和 12 次星航专项，合并后[0663690 远端 Unity CI](https://github.com/gonglei007/GGFramework-Demo/actions/runs/53018472240)通过。
-- [ ] [指定整包配对](evidence/gameview-2be450e.json) 0/10，待验。两个 APK 已核验，79 次指定原生编译期预检最高 7.02 GiB。保留[此前六包记录](evidence/pressure-4e83d0b.json)，不同版本不合计。
+- [x] [GameView 启动与提交余量](gameview-startup-memory.md)已定位 Editor 菜单同步读取和 Git HTTP 缓冲放大。preview.16 本地 2d4e58b 首次冷导入 3,275 秒，11 + 6 阶段、候选等专项、20 张 D3D11 截图及星航 12 项通过。两条路径的 Editor 冒烟各 305 项。合并后 [39b91e4 的 Unity CI](https://github.com/gonglei007/GGFramework-Demo/actions/runs/53181596567) 通过，归档哈希、两份报告和 ARM64 APK 签名标志已回读。可选运行时矩阵本次未启用。
+- [ ] [指定整包配对](evidence/gameview-2d4e58b.json) 0/10。3 个 APK 通过核验，410 次预检中 60 次匹配指定编译，最高 8,083 MiB。门槛为连续两次至少 8,192 MiB。保留[中间版第五包失败](evidence/gameview-9dbadb0.json)、[旧版两包](evidence/gameview-2be450e.json)和[此前六包](evidence/pressure-4e83d0b.json)，不同版本不合计。
 - [ ] 长帧和低余量继续跟踪。授权、第三方声明、签署、正式分发、GGUI 实体键鼠与 Android 真机均待确认或待验。三包仍为 R3（60%）。
 
 ## 首批三包组合复验

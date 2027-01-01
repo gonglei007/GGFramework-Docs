@@ -21,7 +21,18 @@ $mask=[int64]$before -band 15
 if (!$mask) {throw 'No CPUs in the requested mask'}
 $oldDotnet=$env:DOTNET_PROCESSOR_COUNT
 $oldJava=$env:JAVA_TOOL_OPTIONS
+# Hold across cold import, native builds and the gaps between APKs. The editor
+# in this paired experiment is the intended concurrent process.
+$lease=$null
+$helper=Join-Path $repo 'tools/ci/UnityBuildSlot.ps1'
 try {
+    if (Test-Path -LiteralPath $helper -PathType Leaf) {
+        . $helper
+        $lease=Enter-UnityBuildSlot -Endurance
+        Write-Output '[UnityBuildSlot] Endurance acquired'
+    } else {
+        Write-Warning 'Legacy Demo checkout without a shared runner guard. Use a dedicated machine.'
+    }
     $worker.ProcessorAffinity=[IntPtr]$mask
     $env:DOTNET_PROCESSOR_COUNT='4'
     $env:JAVA_TOOL_OPTIONS="$oldJava -XX:ActiveProcessorCount=4".Trim()
@@ -34,7 +45,7 @@ try {
         }
         if ((git -C $repo rev-parse HEAD) -ne $Revision) {throw 'Demo changed'}
         # Never re-enter cold import while a slow-disk Editor is still exiting.
-        & "$PSScriptRoot/Wait-UnityCapacity.ps1" -Log "$root/capacity$i.jsonl" -Drive $repo.Substring(0,1) -Samples 2 -ExcludeRunner
+        & "$PSScriptRoot/Wait-UnityCapacity.ps1" -Log "$root/capacity$i.jsonl" -Drive $repo.Substring(0,1) -Samples 2 -ExcludeRunner -RequireIdleEditor -StopFile "$SmokeRoot/stop"
         if ((Test-Path "$SmokeRoot/10.log") -or (Test-Path "$SmokeRoot/stop")) {break}
         $folder="$root/load$i"
         $start=[DateTimeOffset]::UtcNow
@@ -44,6 +55,16 @@ try {
             $options=@{}
             if ((Get-Command $builder).Parameters.ContainsKey('BuildThreads')) {
                 $options.BuildThreads=$BuildThreads
+            }
+            # Cold import can last minutes. Recheck even interactive Editors before IL2CPP.
+            if ((Get-Command $builder).Parameters.ContainsKey('BeforeBuild')) {
+                $preflight="$PSScriptRoot/Wait-UnityCapacity.ps1"
+                $drive=$repo.Substring(0,1)
+                $options.BeforeBuild={
+                    & $preflight -Log "$root/prebuild$i.jsonl" -Drive $drive -Samples 2 -ExcludeRunner -RequireIdleEditor -StopFile "$SmokeRoot/stop"
+                }.GetNewClosure()
+            } else {
+                Write-Warning 'Legacy Demo without a post-import admission hook. Use a dedicated machine.'
             }
             & $builder @options -OutputRoot $folder *> "$folder.log"
             if ($LASTEXITCODE) {throw "Build $i failed"}
@@ -66,5 +87,6 @@ try {
 } finally {
     $env:DOTNET_PROCESSOR_COUNT=$oldDotnet
     $env:JAVA_TOOL_OPTIONS=$oldJava
+    if ($null -ne $lease) {$lease.Dispose()}
     $worker.ProcessorAffinity=$before
 }

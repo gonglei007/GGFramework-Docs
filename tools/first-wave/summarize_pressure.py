@@ -52,6 +52,15 @@ def smoke(log):
                 loginFirstMs=first)
 
 
+def admitted(pair):
+    """Require unrounded evidence from two clean observations of the same build."""
+    return (len(pair) == 2 and [a["consecutive"] for a in pair] == [1, 2]
+            and pair[0]["load"] == pair[1]["load"] > 0
+            and all(a["native"] and not a.get("sampleError") and a["busy"] is False
+                    and a["batch"] == 1 and 0 <= a["queue"] <= 5
+                    and (a.get("freeCommitMiB") or 0) >= 8192 for a in pair))
+
+
 def collect(root, revision):
     require(re.fullmatch("[a-f0-9]{40}", revision), "expected full SHA")
     builds, rounds = [], []
@@ -78,6 +87,7 @@ def collect(root, revision):
                 digest(folder / "private/Showcase.apk") == build["apkSha256"], "APK mismatch")
         builds.append(dict(**row, jobs=trace["jobs"], peak=trace["peak"], apk=build["apkSha256"]))
     samples = rows(root / "memory.jsonl")
+    require(not any("sampleError" in m for m in samples), "incomplete machine sampling")
     paired = root / "paired"
     runs = rows(paired / "runs.jsonl")
     require([r["i"] for r in runs] == list(range(1, 11)), "ten rounds required")
@@ -91,8 +101,7 @@ def collect(root, revision):
         require(r["revision"] == revision and r["exit"] == 0 and r["checks"] == r["expected"] == len(expected)
                 and r["timings"] == 23 and r["lockStable"], "bad round " + i)
         admission = rows(paired / ("admit" + i + ".jsonl"))[-2:]
-        require(len(admission) == 2 and all(a["native"] and a["freeCommitGiB"] >= 8 and not a["busy"] and a["batch"] == 1
-                                           for a in admission), "invalid admission " + i)
+        require(admitted(admission), "invalid admission " + i)
         start, finish = dt(r["start"]), dt(r["finish"])
         overlap = [b["i"] for b in builds if max(start, dt(b["begin"])) < min(finish, dt(b["end"]))]
         require(overlap == [admission[0]["load"]] == [admission[1]["load"]], "wrong load " + i)

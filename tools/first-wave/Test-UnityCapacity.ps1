@@ -5,7 +5,7 @@ $log=Join-Path ([IO.Path]::GetTempPath()) ("wave-capacity-"+[guid]::NewGuid().To
 $loadRoot=Join-Path ([IO.Path]::GetTempPath()) 'test load'
 $script:step=0
 function Start-Sleep($Seconds) {
-    if (++$script:step -gt 10) {throw 'Capacity was never granted'}
+    if (++$script:step -gt 12) {throw 'Capacity was never granted'}
 }
 function Get-Process($Name) {
     if ($Name -ne 'Runner.Worker') {throw 'Unexpected process query'}
@@ -13,13 +13,18 @@ function Get-Process($Name) {
 }
 function Get-CimInstance($ClassName,$Filter,$Property) {
     if ($ClassName -eq 'Win32_PerfFormattedData_PerfOS_Memory') {
-        $used=if ($script:step -eq 4) {43GB} else {40GB}
+        $used=if ($script:step -eq 4) {40GB+1MB} else {40GB}
         return [pscustomobject]@{CommitLimit=48GB;CommittedBytes=$used}
     }
     if ($ClassName -eq 'Win32_PerfFormattedData_PerfDisk_PhysicalDisk') {
         return [pscustomobject]@{Name='1 D:';CurrentDiskQueueLength=0}
     }
+    if ($Filter -and $RequireIdleEditor) {
+        if ([int]$script:step -eq 0) {[pscustomobject]@{CommandLine='Unity.exe -projectPath Other';ProcessId=6}}
+        return
+    }
     if ($Filter) {
+        if ($script:step -eq 10) {throw [Microsoft.Management.Infrastructure.CimException]::new('low memory')}
         $line='Unity.exe -batchmode -projectPath "D:/gg-a-1234567890/unity_project"'
         $path=if ($script:step -eq 5) { $loadRoot+'-other' } else {$loadRoot}
         $number=if ($script:step -eq 6) {1} else {2}
@@ -35,8 +40,24 @@ function Get-CimInstance($ClassName,$Filter,$Property) {
 try {
     & "$PSScriptRoot/Wait-UnityCapacity.ps1" -Log $log -Drive D -MaxBatch 1 -MinFreeCommitGiB 8 -ExcludeRunner -Samples 2 -AndroidLoadRoot $loadRoot
     $rows=@(Get-Content -LiteralPath $log | ConvertFrom-Json)
-    if (($rows.consecutive -join ',') -ne '0,0,0,1,0,0,1,1,0,1,2') {throw 'Admission did not reset'}
-    if (($rows.native -join ',') -ne 'False,False,False,True,True,False,True,True,True,True,True') {throw 'Wrong build ancestry'}
+    if (($rows.consecutive -join ',') -ne '0,0,0,1,0,0,1,1,0,1,0,1,2') {throw 'Admission did not reset'}
+    if (($rows.native -join ',') -ne 'False,False,False,True,True,False,True,True,True,True,False,True,True') {throw 'Wrong build ancestry'}
+    if ($rows[4].freeCommitGiB -ne 8 -or $rows[4].freeCommitMiB -ne 8191 -or $rows[4].consecutive) {
+        throw 'Rounded display must never admit less than 8 GiB'
+    }
+    if ($rows[10].sampleError -ne 'CimException' -or $null -ne $rows[10].freeCommitMiB) {
+        throw 'CIM failure must discard the sample'
+    }
+
+    $script:step=0
+    $second=$log+'.idle'
+    try {
+        & "$PSScriptRoot/Wait-UnityCapacity.ps1" -Log $second -Drive D -RequireIdleEditor -MinFreeCommitGiB 8 -Samples 2
+        $test=@(Get-Content $second | ConvertFrom-Json)
+        if (($test.consecutive -join ',') -ne '0,1,2') {throw 'Interactive editor was not excluded'}
+    } finally {
+        if (Test-Path $second) {Remove-Item -LiteralPath $second}
+    }
     'PASS'
 } finally {
     if (Test-Path -LiteralPath $log) {Remove-Item -LiteralPath $log}

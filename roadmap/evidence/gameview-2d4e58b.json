@@ -1,0 +1,463 @@
+{
+  "revision": "2d4e58babbe475e4251466130820759764a61a30",
+  "cold": {
+    "errors": 4,
+    "lastError": {
+      "utc": "2027-01-01T10:41:11.725801+00:00",
+      "sampleError": 1455
+    },
+    "lastSample": "2027-01-01T11:06:06.749110+00:00",
+    "samples": 11456,
+    "gitHttpCountMax": 9,
+    "gitHttpPeakMiB": 4387,
+    "lowMiB": 10,
+    "gitHttpSamples": 1773,
+    "failures": [
+      {
+        "utc": "2027-01-01T10:17:20.562427+00:00",
+        "sampleError": 1455
+      },
+      {
+        "utc": "2027-01-01T10:18:19.252976+00:00",
+        "sampleError": 1455
+      },
+      {
+        "utc": "2027-01-01T10:41:05.690328+00:00",
+        "sampleError": 1455
+      },
+      {
+        "utc": "2027-01-01T10:41:11.725801+00:00",
+        "sampleError": 1455
+      }
+    ],
+    "observations": [
+      {
+        "scanMs": 1.1,
+        "endFreeMiB": 1599,
+        "endLimitMiB": 55188,
+        "kernelPagedMiB": 2029,
+        "kernelNonpagedMiB": 1661,
+        "systemFreeMiB": 1599,
+        "limitMiB": 55188,
+        "privateMiB": {
+          "editor": 1487,
+          "worker": 0,
+          "native": 27,
+          "helpers": 1236,
+          "checkout": 1132,
+          "gitHttp": 0,
+          "runner": 123,
+          "android": 0
+        },
+        "missed": 0,
+        "workers": 0,
+        "gitHttpCount": 0,
+        "utc": "2027-01-01T10:41:00.247059+00:00",
+        "freeMiB": 1600,
+        "usedMiB": 53588,
+        "ramFreeMiB": 6107,
+        "clang": 0,
+        "unity": 2,
+        "runners": 2
+      },
+      {
+        "scanMs": 1.4,
+        "endFreeMiB": 51,
+        "endLimitMiB": 55188,
+        "kernelPagedMiB": 2032,
+        "kernelNonpagedMiB": 1663,
+        "systemFreeMiB": 10,
+        "limitMiB": 55188,
+        "privateMiB": {
+          "editor": 1486,
+          "worker": 0,
+          "native": 27,
+          "helpers": 1281,
+          "checkout": 1278,
+          "gitHttp": 1749,
+          "runner": 126,
+          "android": 0
+        },
+        "missed": 0,
+        "workers": 0,
+        "gitHttpCount": 6,
+        "utc": "2027-01-01T10:41:04.420779+00:00",
+        "freeMiB": 15,
+        "usedMiB": 55173,
+        "ramFreeMiB": 5925,
+        "clang": 0,
+        "unity": 2,
+        "runners": 2
+      },
+      {
+        "scanMs": 1.4,
+        "endFreeMiB": 31,
+        "endLimitMiB": 57581,
+        "kernelPagedMiB": 2012,
+        "kernelNonpagedMiB": 1609,
+        "systemFreeMiB": 31,
+        "limitMiB": 57581,
+        "privateMiB": {
+          "editor": 2392,
+          "worker": 0,
+          "native": 0,
+          "helpers": 2334,
+          "checkout": 854,
+          "gitHttp": 1645,
+          "runner": 130,
+          "android": 0
+        },
+        "missed": 0,
+        "workers": 0,
+        "gitHttpCount": 3,
+        "utc": "2027-01-01T10:47:25.190271+00:00",
+        "freeMiB": 95,
+        "usedMiB": 57485,
+        "ramFreeMiB": 4850,
+        "clang": 0,
+        "unity": 3,
+        "runners": 2
+      },
+      {
+        "scanMs": 1.5,
+        "endFreeMiB": 608,
+        "endLimitMiB": 60897,
+        "kernelPagedMiB": 2006,
+        "kernelNonpagedMiB": 1609,
+        "systemFreeMiB": 608,
+        "limitMiB": 60897,
+        "privateMiB": {
+          "editor": 2365,
+          "worker": 0,
+          "native": 0,
+          "helpers": 2472,
+          "checkout": 975,
+          "gitHttp": 4387,
+          "runner": 131,
+          "android": 0
+        },
+        "missed": 0,
+        "workers": 0,
+        "gitHttpCount": 8,
+        "utc": "2027-01-01T10:47:29.551663+00:00",
+        "freeMiB": 611,
+        "usedMiB": 60286,
+        "ramFreeMiB": 4857,
+        "clang": 0,
+        "unity": 3,
+        "runners": 2
+      }
+    ]
+  },
+  "status": "NOT_RUN_CAPACITY",
+  "rounds": 0,
+  "requiredRounds": 10,
+  "candidateLockSha256": "56c6d894d5a937d961bc53f103800b51fc4b296a50b82965e144c7475aa47909",
+  "profiles": {
+    "results.json": {
+      "sample-bundles": [],
+      "core-editmode": [
+        351,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "optional-audio-playmode": [
+        15
+      ],
+      "editor-smoke": [
+        305
+      ],
+      "editor-lifecycle": [
+        44,
+        44,
+        44,
+        3
+      ],
+      "editor-startup": [
+        196
+      ],
+      "windows-player-build": [],
+      "player-smoke": [
+        304
+      ],
+      "player-ugui": [
+        14
+      ],
+      "player-lifecycle": [
+        44
+      ],
+      "player-startup": [
+        196
+      ]
+    },
+    "coroutine-results.json": {
+      "sample-bundles": [],
+      "editor-smoke": [
+        305
+      ],
+      "editor-startup": [
+        190
+      ],
+      "windows-player-build": [],
+      "player-smoke": [
+        304
+      ],
+      "player-startup": [
+        190
+      ]
+    }
+  },
+  "frameMs": {
+    "results.json": {
+      "pending": 495,
+      "initialization": 18306,
+      "first": 1255,
+      "second": 37,
+      "coreGap": 1187,
+      "callbackGap": 6,
+      "indexException": false
+    },
+    "coroutine-results.json": {
+      "pending": 479,
+      "initialization": 4288,
+      "first": 3014,
+      "second": 44,
+      "coreGap": 2936,
+      "callbackGap": 5,
+      "indexException": false
+    }
+  },
+  "skyportPngSha256": {
+    "complete": "a4ed433c7583b8e04e6dd29ec9a0fb072343c09c81ec4bca8bd74839e897bcb0",
+    "core": "b75430fc5c2f3e0338d2dd5171a3fe80ef0905871945e5b27ec591d0f6a62d96",
+    "crossing": "151eb0adc7271f68580da9e844e936c5392b1a2c36532d1334b4417cd30c2aef",
+    "departure": "7b0a14787a596d64220d4642502806878ee142b823b3acab87c765792abdf075",
+    "details": "d11e7e91cfed1592604cf16c7ec1684721a345a5fab77b7da05557da97ad89ed",
+    "diagnostics-crossing": "3d87b8ec55dbb18d194f2405ec69d2bb019e572ba164309ec7da4d3b6533b75a",
+    "diagnostics-rollback": "90e98e17596ac7aa3336934dc61c94029c805b2c64483804ff426fccfae748fc",
+    "diagnostics-stack": "06b56092891d33deec5b8d96ab43aa80e19f203259de882b85c10f9fdaab7b02",
+    "diagnostics-startup": "e2a52404decb2da44e73ddad3b325e386f5f6ef8015adf5a65a6808d83c7c766",
+    "harbor": "467157c7ff64db8e53e03adfdc01e90933c302a1990ae8194d9a62a640f6e166",
+    "inventory": "612f21366de3ab1a56e979c7cb1a130261b8b3d2c6127140d1a1af508cc19e98",
+    "modules": "2439033bcb7799643db73ea6f9b0fdd37971a18bc5676330be31be67b9449edf",
+    "range": "81e78c02330f92e6cadee965d5e43d17cbf22d292bb896d15cc431bd19245e96",
+    "reward": "9e94801a58582e73d46374352d93712e76b62be8cd8e7de99ec458aca054c11b",
+    "shop": "91084414f51f7a25d0f364ddb77b3789ea2abdb1bc499d5f869e7961814d21ec",
+    "star-map": "0f416306537493452af7b96654352480629870aec62b0bd6fe36c9090e6fa19e",
+    "star-play": "8ed31154c9c4cdb94c10b3aa6344641dcd945e3b31a0a0b1378d3fedb51562f7",
+    "star-result": "c3af78e6a87252f0832c2cecf5141226fd406f5a22e0183ce50ce921f9b58567",
+    "tools": "8e5a4098d9fb24cacd0eba7e329cbf88102ecd4cb1f1802449f352a7023b83fb",
+    "training": "436035c3e08e852f44086120832ba4d631cf7b08ae27b4ae63e27b505aafb1f8"
+  },
+  "starFlight": {
+    "on": [
+      "editor/write",
+      "editor/read",
+      "editor/online",
+      "player/write",
+      "player/read",
+      "player/online"
+    ],
+    "off": [
+      "editor/write",
+      "editor/read",
+      "editor/online",
+      "player/write",
+      "player/read",
+      "player/online"
+    ]
+  },
+  "preflight": {
+    "started": "2027-01-01T16:54:15.2955477+00:00",
+    "finished": "2027-01-01T18:24:12.6511246+00:00",
+    "samples": 410,
+    "native": 60,
+    "requiredGiB": 8,
+    "requiredConsecutive": 2,
+    "runnerSamples": 14,
+    "maxNativeMiB": 8083.0,
+    "blockedBeforeSecondBuild": {
+      "utc": "2027-01-01T17:40:28.5483991+00:00",
+      "batch": 1,
+      "includeInteractive": true,
+      "queue": 0,
+      "busy": false,
+      "load": 0,
+      "native": false,
+      "freeCommitMiB": 8708.0,
+      "freeCommitGiB": 8.5,
+      "consecutive": 0
+    }
+  },
+  "machine": {
+    "errors": 0,
+    "samples": 10363,
+    "gitHttpPeakMiB": 3291,
+    "gitHttpCountMax": 6,
+    "low": {
+      "scanMs": 0.8,
+      "endFreeMiB": 249,
+      "endLimitMiB": 51201,
+      "kernelPagedMiB": 2008,
+      "kernelNonpagedMiB": 1634,
+      "systemFreeMiB": 249,
+      "limitMiB": 51201,
+      "privateMiB": {
+        "editor": 2147,
+        "worker": 952,
+        "native": 95,
+        "helpers": 4190,
+        "checkout": 0,
+        "gitHttp": 0,
+        "runner": 0,
+        "android": 0
+      },
+      "missed": 0,
+      "workers": 1,
+      "gitHttpCount": 0,
+      "utc": "2027-01-01T18:06:49.894808+00:00",
+      "freeMiB": 266,
+      "usedMiB": 50934,
+      "ramFreeMiB": 4574,
+      "clang": 0,
+      "unity": 3,
+      "runners": 0
+    },
+    "lastSample": "2027-01-01T18:24:25.136149+00:00"
+  },
+  "builds": [
+    {
+      "i": 1,
+      "begin": "2027-01-01T16:53:38.1914720+00:00",
+      "end": "2027-01-01T17:21:01.0165563+00:00",
+      "mask": 15,
+      "ok": true,
+      "prebuild": [
+        {
+          "utc": "2027-01-01T17:03:13.5160122+00:00",
+          "batch": 0,
+          "includeInteractive": true,
+          "queue": 0,
+          "busy": false,
+          "load": 0,
+          "native": false,
+          "freeCommitMiB": 9876.0,
+          "freeCommitGiB": 9.64,
+          "consecutive": 1
+        },
+        {
+          "utc": "2027-01-01T17:03:26.4803234+00:00",
+          "batch": 0,
+          "includeInteractive": true,
+          "queue": 1,
+          "busy": false,
+          "load": 0,
+          "native": false,
+          "freeCommitMiB": 10029.0,
+          "freeCommitGiB": 9.79,
+          "consecutive": 2
+        }
+      ],
+      "numPrebuild": 16,
+      "jobs": 504,
+      "peak": 2,
+      "apkSha256": "b680015ee9c3ef137ee262e1a70087c7342539fdb3c3e13937cad0be4a390388",
+      "samples": 0,
+      "minGiB": null,
+      "maxGiB": null
+    },
+    {
+      "i": 2,
+      "begin": "2027-01-01T17:33:26.9922948+00:00",
+      "end": "2027-01-01T17:58:53.0788484+00:00",
+      "mask": 15,
+      "ok": true,
+      "prebuild": [
+        {
+          "utc": "2027-01-01T17:41:46.5350623+00:00",
+          "batch": 0,
+          "includeInteractive": true,
+          "queue": 0,
+          "busy": false,
+          "load": 0,
+          "native": false,
+          "freeCommitMiB": 10572.0,
+          "freeCommitGiB": 10.32,
+          "consecutive": 1
+        },
+        {
+          "utc": "2027-01-01T17:41:59.4249712+00:00",
+          "batch": 0,
+          "includeInteractive": true,
+          "queue": 0,
+          "busy": false,
+          "load": 0,
+          "native": false,
+          "freeCommitMiB": 10415.0,
+          "freeCommitGiB": 10.17,
+          "consecutive": 2
+        }
+      ],
+      "numPrebuild": 8,
+      "jobs": 504,
+      "peak": 2,
+      "apkSha256": "c46512395a0bce38fdc46e3fc915df5161ed1840b5ea9b735f51a6f8b62a1a91",
+      "samples": 40,
+      "minGiB": 1.08,
+      "maxGiB": 7.89
+    },
+    {
+      "i": 3,
+      "begin": "2027-01-01T18:03:57.1034104+00:00",
+      "end": "2027-01-01T18:30:32.6454923+00:00",
+      "mask": 15,
+      "ok": true,
+      "prebuild": [
+        {
+          "utc": "2027-01-01T18:14:52.2034703+00:00",
+          "batch": 0,
+          "includeInteractive": true,
+          "queue": 0,
+          "busy": false,
+          "load": 0,
+          "native": false,
+          "freeCommitMiB": 10384.0,
+          "freeCommitGiB": 10.14,
+          "consecutive": 1
+        },
+        {
+          "utc": "2027-01-01T18:15:05.1269562+00:00",
+          "batch": 0,
+          "includeInteractive": true,
+          "queue": 1,
+          "busy": false,
+          "load": 0,
+          "native": false,
+          "freeCommitMiB": 10289.0,
+          "freeCommitGiB": 10.05,
+          "consecutive": 2
+        }
+      ],
+      "numPrebuild": 28,
+      "jobs": 504,
+      "peak": 2,
+      "apkSha256": "56867b3ad28f751428f42f1b2ece8467710fd493c6bd877a293368d72a16835f",
+      "samples": 20,
+      "minGiB": 4.25,
+      "maxGiB": 5.13
+    }
+  ],
+  "importSeconds": 3275,
+  "runner": {
+    "revision": "39b91e4ea83134ad473638748e47119bac0cbc1c",
+    "run": 53181596567,
+    "artifact": 18421997354,
+    "sha256": "af3a15897579112ce4dd0bf614c8359ca08a1f0933fc307c039aa089899a069e",
+    "profileCountsMatch": true,
+    "androidApkSha256": "7819fbc4cbd392f79943d59b2b514fb2f74f0740d6d5e95158e16905af5f6a8a",
+    "optionalRuntimeMatrix": "skipped"
+  }
+}
