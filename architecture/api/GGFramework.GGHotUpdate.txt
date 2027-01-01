@@ -143,6 +143,7 @@ public long GGFramework.GGHotUpdate.DownloadProgress.ReceivedBytes { get; }
 public long GGFramework.GGHotUpdate.DownloadProgress.RemainingBytes { get; }
 public long GGFramework.GGHotUpdate.PlannedFile.PreviousBytes { get; }
 public long GGFramework.GGHotUpdate.PlannedFile.TargetBytes { get; }
+public long GGFramework.GGHotUpdate.ReleaseEvent.CommitMilliseconds { get; }
 public long GGFramework.GGHotUpdate.ReleaseEvent.PayloadBytes { get; }
 public long GGFramework.GGHotUpdate.ReleaseEvent.Sequence { get; }
 public long GGFramework.GGHotUpdate.ReleaseEvent.TransferMilliseconds { get; }
