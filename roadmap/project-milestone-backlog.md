@@ -59,6 +59,8 @@
 
 ### P0 可直接推进
 
+**[许可与再分发专项](feature-iterations.md#许可与再分发专项)**　LIC-01 已完成[逐仓初审](license-audit.md)。下一步并行推进 LIC-02 和 LIC-03。先核实已公开的 DOTween Pro、NGUI、Build Report、CodeStage 和 Loxodon 副本，再按实物补授权或安排隔离。首批另追溯 Core 业务项目迁入的四组类与测试、Transport 驱动与分段下载、UGUI 适配和扩展边界。
+
 **当前进度**　[Demo 39b91e4](https://github.com/gonglei007/GGFramework-Demo/blob/39b91e4ea83134ad473638748e47119bac0cbc1c/unity_project/Packages/packages-lock.json) 使用预览包。[远端 Unity CI](https://github.com/gonglei007/GGFramework-Demo/actions/runs/53181596567) 及[本地回读](gameview-startup-memory.md)通过，十轮慢盘并发耐久 0/10、GGUI 实体键鼠均待验。授权与签署信息待确认。
 
 优先准备三份导出白名单、逐成员 API 对照、独立宿主及[12 条下游复验](first-wave-r4-signoff.md#直接消费关系)用例。先核对环境与回退基线，不提前创建正式标签。下表的[两组四轮](wave-rehearsal.md)和[历史十轮](p0-endurance.md)仅覆盖当时版本。

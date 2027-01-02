@@ -559,6 +559,8 @@ Demo 默认从 ClientStartup 选择离线或联机。联机大厅接管 GGUser �
 
 从[当前任务与里程碑](roadmap/project-milestone-backlog.md)查看进度和下一项工作。各轮的责任仓库、任务清单与验收标准由[功能迭代计划](roadmap/feature-iterations.md)统一维护。
 
+**许可与再分发**　[11 仓版权与第三方审查](roadmap/license-audit.md)列出可申请 MIT 的文件、需要单独声明的依赖和待确认事项。首批 Core、Transport、UGUI/TMP 仅选定方案，尚未签署。进度见[许可专项](roadmap/feature-iterations.md#许可与再分发专项)。
+
 <details>
 <summary>查看六轮迭代目标</summary>
 

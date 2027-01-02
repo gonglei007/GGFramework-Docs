@@ -1,0 +1,398 @@
+{
+  "date": "2027-01-02",
+  "scope": "GGFramework main snapshots, Git author names and dates only, not ownership. Demo manifests are embedded copies. File values in the two blob maps are Git object IDs.",
+  "repositories": [
+    {
+      "repo": "GGFramework-Core",
+      "commit": "fa737f09437c75e089fa604e226c14bdf3534ad1",
+      "authorDates": [
+        "2026-10-27",
+        "2026-12-29"
+      ],
+      "authorNames": [
+        {
+          "name": "gonglei",
+          "commits": 32
+        },
+        {
+          "name": "gonglei007",
+          "commits": 1
+        }
+      ],
+      "manifestsWithoutLicense": {
+        "com.gonglei.ggframework.core.memory": "Memory~/package.json",
+        "com.gonglei.ggframework.core": "package.json"
+      },
+      "noticeBlobs": {},
+      "binaryFontArchiveBlobs": {}
+    },
+    {
+      "repo": "GGFramework-Demo",
+      "commit": "4c83f259207086753b866bb2ab3844cde71e70f8",
+      "authorDates": [
+        "2022-12-28",
+        "2027-01-02"
+      ],
+      "authorNames": [
+        {
+          "name": "GL",
+          "commits": 3
+        },
+        {
+          "name": "gonglei",
+          "commits": 249
+        },
+        {
+          "name": "gonglei007",
+          "commits": 27
+        }
+      ],
+      "manifestsWithoutLicense": {
+        "com.gonglei.ggframework.core.memory": "unity_project/Packages/com.gonglei.ggframework.core.memory/package.json",
+        "com.gonglei.ggframework.ggaudio.memory": "unity_project/Packages/com.gonglei.ggframework.ggaudio.memory/package.json",
+        "com.gonglei.ggframework.ggclient.memory": "unity_project/Packages/com.gonglei.ggframework.ggclient.memory/package.json",
+        "com.gonglei.ggframework.ggdata.memory": "unity_project/Packages/com.gonglei.ggframework.ggdata.memory/package.json",
+        "com.gonglei.ggframework.ggnetwork.memory": "unity_project/Packages/com.gonglei.ggframework.ggnetwork.memory/package.json",
+        "com.gonglei.ggframework.ggrendering.memory": "unity_project/Packages/com.gonglei.ggframework.ggrendering.memory/package.json",
+        "com.gonglei.ggframework.ggresource.memory": "unity_project/Packages/com.gonglei.ggframework.ggresource.memory/package.json",
+        "com.gonglei.ggframework.ggui.memory": "unity_project/Packages/com.gonglei.ggframework.ggui.memory/package.json",
+        "com.gonglei.ggframework.gguser.memory": "unity_project/Packages/com.gonglei.ggframework.gguser.memory/package.json"
+      },
+      "noticeBlobs": {
+        "unity_project/Assets/LocalPackages/BuildReport/Scripts/Editor/FuzzyString/FuzzyStringLicense.txt": "ab0b1befa5dfe18a117d38af419bacf1dd9f1f8e",
+        "unity_project/Assets/LocalPackages/BuildReport/license.txt": "8a93b34516c0029e927a90a7fce003a897e9cfce",
+        "unity_project/Assets/LocalPackages/Holoville/HOTween/HOTween_License.txt": "42e55f78ccec640477089342f27637bfd64c30fb",
+        "unity_project/Assets/LocalPackages/LoxodonFramework/Notices.txt": "8cf70fbeac122ddde06c93d7cfa94e017f15cc45",
+        "unity_project/Assets/LocalPackages/LoxodonFramework/Plugins/Editor/LZ4-License.txt": "4b02e6ee64f92ead06c243e6e0c7de4359517a28",
+        "unity_project/Assets/LocalPackages/LoxodonFramework/Plugins/Editor/SevenZip-License.txt": "7ca4d3b4bdcd8b99005f5714a5eb4873db0c40f5",
+        "unity_project/Assets/LocalPackages/UnityZip/Ionic.Zip/License.txt": "e370555f5747b28083f46cea2832e7ef2d7604a2",
+        "unity_project/Assets/LuaGame/Lua/3rd/Luvent/LICENSE": "9423bd89a66e2bc9c73a0a5eab8b7c4c41248867",
+        "unity_project/Assets/LuaGame/Lua/3rd/lua-state-machine/LICENSE": "b697020e403d13b46df8bfc1f22be3f48bfab485"
+      },
+      "binaryFontArchiveBlobs": {
+        "unity_project/Assets/Hotfix.Bundles/Framework/Font/方正正粗黑简体.TTF": "3a998d007772ca7d5fda06ff89c559e25178b720",
+        "unity_project/Assets/LocalPackages/BuildReport/Build Report Tool previous version (3.4.14).unitypackage": "9f4de519b1d6cfb06ee0770281827fd7fc6edb06",
+        "unity_project/Assets/LocalPackages/CString.dll": "9c67e2322680fb0a8f9804fd295a17c165901514",
+        "unity_project/Assets/LocalPackages/CodeStage/AdvancedFPSCounter/Examples/Fonts/FZY3JW.TTF": "f03a55a6f778aa737b3cd14500a37f09fd4a95ee",
+        "unity_project/Assets/LocalPackages/CodeStage/AdvancedFPSCounter/Examples/Fonts/VeraMono-Bold.ttf": "9be6547ed61cbea68f354fc49651bc3645c822fa",
+        "unity_project/Assets/LocalPackages/CodeStage/AdvancedFPSCounter/Examples/Fonts/VeraMono.ttf": "139f0b4311ad2e0369a347b3be6c46e6c2b730d5",
+        "unity_project/Assets/LocalPackages/Debugger.dll": "7c7cf8871efbf279ff773293e867aa09d8670815",
+        "unity_project/Assets/LocalPackages/Demigiant/DOTween/DOTween.dll": "644440225e318ff1bb7428b9f2ff1eccf1afc48e",
+        "unity_project/Assets/LocalPackages/Demigiant/DOTween/Editor/DOTweenEditor.dll": "abad050d891371b86b3dd1572cc8d50e02661dd5",
+        "unity_project/Assets/LocalPackages/Demigiant/DOTweenPro/DOTweenPro.dll": "bfd1a806e7a4e8e8f6bf0de0cd04248098749176",
+        "unity_project/Assets/LocalPackages/Demigiant/DOTweenPro/Editor/DOTweenProEditor.dll": "4253b6cf83f12bc50f71a70461c27741b8046261",
+        "unity_project/Assets/LocalPackages/Demigiant/DemiLib/Core/DemiLib.dll": "fe47ea8b611f3363a6a8f37197d6a10d275a062b",
+        "unity_project/Assets/LocalPackages/Demigiant/DemiLib/Core/Editor/DemiEditor.dll": "b949eaa3bc61f79aa93bc2abbf5bd55cfd9b372e",
+        "unity_project/Assets/LocalPackages/Holoville/HOTween/Editor/HOTweenV1_Editor.dll": "1cbdf199b48115998af5fcb6d5acd9570c1cd85d",
+        "unity_project/Assets/LocalPackages/Holoville/HOTween/HOTween.dll": "591d080a5de4051dc60208881b3acdbd53374a92",
+        "unity_project/Assets/LocalPackages/Holoville/HOUnityEditor/Editor/HOEditorGUIFramework.dll": "e5b6281198a1373c330036b2b27dbf5b80dd433f",
+        "unity_project/Assets/LocalPackages/Holoville/HOUnityEditor/Editor/HOEditorUtils.dll": "c3378816143767513b9c902b9d2ebbf7207419b2",
+        "unity_project/Assets/LocalPackages/JsonFx.Json.dll": "b57e16dabfdc73dc50ad8fb1fd3f78796d17a3da",
+        "unity_project/Assets/LocalPackages/LoxodonFramework/Plugins/Editor/LZ4.dll": "f1aeba3415ce2e1898e27f5cd46f2a3c99f9e48f",
+        "unity_project/Assets/LocalPackages/LoxodonFramework/Plugins/Editor/SevenZip.dll": "7de4ce5ad8573a53e30f236ba0a3d7a2793be96a",
+        "unity_project/Assets/LocalPackages/NGUI/Editor/x86/FreeType.dll": "e35edc6bb07a741798aef2b642c13005b8b8ffde",
+        "unity_project/Assets/LocalPackages/NGUI/Editor/x86/FreeType.dylib": "f27ef4ede6143b0440ada17de33c86c2d0d0f747",
+        "unity_project/Assets/LocalPackages/NGUI/Editor/x86_64/FreeType.dll": "4c88d70b7bbad0c8e32a5bb15cd5dcd8bfd9947d",
+        "unity_project/Assets/LocalPackages/UnityZip/ICSharpCode.SharpZipLib.dll": "1b4b6547e7b7edb8bef869efe61eae73555f8b80",
+        "unity_project/Assets/LocalPackages/UnityZip/Ionic.Zip.zip": "c5645518bc8a3f4f348d65f412e9cf690a92c86c",
+        "unity_project/Assets/LocalPackages/UnityZip/Ionic.Zip/Ionic.Zip.Unity.dll": "71ae13b98364183b93c78ad204b83bc5a1898684",
+        "unity_project/Assets/Plugins/Android/arm64-v8a/libggreward.so": "68077c70e24151819eac2e81dc280267f0d2fc8a",
+        "unity_project/Assets/Plugins/Android/arm64-v8a/libtolua.so": "d60c16b478c90dfae04ec301e57b27896d7bd687",
+        "unity_project/Assets/Plugins/IngameDebugConsole/Android/IngameDebugConsole.aar": "1300ae17cdaaf542aa00d3d269afb3bbc6d9b01a",
+        "unity_project/Assets/Plugins/tolua.bundle/Contents/MacOS/tolua": "68e08048ff5f07014a394f0848813fca9785c8f8",
+        "unity_project/Assets/Plugins/x86/tolua.dll": "724eb8bee10aed001892403a8df5b2633badcb00",
+        "unity_project/Assets/Plugins/x86_64/ggreward.dll": "386b1a277d065addd226a0f7c7109c94eb697c48",
+        "unity_project/Assets/Plugins/x86_64/tolua.dll": "50e29dbcf2684b4fabf3f296fadc3fbfcfcefb4e",
+        "unity_project/LuaEncoder/luajit/lua51.dll": "da8da316aa12c24ebc3a303253ec6f55fd21518a",
+        "unity_project/LuaEncoder/luajit/luajit.exe": "7b8b1db3907446c52faa6e8ac6b217384cc3037e",
+        "unity_project/LuaEncoder/luajit_mac/libluajit.a": "d8fba5a75d772176712019689ccca0773c649578",
+        "unity_project/LuaEncoder/luajit_mac/libluajit.so": "3d859382a17c60919262e780f24a901e4bc24a20",
+        "unity_project/Luajit/luajit32.exe": "1a0e8a2eb44fef2c11621525e702d2b5e765e274",
+        "unity_project/Luajit64/luajit64.exe": "d56f4816594545dba90b02870ec3a205e464d31f"
+      }
+    },
+    {
+      "repo": "GGFramework-Docs",
+      "commit": "93292e1dfb395dfaa88cd29b0a702617637d9e60",
+      "authorDates": [
+        "2026-10-27",
+        "2027-01-02"
+      ],
+      "authorNames": [
+        {
+          "name": "github-actions[bot]",
+          "commits": 6
+        },
+        {
+          "name": "gonglei",
+          "commits": 176
+        },
+        {
+          "name": "gonglei007",
+          "commits": 11
+        }
+      ],
+      "manifestsWithoutLicense": {},
+      "noticeBlobs": {},
+      "binaryFontArchiveBlobs": {
+        "guides/hot-update/handbook-preview.10.zip": "920d81736d7a39cbf40c891350f06334ed4ca4bf"
+      }
+    },
+    {
+      "repo": "GGFramework-GGAudio",
+      "commit": "763333c85974802b1fe392b887f7169ba0e19021",
+      "authorDates": [
+        "2026-12-20",
+        "2026-12-29"
+      ],
+      "authorNames": [
+        {
+          "name": "gonglei",
+          "commits": 3
+        }
+      ],
+      "manifestsWithoutLicense": {
+        "com.gonglei.ggframework.ggaudio.memory": "Memory~/package.json",
+        "com.gonglei.ggframework.core.audio": "package.json"
+      },
+      "noticeBlobs": {},
+      "binaryFontArchiveBlobs": {}
+    },
+    {
+      "repo": "GGFramework-GGClient",
+      "commit": "6d974b3a070dd7f6fcb211095d3c36369cd49856",
+      "authorDates": [
+        "2026-12-12",
+        "2026-12-31"
+      ],
+      "authorNames": [
+        {
+          "name": "gonglei",
+          "commits": 24
+        }
+      ],
+      "manifestsWithoutLicense": {
+        "com.gonglei.ggframework.ggclient.flow": "ClientFlow/package.json",
+        "com.gonglei.ggframework.ggclient.recovery": "ClientRecovery/package.json",
+        "com.gonglei.ggframework.ggclient.runtime": "ClientRuntime/package.json",
+        "com.gonglei.ggframework.ggclient.startup": "ClientStartup/package.json",
+        "com.gonglei.ggframework.ggclient.memory": "Memory~/package.json"
+      },
+      "noticeBlobs": {},
+      "binaryFontArchiveBlobs": {}
+    },
+    {
+      "repo": "GGFramework-GGData",
+      "commit": "0a87d7cbbba2acb921d3d82e4897df59b046b032",
+      "authorDates": [
+        "2026-12-20",
+        "2026-12-29"
+      ],
+      "authorNames": [
+        {
+          "name": "gonglei",
+          "commits": 5
+        }
+      ],
+      "manifestsWithoutLicense": {
+        "com.gonglei.ggframework.ggdata.config": "Config/package.json",
+        "com.gonglei.ggframework.ggdata.memory": "Memory~/package.json",
+        "com.gonglei.ggframework.core.persistence": "Persistence/package.json",
+        "com.gonglei.ggframework.core.securestorage": "SecureStorage/package.json"
+      },
+      "noticeBlobs": {},
+      "binaryFontArchiveBlobs": {}
+    },
+    {
+      "repo": "GGFramework-GGNetwork",
+      "commit": "e4a2f70a7f7a065fd19ccfc19de23618304996a7",
+      "authorDates": [
+        "2022-12-12",
+        "2026-12-29"
+      ],
+      "authorNames": [
+        {
+          "name": "GL",
+          "commits": 38
+        },
+        {
+          "name": "gonglei",
+          "commits": 56
+        },
+        {
+          "name": "GongLei",
+          "commits": 11
+        },
+        {
+          "name": "gonglei007",
+          "commits": 12
+        }
+      ],
+      "manifestsWithoutLicense": {
+        "com.gonglei.ggframework.ggnetwork.outbox": "GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.outbox/package.json",
+        "com.gonglei.ggframework.ggnetwork.websocket": "GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket/package.json",
+        "com.gonglei.ggframework.ggnetwork.memory": "Memory~/package.json",
+        "com.gonglei.ggframework.ggnetwork.httpdns": "Packaging/httpdns-package.json",
+        "com.gonglei.ggframework.ggnetwork.transport": "Packaging/transport-package.json"
+      },
+      "noticeBlobs": {
+        "GGNetwork/Assets/Demo/UI/TextMesh Pro/Fonts/LiberationSans - OFL.txt": "f2473f9cce31f403f67588f01c7d70a1127db927",
+        "GGNetwork/Packages/com.gonglei.ggframework.ggnetwork.websocket/Third Party Notices.md": "964ae0fadc519ae1bdeded558909c855a9908c85"
+      },
+      "binaryFontArchiveBlobs": {
+        "GGNetwork/Assets/Demo/UI/TextMesh Pro/Fonts/LiberationSans.ttf": "626dd9364f12c6036ec8eae38c4fc73735b9ed23",
+        "GGNetwork/Assets/LocalPackages/CodeStage/AdvancedFPSCounter/Examples/Fonts/FZY3JW.TTF": "f03a55a6f778aa737b3cd14500a37f09fd4a95ee",
+        "GGNetwork/Assets/LocalPackages/CodeStage/AdvancedFPSCounter/Examples/Fonts/VeraMono-Bold.ttf": "9be6547ed61cbea68f354fc49651bc3645c822fa",
+        "GGNetwork/Assets/LocalPackages/CodeStage/AdvancedFPSCounter/Examples/Fonts/VeraMono.ttf": "139f0b4311ad2e0369a347b3be6c46e6c2b730d5"
+      }
+    },
+    {
+      "repo": "GGFramework-GGRendering",
+      "commit": "e7ce56639ffcefc2475e2651e9c94f67e28d6168",
+      "authorDates": [
+        "2026-12-11",
+        "2026-12-29"
+      ],
+      "authorNames": [
+        {
+          "name": "gonglei",
+          "commits": 15
+        }
+      ],
+      "manifestsWithoutLicense": {
+        "com.gonglei.ggframework.ggrendering.effects": "Effects/package.json",
+        "com.gonglei.ggframework.ggrendering.memory": "Memory~/package.json"
+      },
+      "noticeBlobs": {},
+      "binaryFontArchiveBlobs": {}
+    },
+    {
+      "repo": "GGFramework-GGResource",
+      "commit": "fa1651b449374cd8f36c03da59c9f806d5ba5884",
+      "authorDates": [
+        "2023-01-03",
+        "2027-01-02"
+      ],
+      "authorNames": [
+        {
+          "name": "GL",
+          "commits": 2
+        },
+        {
+          "name": "gonglei",
+          "commits": 60
+        },
+        {
+          "name": "GongLei",
+          "commits": 2
+        },
+        {
+          "name": "gonglei007",
+          "commits": 1
+        }
+      ],
+      "manifestsWithoutLicense": {
+        "com.gonglei.ggframework.ggresource.groups": "GGResource/Packages/com.gonglei.ggframework.ggresource.groups/package.json",
+        "com.gonglei.ggframework.ggresource.loading": "GGResource/Packages/com.gonglei.ggframework.ggresource.loading/package.json",
+        "com.gonglei.ggframework.ggresource.nativebundles": "GGResource/Packages/com.gonglei.ggframework.ggresource.nativebundles/package.json",
+        "com.gonglei.ggframework.ggresource.versioning": "GGResource/Packages/com.gonglei.ggframework.ggresource.versioning/package.json",
+        "com.gonglei.ggframework.gghotupdate.editor": "HotUpdate.Editor/package.json",
+        "com.gonglei.ggframework.gghotupdate.hybridclr": "HotUpdate.HybridCLR/package.json",
+        "com.gonglei.ggframework.gghotupdate.tolua": "HotUpdate.ToLua/package.json",
+        "com.gonglei.ggframework.gghotupdate": "HotUpdate/package.json",
+        "com.gonglei.ggframework.gglua": "Lua/package.json",
+        "com.gonglei.ggframework.ggresource.memory": "Memory~/package.json"
+      },
+      "noticeBlobs": {
+        "GGResource/Assets/LocalPackages/LoxodonFramework/Notices.txt": "8cf70fbeac122ddde06c93d7cfa94e017f15cc45",
+        "GGResource/Assets/LocalPackages/LoxodonFramework/Plugins/Editor/LZ4-License.txt": "4b02e6ee64f92ead06c243e6e0c7de4359517a28",
+        "GGResource/Assets/LocalPackages/LoxodonFramework/Plugins/Editor/SevenZip-License.txt": "7ca4d3b4bdcd8b99005f5714a5eb4873db0c40f5"
+      },
+      "binaryFontArchiveBlobs": {
+        "GGResource/Assets/LocalPackages/LoxodonFramework/Plugins/Editor/LZ4.dll": "f1aeba3415ce2e1898e27f5cd46f2a3c99f9e48f",
+        "GGResource/Assets/LocalPackages/LoxodonFramework/Plugins/Editor/SevenZip.dll": "7de4ce5ad8573a53e30f236ba0a3d7a2793be96a"
+      }
+    },
+    {
+      "repo": "GGFramework-GGUI",
+      "commit": "13ba62eed62f0a329d0710359bbde88a684f1c92",
+      "authorDates": [
+        "2023-01-03",
+        "2026-12-29"
+      ],
+      "authorNames": [
+        {
+          "name": "GL",
+          "commits": 2
+        },
+        {
+          "name": "gonglei",
+          "commits": 45
+        },
+        {
+          "name": "GongLei",
+          "commits": 2
+        },
+        {
+          "name": "gonglei007",
+          "commits": 1
+        }
+      ],
+      "manifestsWithoutLicense": {
+        "com.gonglei.ggframework.ggui.memory": "Memory~/package.json",
+        "com.gonglei.ggframework.ggui.ugui": "Packaging/hosted-package.json"
+      },
+      "noticeBlobs": {
+        "GGUI/Assets/LocalPackages/LoxodonFramework/Notices.txt": "8cf70fbeac122ddde06c93d7cfa94e017f15cc45",
+        "GGUI/Assets/LocalPackages/LoxodonFramework/Plugins/Editor/LZ4-License.txt": "4b02e6ee64f92ead06c243e6e0c7de4359517a28",
+        "GGUI/Assets/LocalPackages/LoxodonFramework/Plugins/Editor/SevenZip-License.txt": "7ca4d3b4bdcd8b99005f5714a5eb4873db0c40f5"
+      },
+      "binaryFontArchiveBlobs": {
+        "GGUI/Assets/LocalPackages/CodeStage/AdvancedFPSCounter/Examples/Fonts/FZY3JW.TTF": "f03a55a6f778aa737b3cd14500a37f09fd4a95ee",
+        "GGUI/Assets/LocalPackages/CodeStage/AdvancedFPSCounter/Examples/Fonts/VeraMono-Bold.ttf": "9be6547ed61cbea68f354fc49651bc3645c822fa",
+        "GGUI/Assets/LocalPackages/CodeStage/AdvancedFPSCounter/Examples/Fonts/VeraMono.ttf": "139f0b4311ad2e0369a347b3be6c46e6c2b730d5",
+        "GGUI/Assets/LocalPackages/LoxodonFramework/Plugins/Editor/LZ4.dll": "f1aeba3415ce2e1898e27f5cd46f2a3c99f9e48f",
+        "GGUI/Assets/LocalPackages/LoxodonFramework/Plugins/Editor/SevenZip.dll": "7de4ce5ad8573a53e30f236ba0a3d7a2793be96a",
+        "GGUI/Assets/LocalPackages/NGUI/Editor/x86/FreeType.dll": "e35edc6bb07a741798aef2b642c13005b8b8ffde",
+        "GGUI/Assets/LocalPackages/NGUI/Editor/x86/FreeType.dylib": "f27ef4ede6143b0440ada17de33c86c2d0d0f747",
+        "GGUI/Assets/LocalPackages/NGUI/Editor/x86_64/FreeType.dll": "4c88d70b7bbad0c8e32a5bb15cd5dcd8bfd9947d"
+      }
+    },
+    {
+      "repo": "GGFramework-GGUser",
+      "commit": "df36c96eef27a19f9b65307e5454dc2328b295ac",
+      "authorDates": [
+        "2023-01-10",
+        "2026-12-29"
+      ],
+      "authorNames": [
+        {
+          "name": "GL",
+          "commits": 3
+        },
+        {
+          "name": "gonglei",
+          "commits": 41
+        },
+        {
+          "name": "GongLei",
+          "commits": 2
+        },
+        {
+          "name": "gonglei007",
+          "commits": 1
+        }
+      ],
+      "manifestsWithoutLicense": {
+        "com.gonglei.ggframework.gguser.auth.ggnetwork": "GGUser/Packages/com.gonglei.ggframework.gguser.auth.ggnetwork/package.json",
+        "com.gonglei.ggframework.gguser.auth": "GGUser/Packages/com.gonglei.ggframework.gguser.auth/package.json",
+        "com.gonglei.ggframework.gguser.channels": "GGUser/Packages/com.gonglei.ggframework.gguser.channels/package.json",
+        "com.gonglei.ggframework.gguser.session": "GGUser/Packages/com.gonglei.ggframework.gguser.session/package.json",
+        "com.gonglei.ggframework.gguser.memory": "Memory~/package.json",
+        "com.gonglei.ggframework.gguser.startup": "Startup/package.json"
+      },
+      "noticeBlobs": {},
+      "binaryFontArchiveBlobs": {}
+    }
+  ]
+}

@@ -41,6 +41,17 @@
 | 2026-12-31 | I6-02 续玩与隔离 | [I6-02 双端验收](https://github.com/gonglei007/GGFramework-Demo/blob/a3ed6f8d14b58adec6860ce454d7d92d89d5fc18/documents/showcase-verification.md#i6-02-星轨续玩)。默认桌面 11/11 阶段，Editor 和 Windows 启动各 196/196。默认与无诊断专项共 12 个独立进程。 |
 | 2026-12-31 | I6-01 最小可玩流程 | [星轨挑战](https://github.com/gonglei007/GGFramework-Demo/blob/b8c668f858f0410cffe8fc3876735fb3c79a210d/documents/star-flight.md)独立克隆 11/11 阶段通过。Editor 和 Windows 开发版启动各 183/183，含 16 项闯关断言。[验收记录](https://github.com/gonglei007/GGFramework-Demo/blob/b8c668f858f0410cffe8fc3876735fb3c79a210d/documents/showcase-verification.md#i6-01-星轨挑战)。 |
 | 2026-12-31 | I5-02 故障注入 | [Demo 双端验收](https://github.com/gonglei007/GGFramework-Demo/blob/084153fa8062b70e949b1b235c518cc968090d18/documents/showcase-verification.md#i5-02-故障注入)。Editor 和 Windows 开发版各通过 12 条故障演练断言，同时[对照两份程序集](https://github.com/gonglei007/GGFramework-Demo/blob/084153fa8062b70e949b1b235c518cc968090d18/documents/runtime-diagnostics.md#正式构建隔离)检查正式版隔离。 |
+| 2027-01-02 | LIC-01 许可初审 | Docs 与十个代码仓库的[提交快照](evidence/license-audit-2027-01-02.json) | [版权与再分发审查](license-audit.md)覆盖 38 个包 ID、9 份内嵌副本及首批三包的导出范围。 | 仅完成静态清点。权属凭据、历史分发与实际成品待核，保留原有许可和签核状态。 |
+
+## 许可与再分发专项
+
+并行处理现有公开副本和首批包授权，不改变 I1–I6 功能验收记录。任务进度见[首批三个包](project-milestone-backlog.md#首批三个包)。
+
+- [x] **LIC-01 · Docs**　登记 11 仓提交、包 ID、声明文件、二进制与字体路径，区分[首批 MIT 范围](license-audit.md#首批-mit-边界)和宿主风险。
+- [ ] **LIC-02 · Demo、GGUI、GGResource、GGNetwork**　优先核实[已公开的插件、源码和旧安装包](license-audit.md#优先核查的公开副本)。逐项登记授权或隔离方案，列出历史分发位置。替换或改为自行安装后，用干净克隆复验受影响的 Editor 和 Player 路径。
+- [ ] **LIC-03 · Core、GGNetwork、GGUI**　与 LIC-02 并行。逐包核实权利人、年份、贡献与迁移依据及允许 MIT 公开分发的凭据。按 [C1](first-wave-r4-signoff.md#c1-随包许可与授权)独立签核，未确认的包保留 R3。
+- [ ] **LIC-04 · 各模块与 Demo**　按已批准范围补许可正文、清单字段和[第三方声明](license-audit.md#需要单独声明的内容)，对照实际归档与 Git 安装路径，复核宿主成品。其余 35 包逐包决策，素材与 Docs 图文另审。
+- [ ] **LIC-05 · Docs 与发布仓**　将批准的文件清单接入 CI，覆盖缺失许可、声明遗漏、误收插件和副本漂移的反例。按[发布验收清单](release-acceptance-checklist.md#r4-逐包验收与签署)留存版本、摘要及回读记录，自动检查不代替授权。
 
 ## I1 资源生命周期
 
