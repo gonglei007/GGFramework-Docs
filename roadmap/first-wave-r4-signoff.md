@@ -1,10 +1,10 @@
 # 首批三个包 R4 签核单
 
-**2027-01-02 · 14 项决策中 11 项已确认，均选 A。** Core、Transport、UGUI/TMP 均维持 **R3（60%）**。L1–L3 授权、维护人、放行人及签署信息待确认。方案已定，最终 1.0.0 构件尚未签署或发布。
+**2027-01-02 · 14/14 项方案已选定，三包均维持 R3（60%）。** L1–L3 均选 A（MIT），版权主体均选 A3（暂缓填写）。版权主体、年份、贡献授权依据、公开分发授权及签署信息待确认。三个 1.0.0 正式包均未签署或发布。
 
 **两项待验，放行条件不同。** P4 十轮慢盘并发耐久 0/10，作为独立专项补验，不阻塞首发。P5 实体键鼠四项全部通过后才能签署 GGUI R4，Core 和 Transport 可先行。
 
-[14 项决策](#14-项决策记录) · [签署栏](#签署与放行记录) · [发布路线图](stable-release-roadmap.md) · [验收清单](release-acceptance-checklist.md#首批剩余放行项) · [剩余任务](project-milestone-backlog.md#首批三个包) · [上版签核单](https://github.com/gonglei007/GGFramework-Docs/blob/8cdee91f62ba25e48021b82c88463a734945da99/roadmap/first-wave-r4-signoff.md)
+[14 项决策](#14-项决策记录) · [签署栏](#签署与放行记录) · [发布路线图](stable-release-roadmap.md) · [验收清单](release-acceptance-checklist.md#首批剩余放行项) · [剩余任务](project-milestone-backlog.md#首批三个包) · [上版签核单](https://github.com/gonglei007/GGFramework-Docs/blob/41dcfa4acda0ff3894f615c590bdbf45d0b7377d/roadmap/first-wave-r4-signoff.md)
 
 ## 签核依据
 
@@ -26,14 +26,14 @@
 
 ## 14 项决策记录
 
-A1–A3 确认首发契约，D1–D3 确认下游升级，P1–P5 确认发布规则。决定栏只记录本轮选择。每包另在[签署与放行记录](#签署与放行记录)填写归档、实测、负责人和日期。C1–C4 对应下文四节。这里的 A1–A3 是 API 决策，与 12 月 11 日 P0 的历史任务编号分开记录。
+L1–L3 确认许可方案，A1–A3 确认首发契约，D1–D3 确认下游升级，P1–P5 确认发布规则。决定栏只记录方案选择。版权主体选项 A3 表示暂缓填写，与 GGUI 的 API 决策编号 A3 分开记录。逐包授权见 [C1](#c1-随包许可与授权)，实测、责任人和日期见[签署与放行记录](#签署与放行记录)。历史清单的 C1–C4 对应下文四节，12 月 11 日 P0 的 A1–A3 为历史任务编号。
 
 | 编号 | 决策事项 | 执行范围或待确认内容 | 决定 |
 | --- | --- | --- | --- |
 
-| L1 | Core 的权利人、年份、贡献授权依据及许可 | 建议仅对下列 Core 白名单采用 MIT。测试与文档也需覆盖。 | 待确认 |
-| L2 | Transport 的权利人、年份、贡献授权依据及许可 | 建议仅对导出包采用 MIT，确认新增分段传输代码来源。 | 待确认 |
-| L3 | UGUI/TMP 的权利人、年份、贡献授权依据及许可 | 建议仅对导出包采用 MIT，字体、Prefab 及外部组件不随包再分发。 | 待确认 |
+| L1 | Core 独立包许可 | MIT 仅覆盖导出白名单内的自有运行时代码、测试、随包文档、清单和元数据。排除 Memory、其他独立包及工程工具。 | 已确认 A |
+| L2 | Transport 独立包许可 | MIT 覆盖导出包内的自有代码和随包文档，含分段下载实现。排除 HttpDNS、WebSocket、BestHTTP、业务适配和外部组件。 | 已确认 A |
+| L3 | GGUI UGUI/TMP 独立包许可 | MIT 覆盖导出包内的自有源码、适配代码和随包文档。Unity 组件、字体、Prefab、美术资源及第三方组件不纳入授权。 | 已确认 A |
 | A1 | Core | 保持 19 个公开类型。1.x 保持已承诺成员兼容，保留 2021.3 迁移线。Audio、Persistence、SecureStorage、Memory 独立演进。 | 已确认 A |
 | A2 | Transport | 8 个类型全部纳入首发，含 RangeTransport 与 TransferFailure。保留 UnityWebRequest 和 HttpClient 双路径。诊断辅助成员不作长期承诺。 | 已确认 A |
 | A3 | GGUI UGUI/TMP | 保留 40 个公开类型，稳定承诺限于 15 个核心类型的约定成员。显式 UIHost，支持旧 Prefab 迁移与多宿主隔离。 | 已确认 A |
@@ -50,13 +50,17 @@ A1–A3 确认首发契约，D1–D3 确认下游升级，P1–P5 确认发布�
 
 ## C1 随包许可与授权
 
-| 包 | 权利主体及版权行 | 既有贡献、来源与可再分发凭据 | 许可选择及例外 | 技术维护人 / 最终放行人 |
-| --- | --- | --- | --- | --- |
-| Core | 待确认 | 待确认 | 待确认 | 待确认 |
-| Transport | 待确认 | 待确认 | 待确认 | 待确认 |
-| UGUI/TMP | 待确认 | 待确认 | 待确认 | 待确认 |
+**三包均已选择 [MIT](https://opensource.org/license/mit)，逐包分发授权仍待确认。** 版权主体选项 A3 暂不填写个人或公司名称。版权年份及完整版权行也留待核实。许可范围以独立包实际导出文件为准，仓库中的其他模块不随本次选择获得授权。GGUI 的 15 个核心类型限定 API 稳定承诺，许可核验覆盖导出的全部自有代码。
 
-L1–L3 均待确认。表中 MIT 仅为建议，逐包授权后才可采用 [MIT](https://opensource.org/license/mit)，允许商业使用和再分发，副本或实质部分须保留版权及许可声明。若希望限制商业使用或源码再分发，先确认其他许可条款。仓库作者和公开可读性无法证明全体文件的授权范围。没有可核验依据的包暂缓。三包均需把批准文本、适用的第三方声明、README、CHANGELOG 和必要元数据写进实际归档，并在 [Unity 包清单](https://docs.unity.com/en-us/engine/6000.3/manual/packages-list/cus-pkg-lp/cus-pkg-development/cus-pkg-manifest/upm-manifest-pkg)登记对应 license。历史 1.0.0 构件缺许可，不能直接签署。
+| 包 | 版权主体及年份 | 贡献授权依据与再分发凭据 | 许可方案 | 技术维护人 / 最终放行人 |
+| --- | --- | --- | --- | --- |
+| Core | A3 暂缓填写，待确认 | 待确认。覆盖 Runtime、Tests、`Documentation~` 及其余白名单文件 | L1 选 A · MIT | 待确认 |
+| Transport | A3 暂缓填写，待确认 | 待确认。重点核实[分段下载代码来源](https://github.com/gonglei007/GGFramework-GGNetwork/blob/87163ff9eb97c70a093a98b4c0cb11ab33586a00/GGNetwork/Assets/Scripts/GGNetwork/HTTP/Raw/RangeTransport.cs)和再分发权限 | L2 选 A · MIT | 待确认 |
+| UGUI/TMP | A3 暂缓填写，待确认 | 待确认。核对自有适配代码来源，确认外部组件及宿主素材未打入归档 | L3 选 A · MIT | 待确认 |
+
+逐包核对权利人、历史贡献和来源凭据，取得覆盖实际导出文件的公开分发授权。Git 署名仅供追溯。缺少依据的包暂缓签署。
+
+授权确认后，将含完整版权行的 MIT 正文写入 `LICENSE.md`，在副本或实质部分保留版权及许可声明。将许可文件、适用的第三方声明、README、CHANGELOG 和必要元数据写进归档，并在 [Unity 包清单](https://docs.unity.com/en-us/engine/6000.3/manual/packages-list/cus-pkg-lp/cus-pkg-development/cus-pkg-manifest/upm-manifest-pkg)中设置 `"license": "MIT"`。历史 1.0.0 构件缺许可，不能直接签署。
 
 ## C2 首发 API 与支持范围
 
@@ -140,10 +144,10 @@ L1–L3 均待确认。表中 MIT 仅为建议，逐包授权后才可采用 [MI
 
 ## 签署与放行记录
 
-11 项方案已确认。各项授权和责任人待确认，所有签署栏留待对应负责人填写。待许可与授权确认后按批准范围生成正式归档。每包单独附文件清单、许可及来源依据、源码和导出提交、API 快照、归档 SHA-256、解析锁与报告链接。
+14 项方案已选定。逐包完成 C1 授权核验后，按批准范围生成正式归档。维护人、放行人和签署日期待确认。每包单独附文件清单、许可及来源依据、源码和导出提交、API 快照、归档 SHA-256、解析锁与报告链接。
 
 | 包 | 已确认范围与待办 | R4 最终构件和验收证据 | R4 签署人及日期 | R5 公开回读与放行人 |
 | --- | --- | --- | --- | --- |
-| Core | A1、D3、P1–P4 已确认。L1 待确认 | 待补 | 待确认 | 待确认 |
-| Transport | A2、D1–D2、P1–P4 已确认。L2 待确认 | 待补 | 待确认 | 待确认 |
-| UGUI/TMP | A3、P1–P5 已确认。L3 待确认 | 待补，C3 待验 | 待确认 | 待确认 |
+| Core | L1、A1、D3、P1–P4 已选定。C1 授权待确认 | 待补 | 待确认 | 待确认 |
+| Transport | L2、A2、D1–D2、P1–P4 已选定。C1 授权待确认 | 待补 | 待确认 | 待确认 |
+| UGUI/TMP | L3、A3、P1–P5 已选定。C1 授权待确认 | 待补，C3 待验 | 待确认 | 待确认 |

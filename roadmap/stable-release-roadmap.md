@@ -1,6 +1,6 @@
 # GGFramework 正式版发布路线图
 
-**2027-01-02 · 首批三包均为 R3（60%）。** 11 项决策已确认，均选 A。按 **Core → GGNetwork Transport → GGUI UGUI/TMP** 逐包签署、发布和回读。L1–L3 授权及签署信息待确认。十轮慢盘并发耐久 0/10、GGUI 实体键鼠均待验。
+**2027-01-02 · 首批三包均为 R3（60%）。** 14/14 项方案已选定。L1–L3 均选 A（MIT），版权主体均选 A3（暂缓填写）。按 **Core → GGNetwork Transport → GGUI UGUI/TMP** 逐包签署、发布和回读。版权主体、年份、贡献授权依据、公开分发授权和签署信息待确认。十轮慢盘并发耐久 0/10、GGUI 实体键鼠均待验。
 
 [14 项 R4 决策与签署栏](first-wave-r4-signoff.md) · [首批剩余放行项](release-acceptance-checklist.md#首批剩余放行项) · [按优先级执行](project-milestone-backlog.md#首批三个包) · [版本规则](https://semver.org/)
 
@@ -26,7 +26,9 @@
 
 ### 1. 冻结范围和候选包
 
-先由权利人逐包确认授权范围、署名、贡献依据、许可文本和第三方声明。MIT 仅为建议。按 A1–A3、P3 已确认的 [API 与支持矩阵](first-wave-r4-signoff.md#c2-首发-api-与支持范围)验收。三个包验证 Unity 6000.3.13f1、6000.7.0f1，Core 增测 2021.3.45f1，覆盖 Windows Editor 与 Windows x64 Mono Player。Android ARM64 IL2CPP 仅验证构建，真机待验。
+**逐包核实授权。** 按 [C1 许可边界](first-wave-r4-signoff.md#c1-随包许可与授权)核对 Core 的测试及文档、Transport 的分段下载实现、GGUI 的自有适配代码与外部素材边界。取得分发授权后，再补齐 MIT 正文、版权行、清单声明和适用的第三方声明。
+
+按 A1–A3、P3 已确认的 [API 与支持矩阵](first-wave-r4-signoff.md#c2-首发-api-与支持范围)验收。三个包验证 Unity 6000.3.13f1、6000.7.0f1，Core 增测 2021.3.45f1，覆盖 Windows Editor 与 Windows x64 Mono Player。Android ARM64 IL2CPP 仅验证构建，真机待验。
 
 按批准范围重建 1.0.0 归档，逐包解包核对文件、脚本 GUID、版本、程序集、声明依赖、公开成员和 SHA-256。保存源码和导出提交。将归档固定到隔离宿主，保留每条测试线的实际解析锁。
 
