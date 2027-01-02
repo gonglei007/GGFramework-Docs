@@ -78,9 +78,13 @@ public System.Func<GGFramework.GGHotUpdate.ReleaseInfo, bool> GGFramework.GGHotU
 public System.Func<GGFramework.GGHotUpdate.ReleasePlan, System.Threading.CancellationToken, System.Threading.Tasks.Task<GGFramework.GGHotUpdate.PlanDecision>> GGFramework.GGHotUpdate.UpdateOptions.ReviewPlan
 public System.Func<System.Exception, GGFramework.GGHotUpdate.ReleaseFailureKind> GGFramework.GGHotUpdate.HotUpdateManager<T>.ClassifyFactoryError { get; set; }
 public System.Func<int, long, System.Threading.CancellationToken, System.Threading.Tasks.Task<bool>> GGFramework.GGHotUpdate.UpdateOptions.Confirm
+public System.Func<long> GGFramework.GGHotUpdate.HotUpdateManager<T>.AuthorizationRevision { get; set; }
 public System.Func<string, long> GGFramework.GGHotUpdate.UpdateOptions.AvailableBytes
+public System.Threading.Tasks.Task GGFramework.GGHotUpdate.HotUpdateManager<T>.CleanRetiredAsync(System.Threading.CancellationToken token = default)
 public System.Threading.Tasks.Task<GGFramework.GGHotUpdate.UpdateResult> GGFramework.GGHotUpdate.UpdateClient.UpdateAsync(System.Uri endpoint, string clientVersion, GGFramework.GGHotUpdate.UpdateOptions options = null, System.Threading.CancellationToken token = default, GGFramework.GGHotUpdate.HotfixQuery query = null)
 public System.Threading.Tasks.Task<GGFramework.GGHotUpdate.UpdateStatus> GGFramework.GGHotUpdate.HotUpdateManager<T>.QueueRollbackAsync(System.Threading.CancellationToken token = default)
+public System.Threading.Tasks.Task<GGFramework.GGHotUpdate.UpdateStatus> GGFramework.GGHotUpdate.HotUpdateManager<T>.ReportUnhealthyAndRollbackAsync(string startupAttemptId, string reason, System.Threading.CancellationToken token = default)
+public System.Threading.Tasks.Task<GGFramework.GGHotUpdate.UpdateStatus> GGFramework.GGHotUpdate.HotUpdateManager<T>.RollbackToAsync(string expectedVersion, string targetVersion, string operationId, System.Threading.CancellationToken token = default)
 public System.Threading.Tasks.Task<GGFramework.GGHotUpdate.UpdateStatus> GGFramework.GGHotUpdate.HotUpdateManager<T>.UpdateAsync(System.Uri endpoint, GGFramework.GGHotUpdate.UpdateOptions options = null, System.Threading.CancellationToken token = default, System.Action<string, GGFramework.GGHotUpdate.UpdateResult> groupReady = null)
 public System.Threading.Tasks.Task<bool> GGFramework.GGHotUpdate.HotUpdateManager<T>.InstallBootstrapAsync(string root, string signedGrant, System.Threading.CancellationToken token = default, GGFramework.GGHotUpdate.UpdateOptions options = null)
 public System.Threading.Tasks.Task<bool> GGFramework.GGHotUpdate.HotUpdateManager<T>.RepairFromBootstrapAsync(string root, string signedGrant, System.Threading.CancellationToken token = default, GGFramework.GGHotUpdate.UpdateOptions options = null)
@@ -197,6 +201,7 @@ public static string GGFramework.GGHotUpdate.ContentFile.SafePath(string path)
 public static string GGFramework.GGHotUpdate.ReleaseSet.Identifier(string name)
 public static void GGFramework.GGHotUpdate.RuntimeBinding.Validate(string runtime, string host, string activation)
 public static void GGFramework.GGHotUpdate.TableArchive.Extract(string archive, string content, GGFramework.GGHotUpdate.ContentFile[] files, System.Collections.Generic.IEnumerable<GGFramework.GGHotUpdate.ContentFile> missing, long limit, System.Threading.CancellationToken token)
+public string GGFramework.GGHotUpdate.ActiveRelease<T>.StartupAttemptId { get; }
 public string GGFramework.GGHotUpdate.ContentFile.hash
 public string GGFramework.GGHotUpdate.ContentFile.path
 public string GGFramework.GGHotUpdate.HotfixQuery.branch
@@ -210,10 +215,13 @@ public string GGFramework.GGHotUpdate.Installation.manifest
 public string GGFramework.GGHotUpdate.Installation.version
 public string GGFramework.GGHotUpdate.PlannedFile.Group { get; }
 public string GGFramework.GGHotUpdate.PlannedFile.Path { get; }
+public string GGFramework.GGHotUpdate.ReleaseEvent.Channel { get; }
 public string GGFramework.GGHotUpdate.ReleaseEvent.OperationId { get; }
+public string GGFramework.GGHotUpdate.ReleaseEvent.Platform { get; }
 public string GGFramework.GGHotUpdate.ReleaseEvent.Reason { get; }
 public string GGFramework.GGHotUpdate.ReleaseEvent.Role { get; }
 public string GGFramework.GGHotUpdate.ReleaseEvent.Stage { get; }
+public string GGFramework.GGHotUpdate.ReleaseEvent.StartupAttemptId { get; }
 public string GGFramework.GGHotUpdate.ReleaseEvent.Version { get; }
 public string GGFramework.GGHotUpdate.ReleaseGrant.channel
 public string GGFramework.GGHotUpdate.ReleaseGrant.keyId

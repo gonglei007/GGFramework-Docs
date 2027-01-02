@@ -2,6 +2,8 @@
 
 适用于 GGHotUpdate 与 GGHotUpdate.Editor 0.1.0-preview.10。以 Unity 6000.7.0f1 的 Demo 为例。选择自己的岗位开始，兼任多个岗位时可以按任务查阅。
 
+[preview.17 联调与事故演练](17-production.md)覆盖启动失败、定向回退、清理和跨进程追踪。
+
 使用 preview.16 预发布版时，请先看[停发、启动与回退演练](16-production.md)。
 
 使用 preview.15 预发布版时请先看[发布、启动和回退演练](15-production.md)。

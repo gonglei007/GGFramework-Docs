@@ -129,7 +129,11 @@ graph TD
 
 ### 热更新与 Lua 补丁
 
-#### preview.16 可选代码运行时
+#### preview.17 可选代码运行时
+
+[启动与事故回退演练](../guides/hot-update/17-production.md)覆盖启动交接、首屏判坏、定向回退、独立清理和跨进程追踪。
+
+<a id="preview16-可选代码运行时"></a>
 
 [停发、启动与回退演练](../guides/hot-update/16-production.md)说明暂停放量后断网重启、独立续签、启动记账与跨组回退。
 
@@ -143,7 +147,7 @@ graph TD
 
 [发布隔离和故障处置](../guides/hot-update/13-production.md)覆盖旧安装根迁移、稳定版授权续签、不可逆加载失败与整体恢复。
 
-[四个 UPM 版本标签与接入指南](https://github.com/gonglei007/GGFramework-GGResource/blob/43d72c0835c65dbeb3cd292568a4806be871fd8c/documents/runtime-adapters.md) · [Demo 的三模式验证](https://github.com/gonglei007/GGFramework-Demo/tree/692d3e7afadf5a2625cd3ffbdc0ed576610b5412/tools/runtime-matrix)
+[四个 UPM 版本标签与接入指南](https://github.com/gonglei007/GGFramework-GGResource/blob/fa1651b449374cd8f36c03da59c9f806d5ba5884/documents/runtime-adapters.md) · [Demo 的三模式验证](https://github.com/gonglei007/GGFramework-Demo/tree/4c83f259207086753b866bb2ab3844cde71e70f8/tools/runtime-matrix)
 
 [ToLua 即时激活](hot-update-architecture.html#tolua) · [HybridCLR 跨进程回滚](hot-update-architecture.html#hybrid) · [纯资源更新](hot-update-architecture.html#assets)
 
