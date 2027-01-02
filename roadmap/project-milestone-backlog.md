@@ -53,7 +53,7 @@
 
 ## 首批三个包
 
-**Core → GGNetwork Transport → GGUI UGUI/TMP** 是建议顺序。三包当前均为 **R3（60%）**，逐包完成 R4 签署后记 80%，R5 公开复验及放行后记 100%。[路线图](stable-release-roadmap.md) · [签核单](first-wave-r4-signoff.md) · [验收清单](release-acceptance-checklist.md#首批剩余放行项)
+**Core → GGNetwork Transport → GGUI UGUI/TMP** 是已确认的逐包放行顺序。三包当前均为 **R3（60%）**，逐包完成 R4 签署后记 80%，R5 公开复验及放行后记 100%。[路线图](stable-release-roadmap.md) · [签核单](first-wave-r4-signoff.md) · [验收清单](release-acceptance-checklist.md#首批剩余放行项)
 
 [12 月 11 日 P0](first-wave-p0-recheck.md)记录旧归档与九阶段结果。[发布前稳定性](stability-verification.md)、[HTTP 503 重试](http-retry-verification.md)及[登录、替换和清理](startup-stability-verification.md)已在预览组合上复验。七轮 77 个通过阶段没有切换三包版本。以下按新签核单编号推进。
 
@@ -78,26 +78,24 @@
 
 ### P0 需你确认或协调
 
-[14 项待决策事项](first-wave-r4-signoff.md#14-项待决策事项)均待确认。逐包登记权利依据、维护人、放行人和签署日期。
+[14 项决策记录](first-wave-r4-signoff.md#14-项决策记录)中，11 项已确认，均选 A。A1–A3、D1–D3、P1–P5 按下表及执行顺序落实。剩余决策为 L1–L3。
 
-| 项目 | 需确认的决定 |
+| 事项 | 待办与验收条件 |
 | --- | --- |
-| L1–L3 · 许可 | 逐包确认贡献授权、版权行、可分发文件、许可文本和适用声明。MIT 为推荐选项。 |
-| A1–A3、P3 · 契约 | 逐包指定维护人，确认稳定成员和平台。建议 Windows 编辑器与 x64 Mono 覆盖 6000.3.13f1、6000.7.0f1，Core 保留 2021.3.45f1。 |
-| D1–D3 · 依赖 | 建议 HttpDNS、Auth GGNetwork 先保留 Transport preview.6，Channels 保持依赖 Session。上游通过公开回读后，新消费版本再分别提高 Transport 和 Core 约束。 |
-| P1–P2 · 分发 | 确认 GitHub Release 附件、标签、是否需要自动传递解析、发布顺序和逐包放行人。 |
-| P4 · 慢盘并发 | **0/10 待验**。建议独占环境补跑，是否作为放行硬门槛待确认。未获批准不得按豁免处理。 |
-| P5 / C3 · 实体输入 | **待验**。指定操作者，最终 Player 就绪后按 [C3](first-wave-r4-signoff.md#c3-ggui-实体键鼠待验)记录 Tab、Shift+Tab、Esc 和鼠标 Yes。 |
+| L1–L3 · 授权待确认 | 逐包确认权利人、贡献授权、版权行、可分发文件、许可文本和第三方声明。MIT 仅为建议。 |
+| 逐包签署信息待确认 | 指定各包维护人、放行人。证据齐备后填写[签署记录](first-wave-r4-signoff.md#签署与放行记录)及实际日期。 |
+| P4 · 十轮慢盘并发耐久 | **0/10 待验，不阻塞首发。** 放行时记录风险、接受人、日期和补验计划。独立安排受控窗口，按原配对条件连续十轮验收。正常支持环境复现框架阻断问题时恢复 P0 阻断。 |
+| P5 / C3 · GGUI 实体键鼠 | **待验，仅阻塞 GGUI R4 签署。** 指定操作者，在最终 Player 上按 [C3](first-wave-r4-signoff.md#c3-ggui-实体键鼠待验)记录 Tab、Shift+Tab、Esc、鼠标 Yes，四项全部通过。 |
 
 ### P0 确认后执行
 
 | 顺序 | 前置与验收条件 |
 | --- | --- |
-| 1. 重建最终包 | 按各包批准内容出包，回读文件、许可、API、版本、GUID、SHA-256 和锁。每条批准线分别验证干净安装、独立宿主和升级回退。 |
+| 1. 重建最终包 | 授权确认后按 A1–A3、P3 的范围出包，回读文件、许可、API、版本、GUID、SHA-256 和锁。每条批准线分别验证干净安装、独立宿主和升级回退。 |
 | 2. 逐包专项 | Core 验 0.3.0 迁移、GZip 和预算释放。Transport 验分段下载、断点恢复、取消和旧文件保护。GGUI 验显式 UIHost、初始化失败、旧 Prefab 与多宿主隔离。复验 12 条消费关系，含四条 Memory 依赖与 Demo 外的 Loading。完整条件见[逐包清单](release-acceptance-checklist.md#r4-逐包验收与签署)。 |
-| 3. R4 签署 | 用同一组最终归档跑四轮本地组合演练，按 P4 决定核对风险处置，附证据逐包签署。GGUI 另需实体键鼠通过。前两包可先行。 |
-| 4. R5 分发 | 每包签署后按获批顺序发布，逐包核验实际下载件。三包入口齐备后跑[公开组合复验](release-acceptance-checklist.md#组合演练与-r5-公开回读)。如字节变化，重新验证受影响的证据。 |
-| 5. 下游跟进 | 按 D1–D3 执行，验证 DNS 合并及回退、认证并发 401 与取消、Session 和 Channels 登出隔离。同步检查 GGHotUpdate、GGClient Runtime / Startup、GGRendering Effects 和 GGResource Loading。 |
+| 3. R4 签署 | 用同一组最终归档跑四轮本地组合演练，登记 P4 剩余风险和补验计划，附证据逐包签署。GGUI 另需 C3 四项通过。前两包可先行。 |
+| 4. R5 分发 | 按 P1–P2 逐包发布 1.0.0，分别安装 GitHub Releases 标准 .tgz 与同源 Git UPM 包，核验附件 SHA-256、标签提交、文件、GUID、API 与锁，独立记录放行与回退。三包入口齐备后跑[公开组合复验](release-acceptance-checklist.md#组合演练与-r5-公开回读)。 |
+| 5. 下游跟进 | D1–D3 按各自上游回读结果执行。Transport 1.0.0 公开回读通过后，新版 HttpDNS 和 Auth GGNetwork 再提升最低依赖，验证 DNS 合并与回退、并发 401 与取消。Core 1.0.0 公开回读通过后，由新版 Session 提高 Core 约束，联测 Channels 登出隔离，保持间接依赖。同步检查 GGHotUpdate、GGClient Runtime / Startup、GGRendering Effects 和 GGResource Loading。 |
 
 ## 其余项目和发布单元
 
@@ -106,7 +104,7 @@ Core 主包、Demo 和 Docs 的功能里程碑已按首页范围完成，相关�
 | 优先级 | 项目与里程碑 | 可推进的任务 | 验收条件 | 需要的确认 |
 | --- | --- | --- | --- | --- |
 | P0 | Demo R4、R5 | 隔离检出中固定三个目标包及其余 92 项解析记录（含 32 个框架包）。分别使用本地最终归档和公开下载件。 | 两次均按预览 → 正式 → 预览 → 正式演练，各轮通过 11 阶段和 D3D11 性能检查，再升级后验证八项 Player 专项和三项 Editor 专项。核对锁、场景引用和读写数据。 | 维护人签署实际组合和支持口径，公开组合复验等待三包入口可读。 |
-| P0 | Docs R4、R5 | 准备仓库导航、版本矩阵、依赖图、验收清单和对应证据入口。 | 签署后按正式标签逐包更新版本、提交与最低 Unity 版本。逐条验证链接和锚点，README、架构图、矩阵及放行记录指向同一组证据。 | 采用已签署的 API、支持矩阵和已回读的版本信息。 |
+| P0 | Docs R4、R5 | 准备仓库导航、版本矩阵、依赖图、验收清单和对应证据入口。 | 签署后按正式标签逐包更新版本、提交、两种安装入口与最低 Unity 版本。逐条验证链接和锚点，README、架构图、矩阵及放行记录指向同一组证据。 | 采用已签署的 API、支持矩阵和已回读的版本信息。 |
 | P1 | GGResource 剩余功能 | 编写资源获取句柄的最小宿主和与旧入口的接入用例。 | 获取与释放可配对，同资源多持有者隔离，失败或取消后的引用及底层资源可清理。记录句柄生命周期和原有调用路径的结果。 |
 | P1 | GGResource R2、R3 | Groups、Native AssetBundles、Version Store 分别固定候选及依赖，用独立宿主补证。 | 每包都有安装、迁移及回退报告。Groups 验证共享释放，Native 验证依赖装卸，Version Store 验证校验失败和回退。归档包、SHA-256、解析锁和自动报告。 | 维护人确认各包首发的后端和支持矩阵。 |
 | P1 | GGNetwork 后续包 R2、R3 | HttpDNS、WebSocket 分别补独立候选，沿用可复现回环服务。 | HttpDNS 关闭后有取消证据，同域合并、缓存 TTL 及原域回退可复现。WebSocket 覆盖握手、断线恢复和旧连接晚到事件。两包均有安装、迁移回退、包哈希、锁和报告。 | 维护人确认首发协议边界、平台和支持范围。 |
