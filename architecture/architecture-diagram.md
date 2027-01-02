@@ -166,10 +166,35 @@ flowchart TD
   E --> I["整套业务预检与主记录提交"]
   F --> I
   H --> I
-  I --> J["业务就绪后确认健康"]
+  I --> J["业务接管，记录 StartupAttemptId"]
 ```
 
 运行时随主包构建选择。已签名的候选与稳定版必须匹配相同的主包兼容 ID 和激活方式。HybridCLR 社区版的首装可在尚未加载旧 DLL 的进程中执行。已挂载旧代码时，升级和回滚都需要新的进程。任何一组失败都不能单独推进配置或资源。图为开发版示意，旧版岗位手册和发布记录保留原版本范围。
+
+##### preview.17 首屏确认与回退
+
+宿主从 `Active.StartupAttemptId` 取得本次启动标识。首屏判坏针对这一次启动，运维回退则指定版本和操作 ID。两条路径都由 [HotUpdateManager](https://github.com/gonglei007/GGFramework-GGResource/blob/fa1651b449374cd8f36c03da59c9f806d5ba5884/HotUpdate/Runtime/HotUpdateManager.cs#L708) 处理。
+
+```mermaid
+flowchart TD
+  A["业务接管当前启动"] --> B{"首屏结果"}
+  B -->|通过| C["ConfirmHealthy"]
+  C -.->|空闲时单独调度| D["CleanRetiredAsync"]
+  B -->|主动取消| E["AbandonStartup"]
+  B -->|确认业务故障| F["ReportUnhealthyAndRollbackAsync<br/>启动 ID、原因"]
+  F -->|Declined| G["检查启动 ID 和持久化状态"]
+  F -->|RestartRequired| H["新进程复验上一版"]
+  F -->|NoUsableRelease| I["停用并进入救援"]
+  J["可信宿主收到定向回退指令"] --> K["RollbackToAsync<br/>预期版本、目标版本、操作 ID"]
+  K -->|NextLaunch 或 RestartRequired| L["下次启动核对实际版本"]
+  K -->|Installed 或 Current| M["核对活动版本及业务状态"]
+  K -->|Declined| N["停止自动重试并排查冲突"]
+```
+
+- 受保护的启动在判坏时先隔离故障版本，再检查退路。重试定向回退须沿用原操作 ID。排队结果不能作为已恢复的证据。
+- 宿主策略可变时，通过 `AuthorizationRevision` 提供单调修订号。用 [ReleaseEvent](https://github.com/gonglei007/GGFramework-GGResource/blob/fa1651b449374cd8f36c03da59c9f806d5ba5884/HotUpdate/Runtime/ReleaseSafety.cs#L55) 的 `Channel`、`Platform`、`Version` 和 `StartupAttemptId` 关联同一次启动的事件。
+
+[公开 API 快照](api/GGFramework.GGHotUpdate.txt) · [包版本与依赖核验](dependency-graph.md#preview17-架构与依赖核验) · [首屏判坏操作示例](../guides/hot-update/17-production.md#首屏判坏)
 
 #### preview.10 启动救援与续签
 
@@ -193,7 +218,7 @@ flowchart TD
 
 #### preview.8 撤回与启动确认
 
-[GGHotUpdate](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-v0.1.0-preview.8) 与 [GGHotUpdate.Editor](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-editor-v0.1.0-preview.8) 已发布 0.1.0-preview.8。[Demo 验收指南](https://github.com/gonglei007/GGFramework-Demo/blob/undefined/documents/hot-release.md#preview8-验收)使用两个 Git 标签，均锁定到 `91a73f2`。升级前请按[生产保护手册](https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.8/documents/protected-release.md#preview8-上线与故障恢复)核对历史发布记录。
+[GGHotUpdate](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-v0.1.0-preview.8) 与 [GGHotUpdate.Editor](https://github.com/gonglei007/GGFramework-GGResource/releases/tag/hotupdate-editor-v0.1.0-preview.8) 已发布 0.1.0-preview.8。[Demo 验收指南](https://github.com/gonglei007/GGFramework-Demo/blob/0bd04764f1eca8a49668400ed35e84ac1d365475/documents/hot-release.md#preview8-验收)使用两个 Git 标签，均锁定到 `91a73f2`。升级前请按[生产保护手册](https://github.com/gonglei007/GGFramework-GGResource/blob/hotupdate-v0.1.0-preview.8/documents/protected-release.md#preview8-上线与故障恢复)核对历史发布记录。
 
 发布工具采用独立签名检查点。两个可变记录不一致时，发布工具停止普通发布，要求核对历史摘要。客户端下载期间不向已经恢复的旧版累计启动失败。
 

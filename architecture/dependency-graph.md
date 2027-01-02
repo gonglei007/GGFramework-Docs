@@ -325,6 +325,15 @@ GGResource 比对已验证的活动清单，按目标路径计算安装副本，
 
 ### GGHotUpdate 运行时验收
 
+#### preview.17 架构与依赖核验
+
+[框架清单](framework-inventory.md)包含 GGHotUpdate 核心、Editor、ToLua 和 HybridCLR，四个包的 `0.1.0-preview.17` 标签均指向 [GGResource fa1651b](https://github.com/gonglei007/GGFramework-GGResource/commit/fa1651b449374cd8f36c03da59c9f806d5ba5884)。[Demo 4c83f25 的锁文件](https://github.com/gonglei007/GGFramework-Demo/blob/4c83f259207086753b866bb2ab3844cde71e70f8/unity_project/Packages/packages-lock.json)只安装核心、Editor 和 ToLua。HybridCLR 由[独立运行时矩阵](https://github.com/gonglei007/GGFramework-Demo/tree/4c83f259207086753b866bb2ab3844cde71e70f8/tools/runtime-matrix)接入，因此上表只有三行热更新包。
+
+| 核验项 | 结果 |
+| --- | --- |
+| [公开 API](https://github.com/gonglei007/GGFramework-Docs/actions/runs/53255197626) | [核心快照](api/GGFramework.GGHotUpdate.txt)新增 8 个成员。管理器新增授权修订、独立清理、首屏判坏和定向回退，活动版本新增启动 ID，事件新增渠道、平台和启动 ID。见[调用图](architecture-diagram.md#preview17-首屏确认与回退)。 |
+| [架构图与版本矩阵](https://github.com/gonglei007/GGFramework-Docs/actions/runs/53255197680) | [Docs 827d2d1](https://github.com/gonglei007/GGFramework-Docs/commit/827d2d14d000cbf4f798c8fe165bee1967093cc6) 同步框架来源和 Demo 锁后，[README 回归](https://github.com/gonglei007/GGFramework-Docs/actions/runs/53255197631)与 Pages 部署通过。线上交互图及依赖 JSON 与该提交逐字节一致。 |
+
 #### preview.16 远端验收
 
 2027-01-02（北京时间），Unity 6000.7.0f1。[GGResource 核心标签回归](https://github.com/gonglei007/GGFramework-GGResource/actions/runs/53115925926)通过 56 项 EditMode 和 3 项 PlayMode 测试。四个预发布标签均指向 [43d72c0](https://github.com/gonglei007/GGFramework-GGResource/commit/43d72c0835c65dbeb3cd292568a4806be871fd8c)。[Demo 主分支完整回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/53151116560)在 [93817a5](https://github.com/gonglei007/GGFramework-Demo/commit/93817a51becf144ca5a1dd71d4a04a859d9e8c00) 上通过，启用了可选运行时矩阵。依赖快照仍标记最近修改包锁的提交 [692d3e7](https://github.com/gonglei007/GGFramework-Demo/blob/692d3e7afadf5a2625cd3ffbdc0ed576610b5412/unity_project/Packages/packages-lock.json)。
