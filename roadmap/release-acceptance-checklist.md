@@ -4,6 +4,10 @@
 
 本清单可按包复制为候选发布记录。首发范围和现有证据见[发布路线图](stable-release-roadmap.md)。勾选项表示已有可定位证据；正式放行以**同一候选的记录和发布组合**为准。记录超出承诺范围的平台或功能时，填写「不适用」并说明原因。
 
+## Demo Android 原生库
+
+见 [ARM64 ToLua 重建与验收](demo-tolua-verification.md)。Demo `10d18db` 的本地候选通过三次复建、随包声明、桌面双路径及 APK 检查。USB 真机保留待验，不替代首批三包的 R4 签署或其他待验项。
+
 ## Demo 异步任务管理
 
 2026-12-29 · Unity 6000.7.0f1 · [Demo e34e735 远端验收](https://github.com/gonglei007/GGFramework-Demo/blob/ae276be642656d422e6a85f956dfc37b4954e959/documents/showcase-verification.md#e34e735-远端验收) · [GitHub Actions 第 2 次运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52512691365/attempts/2) · [监控面板与调度规则](../architecture/dependency-graph.md#异步任务监控)

@@ -1,0 +1,216 @@
+{
+  "date": "2027-01-02",
+  "demo": "10d18db9d1b7497bcd792c4a5a591ded9b3a91b8",
+  "localSnapshot": "7c5fa5ff42d4d195c760b883035f4f044042da6c",
+  "testedGitTree": "b7d16c46ac46c68cca5e887bb67b867aac118d48",
+  "changedAfterRun": [
+    "documents/android-regression.md"
+  ],
+  "unity": "6000.7.0f1",
+  "toolTestsPassed": 122,
+  "rebuilds": 3,
+  "desktop": {
+    "coroutine-results": {
+      "result": "Passed",
+      "stages": {
+        "sample-bundles": {
+          "exitCode": 0,
+          "reports": []
+        },
+        "editor-smoke": {
+          "exitCode": 0,
+          "reports": [
+            {
+              "passedAssertions": 308
+            }
+          ]
+        },
+        "editor-startup": {
+          "exitCode": 0,
+          "reports": [
+            {
+              "passedAssertions": 190
+            }
+          ]
+        },
+        "windows-player-build": {
+          "exitCode": 0,
+          "reports": []
+        },
+        "player-smoke": {
+          "exitCode": 0,
+          "reports": [
+            {
+              "passedAssertions": 307
+            }
+          ]
+        },
+        "player-startup": {
+          "exitCode": 0,
+          "reports": [
+            {
+              "passedAssertions": 190
+            }
+          ]
+        }
+      }
+    },
+    "results": {
+      "result": "Passed",
+      "stages": {
+        "sample-bundles": {
+          "exitCode": 0,
+          "reports": []
+        },
+        "core-editmode": {
+          "exitCode": 0,
+          "reports": [
+            {
+              "total": 352,
+              "passed": 352,
+              "failed": 0,
+              "skipped": 0
+            },
+            {
+              "passedAssertions": 2
+            },
+            {
+              "passedAssertions": 2
+            },
+            {
+              "passedAssertions": 2
+            },
+            {
+              "passedAssertions": 2
+            },
+            {
+              "passedAssertions": 2
+            }
+          ]
+        },
+        "optional-audio-playmode": {
+          "exitCode": 0,
+          "reports": [
+            {
+              "total": 15,
+              "passed": 15,
+              "failed": 0,
+              "skipped": 0
+            }
+          ]
+        },
+        "editor-smoke": {
+          "exitCode": 0,
+          "reports": [
+            {
+              "passedAssertions": 308
+            }
+          ]
+        },
+        "editor-lifecycle": {
+          "exitCode": 0,
+          "reports": [
+            {
+              "passedAssertions": 44
+            },
+            {
+              "passedAssertions": 44
+            },
+            {
+              "passedAssertions": 44
+            },
+            {
+              "passedAssertions": 3
+            }
+          ]
+        },
+        "editor-startup": {
+          "exitCode": 0,
+          "reports": [
+            {
+              "passedAssertions": 196
+            }
+          ]
+        },
+        "windows-player-build": {
+          "exitCode": 0,
+          "reports": []
+        },
+        "player-smoke": {
+          "exitCode": 0,
+          "reports": [
+            {
+              "passedAssertions": 307
+            }
+          ]
+        },
+        "player-ugui": {
+          "exitCode": 0,
+          "reports": [
+            {
+              "passedAssertions": 14
+            }
+          ]
+        },
+        "player-lifecycle": {
+          "exitCode": 0,
+          "reports": [
+            {
+              "passedAssertions": 44
+            }
+          ]
+        },
+        "player-startup": {
+          "exitCode": 0,
+          "reports": [
+            {
+              "passedAssertions": 196
+            }
+          ]
+        }
+      }
+    }
+  },
+  "publicReportSha256": {
+    "audio.json": "b3dab948db6e5e43de3351928f1fd350f3e7ea01f9241db4f13914c08af167b9",
+    "boot.json": "3667138a70b305036f9358b6ed0a6c1d02402a27fdcde2b2393d0dc041e4cdfd",
+    "candidate.json": "5f3639f4dd7a565751c0dc413379dbf9a6d207812c6a8beab91b96931dfb74f9",
+    "coroutine-results.json": "9875ed14dcbebd2db447e025e485ac75cbdf389611458d379faa2375be0f60db",
+    "delivery.json": "c19c537b22f0956b4a0c412e7fba202367a2d9f6326d6a8b900124e304680379",
+    "import.json": "e3f40a2ed6d364a2402e1ba5ec699e9cf4344a807705988bc075e49a5b3b2a84",
+    "leases.json": "524c7634f51ee8b420918e9cee823383e62d9ab419a08e13c5c6069b3037f76a",
+    "lifecycle.json": "0c9ac8ccce1b33e6595cb291603a75f9d9123bb08ced4e1ee7de3a9cdf67b402",
+    "middleware.json": "4528b548aa074968a5f9fa0013b95b546c43fc9b19de6be6a3df591356a159cb",
+    "motion.json": "3a0bc2bff95d28ca0a74370b664057d30a5c25414484c09cabe3efaa6f0af36e",
+    "performance.json": "4b7bcc8ebd246a5428d554445ec74e3aa743de0f47d2b301ec3816505a26aa54",
+    "pursuit.json": "f551fb91132a4e61eb6daa8903db0976476bdbb6ede01eea9df50cceba44c82d",
+    "rename.json": "2eaa979baee6b7eeaeacd2b4cd36ac9e4992d489ba6f9efa366824603511f788",
+    "results.json": "e118666c35c47397a0bdda63c00f5241c21870c07ad4468c5b79ea6eca58d08b",
+    "scopes.json": "c7e9da1b1a6c6e5f3e4d4bea18982e68a354e3500f362f11a22be6c1a8f85a7e",
+    "settlement.json": "ff587bc00e501bd469804f84bd77e1ac23af142de873de8ed1422132fc0d0479",
+    "android.json": "c37fbfd363215c8256373039c274d75ad76940f5820c9e58efdb6776a9fcf71f"
+  },
+  "android": {
+    "abi": "arm64-v8a",
+    "backend": "IL2CPP",
+    "metadata": "assets/bin/Data/Managed/Metadata/global-metadata.dat",
+    "fixtureCount": 98,
+    "package": "com.gonglei.ggframework.demo.regression",
+    "launcher": "com.unity3d.player.UnityPlayerActivity",
+    "toluaSha256": "29a012b1d5bf463fb8059e6e8a2ef1d80c7857f48b12d2168e4b2599e658f48d",
+    "toluaNoticeSha256": "e502e0c66c4b67af5582e52dfbd4fb8bd75f3194a1cc81e41db3733634f2f39c",
+    "toluaSource": "ae063bb21dc3b782ad788ba1bc5c3c7b538ad97a",
+    "rewardGuardSha256": "8aecc8daf48a004e61314d7cf53e46c5ccbe4ebbcb60e0a4d99f186c3d5dbf68",
+    "apkSha256": "e647c718308db4daeee3e0ad38399a347d7e4702ae1afdd15c63c209c9d28833",
+    "bytes": 52504134,
+    "signatureVerified": true
+  },
+  "compiler": {
+    "jobs": 504,
+    "limit": 1,
+    "peak": 1
+  },
+  "deviceRun": {
+    "result": "NotRun"
+  }
+}
