@@ -45,7 +45,7 @@
 
 以下优先级只用于原有里程碑验收和发布放行，可与功能迭代并行。两处涉及同一功能时复用验收记录。新增功能不改变原有完成度的分母。
 
-**首批放行任务更新于 2026-12-30。** 按功能与正式发布两套完成度拆解剩余里程碑。每项完成度仍按五个等权里程碑计算，下面的子任务用于验收里程碑。功能验收与发布放行分别记录。 [计分依据](project-status.md) · [正式版验收清单](release-acceptance-checklist.md)
+**首批放行任务更新于 2027-01-02。** 按功能与正式发布两套完成度拆解剩余里程碑。每项完成度仍按五个等权里程碑计算，下面的子任务用于验收里程碑。功能验收与发布放行分别记录。 [计分依据](project-status.md) · [正式版验收清单](release-acceptance-checklist.md)
 
 - **P0** 首批三个包和对应 Demo / Docs 的放行路径。
 - **P1** 可并行补齐的现有功能证据，以及下一批独立包的候选验收。
@@ -59,17 +59,17 @@
 
 ### P0 可直接推进
 
-2026-12-30 · [完整复验](p0-endurance.md)。[88323bb 第二次 CI](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52533552491/attempts/2) 通过。两组十轮通过，任何一次历史超时都保留在对应版本记录内。
+**当前进度**　[Demo 39b91e4](https://github.com/gonglei007/GGFramework-Demo/blob/39b91e4ea83134ad473638748e47119bac0cbc1c/unity_project/Packages/packages-lock.json) 使用预览包。[远端 Unity CI](https://github.com/gonglei007/GGFramework-Demo/actions/runs/53181596567) 及[本地回读](gameview-startup-memory.md)通过，十轮慢盘并发耐久 0/10、GGUI 实体键鼠均待验。授权与签署信息待确认。
 
-[三包组合复验](wave-rehearsal.md) · [可校验证据](evidence/wave-rehearsal.json)。Demo [8dfdd6f](https://github.com/gonglei007/GGFramework-Demo/commit/8dfdd6ffd344dfdc7568cf6e61a57f61d2fbd879) 同一提交切换三包，Core `f56685f` 与 Transport `371b97c` 为 `1.0.0-pre.2`，UGUI/TMP `74a885e` 为 `1.0.0-pre.1`。初始四轮各 11 阶段和 D3D11 通过。新增九个内存包后，按合入版 [88323bb](https://github.com/gonglei007/GGFramework-Demo/commit/88323bbb05203fcc1636935c0ed07f1ff7a27f8e) 另跑完整四轮。两组分别为 85、94 条解析记录，每组只有三项随切换变化。 [先前独立宿主与迁移](r4-preparation-verification.md)及 [Transport 独立复验](transport-observer-verification.md)按各自摘要保留。
+优先准备三份导出白名单、逐成员 API 对照、独立宿主及[12 条下游复验](first-wave-r4-signoff.md#直接消费关系)用例。先核对环境与回退基线，不提前创建正式标签。下表的[两组四轮](wave-rehearsal.md)和[历史十轮](p0-endurance.md)仅覆盖当时版本。
 
 | 签前任务 | 本轮结果 | 后续触发条件与验收 |
 | --- | --- | --- |
-| 统一基线 | 预览锁另固定 GGHotUpdate.Editor [878615d](https://github.com/gonglei007/GGFramework-GGResource/commit/878615dfa5dac363583c5ecae291d73bfec8fd01)。三包旧标签均保留。 | 依赖或源码变化时先核对 94 项、运行时及文件清单，再确定受影响的回归范围。 |
+| 统一基线 | 39b91e4，GGHotUpdate preview.16。保留三包预览标签。 | 复核 95 项锁、38 包架构及 7 + 4 + 1 条直接消费关系。三包范围排除 Memory，消费路径仍需测试。 |
 | 双路径与文件提交 | Raw、HttpClient 公网各 40/40，受控漏通知 20/20，三组中断恢复通过。 | 目标网络变更时复跑原矩阵。保留所有失败样本、原生请求和本机对照。历史超期仍未归因。 |
 | 升级与回退 | 两组各 44 阶段，8 份性能报告，末轮分别 10、11 项专项。 | 批准件和公开下载件分别复验。要求 C 与 A、D 与 B 的清单和解析锁分别一致。 |
-| 慢盘并发 | [88323bb](https://github.com/gonglei007/GGFramework-Demo/commit/88323bbb05203fcc1636935c0ed07f1ff7a27f8e) 空 Library 后与三包程序集编译并发连续 10 轮通过，每轮 272 项和 23 条计时。 | 依赖或编译参数变化后复验。同轮必须覆盖三个包，退出检查完成且锁不变。 |
-| Android 整包并发 | [9023cce](https://github.com/gonglei007/GGFramework-Demo/commit/9023cced93db988115d2fe1910628b78084a8b37) 连续 10 轮通过，逐轮与完整构建重叠，ARM64 编译峰值 2。 | 修改并发上限或构建环境后，复验十轮、构件、轨迹、锁和内存余量。真机测试另列。 |
+| 历史慢盘并发 | [88323bb](https://github.com/gonglei007/GGFramework-Demo/commit/88323bbb05203fcc1636935c0ed07f1ff7a27f8e) 空 Library 后与三包程序集编译并发连续 10 轮通过，每轮 272 项和 23 条计时。 | 依赖或编译参数变化后复验。同轮必须覆盖三个包，退出检查完成且锁不变。 |
+| 历史 Android 整包并发 | [9023cce](https://github.com/gonglei007/GGFramework-Demo/commit/9023cced93db988115d2fe1910628b78084a8b37) 连续 10 轮通过，逐轮与完整构建重叠，ARM64 编译峰值 2。 | 修改并发上限或构建环境后，复验十轮、构件、轨迹、锁和内存余量。真机测试另列。 |
 | 偶发超时追踪 | 已增加登录、资料请求、续期与重放时序，校验拒绝状态。先前无包 Player 失败原因不明。 | 下次失败保留脱敏断言类别、回调时序与帧间隔。继续核查旧表单、结算、冷导入及相机逐帧状态，禁止拼接通过轮次。 |
 | 冷导入与长帧 | [启动与内存复验](gameview-startup-memory.md)定位到菜单注册的同步读，另有主线程等待调页。preview.16 本地候选双路径及 [39b91e4 合并版 CI](https://github.com/gonglei007/GGFramework-Demo/actions/runs/53181596567) 通过，第二次更新 37 / 44 ms。空库首试 3,275 秒，仅余 25 秒。 | 复验受控冷盘窗口，保留入场和业务期限。再现时同步采集 Paint 首个子标记前的原生栈、线程调度与磁盘事件，区分启动索引、页调入和脚本热点。 |
 | 指定整包配对 | [2d4e58b 三包记录](evidence/gameview-2d4e58b.json)已核验三个 ARM64 APK。60 次匹配指定原生编译，最高 8,083 MiB。0/10 待验。 | 独占机器，每轮同一 Android 编译中连续两次至少 8,192 MiB、磁盘队列 ≤ 5、无其他 Runner。连续十轮逐轮核对实际重叠、同版 Editor 全断言（本次 305 项）、23 条计时、登录、锁和退出。 |
@@ -78,23 +78,24 @@
 
 ### P0 需你确认或协调
 
-[11 项待决策事项](first-wave-r4-signoff.md#11-项待决策事项)均待确认。GGUI 实体输入另列，授权与最终签署分别登记。
+[14 项待决策事项](first-wave-r4-signoff.md#14-项待决策事项)均待确认。逐包登记权利依据、维护人、放行人和签署日期。
 
 | 项目 | 需确认的决定 |
 | --- | --- |
 | L1–L3 · 许可 | 逐包确认贡献授权、版权行、可分发文件、许可文本和适用声明。MIT 为推荐选项。 |
-| A1–A3 · 契约 | 逐包指定维护人，确认稳定成员和平台。建议 Windows 编辑器与 x64 Mono 覆盖 6000.3.13f1、6000.7.0f1，Core 保留 2021.3.45f1。 |
+| A1–A3、P3 · 契约 | 逐包指定维护人，确认稳定成员和平台。建议 Windows 编辑器与 x64 Mono 覆盖 6000.3.13f1、6000.7.0f1，Core 保留 2021.3.45f1。 |
 | D1–D3 · 依赖 | 建议 HttpDNS、Auth GGNetwork 先保留 Transport preview.6，Channels 保持依赖 Session。上游通过公开回读后，新消费版本再分别提高 Transport 和 Core 约束。 |
 | P1–P2 · 分发 | 确认 GitHub Release 附件、标签、是否需要自动传递解析、发布顺序和逐包放行人。 |
-| C3 · 实体输入 | **待验**。指定操作者，最终 Player 就绪后按 [C3](first-wave-r4-signoff.md#c3-ggui-实体键鼠待验)记录 Tab、Shift+Tab、Esc 和鼠标 Yes。 |
+| P4 · 慢盘并发 | **0/10 待验**。建议独占环境补跑，是否作为放行硬门槛待确认。未获批准不得按豁免处理。 |
+| P5 / C3 · 实体输入 | **待验**。指定操作者，最终 Player 就绪后按 [C3](first-wave-r4-signoff.md#c3-ggui-实体键鼠待验)记录 Tab、Shift+Tab、Esc 和鼠标 Yes。 |
 
 ### P0 确认后执行
 
 | 顺序 | 前置与验收条件 |
 | --- | --- |
 | 1. 重建最终包 | 按各包批准内容出包，回读文件、许可、API、版本、GUID、SHA-256 和锁。每条批准线分别验证干净安装、独立宿主和升级回退。 |
-| 2. 逐包专项 | Core 验 0.3.0 迁移、GZip 和预算释放。Transport 验分段下载、断点恢复、取消和旧文件保护。GGUI 验显式 UIHost、初始化失败、旧 Prefab 与多宿主隔离。完整条件见[逐包清单](release-acceptance-checklist.md#r4-逐包验收与签署)。 |
-| 3. R4 签署 | 用同一组最终归档跑本地组合演练，附证据逐包签署。GGUI 另需实体键鼠通过。前两包可先行。 |
+| 2. 逐包专项 | Core 验 0.3.0 迁移、GZip 和预算释放。Transport 验分段下载、断点恢复、取消和旧文件保护。GGUI 验显式 UIHost、初始化失败、旧 Prefab 与多宿主隔离。复验 12 条消费关系，含四条 Memory 依赖与 Demo 外的 Loading。完整条件见[逐包清单](release-acceptance-checklist.md#r4-逐包验收与签署)。 |
+| 3. R4 签署 | 用同一组最终归档跑四轮本地组合演练，按 P4 决定核对风险处置，附证据逐包签署。GGUI 另需实体键鼠通过。前两包可先行。 |
 | 4. R5 分发 | 每包签署后按获批顺序发布，逐包核验实际下载件。三包入口齐备后跑[公开组合复验](release-acceptance-checklist.md#组合演练与-r5-公开回读)。如字节变化，重新验证受影响的证据。 |
 | 5. 下游跟进 | 按 D1–D3 执行，验证 DNS 合并及回退、认证并发 401 与取消、Session 和 Channels 登出隔离。同步检查 GGHotUpdate、GGClient Runtime / Startup、GGRendering Effects 和 GGResource Loading。 |
 
@@ -104,7 +105,7 @@ Core 主包、Demo 和 Docs 的功能里程碑已按首页范围完成，相关�
 
 | 优先级 | 项目与里程碑 | 可推进的任务 | 验收条件 | 需要的确认 |
 | --- | --- | --- | --- | --- |
-| P0 | Demo R4、R5 | 隔离检出中固定三个目标包及其余 91 项解析记录（含 31 个框架包）。分别使用本地最终归档和公开下载件。 | 两次均按预览 → 正式 → 预览 → 正式演练，各轮通过 11 阶段和 D3D11 性能检查，再升级后验证八项 Player 专项和三项 Editor 专项。核对锁、场景引用和读写数据。 | 维护人签署实际组合和支持口径，公开组合复验等待三包入口可读。 |
+| P0 | Demo R4、R5 | 隔离检出中固定三个目标包及其余 92 项解析记录（含 32 个框架包）。分别使用本地最终归档和公开下载件。 | 两次均按预览 → 正式 → 预览 → 正式演练，各轮通过 11 阶段和 D3D11 性能检查，再升级后验证八项 Player 专项和三项 Editor 专项。核对锁、场景引用和读写数据。 | 维护人签署实际组合和支持口径，公开组合复验等待三包入口可读。 |
 | P0 | Docs R4、R5 | 准备仓库导航、版本矩阵、依赖图、验收清单和对应证据入口。 | 签署后按正式标签逐包更新版本、提交与最低 Unity 版本。逐条验证链接和锚点，README、架构图、矩阵及放行记录指向同一组证据。 | 采用已签署的 API、支持矩阵和已回读的版本信息。 |
 | P1 | GGResource 剩余功能 | 编写资源获取句柄的最小宿主和与旧入口的接入用例。 | 获取与释放可配对，同资源多持有者隔离，失败或取消后的引用及底层资源可清理。记录句柄生命周期和原有调用路径的结果。 |
 | P1 | GGResource R2、R3 | Groups、Native AssetBundles、Version Store 分别固定候选及依赖，用独立宿主补证。 | 每包都有安装、迁移及回退报告。Groups 验证共享释放，Native 验证依赖装卸，Version Store 验证校验失败和回退。归档包、SHA-256、解析锁和自动报告。 | 维护人确认各包首发的后端和支持矩阵。 |

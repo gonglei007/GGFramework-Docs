@@ -105,14 +105,16 @@
 
 ## 首批剩余放行项
 
-**2026-12-29 · Core、GGNetwork Transport、GGUI UGUI/TMP 均为 R3（60%）。** [路线图](stable-release-roadmap.md) · [R4 决策单](first-wave-r4-signoff.md) · [剩余任务](project-milestone-backlog.md#首批三个包)
+**2027-01-02 · Core、GGNetwork Transport、GGUI UGUI/TMP 均为 R3（60%）。** [路线图](stable-release-roadmap.md) · [R4 决策单](first-wave-r4-signoff.md) · [剩余任务](project-milestone-backlog.md#首批三个包)
 
-当前以[首批三包组合复验](#首批三包组合复验)为准。下列历史记录仅覆盖各自版本。继续按[逐包验收与签署](#r4-逐包验收与签署)收集批准件与签名。
+[14 项签核建议](first-wave-r4-signoff.md#14-项待决策事项)均待确认。以下勾选只对应已完成的核对。历史[组合演练](#首批三包组合复验)与[预览版回归](gameview-startup-memory.md)分别保留，正式构件仍须逐项验收。
 
 ### 已核对的预览基线
 
-- [x] [Demo 2f7206e](https://github.com/gonglei007/GGFramework-Demo/blob/2f7206ed1f9b4910c24d08a093508dea06e01c24/unity_project/Packages/packages-lock.json) 锁定 Core `0.4.0-preview.3 / 7bb636f`、Transport `0.1.0-preview.6 / 87067bb`、UGUI/TMP `0.1.0-preview.6 / 12fa7c7`。前述七轮切换 Demo 提交，25 个包的快照未变。
-- [x] [框架 27 包清单](../architecture/framework-architecture.json)与宿主安装范围已区分。HttpDNS 与 Auth GGNetwork 都依赖 Transport preview.6。Channels → Session → Core，Session 声明 Core 0.4.0-preview.3。
+- [x] [Demo 39b91e4](https://github.com/gonglei007/GGFramework-Demo/blob/39b91e4ea83134ad473638748e47119bac0cbc1c/unity_project/Packages/packages-lock.json) 锁定 Core `0.4.0-preview.3 / 7bb636f`、Transport `0.1.0-preview.6 / 87067bb`、UGUI/TMP `0.1.0-preview.6 / 12fa7c7`。GGHotUpdate 为 preview.16。相对 88323bb 新增 GGHotUpdate.ToLua，当前 95 项中含 35 个框架包。
+- [x] [框架清单](../architecture/framework-architecture.json)共 38 包。HttpDNS 与 Auth GGNetwork 依赖 Transport preview.6。Channels → Session → Core，Session 声明 Core 0.4.0-preview.3。
+- [x] [复核主线与演练源码](first-wave-r4-signoff.md#签核依据)的变化均限于 `Memory~/`。[远端 Unity CI](https://github.com/gonglei007/GGFramework-Demo/actions/runs/53181596567) 通过 11 + 6 阶段，已[回读归档](evidence/gameview-2d4e58b.json)。可选运行时矩阵本次跳过。
+
 - [x] 核对[建议承诺与可见 API](first-wave-r4-signoff.md#c2-首发-api-与支持范围)。12 月早期的 RC、九阶段及本地 1.0.0 验收只覆盖当时的归档，以下事项需要最终分发物的新证据。
 
 ### R4 签前技术准备
@@ -148,18 +150,20 @@
 以下按最终批准的 1.0.0 归档重新核验，签前演练不抵扣正式验收项。
 
 - [ ] **L1–L3**　分别登记权利人、版权行、贡献及再分发凭据。MIT 待确认。核对批准的 LICENSE.md、清单 license、第三方声明、README、CHANGELOG 与实际随包文件。
-- [ ] **A1–A3**　维护人逐包确认稳定成员、迁移边界与支持矩阵。建议 Windows 编辑器和 x64 Mono Player 覆盖 Unity 6000.3.13f1、6000.7.0f1，Core 另测 2021.3.45f1。
+- [ ] **A1–A3、P3**　维护人逐包确认稳定成员、迁移边界与支持矩阵。建议 Windows 编辑器和 x64 Mono Player 覆盖 Unity 6000.3.13f1、6000.7.0f1，Core 另测 2021.3.45f1。
 - [ ] **D1–D3、P1–P2**　确认消费包升级时点、正式入口、标签、逐包放行顺序及责任人。建议按 [Core → Transport → GGUI](first-wave-r4-signoff.md#推荐正式入口)推进。
 - [ ] **共同证据**　用批准内容重建三份归档并逐包回读源码和导出提交、文件清单、API、依赖、GUID、版本及 SHA-256。在每条批准的测试线上用相同字节完成干净安装、独立宿主、升级回退和 Player 回归。
 - [ ] **Core**　核对 19 个类型、GZip 旧数据、取消及过期结果。0.3.0 独立迁移与 preview.3 组合回退分别留证。补测 Demo 未安装的 GGResource Loading。
 - [ ] **Transport**　核对 8 个类型。验证 UnityWebRequest 与 HttpClient 的 HTTPS、超时、取消，以及文件互斥和旧文件保护。覆盖 RangeTransport、TransferFailure 的 200、206、416、错误区间、429/503 与中断恢复。preview.5 只用于旧宿主。
 - [ ] **UGUI/TMP**　从 40 个可见类型核对约定接入面，验证显式 UIHost、初始化失败与释放、多宿主隔离、preview.4 和 preview.6 Prefab、43 个 GUID 及序列化引用。保存 UGUI 声明值 2.0.0 和各环境解析值，当前 Demo 为 2.7.0。
-- [ ] **GGUI 实体键鼠待验**　同一最终候选的 D3D11 Player 按 [C3 四项](first-wave-r4-signoff.md#c3-ggui-实体键鼠待验)记录 Tab、Shift+Tab、Esc、鼠标 Yes、操作者、环境及构件和锁哈希。自动化结果仅作补充。
-- [ ] **组合与签署**　按下节用本地最终包演练，逐包附记录并填写[签署栏](first-wave-r4-signoff.md#签署与放行记录)。GGUI 待 C3 通过后再签。仅完成方案审批时仍为 R3。
+- [ ] **下游接入**　按[12 条直接消费关系](first-wave-r4-signoff.md#直接消费关系)逐条附最终归档的安装、调用、释放和回退证据。含四条 Memory 消费关系、独立 Loading 宿主及 GGHotUpdate preview.16。
+- [ ] **P4 十轮慢盘并发耐久待验**　[本轮 0/10](gameview-startup-memory.md)，指定原生编译最高 8,083 MiB。按[配对条件](project-milestone-backlog.md#p0-可直接推进)在独占窗口补验。是否为硬门槛待确认，风险处置单列，不能用历史通过轮次或方案批准勾选此项。
+- [ ] **P5 / C3 GGUI 实体键鼠待验**　同一最终候选的 D3D11 Player 按 [C3 四项](first-wave-r4-signoff.md#c3-ggui-实体键鼠待验)记录 Tab、Shift+Tab、Esc、鼠标 Yes、操作者、环境及构件和锁哈希。自动化结果仅作补充。
+- [ ] **组合与签署**　按下节用本地最终包演练，逐包附记录并填写[签署栏](first-wave-r4-signoff.md#签署与放行记录)。核对 P4 决定和相关证据。GGUI 待 C3 通过后再签。仅完成方案审批时仍为 R3。
 
 ### 组合演练与 R5 公开回读
 
-- [ ] **R4、R5 各跑一次**　隔离 Demo 按预览 → 正式 → 预览 → 正式演练。保留四份 manifest、解析锁与构件摘要，核对其余 91 项（含 31 个框架包，按合入版基线）、场景和 Prefab 引用、配置与 GZip 读回。每轮从干净 Bundle 输出跑 [11 阶段](https://github.com/gonglei007/GGFramework-Demo/blob/88323bbb05203fcc1636935c0ed07f1ff7a27f8e/ci/unity-regression.json)和 D3D11 性能检查。再升级另测八项 Player 专项和三项 Editor 专项，见[本轮范围](wave-rehearsal.md)。
+- [ ] **R4、R5 各跑一次**　隔离 Demo 按预览 → 正式 → 预览 → 正式演练。保留四份 manifest、解析锁与构件摘要，以 95 项为起点，核对其余 92 项（含 32 个框架包）保持不变，回退与初始、再升级与首次升级的清单和解析锁分别一致。检查场景和 Prefab 引用、配置与 GZip 读回。每轮从干净 Bundle 输出跑 [11 阶段](https://github.com/gonglei007/GGFramework-Demo/blob/39b91e4ea83134ad473638748e47119bac0cbc1c/ci/unity-regression.json)和 D3D11 性能检查。再升级另测八项 Player 专项和三项 Editor 专项，见[本轮范围](wave-rehearsal.md)。
 - [ ] **正式入口**　每包 R4 签署后，按批准方案发布并从干净宿主回读标签提交、UPM 路径、附件字节、SHA-256 与锁。三包均可读后以下载件执行上述 R5 演练，记录单包及整组放行结论。
 - [ ] **下游与文档**　上游公开回读通过后再按批准策略发布新消费包，复验兼容与回退。按实际标签及锁同步 README、在线图、矩阵和发布准备度。
 

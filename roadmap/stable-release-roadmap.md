@@ -1,18 +1,20 @@
 # GGFramework 正式版发布路线图
 
-**2026-12-29 · 首批三包均为 R3（60%）。** 推荐按 **Core → GGNetwork Transport → GGUI UGUI/TMP** 逐包签署、发布和回读。授权、维护责任、API 承诺、分发方案与签署人均待确认。GGUI 实体键鼠待验，前两包可先完成各自的验收。
+**2027-01-02 · 首批三包均为 R3（60%）。** 建议按 **Core → GGNetwork Transport → GGUI UGUI/TMP** 逐包签署、发布和回读。授权、API、支持范围、分发与签署人待确认。十轮慢盘并发耐久 0/10、GGUI 实体键鼠均待验。
 
-[11 项 R4 决策与签署栏](first-wave-r4-signoff.md) · [首批剩余放行项](release-acceptance-checklist.md#首批剩余放行项) · [按优先级执行](project-milestone-backlog.md#首批三个包) · [版本规则](https://semver.org/)
+[14 项 R4 决策与签署栏](first-wave-r4-signoff.md) · [首批剩余放行项](release-acceptance-checklist.md#首批剩余放行项) · [按优先级执行](project-milestone-backlog.md#首批三个包) · [版本规则](https://semver.org/)
 
 ## 首批证据核对
 
-[三包组合复验](wave-rehearsal.md) · [可校验证据](evidence/wave-rehearsal.json)。Demo [8dfdd6f](https://github.com/gonglei007/GGFramework-Demo/commit/8dfdd6ffd344dfdc7568cf6e61a57f61d2fbd879) 同一提交切换三包，Core `f56685f` 与 Transport `371b97c` 为 `1.0.0-pre.2`，UGUI/TMP `74a885e` 为 `1.0.0-pre.1`。初始四轮各 11 阶段和 D3D11 通过。新增九个内存包后，按合入版 [88323bb](https://github.com/gonglei007/GGFramework-Demo/commit/88323bbb05203fcc1636935c0ed07f1ff7a27f8e) 另跑完整四轮。两组分别为 85、94 条解析记录，每组只有三项随切换变化。 该数据只覆盖签前候选。最终批准件和公开下载件分别留证。
+当前以 [Demo 39b91e4](https://github.com/gonglei007/GGFramework-Demo/blob/39b91e4ea83134ad473638748e47119bac0cbc1c/unity_project/Packages/packages-lock.json) 为组合起点，GGHotUpdate 为 preview.16。[远端 Unity CI](https://github.com/gonglei007/GGFramework-Demo/actions/runs/53181596567) 通过桌面 11 阶段和协程 6 阶段。[启动与容量记录](gameview-startup-memory.md)覆盖冷导入、三份 ARM64 构建及未达标的配对预检。三个首发包仍使用预览锁。
+
+[历史组合演练](wave-rehearsal.md)的两组四轮在未签署的演练包上通过，共 88 个阶段。下表列出仓库主线和原演练源码，差异均在独立的 `Memory~/` 目录，建议继续排除在首发归档外。
 
 | 顺序及拟用正式标签 | 当前代码和 Demo 预览锁 | 拟承诺的接口与待补证据 |
 | --- | --- | --- |
-| 1 · Core · `v1.0.0` | 主线 `f56685f` 与 `0.4.0-preview.3`（`7bb636f`）的 Runtime 一致，测试已适配 2021.3。 | [19 个公开类型](first-wave-r4-signoff.md#core-100)。保留基础运行时、代次、预算、队列和 GZip。最终包复验 0.3.0 独立迁移、当前组合回退和 Demo 外的 Loading 消费验证。 |
-| 2 · Transport · `transport-v1.0.0` | 主线 `371b97c`，Demo 锁 `0.1.0-preview.6`（`87067bb`）。 | [8 个公开类型](first-wave-r4-signoff.md#ggnetwork-transport-100)。原六类加 RangeTransport、TransferFailure。验证两条 HTTP 路径和 GGHotUpdate 分段传输。preview.5 仅作旧宿主迁移。 |
-| 3 · UGUI/TMP · `ugui-v1.0.0` | 主线 `74a885e`，Demo 锁 `0.1.0-preview.6`（`12fa7c7`）。 | [40 个可见类型中的约定接入面](first-wave-r4-signoff.md#ggui-uguitmp-100)。显式 UIHost、窗口租约、页面、覆盖层及绑定。复验 preview.4 和 preview.6 Prefab、多宿主、模态焦点与实体输入。 |
+| 1 · Core · `v1.0.0` | 主线 `fa737f0`，演练源码 `f56685f` 与 `0.4.0-preview.3`（`7bb636f`）的 Runtime 一致，测试已适配 2021.3。 | [19 个公开类型](first-wave-r4-signoff.md#core-100)。保留基础运行时、代次、预算、队列和 GZip。最终包复验 0.3.0 独立迁移、当前组合回退和 Demo 外的 Loading 消费验证。 |
+| 2 · Transport · `transport-v1.0.0` | 主线 `e4a2f70`，演练源码 `371b97c`，Demo 锁 `0.1.0-preview.6`（`87067bb`）。 | [8 个公开类型](first-wave-r4-signoff.md#ggnetwork-transport-100)。原六类加 RangeTransport、TransferFailure。验证两条 HTTP 路径和 GGHotUpdate 分段传输。preview.5 仅作旧宿主迁移。 |
+| 3 · UGUI/TMP · `ugui-v1.0.0` | 主线 `13ba62e`，演练源码 `74a885e`，Demo 锁 `0.1.0-preview.6`（`12fa7c7`）。 | [40 个可见类型中的约定接入面](first-wave-r4-signoff.md#ggui-uguitmp-100)。显式 UIHost、窗口租约、页面、覆盖层及绑定。复验 preview.4 和 preview.6 Prefab、多宿主、模态焦点与实体输入。 |
 
 [2026-12-09 原路线图与历史基线](https://github.com/gonglei007/GGFramework-Docs/blob/b92ee3d3401b0165cafeac4831717df760fa9282/roadmap/stable-release-roadmap.md)和 [12 月 11 日 P0](first-wave-p0-recheck.md)保留当时的安装、旧版标签与九阶段证据。三份本地 1.0.0 归档缺随包许可，Transport 和 UGUI/TMP 还分别基于 preview.5、preview.4，必须重新出包。
 
@@ -30,11 +32,14 @@
 
 ### 2. 完成独立接入、升级和故障回归
 
-每条批准的支持线都用同一归档完成干净安装、独立宿主、升级回退和 Player 专项。[三处依赖](first-wave-r4-signoff.md#三处旧依赖)建议先保留现有声明，由宿主显式固定新包。HttpDNS、Auth GGNetwork 当前依赖 Transport preview.6。Channels 通过 Session 引用 Core，避免重建直接依赖。
+每条批准的支持线都用同一归档完成干净安装、独立宿主、升级回退和 Player 专项。按[12 条直接消费关系](first-wave-r4-signoff.md#直接消费关系)复验 Core 7 条、Transport 4 条和 UGUI/TMP 1 条，单独覆盖 Demo 外的 GGResource Loading。[三处依赖](first-wave-r4-signoff.md#三处旧依赖)建议先保留现有声明，由宿主显式固定新包。HttpDNS、Auth GGNetwork 当前依赖 Transport preview.6。Channels 通过 Session 引用 Core，避免重建直接依赖。
 
 ### 3. 验证发布组合与回退
 
-R4 签前，在隔离 Demo 用本地最终归档完成[组合演练](release-acceptance-checklist.md#首批剩余放行项)。三包具备可测试的构件后可并行复验，各自满足条件再签署。GGUI 另需 [C3 实体键鼠](first-wave-r4-signoff.md#c3-ggui-实体键鼠待验)。逐包签署后相应包计 **80%**。
+**R4 签前**在隔离 Demo 用最终归档跑[预览 → 正式 → 预览 → 正式](release-acceptance-checklist.md#组合演练与-r5-公开回读)。锁定 95 项，除三包外其余 92 项（含 32 个框架包）保持不变。逐包签署后计 **80%**，批准方案本身不加分。
+
+- **P4 耐久待验**　建议在独占窗口补跑。是否为放行硬门槛待确认，记录决定及依据，未批准前不豁免。
+- **P5 实体输入待验**　建议 GGUI 完成 [C3 四项](first-wave-r4-signoff.md#c3-ggui-实体键鼠待验)后再签。Core 与 Transport 可在各自条件满足后先行。
 
 R5 建议按上表顺序在各仓 [GitHub Release](first-wave-r4-signoff.md#推荐正式入口) 发布并逐包回读实际附件、标签、来源和锁。上游通过公开回读后，新版 HttpDNS、Auth GGNetwork 再提升 Transport 约束，新版 Session 再提升 Core 约束。三包入口齐备后，以下载的同一组构件复跑组合和回退，独立记录单包放行与整组结果。对应单元完成公开复验和签署后计 **100%**。构件如有变化，重做相关验证。
 
