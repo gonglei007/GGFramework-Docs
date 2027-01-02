@@ -33,6 +33,8 @@ jobs:
           node tools/fetch-framework-sources.mjs "$RUNNER_TEMP/framework"
           node tools/generate-framework-architecture.mjs --check "$RUNNER_TEMP/framework"
           node tools/check-package-boundaries.mjs
+      - name: Check module installation guides against release tags
+        run: node tools/check-readme-packages.mjs --online
       - name: Install Chromium
         run: |
           npm install --prefix "$RUNNER_TEMP/browser" --no-save --ignore-scripts playwright@1.65.1

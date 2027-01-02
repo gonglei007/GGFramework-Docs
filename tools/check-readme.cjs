@@ -47,23 +47,40 @@ async function audit(page, url) {
   await heading('GGFramework').waitFor({ timeout: 45000 });
   const core = packages.find(pkg => pkg.id === 'com.gonglei.ggframework.core');
   assert.equal(await link('Core v' + core.packageVersion).getAttribute('href'), core.manifestUrl || source);
-  const body = await article.innerText();
-  for (const step of ['Play Showcase', 'Start offline · activate v2', '加载 / 获取引用', '释放一个引用', '1 → 2 → 1 → 0', 'e2a7586', '6000.3.13f1']) {
-    assert.ok(body.includes(step), 'Missing ' + step);
+  const history = await link('各版升级与回退记录').getAttribute('href');
+  assert.ok(decodeURIComponent(history).endsWith('/roadmap/hot-update-history.md'));
+  assert.ok(require('node:fs').readFileSync('roadmap/hot-update-history.md', 'utf8').includes('## 热更新版本'));
+  // Only visible quick-start text counts. Archived snippets must not mask a broken first run.
+  const quick = await heading('快速开始').evaluate(h => {
+    const lines = [];
+    for (let e = h.parentElement.classList.contains('markdown-heading') ? h.parentElement.nextElementSibling : h.nextElementSibling;
+      e && !e.matches('h2, .markdown-heading:has(h2)'); e = e.nextElementSibling) {
+      if (e.getClientRects().length && !e.matches('details')) lines.push(e.innerText);
+    }
+    return lines.join('\n');
+  });
+  const steps = ['git clone https://github.com/gonglei007/GGFramework-Demo.git',
+    'GGFramework-Demo/unity_project', 'Play Showcase', '离线探索', '启程',
+    '全部模块', '资源管理', '加载 / 获取引用', '释放一个引用', '1 → 2 → 1 → 0'];
+  let offset = 0;
+  for (const step of steps) {
+    const i = quick.indexOf(step, offset);
+    assert.ok(i >= 0, 'Missing or out of order in quick start: ' + step);
+    offset = i + step.length;
   }
-  for (const name of ['GGFramework · Unity 模块化游戏框架', 'Windows Player 开发者体验大厅']) {
+  for (const name of ['GGFramework · Unity 模块化游戏框架', '晴空港大厅']) {
     await waitForImage(page, name);
     await article.getByRole('img', { name, exact: true }).waitFor();
   }
   const demo = 'https://github.com/gonglei007/GGFramework-Demo';
-  const lobby = article.getByRole('img', { name: 'Windows Player 开发者体验大厅', exact: true });
+  const lobby = article.getByRole('img', { name: '晴空港大厅', exact: true });
   const photo = await lobby.evaluate(img => ({
     src: img.dataset.canonicalSrc || img.src,
     href: decodeURIComponent(img.closest('a').href),
     width: img.naturalWidth,
     height: img.naturalHeight,
   }));
-  assert.match(photo.src, /^https:\/\/raw\.githubusercontent\.com\/gonglei007\/GGFramework-Demo\/[0-9a-f]{40}\/documents\/images\/demo-6000\.7\/lobby\.png$/);
+  assert.match(photo.src, /^https:\/\/raw\.githubusercontent\.com\/gonglei007\/GGFramework-Demo\/[0-9a-f]{40}\/documents\/images\/skyport\/harbor\.png$/);
   assert.ok(photo.width >= 1200 && photo.height >= 720);
   assert.equal(photo.href, demo + '#快速开始');
   for (const [label, anchor] of [['Demo 工程', 'readme'], ['按模块查看操作', '体验模块'],
