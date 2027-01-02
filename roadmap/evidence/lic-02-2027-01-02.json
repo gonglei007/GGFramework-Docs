@@ -1,0 +1,883 @@
+{
+  "date": "2027-01-02",
+  "scope": "LIC-02 static review. Project paths under Assets unless otherwise specified. No Unity import, legal clearance or deletions.",
+  "criteria": {
+    "externalCodeSignals": "C# and Lua keyword matches outside Assets/LocalPackages and Assets/Plugins. Includes comments, tests and generated bindings. Omitted keys have no matches for the selected patterns. Not call counts.",
+    "patterns": {
+      "CodeStage": "\\b(?:CodeStage|AFPSCounter|AdvancedFPSCounter|AFPSRenderRecorder)\\b",
+      "BuildReportTool": "\\bBuildReportTool\\b|\\bBRT_\\w+",
+      "Pro": "\\b(?:DOTweenPro\\w*|DOTweenAnimation|DOTweenPath|DOTweenTextMeshPro|DOTweenTk2d|DemiLib|DemiEditor|DOTweenTMPAnimator|DOSpiral)\\b",
+      "HOTween": "Holoville|HOTween|HOEditor",
+      "PoolManager": "\\b(?:PathologicalGames|PoolManager|SpawnPool|PrefabPool)\\b",
+      "EasyObjectPool": "\\b(?:EasyObjectPool|MarchingBytes)\\b",
+      "Loxodon": "\\bLoxodon[.]",
+      "IngameDebugConsole": "IngameDebugConsole|DebugLogManager|DebugLogConsole|DebugLogPopup",
+      "BestHTTP": "GGNETWORK_BESTHTTP|BestHTTPFactory",
+      "DG.Tweening": "\\bDG\\.Tweening\\b|\\bDOScale\\b"
+    },
+    "externalTextGuidFiles": "Non-plugin serialized text paths containing a plugin .meta GUID. Excludes asmdef targets. ConversionData.json is a mapping file.",
+    "binaryGuidHints": "16-byte sequences with high and low nibbles exchanged in each GUID byte. Candidates only, not Unity-resolved references.",
+    "tagTrees": "GitHub tag target trees with non-meta files below Assets/LocalPackages. Full trees, not UPM package roots.",
+    "tgzChecks": "Release asset path screen on regular files, case-insensitive. SHA-256 of downloaded tgz bytes. No asset code executed.",
+    "tgzPattern": "LocalPackages|Loxodon|CodeStage|AdvancedFPS|Best ?HTTP|DOTween|NGUI|PoolManager|BuildReport|[.](?:aar|dll|ttf|so|unitypackage|zip)$",
+    "selectedAssemblyRefs": "Selected managed DLL dependencies from PE metadata. Framework and Unity references omitted."
+  },
+  "repositories": {
+    "Demo": {
+      "commit": "606b2d7e55e0f617f713f8872ae50ed21ce169aa",
+      "project": "unity_project",
+      "enabledScenes": [
+        "Assets/FrameworkShowcase/Scenes/ClientStartup.unity",
+        "Assets/FrameworkShowcase/Scenes/FrameworkShowcase.unity",
+        "Assets/FrameworkShowcase/Scenes/UguiDemo.unity"
+      ],
+      "pathsByPlugin": {
+        "LocalPackages/BuildReport": {
+          "nonMetaFiles": 210,
+          "csharp": 52
+        },
+        "LocalPackages/CodeStage": {
+          "nonMetaFiles": 28,
+          "csharp": 17
+        },
+        "LocalPackages/Demigiant/DOTween": {
+          "nonMetaFiles": 18,
+          "csharp": 7
+        },
+        "LocalPackages/Demigiant/DOTweenPro": {
+          "nonMetaFiles": 13,
+          "csharp": 6
+        },
+        "LocalPackages/Demigiant/DOTweenPro Examples": {
+          "nonMetaFiles": 4,
+          "csharp": 0
+        },
+        "LocalPackages/Demigiant/DemiLib": {
+          "nonMetaFiles": 104,
+          "csharp": 0
+        },
+        "LocalPackages/Holoville": {
+          "nonMetaFiles": 42,
+          "csharp": 15
+        },
+        "LocalPackages/NGUI": {
+          "nonMetaFiles": 401,
+          "csharp": 235
+        },
+        "LocalPackages/PoolManager": {
+          "nonMetaFiles": 3,
+          "csharp": 3
+        },
+        "LocalPackages/EasyObjectPool": {
+          "nonMetaFiles": 10,
+          "csharp": 4
+        },
+        "LocalPackages/LoxodonFramework": {
+          "nonMetaFiles": 278,
+          "csharp": 232
+        },
+        "Plugins/IngameDebugConsole": {
+          "nonMetaFiles": 30,
+          "csharp": 11
+        }
+      },
+      "externalTextGuidFiles": {
+        "NGUI": [
+          "ConversionData.json",
+          "EditTime/Scenes/Demo.unity",
+          "EditTime/Scenes/Test.unity",
+          "Hotfix.Bundles/Framework/Atlas/FrameworkUI_Alas/FrameworkUI.asset",
+          "Hotfix.Bundles/Framework/Atlas/FrameworkUI_Alas/FrameworkUI.mat",
+          "Hotfix.Bundles/Framework/Atlas/LoadingUIAtlas/LoadingUI.asset",
+          "Hotfix.Bundles/Framework/Atlas/LoadingUIAtlas/LoadingUI.mat",
+          "Hotfix.Bundles/Framework/Prefab/Framework/Components/ButtonNo Variant.prefab",
+          "Hotfix.Bundles/Framework/Prefab/Framework/Components/ButtonYes Variant.prefab",
+          "Hotfix.Bundles/Framework/Prefab/Framework/Components/SimpleButton.prefab",
+          "Hotfix.Bundles/Framework/Prefab/Framework/UIDialog.prefab",
+          "Hotfix.Bundles/Framework/Prefab/Framework/UILoading.prefab",
+          "Hotfix.Bundles/Framework/Prefab/Framework/UIWaiting.prefab",
+          "Hotfix.Bundles/Framework/Prefab/UIFx/UISwitch_AllComplete.prefab",
+          "Hotfix.Bundles/Framework/Prefab/UIFx/UISwitch_in.prefab",
+          "Hotfix.Bundles/Framework/Prefab/UIFx/UISwitch_out.prefab",
+          "Hotfix.Bundles/Game/Animation/HomePage/hideAnimClip.anim",
+          "Hotfix.Bundles/Game/Animation/HomePage/showAnimClip.anim",
+          "Hotfix.Bundles/Game/Animation/HomePage_Animation.anim",
+          "Hotfix.Bundles/Game/Animation/UISwitch_AllComplete.anim",
+          "Hotfix.Bundles/Game/Animation/UISwitch_in.anim",
+          "Hotfix.Bundles/Game/Animation/UISwitch_out.anim",
+          "Hotfix.Bundles/Game/Atlas/Common2Atlas/Common2.mat",
+          "Hotfix.Bundles/Game/Atlas/Common2Atlas/Common2Atlas.prefab",
+          "Hotfix.Bundles/Game/Atlas/Common2Atlas/Common2GrayAtlas.prefab",
+          "Hotfix.Bundles/Game/Atlas/CommonArtTextAtlas/CommonArtText.mat",
+          "Hotfix.Bundles/Game/Atlas/CommonArtTextAtlas/CommonArtTextAtlas.prefab",
+          "Hotfix.Bundles/Game/Atlas/CommonArtTextAtlas/CommonArtTextAtlasGray.prefab",
+          "Hotfix.Bundles/Game/Atlas/CommonAtlas/Common.mat",
+          "Hotfix.Bundles/Game/Atlas/CommonAtlas/CommonAtlas.prefab",
+          "Hotfix.Bundles/Game/Atlas/CommonAtlas/CommonGrayAtlas.prefab",
+          "Hotfix.Bundles/Game/Atlas/Common_Atlas/Common.mat",
+          "Hotfix.Bundles/Game/Atlas/Common_Atlas/CommonGrayAtlas.prefab",
+          "Hotfix.Bundles/Game/Atlas/HomeUI_Atlas/HomeUI.asset",
+          "Hotfix.Bundles/Game/Atlas/HomeUI_Atlas/HomeUI.mat",
+          "Hotfix.Bundles/Game/Atlas/InGame/Demo_Atlas.asset",
+          "Hotfix.Bundles/Game/Atlas/LobbyUI_Atlas/LobbyUI.mat",
+          "Hotfix.Bundles/Game/Atlas/LobbyUI_Atlas/LobbyUI_Atlas.prefab",
+          "Hotfix.Bundles/Game/Atlas/RechargeUIAtlas/RechargeUI.mat",
+          "Hotfix.Bundles/Game/Atlas/RechargeUIAtlas/RechargeUIAtlas.prefab",
+          "Hotfix.Bundles/Game/Atlas/ShopUIAtlas/ShopUI.mat",
+          "Hotfix.Bundles/Game/Atlas/ShopUIAtlas/ShopUIAtlas.prefab",
+          "Hotfix.Bundles/Game/FX/CommonVFX/Animation/01.anim",
+          "Hotfix.Bundles/Game/FX/CommonVFX/Animation/02.anim",
+          "Hotfix.Bundles/Game/FX/CommonVFX/Animation/Bao.anim",
+          "Hotfix.Bundles/Game/FX/CommonVFX/Animation/GuanZhi0.anim",
+          "Hotfix.Bundles/Game/FX/CommonVFX/Animation/GuanZhi1.anim",
+          "Hotfix.Bundles/Game/FX/CommonVFX/Animation/GuanZhi2.anim",
+          "Hotfix.Bundles/Game/FX/CommonVFX/Animation/HB.anim",
+          "Hotfix.Bundles/Game/FX/CommonVFX/Animation/InvadeButton.anim",
+          "Hotfix.Bundles/Game/FX/CommonVFX/Animation/Jian14.anim",
+          "Hotfix.Bundles/Game/FX/CommonVFX/Animation/JianZhuSJ.anim",
+          "Hotfix.Bundles/Game/FX/CommonVFX/Animation/KaPai.anim",
+          "Hotfix.Bundles/Game/FX/CommonVFX/Animation/MoveArrow.anim",
+          "Hotfix.Bundles/Game/FX/CommonVFX/Animation/Pingfei.anim",
+          "Hotfix.Bundles/Game/FX/CommonVFX/Animation/city_task.anim",
+          "Hotfix.Bundles/Game/FX/CommonVFX/Animation/guanzhi3_fadeIn.anim",
+          "Hotfix.Bundles/Game/FX/CommonVFX/TeXiao/Guang01.prefab",
+          "Hotfix.Bundles/Game/FX/CommonVFX/TeXiao/JianZhuSJ.prefab",
+          "Hotfix.Bundles/Game/FX/CommonVFX/TeXiao/KaiHongBao1.prefab",
+          "Hotfix.Bundles/Game/FX/CommonVFX/TeXiao/MoveArrow.prefab",
+          "Hotfix.Bundles/Game/FX/CommonVFX/TouXiangKuang/Animation/HuaWei1.anim",
+          "Hotfix.Bundles/Game/FX/CommonVFX/TouXiangKuang/Animation/ZhaYanAnimation.anim",
+          "Hotfix.Bundles/Game/FX/CommonVFX/TouXiangKuang/SaoGuang2.prefab",
+          "Hotfix.Bundles/Game/FX/CommonVFX/WangZheSai/Animation/frame_shine.anim",
+          "Hotfix.Bundles/Game/FX/CommonVFX/WangZheSai/Animation/kingsFinalsAnim.anim",
+          "Hotfix.Bundles/Game/FX/CommonVFX/WangZheSai/BeiXuanZhan.prefab",
+          "Hotfix.Bundles/Game/FX/CommonVFX/WangZheSai/frame_shine.prefab",
+          "Hotfix.Bundles/Game/FX/CommonVFX/WuJiangJieJiao/IconFlip1.anim",
+          "Hotfix.Bundles/Game/FX/CommonVFX/YanWu/WuQi.prefab",
+          "Hotfix.Bundles/Game/FX/CommonVFX/fx_HuoQu/CommonVFX/TeXiao/Card.prefab",
+          "Hotfix.Bundles/Game/Prefab/Common/CommonItem.prefab",
+          "Hotfix.Bundles/Game/Prefab/Common/PopupListCommon.prefab",
+          "Hotfix.Bundles/Game/Prefab/Home/HomePage.prefab",
+          "Hotfix.Bundles/Game/Prefab/InGame/GamePage.prefab",
+          "Hotfix.Bundles/Game/Prefab/InGame/ResultWindow.prefab",
+          "Hotfix.Bundles/Game/Prefab/Lobby/HelpWindow.prefab",
+          "Hotfix.Bundles/Game/Prefab/Lobby/LobbyPage.prefab",
+          "Hotfix.Bundles/Game/Prefab/Lobby/ShopPage/ShopPage.prefab",
+          "Hotfix.Bundles/Game/Prefab/UIFx/UISwitch_AllComplete.prefab",
+          "Hotfix.Bundles/Game/Prefab/UIFx/UISwitch_in.prefab",
+          "Hotfix.Bundles/Game/Prefab/UIFx/UISwitch_out.prefab",
+          "Publish/Prefab/GGFramework.prefab"
+        ],
+        "EasyObjectPool": [
+          "Publish/Prefab/GGFramework.prefab"
+        ]
+      },
+      "externalCodeSignals": {
+        "CodeStage": [
+          "ggsource/Scripts/DebugTest.cs",
+          "ggsource/Scripts/Utils/GameDebugger.cs"
+        ],
+        "PoolManager": [
+          "ggsource/Scripts/Utils/ClickEffect/ClickEffectCtrl.cs"
+        ],
+        "EasyObjectPool": [
+          "LuaGame/ToLua/Source/Generate/VFXSystemWrap.cs",
+          "ggsource/Scripts/Systems/VFXSystem.cs"
+        ],
+        "Loxodon": [
+          "FrameworkShowcase/Editor/BuildHotReleases.cs",
+          "FrameworkShowcase/Editor/LegacyUiBundleUpgradeTools.cs",
+          "FrameworkShowcase/Editor/ShowcaseTools.cs",
+          "FrameworkShowcase/FrameworkShowcase.Bundles.cs",
+          "FrameworkShowcase/HotUpdate/ReleaseExercise.Sets.cs",
+          "FrameworkShowcase/HotUpdate/ShowcaseHotUpdate.cs",
+          "FrameworkShowcase/LegacyUiBundleUpgradeSmoke.cs",
+          "LuaGame/ToLua/Source/Generate/ResourceSystemWrap.cs",
+          "ggsource/Scripts/Editor/Build/AssetBuilder.cs",
+          "ggsource/Scripts/Editor/Build/GameBuilder.cs",
+          "ggsource/Scripts/Resource/GBundleBuilder.cs",
+          "ggsource/Scripts/Resource/GMappingPathInfoParser.cs",
+          "ggsource/Scripts/Resource/GSimulationAutoMappingPathInfoParser.cs",
+          "ggsource/Scripts/Systems/ExtractSystem.cs",
+          "ggsource/Scripts/Systems/ResourceSystem.cs"
+        ],
+        "DG.Tweening": [
+          "LuaGame/Lua/Game/Common/PopupList/PopupListCommon.lua",
+          "LuaGame/Lua/Game/Lobby/HelpUI/HelpWindowView.lua",
+          "LuaGame/ToLua/Source/Generate/DG_Tweening_AutoPlayWrap.cs",
+          "LuaGame/ToLua/Source/Generate/DG_Tweening_AxisConstraintWrap.cs",
+          "LuaGame/ToLua/Source/Generate/DG_Tweening_Core_ABSSequentiableWrap.cs",
+          "LuaGame/ToLua/Source/Generate/DG_Tweening_Core_TweenerCore_UnityEngine_Vector3_UnityEngine_Vector3_DG_Tweening_Plugins_Options_VectorOptionsWrap.cs",
+          "LuaGame/ToLua/Source/Generate/DG_Tweening_DOTweenWrap.cs",
+          "LuaGame/ToLua/Source/Generate/DG_Tweening_DOVirtualWrap.cs",
+          "LuaGame/ToLua/Source/Generate/DG_Tweening_EaseFactoryWrap.cs",
+          "LuaGame/ToLua/Source/Generate/DG_Tweening_EaseWrap.cs",
+          "LuaGame/ToLua/Source/Generate/DG_Tweening_LogBehaviourWrap.cs",
+          "LuaGame/ToLua/Source/Generate/DG_Tweening_LoopTypeWrap.cs",
+          "LuaGame/ToLua/Source/Generate/DG_Tweening_PathModeWrap.cs",
+          "LuaGame/ToLua/Source/Generate/DG_Tweening_PathTypeWrap.cs",
+          "LuaGame/ToLua/Source/Generate/DG_Tweening_RotateModeWrap.cs",
+          "LuaGame/ToLua/Source/Generate/DG_Tweening_ScrambleModeWrap.cs",
+          "LuaGame/ToLua/Source/Generate/DG_Tweening_SequenceWrap.cs",
+          "LuaGame/ToLua/Source/Generate/DG_Tweening_TweenParamsWrap.cs",
+          "LuaGame/ToLua/Source/Generate/DG_Tweening_TweenTypeWrap.cs",
+          "LuaGame/ToLua/Source/Generate/DG_Tweening_TweenWrap.cs",
+          "LuaGame/ToLua/Source/Generate/DG_Tweening_TweenerWrap.cs",
+          "LuaGame/ToLua/Source/Generate/DelegateFactory.cs",
+          "LuaGame/ToLua/Source/Generate/LuaBinder.cs",
+          "LuaGame/ToLua/Source/Generate/UnityEngine_AudioSourceWrap.cs",
+          "LuaGame/ToLua/Source/Generate/UnityEngine_CameraWrap.cs",
+          "LuaGame/ToLua/Source/Generate/UnityEngine_ComponentWrap.cs",
+          "LuaGame/ToLua/Source/Generate/UnityEngine_LightWrap.cs",
+          "LuaGame/ToLua/Source/Generate/UnityEngine_MaterialWrap.cs",
+          "LuaGame/ToLua/Source/Generate/UnityEngine_RigidbodyWrap.cs",
+          "LuaGame/ToLua/Source/Generate/UnityEngine_TrailRendererWrap.cs",
+          "LuaGame/ToLua/Source/Generate/UnityEngine_TransformWrap.cs",
+          "ggsource/LuaFramework/Utility/LuaHelper.cs",
+          "ggsource/Scripts/Editor/CustomSettings.cs",
+          "ggsource/Scripts/Systems/LightSystem.cs",
+          "ggsource/Scripts/Utils/ObjectTouchEvent.cs"
+        ]
+      },
+      "binaryPrefabsChecked": [
+        "Hotfix.Bundles/Game/FX/CommonVFX/FX_liuguang/Mian2.prefab",
+        "Hotfix.Bundles/Game/FX/CommonVFX/FX_liuguang/fx_liuguang.prefab",
+        "Hotfix.Bundles/Game/FX/CommonVFX/TanXianLiuGuang/VFX03.prefab",
+        "Hotfix.Bundles/Game/FX/CommonVFX/TeXiao/Guang 1.prefab",
+        "Hotfix.Bundles/Game/FX/CommonVFX/TeXiao/Kuang01.prefab",
+        "Hotfix.Bundles/Game/FX/CommonVFX/TeXiao/LiuDong.prefab",
+        "Hotfix.Bundles/Game/FX/CommonVFX/TeXiao/Mian05.prefab",
+        "Hotfix.Bundles/Game/FX/CommonVFX/TeXiao/PuBu.prefab",
+        "Hotfix.Bundles/Game/FX/CommonVFX/TeXiao/ShanGuang1.prefab",
+        "Hotfix.Bundles/Game/FX/CommonVFX/TeXiao/ShanGuang_Shop.prefab",
+        "Hotfix.Bundles/Game/FX/CommonVFX/TeXiao/SweepTween.prefab",
+        "Hotfix.Bundles/Game/FX/CommonVFX/TeXiao/SweepTween1.prefab",
+        "Hotfix.Bundles/Game/FX/CommonVFX/TeXiao/YanWu2.prefab",
+        "Hotfix.Bundles/Game/FX/CommonVFX/TeXiao/ZhuCheng.prefab",
+        "Hotfix.Bundles/Game/FX/CommonVFX/TeXiao/ZhuChengShui.prefab",
+        "Hotfix.Bundles/Game/FX/CommonVFX/TeXiao/fx_hero_highlight.prefab",
+        "Hotfix.Bundles/Game/FX/CommonVFX/TianGongYuan/ShuiChe.prefab",
+        "Hotfix.Bundles/Game/FX/CommonVFX/TouXiangKuang/LuoHua.prefab",
+        "Hotfix.Bundles/Game/FX/CommonVFX/TouXiangKuang/SaoGuang1.prefab",
+        "Hotfix.Bundles/Game/FX/CommonVFX/TouXiangKuang/ZhaYan.prefab",
+        "Hotfix.Bundles/Game/FX/CommonVFX/sanguojiayuan/FX/TeXiao/shuimian.prefab"
+      ],
+      "binaryGuidHints": {
+        "Hotfix.Bundles/Game/FX/CommonVFX/TeXiao/LiuDong.prefab": [
+          "LocalPackages/NGUI/Resources/Shaders/Unlit - Transparent Colored.shader",
+          "LocalPackages/NGUI/Scripts/UI/UITexture.cs"
+        ],
+        "Hotfix.Bundles/Game/FX/CommonVFX/TeXiao/SweepTween.prefab": [
+          "LocalPackages/NGUI/Scripts/UI/UISprite.cs"
+        ],
+        "Hotfix.Bundles/Game/FX/CommonVFX/TeXiao/SweepTween1.prefab": [
+          "LocalPackages/NGUI/Scripts/UI/UISprite.cs"
+        ],
+        "Hotfix.Bundles/Game/FX/CommonVFX/TouXiangKuang/ZhaYan.prefab": [
+          "LocalPackages/NGUI/Resources/Shaders/Unlit - Transparent Colored.shader",
+          "LocalPackages/NGUI/Scripts/UI/UITexture.cs"
+        ]
+      },
+      "tagTrees": {
+        "componentsPresentInEachTree": [],
+        "tagsByCommit": {}
+      },
+      "releaseCount": 0,
+      "selectedAssemblyRefs": {
+        "DOTweenProEditor.dll": [
+          "DOTweenPro",
+          "DOTween",
+          "DemiLib",
+          "DemiEditor",
+          "DOTweenEditor"
+        ],
+        "DOTweenPro.dll": [
+          "DOTween"
+        ],
+        "DOTweenEditor.dll": [
+          "DOTween"
+        ],
+        "DemiEditor.dll": [
+          "DemiLib"
+        ],
+        "Debugger.dll": [
+          "CString"
+        ],
+        "HOTweenV1_Editor.dll": [
+          "HOTween"
+        ]
+      }
+    },
+    "GGUI": {
+      "commit": "13ba62eed62f0a329d0710359bbde88a684f1c92",
+      "project": "GGUI",
+      "enabledScenes": [
+        "Assets/Demo/Demo.unity"
+      ],
+      "pathsByPlugin": {
+        "LocalPackages/CodeStage": {
+          "nonMetaFiles": 29,
+          "csharp": 17
+        },
+        "LocalPackages/NGUI": {
+          "nonMetaFiles": 403,
+          "csharp": 235
+        },
+        "LocalPackages/LoxodonFramework": {
+          "nonMetaFiles": 279,
+          "csharp": 232
+        }
+      },
+      "externalTextGuidFiles": {
+        "NGUI": [
+          "Demo/Demo.unity"
+        ]
+      },
+      "externalCodeSignals": {
+        "CodeStage": [
+          "Tests/EditMode/LocalPackagesCompilationTests.cs"
+        ],
+        "Loxodon": [
+          "Scripts/Dependency/Resource/GBundleBuilder.cs",
+          "Scripts/Dependency/Resource/GMappingPathInfoParser.cs",
+          "Scripts/Dependency/Resource/GSimulationAutoMappingPathInfoParser.cs",
+          "Scripts/Dependency/Systems/ResourceSystem.cs",
+          "Tests/EditMode/GMappingPathInfoParserTests.cs"
+        ]
+      },
+      "tagTrees": {
+        "componentsPresentInEachTree": [
+          "CodeStage",
+          "LoxodonFramework",
+          "NGUI"
+        ],
+        "tagsByCommit": {
+          "e9fd344bde99ac684ffe63c7fc21e8a278a23066": [
+            "ugui-v0.1.0-preview.4"
+          ],
+          "8ca1383823b0522ab19b1502cdda74c74010faa7": [
+            "ugui-v0.1.0-preview.5"
+          ],
+          "12fa7c74c398ea730664c0c75cd1fbb10953b403": [
+            "ugui-v0.1.0-preview.6"
+          ]
+        }
+      },
+      "releaseCount": 0
+    },
+    "GGResource": {
+      "commit": "672eeea0900edc86e396c9b363ac1a338fbc7ef2",
+      "project": "GGResource",
+      "enabledScenes": [
+        "Assets/Scenes/SampleScene.unity"
+      ],
+      "scenePathByGuid": {
+        "2cda990e2423bbf4892e6590ba056729": "Assets/Demo/Demo.unity"
+      },
+      "pathsByPlugin": {
+        "LocalPackages/LoxodonFramework": {
+          "nonMetaFiles": 279,
+          "csharp": 232
+        }
+      },
+      "externalTextGuidFiles": {},
+      "externalCodeSignals": {
+        "Loxodon": [
+          "Scripts/GGResource/Resource/BundleVersionStore.cs",
+          "Scripts/GGResource/Resource/GBundleBuilder.cs",
+          "Scripts/GGResource/Resource/GMappingPathInfoParser.cs",
+          "Scripts/GGResource/Resource/GSimulationAutoMappingPathInfoParser.cs",
+          "Scripts/GGResource/Systems/ResourceSystem.cs",
+          "Tests/EditMode/BundleVersionStoreTests.cs",
+          "Tests/EditMode/ResourceSystemTests.cs"
+        ]
+      },
+      "tagTrees": {
+        "componentsPresentInEachTree": [
+          "LoxodonFramework"
+        ],
+        "tagsByCommit": {
+          "747d8a0dc0897d4e116f434cf1a2a0c07aea7995": [
+            "groups-v0.1.0-preview.1"
+          ],
+          "0050ea65f884653c3aaff5157ebef7075a422f11": [
+            "groups-v0.1.0-preview.2"
+          ],
+          "cbb13b0075c82875791f8caee5030547a80f8483": [
+            "groups-v0.1.0-preview.3",
+            "loading-v0.1.1"
+          ],
+          "23666d35260333ef1fb18737ce052e4328cac673": [
+            "groups-v0.1.0-preview.4",
+            "loading-v0.1.2"
+          ],
+          "0265c13c0452558528062a124bb1bd9d6a4c137c": [
+            "groups-v0.1.0-preview.5",
+            "loading-v0.1.3"
+          ],
+          "d97ea7c9b07ff9c4986b860cd9be0573340a65f5": [
+            "hotupdate-editor-v0.1.0-preview.1",
+            "hotupdate-v0.1.0-preview.1",
+            "lua-v0.1.0-preview.1"
+          ],
+          "9c9706162f67120bb43974de5874d8323a509e0d": [
+            "hotupdate-editor-v0.1.0-preview.2",
+            "hotupdate-v0.1.0-preview.2"
+          ],
+          "fa3d84e15a7e73b4feae09644a33c80b7956eb86": [
+            "hotupdate-editor-v0.1.0-preview.4",
+            "hotupdate-v0.1.0-preview.4"
+          ],
+          "0bdfa6a34eec211c335ad8d1f3a677c0b143608b": [
+            "hotupdate-editor-v0.1.0-preview.5",
+            "hotupdate-v0.1.0-preview.5"
+          ],
+          "3091cf224bcad650d037f66b597d26902e54a070": [
+            "hotupdate-editor-v0.1.0-preview.6",
+            "hotupdate-v0.1.0-preview.6"
+          ],
+          "a7ff7c0b4bde756c85f065773a21b909b5128368": [
+            "hotupdate-editor-v0.1.0-preview.7",
+            "hotupdate-v0.1.0-preview.7"
+          ],
+          "91a73f2018767203aa2a4f7c19806d921ebb4505": [
+            "hotupdate-editor-v0.1.0-preview.8",
+            "hotupdate-v0.1.0-preview.8"
+          ],
+          "79dbcf79ed9ba4ed2408f26563937f18264c497d": [
+            "hotupdate-editor-v0.1.0-preview.9",
+            "hotupdate-v0.1.0-preview.9"
+          ],
+          "fe774dcd30c834811e5b369133f3331c419489f3": [
+            "hotupdate-editor-v0.1.0-preview.10",
+            "hotupdate-v0.1.0-preview.10"
+          ],
+          "ac41213106baede02b5ed0279fd55922580cb69c": [
+            "hotupdate-editor-v0.1.0-preview.11",
+            "hotupdate-hybridclr-v0.1.0-preview.11",
+            "hotupdate-tolua-v0.1.0-preview.11",
+            "hotupdate-v0.1.0-preview.11"
+          ],
+          "26d6029806ea2dcaa7d2e594a51c9f4e64e882c0": [
+            "hotupdate-editor-v0.1.0-preview.12",
+            "hotupdate-hybridclr-v0.1.0-preview.12",
+            "hotupdate-tolua-v0.1.0-preview.12",
+            "hotupdate-v0.1.0-preview.12"
+          ],
+          "ef1bf2fa6486f43bc60b7e5b224d6336a456438f": [
+            "hotupdate-editor-v0.1.0-preview.13",
+            "hotupdate-hybridclr-v0.1.0-preview.13",
+            "hotupdate-tolua-v0.1.0-preview.13",
+            "hotupdate-v0.1.0-preview.13"
+          ],
+          "ea7fbfd37178b99f74a4add6052db037654cebc6": [
+            "hotupdate-editor-v0.1.0-preview.14",
+            "hotupdate-hybridclr-v0.1.0-preview.14",
+            "hotupdate-tolua-v0.1.0-preview.14",
+            "hotupdate-v0.1.0-preview.14"
+          ],
+          "9e915b03188222815f44b55f19ad27d5815d9a71": [
+            "hotupdate-editor-v0.1.0-preview.15",
+            "hotupdate-hybridclr-v0.1.0-preview.15",
+            "hotupdate-tolua-v0.1.0-preview.15",
+            "hotupdate-v0.1.0-preview.15"
+          ],
+          "43d72c0835c65dbeb3cd292568a4806be871fd8c": [
+            "hotupdate-editor-v0.1.0-preview.16",
+            "hotupdate-hybridclr-v0.1.0-preview.16",
+            "hotupdate-tolua-v0.1.0-preview.16",
+            "hotupdate-v0.1.0-preview.16"
+          ],
+          "fa1651b449374cd8f36c03da59c9f806d5ba5884": [
+            "hotupdate-editor-v0.1.0-preview.17",
+            "hotupdate-hybridclr-v0.1.0-preview.17",
+            "hotupdate-tolua-v0.1.0-preview.17",
+            "hotupdate-v0.1.0-preview.17"
+          ],
+          "94e8900b8c82e3c4f984387419f0734648c69364": [
+            "loading-v0.1.0"
+          ],
+          "666856737c5a4653ebd8dcea181aae4edcd69c79": [
+            "nativebundles-v0.1.0-preview.1"
+          ],
+          "fb82f48dd87934ad800cc98716f3bf1b920df46a": [
+            "versioning-v0.1.0-preview.1"
+          ]
+        }
+      },
+      "releaseCount": 49,
+      "tgzChecks": {
+        "hotupdate-v0.1.0-preview.17": {
+          "file": "com.gonglei.ggframework.gghotupdate-0.1.0-preview.17.tgz",
+          "regularFiles": 27,
+          "sha256": "c5ec3e58e211530535b0d4b7d5acc34a960aaa07bd13691b9d08e5a70bb26007",
+          "matchedPaths": []
+        },
+        "hotupdate-tolua-v0.1.0-preview.17": {
+          "file": "com.gonglei.ggframework.gghotupdate.tolua-0.1.0-preview.17.tgz",
+          "regularFiles": 7,
+          "sha256": "2e5e4cec742096abaddfd3b0c5949bdb6232f3aaad290933489aaf8bc19fffc8",
+          "matchedPaths": []
+        },
+        "hotupdate-hybridclr-v0.1.0-preview.17": {
+          "file": "com.gonglei.ggframework.gghotupdate.hybridclr-0.1.0-preview.17.tgz",
+          "regularFiles": 7,
+          "sha256": "4908959ae0ec485d3f03d767004016426597465e3bbe39b385cc8e17e8ddf399",
+          "matchedPaths": []
+        },
+        "hotupdate-editor-v0.1.0-preview.17": {
+          "file": "com.gonglei.ggframework.gghotupdate.editor-0.1.0-preview.17.tgz",
+          "regularFiles": 23,
+          "sha256": "d90158c3e17698b792aa8fff7f3ddcebc372d5a784a8ea65cc09a6fb21dfaff4",
+          "matchedPaths": []
+        },
+        "hotupdate-v0.1.0-preview.16": {
+          "file": "com.gonglei.ggframework.gghotupdate-0.1.0-preview.16.tgz",
+          "regularFiles": 27,
+          "sha256": "711bb4a86c072694c5b6f62b931fbffd53f58187bf47aa1d17c10d84ef52a1a6",
+          "matchedPaths": []
+        },
+        "hotupdate-v0.1.0-preview.15": {
+          "file": "com.gonglei.ggframework.gghotupdate-0.1.0-preview.15.tgz",
+          "regularFiles": 27,
+          "sha256": "7f34620c2de456b46aafe966adac1b685c6a80d3bdcb2e0cd17851dce9eafd21",
+          "matchedPaths": []
+        },
+        "hotupdate-tolua-v0.1.0-preview.16": {
+          "file": "com.gonglei.ggframework.gghotupdate.tolua-0.1.0-preview.16.tgz",
+          "regularFiles": 7,
+          "sha256": "b73c060de535419fcd6b60c8eb54b4a907f22c203f1885e34265905091537c26",
+          "matchedPaths": []
+        },
+        "hotupdate-tolua-v0.1.0-preview.15": {
+          "file": "com.gonglei.ggframework.gghotupdate.tolua-0.1.0-preview.15.tgz",
+          "regularFiles": 7,
+          "sha256": "76f970081f7b50b009aff86745715d3cb9e04279763e556cbc9fcf1862bb7241",
+          "matchedPaths": []
+        },
+        "hotupdate-hybridclr-v0.1.0-preview.16": {
+          "file": "com.gonglei.ggframework.gghotupdate.hybridclr-0.1.0-preview.16.tgz",
+          "regularFiles": 7,
+          "sha256": "54382ff2240f24b1be52efadfb003fd48d15ea5c799c02698d8e89842d4b32a9",
+          "matchedPaths": []
+        },
+        "hotupdate-hybridclr-v0.1.0-preview.15": {
+          "file": "com.gonglei.ggframework.gghotupdate.hybridclr-0.1.0-preview.15.tgz",
+          "regularFiles": 7,
+          "sha256": "49d6cd50f3f7f34039a5b8dbc2c49f124cfdd918efe557c9f61cc625fda0f313",
+          "matchedPaths": []
+        },
+        "hotupdate-editor-v0.1.0-preview.16": {
+          "file": "com.gonglei.ggframework.gghotupdate.editor-0.1.0-preview.16.tgz",
+          "regularFiles": 23,
+          "sha256": "95a77c31db2431880218e095ebc6bcf6ebafa5daf9950b493a0bf724bf8013d2",
+          "matchedPaths": []
+        },
+        "hotupdate-editor-v0.1.0-preview.15": {
+          "file": "com.gonglei.ggframework.gghotupdate.editor-0.1.0-preview.15.tgz",
+          "regularFiles": 23,
+          "sha256": "341067cb686aadf02da42d5f3a438c4d50bd560f447453707cefc203426ae7a8",
+          "matchedPaths": []
+        },
+        "hotupdate-v0.1.0-preview.14": {
+          "file": "com.gonglei.ggframework.gghotupdate-0.1.0-preview.14.tgz",
+          "regularFiles": 27,
+          "sha256": "670fb501adb4cbe75673313e25ce7f2e5f76e536a13234e6b967a20753d92334",
+          "matchedPaths": []
+        },
+        "hotupdate-v0.1.0-preview.13": {
+          "file": "com.gonglei.ggframework.gghotupdate-0.1.0-preview.13.tgz",
+          "regularFiles": 27,
+          "sha256": "710a1ea913bb570c0bc6178153348591f37a72c1366b289bbcad485ce51defa5",
+          "matchedPaths": []
+        },
+        "hotupdate-tolua-v0.1.0-preview.14": {
+          "file": "com.gonglei.ggframework.gghotupdate.tolua-0.1.0-preview.14.tgz",
+          "regularFiles": 7,
+          "sha256": "cf7a83f0e7704edf5cc4199963175d404c1979e1bf2ef849cb215b55f70cadf0",
+          "matchedPaths": []
+        },
+        "hotupdate-tolua-v0.1.0-preview.13": {
+          "file": "com.gonglei.ggframework.gghotupdate.tolua-0.1.0-preview.13.tgz",
+          "regularFiles": 7,
+          "sha256": "81ecf8eeb7d9210eed94818da15611fa1f20edf7575a7a5738f93dd8de6dbce0",
+          "matchedPaths": []
+        },
+        "hotupdate-hybridclr-v0.1.0-preview.14": {
+          "file": "com.gonglei.ggframework.gghotupdate.hybridclr-0.1.0-preview.14.tgz",
+          "regularFiles": 7,
+          "sha256": "3c991d0c5d46c6b92f35b35efe3e25db0fada8f307e0162619b90c3f37e3c8f5",
+          "matchedPaths": []
+        },
+        "hotupdate-hybridclr-v0.1.0-preview.13": {
+          "file": "com.gonglei.ggframework.gghotupdate.hybridclr-0.1.0-preview.13.tgz",
+          "regularFiles": 7,
+          "sha256": "9b95b81c193b919dfcf437083fc01ece13cf328b29784a396bdd6b64c75c2136",
+          "matchedPaths": []
+        },
+        "hotupdate-editor-v0.1.0-preview.14": {
+          "file": "com.gonglei.ggframework.gghotupdate.editor-0.1.0-preview.14.tgz",
+          "regularFiles": 23,
+          "sha256": "c4d0ab17294cec98c5212a9cf25da58175a61b069f23ee482f05dffbac6dd9cb",
+          "matchedPaths": []
+        },
+        "hotupdate-editor-v0.1.0-preview.13": {
+          "file": "com.gonglei.ggframework.gghotupdate.editor-0.1.0-preview.13.tgz",
+          "regularFiles": 23,
+          "sha256": "2e1f865d0ccd4a1d2b48bae27b7a722969ee358eb7cc1832538bc59f24116db0",
+          "matchedPaths": []
+        },
+        "hotupdate-v0.1.0-preview.12": {
+          "file": "com.gonglei.ggframework.gghotupdate-0.1.0-preview.12.tgz",
+          "regularFiles": 25,
+          "sha256": "4e4d5ec495cb016883fc459f98d42da2af7560e4207f8bb8e23f72309dc735b2",
+          "matchedPaths": []
+        },
+        "hotupdate-v0.1.0-preview.11": {
+          "file": "com.gonglei.ggframework.gghotupdate-0.1.0-preview.11.tgz",
+          "regularFiles": 25,
+          "sha256": "da1fe936717b7dae3a18a5ec2264ff4d1caa1b698c3bad032ade4c100d49e9d3",
+          "matchedPaths": []
+        },
+        "hotupdate-tolua-v0.1.0-preview.12": {
+          "file": "com.gonglei.ggframework.gghotupdate.tolua-0.1.0-preview.12.tgz",
+          "regularFiles": 7,
+          "sha256": "f2147aff7aa24dc42bfba23da94cbd32fb5d0c5cfe15f6a7d6aedad837fbab1a",
+          "matchedPaths": []
+        },
+        "hotupdate-tolua-v0.1.0-preview.11": {
+          "file": "com.gonglei.ggframework.gghotupdate.tolua-0.1.0-preview.11.tgz",
+          "regularFiles": 7,
+          "sha256": "2e2b55965a7e0d827dd62bbf2040155fe173abcdcb567ad648717e6d44c1cebf",
+          "matchedPaths": []
+        },
+        "hotupdate-hybridclr-v0.1.0-preview.12": {
+          "file": "com.gonglei.ggframework.gghotupdate.hybridclr-0.1.0-preview.12.tgz",
+          "regularFiles": 7,
+          "sha256": "56cc6d75dcb40ca16c7cd76cf4a93c7c3f3396a440e3272cef7b9cbd61b6e47e",
+          "matchedPaths": []
+        },
+        "hotupdate-hybridclr-v0.1.0-preview.11": {
+          "file": "com.gonglei.ggframework.gghotupdate.hybridclr-0.1.0-preview.11.tgz",
+          "regularFiles": 7,
+          "sha256": "05c63a548b63edbae33eb89fb1ce3febe887255c1a28971fb1e80fd2815f057e",
+          "matchedPaths": []
+        },
+        "hotupdate-editor-v0.1.0-preview.12": {
+          "file": "com.gonglei.ggframework.gghotupdate.editor-0.1.0-preview.12.tgz",
+          "regularFiles": 21,
+          "sha256": "327ab6bc404e06dc0893eda74a5dc3ccc7606fe5da30fc7c3b8bbb4fc254bff5",
+          "matchedPaths": []
+        },
+        "hotupdate-editor-v0.1.0-preview.11": {
+          "file": "com.gonglei.ggframework.gghotupdate.editor-0.1.0-preview.11.tgz",
+          "regularFiles": 19,
+          "sha256": "dca5e239be8e35a6bbceb793cd8b84385f4ce7d470b233bf474d21520353e98f",
+          "matchedPaths": []
+        },
+        "hotupdate-v0.1.0-preview.9": {
+          "file": "com.gonglei.ggframework.gghotupdate-0.1.0-preview.9.tgz",
+          "regularFiles": 22,
+          "sha256": "7835d585b6703219ff4d0a4d1497580e4f3fd833801f65700f838f8ef615d1b8",
+          "matchedPaths": []
+        },
+        "hotupdate-v0.1.0-preview.8": {
+          "file": "com.gonglei.ggframework.gghotupdate-0.1.0-preview.8.tgz",
+          "regularFiles": 22,
+          "sha256": "288726dbc194531540be2f691c7f4dcc627b8ebbc3e74f3de7afcb53a00d53ad",
+          "matchedPaths": []
+        },
+        "hotupdate-v0.1.0-preview.10": {
+          "file": "com.gonglei.ggframework.gghotupdate-0.1.0-preview.10.tgz",
+          "regularFiles": 22,
+          "sha256": "b9abb285d01e918a7292ad70a98abdf4ebc956e2e64751ca704798ffeab70c89",
+          "matchedPaths": []
+        },
+        "hotupdate-editor-v0.1.0-preview.9": {
+          "file": "com.gonglei.ggframework.gghotupdate.editor-0.1.0-preview.9.tgz",
+          "regularFiles": 18,
+          "sha256": "608b0d31ead9d3af33df1b03911212a9e0a8aa7b34758d34f84ed55da30d51c3",
+          "matchedPaths": []
+        },
+        "hotupdate-editor-v0.1.0-preview.8": {
+          "file": "com.gonglei.ggframework.gghotupdate.editor-0.1.0-preview.8.tgz",
+          "regularFiles": 6,
+          "sha256": "c407583b037ce748b42b022137ac9961496a21a18628584d1e4c47f7b766c03e",
+          "matchedPaths": []
+        },
+        "hotupdate-editor-v0.1.0-preview.10": {
+          "file": "com.gonglei.ggframework.gghotupdate.editor-0.1.0-preview.10.tgz",
+          "regularFiles": 18,
+          "sha256": "52b13b3152428b2876b8fe201eac9ca9331663f8a929757627ddaddc22294544",
+          "matchedPaths": []
+        },
+        "hotupdate-v0.1.0-preview.7": {
+          "file": "com.gonglei.ggframework.gghotupdate-0.1.0-preview.7.tgz",
+          "regularFiles": 22,
+          "sha256": "66121386678c1747d2cd4d925b45d0ee02093e7d3a65a0ce60dfaa5a709b9360",
+          "matchedPaths": []
+        },
+        "hotupdate-v0.1.0-preview.6": {
+          "file": "com.gonglei.ggframework.gghotupdate-0.1.0-preview.6.tgz",
+          "regularFiles": 22,
+          "sha256": "2df8dfcc71477bf0bab8b6b1a3b35b70f56a8f84fae206e837683fa7a6eb1405",
+          "matchedPaths": []
+        },
+        "hotupdate-v0.1.0-preview.5": {
+          "file": "com.gonglei.ggframework.gghotupdate-0.1.0-preview.5.tgz",
+          "regularFiles": 20,
+          "sha256": "0fba027081fb6d52f659d1027528294bbf011615c195a14aa7eafe11e8499b88",
+          "matchedPaths": []
+        },
+        "hotupdate-editor-v0.1.0-preview.7": {
+          "file": "com.gonglei.ggframework.gghotupdate.editor-0.1.0-preview.7.tgz",
+          "regularFiles": 6,
+          "sha256": "3e72e874cbf15443ba1a6ca7d14d2fb1a515b27f88cff3b06a698950768fe3f6",
+          "matchedPaths": []
+        },
+        "hotupdate-editor-v0.1.0-preview.6": {
+          "file": "com.gonglei.ggframework.gghotupdate.editor-0.1.0-preview.6.tgz",
+          "regularFiles": 6,
+          "sha256": "0fa9eac222af6d5abfd20222009ab25d3473aca1d458ddefb713c8a5f2018829",
+          "matchedPaths": []
+        },
+        "hotupdate-editor-v0.1.0-preview.5": {
+          "file": "com.gonglei.ggframework.gghotupdate.editor-0.1.0-preview.5.tgz",
+          "regularFiles": 6,
+          "sha256": "0b0e563a895ef205dcc298b01d000aadfab28643c3e89b08aa0120c38de63128",
+          "matchedPaths": []
+        },
+        "hotupdate-v0.1.0-preview.4": {
+          "file": "com.gonglei.ggframework.gghotupdate-0.1.0-preview.4.tgz",
+          "regularFiles": 20,
+          "sha256": "75ee94af66483c3597e6910dee5d08eddbb9df66f60a576eba158a95f06903db",
+          "matchedPaths": []
+        },
+        "hotupdate-editor-v0.1.0-preview.4": {
+          "file": "com.gonglei.ggframework.gghotupdate.editor-0.1.0-preview.4.tgz",
+          "regularFiles": 6,
+          "sha256": "b39cc47b50314427bcf346f11bded8010e09ce103aea44054071fbd3598ae23a",
+          "matchedPaths": []
+        },
+        "hotupdate-v0.1.0-preview.2": {
+          "file": "com.gonglei.ggframework.gghotupdate-0.1.0-preview.2.tgz",
+          "regularFiles": 14,
+          "sha256": "f1e1f0f79a72f405c7680c10e69373bf8320d161f1e11aa05d58d5af4b6ec4fe",
+          "matchedPaths": []
+        },
+        "hotupdate-editor-v0.1.0-preview.2": {
+          "file": "com.gonglei.ggframework.gghotupdate.editor-0.1.0-preview.2.tgz",
+          "regularFiles": 6,
+          "sha256": "34707f6d6f3995bef0c00a28d44605c54dc394b0a244ea241261d80de45b4311",
+          "matchedPaths": []
+        },
+        "lua-v0.1.0-preview.1": {
+          "file": "com.gonglei.ggframework.gglua-0.1.0-preview.1.tgz",
+          "regularFiles": 6,
+          "sha256": "c22a808225f01258397cbc1dab92a39d4c2027801461e24e300a25bc7f413a7f",
+          "matchedPaths": []
+        },
+        "hotupdate-v0.1.0-preview.1": {
+          "file": "com.gonglei.ggframework.gghotupdate-0.1.0-preview.1.tgz",
+          "regularFiles": 10,
+          "sha256": "df3c246355d15d5a9d1687193d2571b265f37ade1d1b1e4c282a5ec4e6e39233",
+          "matchedPaths": []
+        },
+        "hotupdate-editor-v0.1.0-preview.1": {
+          "file": "com.gonglei.ggframework.gghotupdate.editor-0.1.0-preview.1.tgz",
+          "regularFiles": 6,
+          "sha256": "c90ca24c1c0de427a6a4caa6cb026674b571f50d281d099d3e8857d7f3b7df48",
+          "matchedPaths": []
+        },
+        "loading-v0.1.0": {
+          "file": "com.gonglei.ggframework.ggresource.loading-0.1.0.tgz",
+          "regularFiles": 17,
+          "sha256": "de8211fdc7eb05c68f3b703fd34cfd1ef509c5eb316177a535cbb5f974fa3d31",
+          "matchedPaths": []
+        }
+      }
+    },
+    "GGNetwork": {
+      "commit": "e4a2f70a7f7a065fd19ccfc19de23618304996a7",
+      "project": "GGNetwork",
+      "enabledScenes": [],
+      "pathsByPlugin": {
+        "LocalPackages/CodeStage": {
+          "nonMetaFiles": 28,
+          "csharp": 17
+        },
+        "LocalPackages/Best HTTP (Pro)": {
+          "nonMetaFiles": 0,
+          "csharp": 0
+        }
+      },
+      "externalTextGuidFiles": {},
+      "externalCodeSignals": {
+        "BestHTTP": [
+          "Scripts/GGNetwork/HTTP/Implementation/BestHTTPFactory.cs",
+          "Scripts/GGNetwork/HTTP/Implementation/BestHTTPRequest.cs",
+          "Scripts/GGNetwork/HTTP/Implementation/BestHTTPResponse.cs",
+          "Scripts/GGNetwork/HTTP/Implementation/UnityWebRequestFactory.cs",
+          "Scripts/GGNetwork/Systems/GameNetworkSystem.cs",
+          "Scripts/GGNetwork/Systems/HttpNetworkSystem.cs",
+          "Scripts/GGNetwork/Utils/EagleEye.cs",
+          "Scripts/Tests/TestOptionalBestHTTP.cs"
+        ]
+      },
+      "tagTrees": {
+        "componentsPresentInEachTree": [
+          "CodeStage"
+        ],
+        "tagsByCommit": {
+          "db011fcca01b0519ba5c21ab90ffe4745c0017c8": [
+            "httpdns-v0.1.0-preview.1"
+          ],
+          "35d90b2221ff6f0fc2bf077672cc417347040cf1": [
+            "httpdns-v0.1.0-preview.2"
+          ],
+          "ed9f389e242d3e37dd4d2ecb4e4f65d6dc7d622d": [
+            "httpdns-v0.1.0-preview.3"
+          ],
+          "bba683dbe648c658b215f637be02b1ff15f94732": [
+            "outbox-v0.1.0-preview.2"
+          ],
+          "ef2bfb2f9009808f8f4d1960bf54a1ae105d5c43": [
+            "transport-v0.1.0-preview.2"
+          ],
+          "6cffb548ece7068e66fe8e3b187971e7eed7c65c": [
+            "transport-v0.1.0-preview.3"
+          ],
+          "80eaf13d0cce276136e774c77abd5c855a48378c": [
+            "transport-v0.1.0-preview.4"
+          ],
+          "c9883069717586a478aa5c21b57b15553da566f1": [
+            "transport-v0.1.0-preview.5"
+          ],
+          "87067bb990c117f3ac656421df4d5353e82c03c8": [
+            "transport-v0.1.0-preview.6"
+          ],
+          "faaf563ac508046e2b88c02e8c33be65392bfa4e": [
+            "websocket-v0.1.0-preview.1"
+          ],
+          "f4d6a4f0d26e77d4a8e1508ea1c363fe71b2027c": [
+            "websocket-v0.1.0-preview.2"
+          ],
+          "66fe494ebebf26177af9da286a8ec76da3b13292": [
+            "websocket-v0.1.0-preview.3"
+          ],
+          "550c58821557a5f892f97ee2fffd343712902a2f": [
+            "websocket-v0.1.0-preview.4"
+          ]
+        }
+      },
+      "releaseCount": 1,
+      "tgzChecks": {
+        "transport-v0.1.0-preview.6": {
+          "file": "com.gonglei.ggframework.ggnetwork.transport-0.1.0-preview.6.tgz",
+          "regularFiles": 22,
+          "sha256": "4545e5881e0e44ff3242281e37d56282a2dad13ca5fe9566e603bf147ab37142",
+          "matchedPaths": []
+        }
+      }
+    }
+  }
+}

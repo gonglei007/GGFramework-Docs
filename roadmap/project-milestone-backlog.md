@@ -59,7 +59,7 @@
 
 ### P0 可直接推进
 
-**[许可与再分发专项](feature-iterations.md#许可与再分发专项)**　LIC-01 已完成[逐仓初审](license-audit.md)。下一步并行推进 LIC-02 和 LIC-03。先核实已公开的 DOTween Pro、NGUI、Build Report、CodeStage 和 Loxodon 副本，再按实物补授权或安排隔离。首批另追溯 Core 业务项目迁入的四组类与测试、Transport 驱动与分段下载、UGUI 适配和扩展边界。
+**[许可与再分发专项](feature-iterations.md#许可与再分发专项)**　LIC-01 已完成[逐仓初审](license-audit.md)。LIC-02 已完成[四仓商业插件调用审查](lic-02-plugin-migration.md)。下一步在独立克隆中先验证 Demo 移出 DOTween Pro 配套件与旧 Build Report 安装包，GGNetwork 移出 CodeStage 和 Best HTTP 空目录元数据。普通版 DOTween、NGUI 和 Loxodon 保留现有兼容路径，按[第三批方案](lic-02-plugin-migration.md#第三批保留兼容能力并拆分)隔离。LIC-03 并行核实授权。首批另追溯 Core 业务项目迁入的四组类与测试、Transport 驱动与分段下载、UGUI 适配和扩展边界。
 
 **当前进度**　[Demo 39b91e4](https://github.com/gonglei007/GGFramework-Demo/blob/39b91e4ea83134ad473638748e47119bac0cbc1c/unity_project/Packages/packages-lock.json) 使用预览包。[远端 Unity CI](https://github.com/gonglei007/GGFramework-Demo/actions/runs/53181596567) 及[本地回读](gameview-startup-memory.md)通过，十轮慢盘并发耐久 0/10、GGUI 实体键鼠均待验。授权与签署信息待确认。
 
